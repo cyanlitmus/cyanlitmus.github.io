@@ -40,6 +40,7 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 1rem); }
 body {
   margin: 0;
   background: var(--paper);
+  overflow-x: clip;       /* 大構成圓超出版心時不產生橫向捲軸 */
   color: var(--ink);
   font-family: var(--zh);
   font-size: var(--s0);
@@ -235,7 +236,25 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 }
 
 /* ---------- About ---------- */
-.about { display: grid; grid-template-columns: 160px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+/* 大構成圓（與遊戲區同款，構成線各有變化） */
+.has-side { position: relative; }
+.side-circle { position: absolute; z-index: -1; color: var(--rule); pointer-events: none; }
+.side-circle-a { left: -9rem; top: 9rem; width: clamp(240px, 30vw, 420px); }
+.side-circle-b { left: -7rem; bottom: -3rem; width: clamp(200px, 24vw, 340px); }
+@media (max-width: 760px) {
+  .side-circle-a { left: -8rem; top: 4rem; width: 260px; }
+  .side-circle-b { left: -6rem; bottom: 2rem; width: 220px; }
+}
+.about-circle {
+  position: absolute; z-index: -1; right: -6rem; bottom: -7rem;
+  width: clamp(240px, 36vw, 460px); color: var(--rule); pointer-events: none;
+}
+.head-circle {
+  position: absolute; z-index: -1; right: -2rem; top: 1.5rem;
+  width: clamp(240px, 38vw, 480px); color: var(--rule); pointer-events: none;
+}
+.page-head { position: relative; }
+.about { position: relative; display: grid; grid-template-columns: 160px 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .avatar { width: 160px; height: auto; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); }
 .bio { font-size: var(--s1); line-height: 1.7; max-width: 36rem; }
 .about-text > .spec { margin-top: 2.5rem; }
@@ -294,6 +313,7 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 }
 .timeline li:last-child { border-bottom: 1px solid var(--rule); }
 .year-muted { color: var(--steel) !important; }
+.year-tag { display: block; margin-top: .35rem; font-size: .38em; font-variation-settings: "wdth" 80; letter-spacing: .04em; }
 .year { color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s4); line-height: 1; }
 .timeline h3 { font-weight: 500; font-size: var(--s1); line-height: 1.4; }
 .timeline h3 span { display: block; color: var(--steel); font-weight: 400; font-size: .7em; margin-top: .15rem; }
@@ -332,18 +352,18 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 }
 .novel-tab .badge-18 { margin-left: .35rem; }
 
-/* 作品：平面封面＋斜線網底＋套準記號 */
-.novel { display: grid; grid-template-columns: 240px 1fr; gap: clamp(1.8rem, 4vw, 3.5rem); align-items: start; }
+/* 作品：封面從梅紫色塊上方破出（呼應 Hero 主視覺） */
+.novel { display: grid; grid-template-columns: 240px 1fr; gap: clamp(2.4rem, 5vw, 4rem); align-items: start; }
 .novel + .novel { margin-top: 4rem; }
 .novels.is-live .novel + .novel { margin-top: 0; }
 .novel[hidden] { display: none; }
-.novel-cover { position: relative; isolation: isolate; margin: 0 14px 14px 0; }
-.novel-cover::before {                           /* 錯位的斜線網底 */
-  content: ""; position: absolute; inset: 14px -14px -14px 14px; z-index: -1;
-  background: repeating-linear-gradient(-45deg, var(--ink) 0 1px, transparent 1px 7px);
+.novel-cover { position: relative; isolation: isolate; margin: 0 26px 26px 0; }
+.novel-cover::before {
+  content: ""; position: absolute; z-index: -1;
+  top: 22%; left: 26px; right: -26px; bottom: -26px;
+  background: var(--signal);
 }
-.novel-cover img { position: relative; display: block; width: 100%; height: auto; border: 2px solid var(--ink); background: var(--paper); }
-.novel-cover .reg-c { right: -34px; bottom: -34px; top: auto; left: auto; }
+.novel-cover img { position: relative; display: block; width: 100%; height: auto; }
 .novel-text h3 { font-weight: 900; font-size: clamp(1.7rem, 3.2vw, var(--s3)); line-height: 1.25; letter-spacing: .02em; }
 .novel-genre { margin-top: .6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--ink); }
 .novel-genre span { display: block; color: var(--steel); font-size: .85em; }
@@ -365,9 +385,9 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 
 /* ---------- Contact：信號構成線 ---------- */
 .contact { position: relative; }
-.signal { position: absolute; right: 0; bottom: 0; width: clamp(120px, 12vw, 170px); color: var(--ink); pointer-events: none; }
+.signal { position: absolute; z-index: -1; right: 0; bottom: -6.5rem; width: clamp(200px, 23vw, 310px); color: var(--ink); pointer-events: none; }
 .motto { position: relative; }
-@media (max-width: 760px) { .signal { width: 96px; bottom: auto; top: -6.2rem; } }
+@media (max-width: 760px) { .signal { width: 150px; right: 0; bottom: auto; top: -6.9rem; } }
 
 /* ---------- Page head（次頁頂部） ---------- */
 .page-head { padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem); }

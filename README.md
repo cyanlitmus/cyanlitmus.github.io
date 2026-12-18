@@ -88,7 +88,6 @@
 │       ├── apple-touch-icon.png
 │       └── novels/               小說封面 {1-qunqing,2-meiyitian,3-ds,4-tcl}-{560,340}.webp
 ├── favicon.ico / favicon.png  分頁圖示
-├── resourse/           原始素材（未壓縮；小說封面原檔含 Canva 中繼資料，已用 .gitignore 排除，不公開）
 └── README.md
 ```
 

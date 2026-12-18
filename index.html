@@ -15,7 +15,7 @@
   <meta property="og:image" content="https://cyanlitmus.github.io/assets/images/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="柯青 Climus：獨立遊戲開發者／寫作者">
+  <meta property="og:image:alt" content="柯青 Climus：獨立遊戲開發／文字工作者">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.png" type="image/png">
@@ -70,7 +70,7 @@
             <!-- 作品目錄：本頁收錄的作品 -->
             <ul class="hero-index" aria-label="作品目錄 Works index">
               <li><a href="#games"><span class="k">遊戲 <span lang="en">Game</span></span><span class="v" lang="en">eraTCL</span><span class="s">開發中</span></a></li>
-              <li><a href="#novels"><span class="k">小說 <span lang="en">Novel</span></span><span class="v">4 部作品</span><span class="s" lang="en">ESJ Zone</span></a></li>
+              <li><a href="#novels"><span class="k">小說 <span lang="en">Novel</span></span><span class="v">戀愛、喜劇、實驗</span></a></li>
             </ul>
           </div>
         </div>
@@ -123,13 +123,15 @@
     </section>
 
     <!-- ===== Novels ===== -->
-    <section class="sec wrap" id="novels">
+    <section class="sec wrap has-side" id="novels">
+      <svg class="side-circle side-circle-a" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="M0 200h400" stroke="currentColor" stroke-width="1"/>
+      </svg>
       <header class="sec-head">
         <h2>小說 <span lang="en">Novels</span></h2>
       </header>
       <div class="sec-body novels" data-novels>
-        <p class="sec-lead">於 ESJ Zone 連載，共 4 部。<span lang="en">4 novels serialized on ESJ Zone.</span></p>
-
         <!-- 作品目錄：JS 啟用後變成切換面板，一次顯示一部；沒有 JS 時是錨點目錄，作品依序列出。
              成人向作品請放在最後，避免訪客第一眼看到它的封面。 -->
         <nav class="novel-index" aria-label="作品目錄 Novel index">
@@ -157,8 +159,6 @@
                  srcset="assets/images/novels/1-qunqing-340.webp 340w, assets/images/novels/1-qunqing-560.webp 560w"
                  sizes="(max-width: 640px) 60vw, 260px" width="560" height="894" loading="lazy"
                  alt="《群青封鎖》封面：背著背包的女孩站在藍天與海邊小鎮前">
-            <svg class="reg reg-a" aria-hidden="true"><use href="#reg"/></svg>
-            <svg class="reg reg-c" aria-hidden="true"><use href="#reg"/></svg>
           </figure>
           <div class="novel-text">
             <h3>群青封鎖</h3>
@@ -179,8 +179,6 @@
                  srcset="assets/images/novels/2-meiyitian-340.webp 340w, assets/images/novels/2-meiyitian-560.webp 560w"
                  sizes="(max-width: 640px) 60vw, 260px" width="560" height="894" loading="lazy"
                  alt="《喜歡上妳的每一天》封面：戴圓框眼鏡、微笑回頭的長髮女孩">
-            <svg class="reg reg-a" aria-hidden="true"><use href="#reg"/></svg>
-            <svg class="reg reg-c" aria-hidden="true"><use href="#reg"/></svg>
           </figure>
           <div class="novel-text">
             <h3>喜歡上妳的每一天</h3>
@@ -202,8 +200,6 @@
                  srcset="assets/images/novels/3-ds-340.webp 340w, assets/images/novels/3-ds-560.webp 560w"
                  sizes="(max-width: 640px) 60vw, 260px" width="560" height="894" loading="lazy"
                  alt="《D/s：無可救藥的我的一切》封面：教室裡扶著眼鏡的制服女孩">
-            <svg class="reg reg-a" aria-hidden="true"><use href="#reg"/></svg>
-            <svg class="reg reg-c" aria-hidden="true"><use href="#reg"/></svg>
           </figure>
           <div class="novel-text">
             <h3>D/s：無可救藥的我的一切</h3>
@@ -227,8 +223,6 @@
                  srcset="assets/images/novels/4-tcl-340.webp 340w, assets/images/novels/4-tcl-560.webp 560w"
                  sizes="(max-width: 640px) 60vw, 260px" width="560" height="894" loading="lazy"
                  alt="《這樣的行為就叫做愛》Vol.1 封面：短髮女孩站在門口">
-            <svg class="reg reg-a" aria-hidden="true"><use href="#reg"/></svg>
-            <svg class="reg reg-c" aria-hidden="true"><use href="#reg"/></svg>
           </figure>
           <div class="novel-text">
             <h3>這樣的行為就叫做愛 <span class="badge-18" title="成人向 Adult">18+</span></h3>
@@ -251,6 +245,10 @@
         <h2>關於 <span lang="en">About</span></h2>
       </header>
       <div class="sec-body about">
+        <svg class="about-circle" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
+          <path d="M0 200h400M60 340L340 60" stroke="currentColor" stroke-width="1"/>
+        </svg>
         <img class="avatar" src="assets/images/avatar-mark.png" width="220" height="220"
              alt="柯青的標誌：深梅紫底上的白色「青」字 ／ Climus's monogram" loading="lazy">
 
@@ -303,16 +301,21 @@
     </section>
 
     <!-- ===== Contact ===== -->
-    <section class="sec wrap" id="contact">
+    <section class="sec wrap has-side" id="contact">
+      <svg class="side-circle side-circle-b" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="200" cy="200" r="110" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="M200 0v400M40 40l320 320" stroke="currentColor" stroke-width="1"/>
+      </svg>
       <header class="sec-head">
         <h2>聯絡 <span lang="en">Contact</span></h2>
       </header>
       <div class="sec-body contact">
-        <!-- 構成線：從玫瑰粉方塊發出的信號 -->
-        <svg class="signal" viewBox="0 0 240 240" aria-hidden="true">
-          <path d="M40 160a40 40 0 0 1 40 40M40 120a80 80 0 0 1 80 80M40 80a120 120 0 0 1 120 120M40 40a160 160 0 0 1 160 160" fill="none" stroke="currentColor" stroke-width="5"/>
-          <path d="M40 200L236 4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="4 8"/>
-          <rect x="28" y="188" width="24" height="24" fill="#d4517e"/>
+        <!-- 構成：玫瑰粉楔形穿過大圓，向宇宙發送信號（平頭、圓角，不做尖刺） -->
+        <svg class="signal" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="240" cy="160" r="150" fill="none" stroke="currentColor" stroke-width="3"/>
+          <rect x="70" y="238" width="290" height="22" fill="currentColor"/>
+          <polygon points="35.8,365.8 354.4,24.4 385.6,55.6 44.2,374.2" fill="#d4517e" stroke="#d4517e" stroke-width="8" stroke-linejoin="round"/>
         </svg>
         <blockquote class="motto">
           <p>在世界末日前<br>向宇宙發送愛的信號吧！</p>
