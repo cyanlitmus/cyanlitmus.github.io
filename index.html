@@ -251,26 +251,10 @@
         <h2>關於 <span lang="en">About</span></h2>
       </header>
       <div class="sec-body about">
-        <svg class="about-circle" viewBox="0 0 400 400" aria-hidden="true">
-          <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
-          <path d="M0 200h400M60 340L340 60" stroke="currentColor" stroke-width="1"/>
-        </svg>
-        <img class="avatar" src="assets/images/avatar-mark.png" width="220" height="220"
-             alt="柯青的標誌：深梅紫底上的白色「青」字 ／ Climus's monogram" loading="lazy">
-
-        <div class="about-text">
-          <p class="bio">
-            柯青，Lv.23 的村人A。<br>
-            因為名字的關係常常被認為有在賣營養食品，但其實只是個普通的自耕農。<br>
-            和小動物相處良好，尤其是鴿子。
-          </p>
-          <p class="bio-en" lang="en">
-            Climus, a Lv.23 Villager A.
-            Often mistaken for a health-supplement seller because of the name, but really just an ordinary smallholder farmer.
-            Gets along well with small animals, especially pigeons.
-          </p>
-
-          <!-- 角色銘板：裝備／技能／掉落物 -->
+        <!-- 角色卡：頭像＋裝備／技能／掉落物 -->
+        <div class="about-card">
+          <img class="avatar" src="assets/images/avatar-mark.png" width="220" height="220"
+               alt="柯青的標誌：深梅紫底上的白色「青」字 ／ Climus's monogram" loading="lazy">
           <dl class="nameplate">
             <div>
               <dt>裝備 <span lang="en">Equipment</span></dt>
@@ -286,17 +270,33 @@
             </div>
           </dl>
         </div>
+
+        <div class="about-text">
+          <p class="bio-lead">柯青，Lv.23 的村人A。<span lang="en">Climus, a Lv.23 Villager A.</span></p>
+          <p class="bio">
+            因為名字的關係常常被認為有在賣營養食品，但其實只是個普通的自耕農。<br>
+            和小動物相處良好，尤其是鴿子。
+          </p>
+          <p class="bio-en" lang="en">
+            Often mistaken for a health-supplement seller because of the name, but really just an ordinary smallholder farmer.
+            Gets along well with small animals, especially pigeons.
+          </p>
+          <blockquote class="motto">
+            <p><span class="hang">「</span>在世界末日前<br>向宇宙發送愛的信號吧！」</p>
+            <p lang="en"><span class="hang">“</span>Send a signal of love to the universe before the world ends!”</p>
+          </blockquote>
+        </div>
       </div>
     </section>
 
     <!-- ===== Developer page entry ===== -->
-    <section class="wrap dev-entry has-side" aria-labelledby="dev-entry-title">
-      <svg class="side-circle side-circle-b" viewBox="0 0 400 400" aria-hidden="true">
-        <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
-        <circle cx="200" cy="200" r="110" fill="none" stroke="currentColor" stroke-width="1"/>
-        <path d="M200 0v400M40 40l320 320" stroke="currentColor" stroke-width="1"/>
-      </svg>
+    <section class="wrap dev-entry" aria-labelledby="dev-entry-title">
       <a class="dev-band" href="developer.html">
+        <svg class="band-circle" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="200" cy="200" r="120" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M0 200h400" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
         <span class="dev-band-head">
           <span class="dev-band-title" id="dev-entry-title">開發技能</span>
           <span class="dev-band-title-en" lang="en">Development skills</span>
@@ -312,22 +312,35 @@
     </section>
 
     <!-- ===== Contact ===== -->
-    <section class="sec wrap" id="contact">
+    <section class="sec wrap has-side" id="contact">
+      <svg class="side-circle side-circle-g" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="200" cy="200" r="110" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="M200 0v400M40 40l320 320" stroke="currentColor" stroke-width="1"/>
+      </svg>
       <header class="sec-head">
         <h2>聯絡 <span lang="en">Contact</span></h2>
       </header>
       <div class="sec-body contact">
-        <!-- 構成：玫瑰粉楔形穿過大圓，向宇宙發送信號（平頭、圓角，不做尖刺） -->
+        <div class="contact-info">
+          <p class="mail" lang="en">cyanlitmus@gmail.com</p>
+          <ul class="hero-links contact-links">
+            <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=cyanlitmus@gmail.com" target="_blank" rel="noopener">聯絡我 <span lang="en">Contact me</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+          </ul>
+        </div>
+
+        <!-- 構成：玫瑰粉楔形穿過大圓（平頭、圓角，不做尖刺） -->
         <svg class="signal" viewBox="0 0 400 400" aria-hidden="true">
           <circle cx="240" cy="160" r="150" fill="none" stroke="currentColor" stroke-width="3"/>
           <rect x="70" y="238" width="290" height="22" fill="currentColor"/>
-          <polygon points="35.8,365.8 354.4,24.4 385.6,55.6 44.2,374.2" fill="#d4517e" stroke="#d4517e" stroke-width="8" stroke-linejoin="round"/>
+          <polygon class="wedge" points="35.8,365.8 354.4,24.4 385.6,55.6 44.2,374.2" fill="#d4517e" stroke="#d4517e" stroke-width="8" stroke-linejoin="round"/>
         </svg>
-        <blockquote class="motto">
-          <p>在世界末日前<br>向宇宙發送愛的信號吧！</p>
-          <p lang="en">Send a signal of love to the universe before the world ends!</p>
-        </blockquote>
-        <p class="mail"><a href="mailto:cyanlitmus@gmail.com" lang="en">cyanlitmus@gmail.com</a></p>
+        <!-- 信號玩具：連按累積連擊、每 10 次大爆發、50～450 宇宙回話、每 100 次充能、第 500 次宇宙的回答 -->
+        <div class="signal-act">
+          <button class="signal-btn" type="button">向宇宙發射愛的電波 <span lang="en">Beam love to the universe</span></button>
+          <span class="signal-count" aria-hidden="true"></span>
+          <p class="signal-reply" role="status"></p>
+        </div>
       </div>
     </section>
   </main>
@@ -339,6 +352,10 @@
 
   <!-- ===== Footer ===== -->
   <footer class="foot">
+    <svg class="foot-circle" viewBox="0 0 400 400" aria-hidden="true">
+      <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M200 0v400" stroke="currentColor" stroke-width="2"/>
+    </svg>
     <div class="wrap foot-inner">
       <p lang="en"><span id="year">2026</span> CyanLitmus ©</p>
       <ul class="foot-links">
