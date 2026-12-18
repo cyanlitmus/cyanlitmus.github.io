@@ -263,10 +263,10 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 .has-side { position: relative; }
 .side-circle { position: absolute; z-index: -1; color: var(--rule); pointer-events: none; }
 .side-circle-a { left: -9rem; top: 9rem; width: clamp(240px, 30vw, 420px); }
-.side-circle-b { left: -7rem; bottom: -3rem; width: clamp(200px, 24vw, 340px); }
+.side-circle-b { left: -9rem; top: 50%; transform: translateY(-50%); width: clamp(260px, 30vw, 400px); }   /* 開發技能黑塊壓在大圓上，上下露出弧線 */
 @media (max-width: 760px) {
   .side-circle-a { left: -8rem; top: 4rem; width: 260px; }
-  .side-circle-b { left: -6rem; bottom: 2rem; width: 220px; }
+  .side-circle-b { left: -13rem; width: 460px; }
 }
 .about-circle {
   position: absolute; z-index: -1; right: -6rem; bottom: -7rem;
