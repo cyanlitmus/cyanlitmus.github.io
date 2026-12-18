@@ -10,12 +10,12 @@
    ========================================================= */
 
 :root {
-  --paper: #ffffff;
+  --paper: #f4f3f6;      /* 帶一點梅紫的冷灰白，讓封面白邊浮出來 */
   --ink: #000000;
   --signal: #3d3249;      /* 深梅紫：取自 eraTCL 主視覺，Hero 色塊 */
   --marker: #d4517e;      /* 玫瑰粉標記 */
-  --steel: #6f6d7a;       /* 次要文字 */
-  --rule: #d9d8df;        /* 細線 */
+  --steel: #66646f;       /* 次要文字 */
+  --rule: #d3d1da;        /* 細線 */
 
   --zh: "Noto Sans TC", "Archivo", system-ui, sans-serif;
   --en: "Archivo", "Noto Sans TC", system-ui, sans-serif;
@@ -324,7 +324,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .novel-tab + .novel-tab { border-left: 2px solid var(--ink); }
 .novel-tab-title { display: block; font-weight: 500; line-height: 1.4; }
 .novel-tab-genre { display: block; margin-top: .3rem; color: var(--steel); font-size: .82rem; }
-.novel-tab:hover { background: #f1f0f4; color: var(--ink); }
+.novel-tab:hover { background: #fff; color: var(--ink); }
 .novel-tab[aria-selected="true"] { background: var(--ink); color: var(--paper); }
 .novel-tab[aria-selected="true"] .novel-tab-genre { color: #b8b6c4; }
 .novel-tab[aria-selected="true"]::before {      /* 指示燈 */

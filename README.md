@@ -1,6 +1,6 @@
 # 柯青 Climus ｜ CyanLitmus
 
-獨立遊戲開發／編劇 柯青 的個人網站，作為獨立開發時的身份與作品集，部署於 GitHub Pages：<https://cyanlitmus.github.io>
+獨立遊戲開發者／寫作者 柯青 的個人網站，作為獨立開發時的身份與作品集，部署於 GitHub Pages：<https://cyanlitmus.github.io>
 
 單頁捲動式版面，白底細字、大量留白的藝廊風格，cyan × Blue Violet 作為點綴色，內容中英並列。
 
