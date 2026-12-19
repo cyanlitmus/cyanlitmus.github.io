@@ -89,14 +89,33 @@ document.querySelectorAll('[data-novels]').forEach((box) => {
     panels[i].setAttribute('role', 'tabpanel');
   });
 
-  const select = (i, focus) => {
+  // 封面預載：小說區接近畫面時就把四張封面都抓下來（藏起來的分頁原本不會載入，
+  // 第一次切換時圖還沒到，「破出」動畫會播在空白上）
+  const covers = panels.map((p) => p.querySelector('.novel-cover img')).filter(Boolean);
+  const warm = () => covers.forEach((img) => { img.loading = 'eager'; });
+  new IntersectionObserver((entries, io) => {
+    if (entries.some((e) => e.isIntersecting)) { warm(); io.disconnect(); }
+  }, { rootMargin: '800px 0px' }).observe(box);
+
+  // 切換時若封面還沒解碼完，先等它（最多 700ms），動畫才會從有圖的狀態開始
+  const ready = (img) => {
+    if (!img || (img.complete && img.naturalWidth)) return Promise.resolve();
+    img.loading = 'eager';
+    return Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 700))]);
+  };
+
+  let ticket = 0;
+  const select = async (i, focus, instant) => {
     tabs.forEach((t, k) => {
       const on = k === i;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
-      panels[k].hidden = !on;
     });
     if (focus) tabs[i].focus();
+    const mine = ++ticket;
+    if (!instant) await ready(panels[i].querySelector('.novel-cover img'));
+    if (mine !== ticket) return;   // 等待中又切到別本：以最後一次為準
+    panels.forEach((p, k) => { p.hidden = k !== i; });
   };
 
   tabs.forEach((t, i) => t.addEventListener('click', (e) => { e.preventDefault(); select(i); }));
@@ -110,7 +129,7 @@ document.querySelectorAll('[data-novels]').forEach((box) => {
   });
 
   box.classList.add('is-live');
-  select(0);
+  select(0, false, true);   // 初始：立刻只留第一本，不等圖
 });
 
 // ===== 關於：稱號標籤，點一下展開說明（一次一個；沒有 JS 時說明全部顯示） =====
@@ -144,18 +163,23 @@ if (sigBtn) {
   const rand = (a, b) => a + Math.random() * (b - a);
   let n = 0, combo = 0, last = 0;
 
+  // 特效層：固定在視窗上、自己裁切。碎片飛出去不會撐大頁面——
+  // 之前碎片放在聯絡區裡，飛到頁面底部以下會讓頁面變長又縮回，手機上整頁就跟著上下跳
+  const layer = document.createElement('div');
+  layer.className = 'fx-layer';
+  layer.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(layer);
   const spawn = (cls, x, y, w, h, css) => {
     const el = document.createElement('span');
     el.className = 'fx ' + cls;
     Object.assign(el.style, { left: `${x - w / 2}px`, top: `${y - h / 2}px`, width: `${w}px`, height: `${h}px` }, css);
-    box.appendChild(el);
+    layer.appendChild(el);
     return el;
   };
 
-  const origin = () => {
-    const b = box.getBoundingClientRect();
+  const origin = () => {   // 視窗座標
     const s = sig.getBoundingClientRect();
-    return { x: s.left - b.left + s.width * 0.6, y: s.top - b.top + s.height * 0.4, w: s.width }; // 圓心：viewBox (240, 160)
+    return { x: s.left + s.width * 0.6, y: s.top + s.height * 0.4, w: s.width }; // 圓心：viewBox (240, 160)
   };
 
   // 宇宙回應連載：到這些次數時，宇宙會回一句話（圓環由外往內收回圓心，回覆由左掃開）
@@ -238,7 +262,7 @@ if (sigBtn) {
     }
 
     // 構成碎片：方塊、長條、半圓
-    if (box.querySelectorAll('.fx').length > 240) return;
+    if (layer.childElementCount > 240) return;
     const shards = Math.round((big ? 28 : 9) * Math.min(power, 2));
     for (let i = 0; i < shards; i += 1) {
       const kind = ['fx-sq', 'fx-bar', 'fx-half'][i % 3];
