@@ -89,13 +89,27 @@ document.querySelectorAll('[data-novels]').forEach((box) => {
     panels[i].setAttribute('role', 'tabpanel');
   });
 
-  // 封面預載：小說區接近畫面時就把四張封面都抓下來（藏起來的分頁原本不會載入，
-  // 第一次切換時圖還沒到，「破出」動畫會播在空白上）
+  // 封面預載：藏起來的分頁原本不會載入，第一次切換時圖還沒到，「破出」動畫會播在空白上。
+  // 在頁面載入完、瀏覽器閒下來時才抓並先解碼，避免和捲動（例如用選單跳轉經過小說區）搶資源而卡頓。
   const covers = panels.map((p) => p.querySelector('.novel-cover img')).filter(Boolean);
-  const warm = () => covers.forEach((img) => { img.loading = 'eager'; });
-  new IntersectionObserver((entries, io) => {
-    if (entries.some((e) => e.isIntersecting)) { warm(); io.disconnect(); }
-  }, { rootMargin: '800px 0px' }).observe(box);
+  let warmed = false;
+  const warm = () => {
+    if (warmed) return;
+    warmed = true;
+    covers.forEach((img) => {
+      img.loading = 'eager';
+      const pre = new Image();            // 用一張看不見的複本先在背景解碼
+      pre.decoding = 'async';
+      pre.sizes = img.sizes;
+      pre.srcset = img.srcset;
+      pre.src = img.src;
+      pre.decode().catch(() => {});
+    });
+  };
+  const idle = window.requestIdleCallback || ((cb) => setTimeout(cb, 1500));
+  // 訪客開了「省數據」模式就不預載，改回切換時才下載（ready() 會處理）
+  const saveData = navigator.connection && navigator.connection.saveData;
+  if (!saveData) window.addEventListener('load', () => idle(warm, { timeout: 4000 }));
 
   // 切換時若封面還沒解碼完，先等它（最多 700ms），動畫才會從有圖的狀態開始
   const ready = (img) => {
@@ -188,7 +202,7 @@ if (sigBtn) {
     100: ['你還在？', 'Still there?'],
     200: ['宇宙開始覺得你有點可愛了。', 'The universe is starting to find you kind of cute.'],
     300: ['宇宙在想要怎麼回應你的心意。', 'The universe is thinking about how to answer you.'],
-    400: ['宇宙好像準備好了。', 'The universe seems almost ready.'],
+    400: ['宇宙似乎準備好了。', 'The universe seems almost ready.'],
     450: ['宇宙有點害羞，所以它決定用唱的。', 'The universe is a little shy, so it decided to sing.'],
     500: ['這是宇宙的回答。', 'Here is the universe’s answer.', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
   };

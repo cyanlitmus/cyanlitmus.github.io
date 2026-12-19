@@ -19,6 +19,7 @@
 
   --zh: "Noto Sans TC", "Archivo", system-ui, sans-serif;
   --en: "Archivo", "Noto Sans TC", system-ui, sans-serif;
+  --serif: "Noto Serif TC", serif;   /* 明體：只用在小說節錄與座右銘，代表「寫作者的聲音」 */
 
   --s-1: .75rem;
   --s0: 1rem;
@@ -149,7 +150,7 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
   padding: .4rem 0; border-bottom: 1px solid var(--rule); text-decoration: none;
 }
 .hero-index .k { font-size: .78rem; font-weight: 500; }
-.hero-index .k span { color: var(--steel); font-size: .85em; margin-left: .2em; }
+.hero-index .k span { color: var(--steel); font-size: .75rem; margin-left: .2em; }
 .hero-index .v { font-size: 1rem; font-weight: 500; line-height: 1.3; }
 .hero-index .v[lang="en"] { font-weight: 600; font-variation-settings: "wdth" 88; }
 .hero-index .s { font-size: .75rem; color: var(--steel); }
@@ -252,19 +253,21 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 .sec-head::before { content: ""; display: block; width: 2.5rem; height: 6px; background: var(--marker); margin: -1.4rem 0 1.2rem; }
 .sec-head h2 {
   position: sticky; top: calc(var(--bar-h) + 1.4rem);
-  font-weight: 900; font-size: var(--s3); line-height: 1.1; letter-spacing: .04em;
+  font-weight: 900; font-size: clamp(2.8rem, 5.4vw, var(--s5)); line-height: 1; letter-spacing: .02em;
 }
 .sec-head h2 span {
-  display: block; margin-top: .35rem;
-  font-weight: 500; font-size: var(--s0); letter-spacing: 0;
-  font-variation-settings: "wdth" 75; color: var(--steel);
+  display: block; margin-top: .55rem;
+  font-family: var(--en); font-weight: 600; font-size: var(--s0); letter-spacing: 0;
+  font-variation-settings: "wdth" 88; color: var(--steel);
 }
+.page-dev .sec-head h2 { font-size: clamp(2.2rem, 3.6vw, var(--s4)); }   /* 開發技能頁標題 4～5 字，縮一級才放得進左欄 */
 .sec-body { grid-column: 4 / 13; padding-top: .4rem; min-width: 0; }
 
 @media (max-width: 860px) {
   .sec { grid-template-columns: 1fr; }
   .sec-head, .sec-body { grid-column: 1; }
-  .sec-head h2 { position: static; margin-bottom: 2rem; }
+  .sec-head h2 { position: static; margin-bottom: 2rem; font-size: clamp(2.8rem, 13vw, 4rem); }
+  .page-dev .sec-head h2 { font-size: clamp(2.2rem, 10vw, 3rem); }
 }
 
 /* 英文副行：中文下方、鋼灰 */
@@ -307,7 +310,7 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 .bio-lead { font-weight: 900; font-size: clamp(1.7rem, 3vw, var(--s3)); line-height: 1.2; letter-spacing: .02em; }
 .bio-lead span { display: block; margin-top: .45rem; font-family: var(--en); font-weight: 600; font-size: 1rem; letter-spacing: 0; font-variation-settings: "wdth" 88; color: var(--steel); }
 .bio { margin-top: 1.5rem; font-size: 1.1rem; line-height: 1.85; max-width: 38rem; }
-.about-text .bio-en { font-size: .92rem; line-height: 1.7; }
+.about-text .bio-en { font-size: .875rem; line-height: 1.7; }
 .about-text > .spec { margin-top: 2.5rem; }
 @media (max-width: 760px) {
   .about { grid-template-columns: 1fr; }
@@ -320,18 +323,25 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 .sheet { margin-top: 2.4rem; border-top: 2px solid var(--ink); max-width: 38rem; }
 .sheet > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--rule); }
 .sheet dt { font-size: .85rem; font-weight: 500; line-height: 1.5; }
-.sheet dt span { display: block; color: var(--steel); font-weight: 400; font-size: .85em; font-variation-settings: "wdth" 80; }
-.sheet dd { font-size: .95rem; line-height: 1.55; }
-.sheet dd > span[lang="en"] { display: block; color: var(--steel); font-size: .82em; }
-/* 稱號標籤：點一下展開說明（一次一個） */
-.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.sheet dt span { display: block; color: var(--steel); font-weight: 400; font-size: .75rem; font-variation-settings: "wdth" 80; }
+.sheet dd { font-size: 1rem; line-height: 1.55; }
+.sheet dd > span[lang="en"] { display: block; color: var(--steel); font-size: .875rem; }
+/* 稱號：和小說目錄同一套「頂線」切換語彙——選中時玫瑰色粗條由左畫出、文字轉黑 */
+.chips { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
 .chip {
-  font: inherit; font-size: .88rem; font-weight: 500; line-height: 1.4; cursor: pointer;
-  padding: .2rem .65rem; border: 1.5px solid var(--ink); background: none; color: var(--ink);
-  transition: background .15s, color .15s, border-color .15s;
+  position: relative; font: inherit; font-size: .9rem; font-weight: 500; line-height: 1.4; cursor: pointer; text-align: left;
+  padding: .45rem 0 0; border: 0; border-top: 2px solid var(--ink); background: none; color: var(--steel);
+  transition: color .2s;
 }
-.chip:hover { border-color: var(--marker); color: var(--marker); }
-.chip[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.chip::before {
+  content: ""; position: absolute; top: -2px; left: 0; width: 100%; height: 5px; background: var(--marker);
+  transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.7, 0, .2, 1);
+}
+.chip:hover { color: var(--ink); }
+.chip:hover::before { transform: scaleX(.2); }
+.chip[aria-expanded="true"] { color: var(--ink); }
+.chip[aria-expanded="true"]::before { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .chip::before { transition: none; } }
 .title-desc { margin-top: .65rem; padding-left: .8rem; border-left: 3px solid var(--marker); font-size: .9rem; line-height: 1.6; }
 .title-desc[hidden] { display: none; }
 .title-en { margin-top: .3rem; color: var(--steel); font-size: .8rem; line-height: 1.5; }
@@ -377,7 +387,7 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 /* ---------- Contact ---------- */
 .motto p:first-child { font-weight: 900; font-size: clamp(1.55rem, 4.6vw, var(--s5)); line-height: 1.2; letter-spacing: .02em; }
 .motto p + p { margin-top: 1rem; color: var(--steel); font-size: var(--s1); font-variation-settings: "wdth" 88; }
-.contact .mail { font-size: var(--s2); }
+.contact .mail { font-size: clamp(1.15rem, 2.4vw, 1.5rem); }
 .mail { font-family: var(--en); font-weight: 500; font-size: clamp(1.4rem, 3.4vw, var(--s3)); font-variation-settings: "wdth" 85; }
 .mail a { text-decoration-color: var(--marker); text-decoration-thickness: 2px; }
 .links { display: flex; gap: 1.6rem; margin-top: 1.4rem; font-weight: 500; }
@@ -386,7 +396,7 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 .badge-18 {
   display: inline-block; vertical-align: middle;
   padding: .1rem .4rem; background: var(--marker); color: var(--paper);
-  font: 700 .7rem/1.2 var(--en); letter-spacing: .04em;
+  font: 700 .75rem/1.2 var(--en); letter-spacing: .04em;
 }
 h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 
@@ -422,9 +432,9 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .novel-genre { margin-top: .6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--ink); }
 .novel-genre span { display: block; color: var(--steel); font-size: .85em; }
 .novel-synopsis { margin-top: 1.3rem; }
-.novel-synopsis p { margin-bottom: 1rem; line-height: 1.9; max-width: 34rem; }
+.novel-synopsis p { margin-bottom: 1rem; font-family: var(--serif); font-size: 1.05rem; line-height: 2; max-width: 34rem; }
 .novel-synopsis p:last-child { margin-bottom: 0; }
-.novel-synopsis .synopsis-en { color: var(--steel); font-size: .92rem; line-height: 1.7; }
+.novel-synopsis .synopsis-en { color: var(--steel); font-size: .9rem; line-height: 1.75; }
 .novel-synopsis p:not(.synopsis-en) + .synopsis-en { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
 @media (prefers-reduced-motion: no-preference) {
   /* 切換小說：梅紫色塊升起 → 封面從色塊裡破出；書名被玫瑰色塊掃過揭開；簡介由左掃開。指示燈由左畫出 */
@@ -445,50 +455,53 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 }
 
 /* ---------- Contact：信號構成線 ---------- */
-.contact { position: relative; display: flex; flex-direction: column; min-height: clamp(250px, 25vw, 340px); }
-.contact-info { padding-right: clamp(220px, 25vw, 330px); }   /* 讓出右上角給信號圖形 */
+.contact { position: relative; display: flex; flex-direction: column; min-height: clamp(300px, 32vw, 430px); }
+.contact-info { padding-right: clamp(280px, 33vw, 440px); }   /* 讓出右上角給信號圖形 */
 .contact-links { grid-template-columns: max-content; margin-top: 1.2rem; }
-.contact-links a { gap: 1.2rem; padding: .8rem 1rem; font-family: var(--zh); font-weight: 500; font-size: 1rem; }
+.contact-links a { gap: 1rem; padding: .6rem .85rem; font-family: var(--zh); font-weight: 500; font-size: .92rem; }
 .contact-links a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: #b8b6c4; margin-left: .3em; }
 .contact-links a:hover span { color: var(--paper); }
 /* 信號圖形：右上角 */
-.signal { position: absolute; z-index: -1; right: 0; top: -1rem; width: clamp(200px, 23vw, 310px); color: var(--ink); pointer-events: none; }
+.signal { position: absolute; z-index: -1; right: 0; top: -1.5rem; width: clamp(260px, 31vw, 420px); color: var(--ink); pointer-events: none; }
 .signal .wedge { transform-box: fill-box; transform-origin: center; }
 .signal .charge { transform-box: fill-box; transform-origin: center; }
 /* 信號玩具：左下角的小按鈕 */
-.signal-act { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-top: auto; padding-top: 2.5rem; }
+.signal-act { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-top: auto; padding-top: 2.5rem; }
 .signal-btn {
   touch-action: manipulation;   /* 連點不會被當成雙擊縮放 */
-  font: inherit; font-size: .82rem; font-weight: 500; cursor: pointer; white-space: nowrap;
-  padding: .35rem .65rem; border: 2px solid var(--ink); background: var(--paper); color: var(--ink);
-  box-shadow: 3px 3px 0 var(--marker); transition: background .15s, box-shadow .08s, transform .08s;
+  font: inherit; font-size: .75rem; font-weight: 500; cursor: pointer; white-space: nowrap;
+  padding: .25rem .5rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
+  box-shadow: 2px 2px 0 var(--marker); transition: background .15s, box-shadow .08s, transform .08s;
 }
 .signal-btn span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .3em; }
 .signal-btn:hover { background: var(--ink); color: var(--paper); }
 .signal-btn:hover span { color: #b8b6c4; }
-.signal-btn:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--marker); }
-.signal-count { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: 1.5rem; line-height: 1; color: var(--marker); display: inline-block; }
-.signal-reply { flex-basis: 100%; font-weight: 900; font-size: 1.05rem; color: var(--marker); }
+.signal-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--marker); }
+.signal-count { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: 1.1rem; line-height: 1; color: var(--marker); display: inline-block; font-variant-numeric: tabular-nums; }
+/* 宇宙的回話：疊在按鈕下方，不佔版面高度，出現時按鈕不會被往上擠 */
+.signal-reply { position: absolute; left: 0; top: calc(100% + .6rem); width: max-content; max-width: min(36rem, 100%); font-weight: 500; font-size: .85rem; color: var(--marker); }
 .signal-reply:empty { display: none; }
-.signal-song { margin-left: .6rem; color: var(--ink); font-size: .9rem; text-decoration-color: var(--marker); text-decoration-thickness: 2px; white-space: nowrap; }
+.signal-song { margin-left: .6rem; color: var(--ink); font-size: .85rem; text-decoration-color: var(--marker); text-decoration-thickness: 2px; white-space: nowrap; }
 .signal-song:hover { color: var(--marker); }
 .signal-song span { margin-left: .2em; }
-.signal-reply span { font-family: var(--en); font-weight: 600; font-size: .8rem; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .5em; }
+.signal-reply span { font-family: var(--en); font-weight: 600; font-size: .72rem; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .5em; }
 .fx-layer { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
 .fx { position: absolute; pointer-events: none; z-index: 2; }
 .fx-ring { border-radius: 50%; border-style: solid; background: none; }
 .fx-half { border-radius: 999px 999px 0 0; }
 /* 座右銘：放在頭像下方，粗玫瑰條標示，字級低於開頭那一行 */
 .motto { position: relative; margin-top: 1.4rem; padding: .2rem 0 .2rem 1rem; border-left: 6px solid var(--marker); }
-.motto p:first-child { font-weight: 500; font-size: 1.05rem; line-height: 1.55; }
+.motto p { font-family: var(--serif); }
+.motto p:first-child { font-weight: 500; font-size: 1rem; line-height: 1.65; }
 .motto p + p { margin-top: .45rem; font-size: .8rem; line-height: 1.5; }
 .motto .hang { margin-left: -1em; }               /* 懸掛引號：讓文字本身對齊左緣 */
 .motto p[lang="en"] .hang { margin-left: -.42em; }
 @media (max-width: 760px) {
-  .contact { min-height: 0; }
+  .contact { min-height: 0; padding-bottom: 3.5rem; }   /* 先留好宇宙回話（兩行）的位置，不貼到頁尾 */
   .contact-info { padding-right: 0; }
-  .signal { top: auto; bottom: -1rem; width: 140px; }   /* 窄螢幕：圖形移到右下，和左下的小按鈕並排 */
-  .signal-act { padding-right: 150px; }
+  .signal { top: -6.8rem; width: 140px; }   /* 窄螢幕：圖形移到右上、和「聯絡」標題並排，不擠到 email */
+  .signal-act { padding-top: 2rem; }
+  .signal-btn span { display: block; margin-left: 0; }   /* 英文換到第二行，按鈕不會太寬 */
   .motto .hang, .motto p[lang="en"] .hang { margin-left: 0; }   /* 窄螢幕沒有左側空間可懸掛 */
 }
 
@@ -526,7 +539,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .dev-band:is(:hover, :focus-visible)::before { width: 100%; }
 .dev-band:is(:hover, :focus-visible) { background: var(--signal); color: var(--paper); }
 .dev-band-head { grid-column: 1 / 6; }
-.dev-band-title { display: block; font-weight: 900; font-size: clamp(2rem, 4.4vw, var(--s4)); line-height: 1.1; letter-spacing: .03em; }
+.dev-band-title { display: block; font-weight: 900; font-size: clamp(2.4rem, 5.6vw, var(--s5)); line-height: 1.1; letter-spacing: .03em; }
 .dev-band-title-en { display: block; margin-top: .3rem; color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s2); line-height: 1; }
 .dev-band-body { grid-column: 6 / 11; font-size: var(--s1); line-height: 1.5; }
 .dev-band-body span { display: block; }
@@ -549,7 +562,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .matrix th, .matrix td { text-align: left; vertical-align: top; padding: .85rem 1rem .85rem 0; }
 .matrix thead th { font-weight: 500; font-size: .8rem; border-bottom: 1px solid var(--ink); }
 .matrix th span, .matrix td > span[lang="en"], .matrix td:last-child span {
-  display: block; color: var(--steel); font-weight: 400; font-size: .85em; line-height: 1.45;
+  display: block; color: var(--steel); font-weight: 400; font-size: max(.75rem, .85em); line-height: 1.45;
 }
 .matrix tbody th { font-weight: 500; font-size: .9rem; }
 .matrix tbody td { border-bottom: 1px solid var(--rule); }
