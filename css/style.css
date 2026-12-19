@@ -55,6 +55,7 @@ ul, ol { padding: 0; list-style: none; }
 a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .25em; }
 a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 :focus-visible { outline: 2px solid var(--marker); outline-offset: 3px; }
+[tabindex="-1"]:focus { outline: none; }   /* 頁內連結把焦點移到段落時，不畫外框 */
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden;
@@ -305,29 +306,38 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 .avatar { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border: 2px solid var(--ink); }
 .bio-lead { font-weight: 900; font-size: clamp(1.7rem, 3vw, var(--s3)); line-height: 1.2; letter-spacing: .02em; }
 .bio-lead span { display: block; margin-top: .45rem; font-family: var(--en); font-weight: 600; font-size: 1rem; letter-spacing: 0; font-variation-settings: "wdth" 88; color: var(--steel); }
-.bio { margin-top: 1.5rem; font-size: 1.1rem; line-height: 1.85; max-width: 36rem; }
+.bio { margin-top: 1.5rem; font-size: 1.1rem; line-height: 1.85; max-width: 38rem; }
 .about-text .bio-en { font-size: .92rem; line-height: 1.7; }
 .about-text > .spec { margin-top: 2.5rem; }
 @media (max-width: 760px) {
   .about { grid-template-columns: 1fr; }
   .about-card { display: grid; grid-template-columns: 120px 1fr; gap: 1rem; align-items: start; }
-  .about-card .nameplate { margin-top: 0; }
+  .about-card .motto { margin-top: 0; padding-left: .8rem; }
+  .about-card .motto p:first-child { font-size: .95rem; }
 }
 
-/* 角色銘板：黑底鍵欄的金屬銘板 */
-/* 放在頭像下方：鍵欄疊在值的上面，像角色卡 */
-.nameplate { margin-top: 1rem; border: 2px solid var(--ink); font-size: .9rem; }
-.nameplate > div { display: grid; grid-template-columns: 1fr; }
-.nameplate > div + div { border-top: 1px solid var(--ink); }
-.nameplate dt {
-  display: flex; justify-content: space-between; align-items: baseline;
-  background: var(--ink); color: var(--paper);
-  padding: .3rem .7rem; font-weight: 500; font-size: .82rem; line-height: 1.4;
+/* 角色資料：細線規格表，安靜地接在自介之後 */
+.sheet { margin-top: 2.4rem; border-top: 2px solid var(--ink); max-width: 38rem; }
+.sheet > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+.sheet dt { font-size: .85rem; font-weight: 500; line-height: 1.5; }
+.sheet dt span { display: block; color: var(--steel); font-weight: 400; font-size: .85em; font-variation-settings: "wdth" 80; }
+.sheet dd { font-size: .95rem; line-height: 1.55; }
+.sheet dd > span[lang="en"] { display: block; color: var(--steel); font-size: .82em; }
+/* 稱號標籤：點一下展開說明（一次一個） */
+.chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.chip {
+  font: inherit; font-size: .88rem; font-weight: 500; line-height: 1.4; cursor: pointer;
+  padding: .2rem .65rem; border: 1.5px solid var(--ink); background: none; color: var(--ink);
+  transition: background .15s, color .15s, border-color .15s;
 }
-.nameplate > div + div dt { border-top: 1px solid #3a3a3a; margin-top: -1px; }
-.nameplate dt span { opacity: .65; font-weight: 400; font-size: .85em; font-variation-settings: "wdth" 80; }
-.nameplate dd { padding: .5rem .7rem .6rem; line-height: 1.5; }
-.nameplate dd span { display: block; color: var(--steel); font-size: .85em; }
+.chip:hover { border-color: var(--marker); color: var(--marker); }
+.chip[aria-expanded="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.title-desc { margin-top: .65rem; padding-left: .8rem; border-left: 3px solid var(--marker); font-size: .9rem; line-height: 1.6; }
+.title-desc[hidden] { display: none; }
+.title-en { margin-top: .3rem; color: var(--steel); font-size: .8rem; line-height: 1.5; }
+.title-en b { font-family: var(--en); font-weight: 600; color: var(--ink); margin-right: .3em; }
+@media (prefers-reduced-motion: no-preference) { .title-desc:not([hidden]) { animation: sweep .35s cubic-bezier(.7, 0, .2, 1) both; } }
+@media (max-width: 520px) { .sheet > div { grid-template-columns: 4.2rem 1fr; gap: .7rem; } }
 
 /* ---------- Skills ---------- */
 .spec-skills .items { font-family: var(--en); font-weight: 500; font-size: var(--s1); font-variation-settings: "wdth" 88; line-height: 1.45; }
@@ -477,10 +487,10 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .fx { position: absolute; pointer-events: none; z-index: 2; }
 .fx-ring { border-radius: 50%; border-style: solid; background: none; }
 .fx-half { border-radius: 999px 999px 0 0; }
-/* 座右銘：放在自介之後，粗玫瑰條標示，字級低於開頭那一行 */
-.motto { position: relative; margin-top: 2.4rem; padding: .3rem 0 .3rem 1.5rem; border-left: 6px solid var(--marker); }
-.motto p:first-child { font-weight: 500; font-size: clamp(1.2rem, 2vw, 1.5rem); line-height: 1.5; }
-.motto p + p { margin-top: .5rem; font-size: .92rem; }
+/* 座右銘：放在頭像下方，粗玫瑰條標示，字級低於開頭那一行 */
+.motto { position: relative; margin-top: 1.4rem; padding: .2rem 0 .2rem 1rem; border-left: 6px solid var(--marker); }
+.motto p:first-child { font-weight: 500; font-size: 1.05rem; line-height: 1.55; }
+.motto p + p { margin-top: .45rem; font-size: .8rem; line-height: 1.5; }
 .motto .hang { margin-left: -1em; }               /* 懸掛引號：讓文字本身對齊左緣 */
 .motto p[lang="en"] .hang { margin-left: -.42em; }
 @media (max-width: 760px) {

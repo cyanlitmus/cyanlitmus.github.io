@@ -34,6 +34,33 @@ const observer = new IntersectionObserver(
 );
 sections.forEach((s) => observer.observe(s));
 
+// ===== 乾淨網址 =====
+// 頁內 # 連結：攔下點擊，平滑捲動到目標，網址不加 #xxx。
+// 從別頁帶 # 進來（例如開發技能頁的「小說」），或網址是 /index.html 時，載入後把網址整理成乾淨的樣子。
+// 直接貼上 …/#novels 依然有效：瀏覽器會先跳到該段，之後才清掉網址。
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const id = a.getAttribute('href').slice(1);
+  const target = id && document.getElementById(id);
+  if (!target) return;
+  e.preventDefault();
+  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  if (id === 'top') window.scrollTo({ top: 0, behavior });
+  else target.scrollIntoView({ behavior, block: 'start' });
+  // 焦點跟著移過去，鍵盤與螢幕閱讀器使用者才不會留在原地
+  if (!target.matches('a, button, input, textarea, select, [tabindex]')) target.setAttribute('tabindex', '-1');
+  target.focus({ preventScroll: true });
+});
+
+window.addEventListener('load', () => {
+  if (location.protocol === 'file:') return;   // 本機預覽不處理（資料夾路徑無法直接開）
+  const path = location.pathname.replace(/index\.html$/, '');
+  if (path !== location.pathname || location.hash) {
+    setTimeout(() => history.replaceState(null, '', path + location.search), 0);
+  }
+});
+
 // ===== Back to top：捲過第一屏後出現 =====
 const toTop = document.querySelector('.to-top');
 const foot = document.querySelector('.foot');
@@ -84,6 +111,20 @@ document.querySelectorAll('[data-novels]').forEach((box) => {
 
   box.classList.add('is-live');
   select(0);
+});
+
+// ===== 關於：稱號標籤，點一下展開說明（一次一個；沒有 JS 時說明全部顯示） =====
+const chips = [...document.querySelectorAll('.chip')];
+chips.forEach((chip) => {
+  document.getElementById(chip.getAttribute('aria-controls')).hidden = true;
+  chip.addEventListener('click', () => {
+    const open = chip.getAttribute('aria-expanded') !== 'true';
+    chips.forEach((c) => {
+      const on = open && c === chip;
+      c.setAttribute('aria-expanded', String(on));
+      document.getElementById(c.getAttribute('aria-controls')).hidden = !on;
+    });
+  });
 });
 
 // ===== Contact: send a signal =====

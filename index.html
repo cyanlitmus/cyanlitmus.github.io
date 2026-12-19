@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Noto+Sans+TC:wght@400;500;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=20261219">
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要內容 <span lang="en">Skip to content</span></a>
@@ -251,40 +251,65 @@
         <h2>關於 <span lang="en">About</span></h2>
       </header>
       <div class="sec-body about">
-        <!-- 角色卡：頭像＋裝備／技能／掉落物 -->
+        <!-- 頭像＋座右銘 -->
         <div class="about-card">
           <img class="avatar" src="assets/images/avatar-mark.png" width="220" height="220"
                alt="柯青的標誌：深梅紫底上的白色「青」字 ／ Climus's monogram" loading="lazy">
-          <dl class="nameplate">
-            <div>
-              <dt>裝備 <span lang="en">Equipment</span></dt>
-              <dd>+5 宅宅眼鏡、+3 宅宅鍵盤<span lang="en">+5 Otaku Glasses, +3 Otaku Keyboard</span></dd>
-            </div>
-            <div>
-              <dt>技能 <span lang="en">Skills</span></dt>
-              <dd>〈垃圾話〉〈雜談上手〉<span lang="en">〈Trash Talk〉〈Small-Talk Adept〉</span></dd>
-            </div>
-            <div>
-              <dt>掉落物 <span lang="en">Drops</span></dt>
-              <dd>擊敗後不會掉落任何道具。<span lang="en">Drops no items when defeated.</span></dd>
-            </div>
-          </dl>
+          <blockquote class="motto">
+            <p><span class="hang">「</span>在世界末日前<br>向宇宙發送愛的信號吧！」</p>
+            <p lang="en"><span class="hang">“</span>Beam some love into space before the world ends!”</p>
+          </blockquote>
         </div>
 
         <div class="about-text">
-          <p class="bio-lead">柯青，Lv.23 的村人A。<span lang="en">Climus, a Lv.23 Villager A.</span></p>
+          <p class="bio-lead">柯青，Lv.23 的村人A。<span lang="en">Climus. Lv.23 Villager A, the NPC you walk right past.</span></p>
           <p class="bio">
-            因為名字的關係常常被認為有在賣營養食品，但其實只是個普通的自耕農。<br>
+            寫程式也寫小說，最近則在研究怎麼把小說寫進程式裡。<br>
+            筆名的由來是喜歡的咖啡廳（倒了）。<br>
             和小動物相處良好，尤其是鴿子。
           </p>
           <p class="bio-en" lang="en">
-            Often mistaken for a health-supplement seller because of the name, but really just an ordinary smallholder farmer.
-            Gets along well with small animals, especially pigeons.
+            I write code. I write novels. Lately I’ve been trying to stuff the novels inside the code.
+            My pen name comes from my favourite café. (It closed. RIP.)
+            Gets along great with small animals. Pigeons especially.
           </p>
-          <blockquote class="motto">
-            <p><span class="hang">「</span>在世界末日前<br>向宇宙發送愛的信號吧！」</p>
-            <p lang="en"><span class="hang">“</span>Send a signal of love to the universe before the world ends!”</p>
-          </blockquote>
+          <!-- 角色資料：細線規格表。稱號是標籤，點一下展開說明 -->
+          <dl class="sheet">
+            <div>
+              <dt>稱號 <span lang="en">Titles</span></dt>
+              <dd>
+                <ul class="chips">
+                  <li><button class="chip" type="button" aria-expanded="false" aria-controls="title-curry">咖哩飯不拌派</button></li>
+                  <li><button class="chip" type="button" aria-expanded="false" aria-controls="title-robot">巨大機器人擁護者</button></li>
+                  <li><button class="chip" type="button" aria-expanded="false" aria-controls="title-gamer">遊戲阿宅</button></li>
+                </ul>
+                <div class="title-desc" id="title-curry">
+                  <p>醬和飯的混合，只能發生在我嘴裡。不接受反駁。不接受。</p>
+                  <p class="title-en" lang="en"><b>Team Don’t-Stir-the-Curry</b> Sauce meets rice in my mouth and nowhere else. Not up for debate. At all.</p>
+                </div>
+                <div class="title-desc" id="title-robot">
+                  <p>那可是巨大機器人耶。真的有人不喜歡巨大機器人電影嗎😠？</p>
+                  <p class="title-en" lang="en"><b>Giant Robot Defender</b> Does anyone really not like giant robot movies? 😠</p>
+                </div>
+                <div class="title-desc" id="title-gamer">
+                  <p>如果要分手遊和主機的話，毫無疑問是主機派。順便一提，單機遊戲就是該用手把對吧！</p>
+                  <p class="title-en" lang="en"><b>Certified Game Nerd</b> Mobile or console? Console, obviously. And single-player games get a controller. Right?!</p>
+                </div>
+              </dd>
+            </div>
+            <div>
+              <dt>裝備 <span lang="en">Equipment</span></dt>
+              <dd>+5 宅宅眼鏡、+3 宅宅鍵盤<span lang="en">+5 Nerd Glasses, +3 Nerd Keyboard</span></dd>
+            </div>
+            <div>
+              <dt>技能 <span lang="en">Skills</span></dt>
+              <dd>〈垃圾話〉〈雜談上手〉<span lang="en">〈Trash Talk〉〈Small Talk Pro〉</span></dd>
+            </div>
+            <div>
+              <dt>掉落物 <span lang="en">Drops</span></dt>
+              <dd>擊敗後不會掉落任何道具。<span lang="en">Drops nothing when defeated. Zero loot. Sorry.</span></dd>
+            </div>
+          </dl>
         </div>
       </div>
     </section>
@@ -366,6 +391,6 @@
     </div>
   </footer>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=20261219"></script>
 </body>
 </html>
