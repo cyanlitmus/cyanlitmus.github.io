@@ -1,0 +1,176 @@
+/* =========================================================
+   設計規範頁（/design/）專用樣式：疊在 /logo/logo.css 上面
+   色彩、字級、行高一律引用 style.css 的變數
+   ========================================================= */
+
+.top p b { color: var(--ink); font-weight: 500; }
+.note b { color: var(--ink); font-weight: 500; }
+.note b.pass { color: var(--paper); }   /* 黑底標籤：不要被上一行蓋成黑字 */
+
+/* 01 色卡 */
+.tk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 1rem; }
+.tk { margin: 0; border: 2px solid var(--ink); background: var(--white); }
+.tk i { display: block; height: 4.5rem; border-bottom: 2px solid var(--ink); }
+.tk figcaption { padding: .6rem .75rem .75rem; font-size: var(--s-h); display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .5rem; }
+.tk strong { font-weight: 900; }
+.tk code { background: none; padding: 0; color: var(--steel); }
+.tk .hex { margin-left: auto; font: 600 var(--s-1) var(--en); font-variation-settings: "wdth" 88; }
+.tk p { flex-basis: 100%; margin-top: .3rem; font-size: var(--s-1); line-height: var(--lh-20); color: var(--steel); }
+#named { margin-bottom: .5rem; }
+
+/* 02 分工 */
+.six { border-top: 2px solid var(--ink); }
+.six-row { display: grid; grid-template-columns: 4.5rem minmax(0, 11rem) minmax(0, 10rem) minmax(0, 1fr); gap: 1.2rem; align-items: center; padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+.six-row > i { height: 3rem; border: 2px solid var(--ink); }
+.six-row strong { display: block; font-weight: 900; font-size: var(--s1); line-height: var(--lh-28); }
+.six-row code { background: none; padding: 0; color: var(--steel); }
+.six-row .role { font-weight: 900; }
+.six-row ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1.2rem; font-size: var(--s-h); line-height: var(--lh-24); color: var(--steel); }
+.six-row li::before { content: ""; display: inline-block; width: 6px; height: 6px; margin-right: .45rem; background: var(--ink); vertical-align: .15em; }
+@media (max-width: 760px) { .six-row { grid-template-columns: 3rem minmax(0, 1fr); } .six-row .role, .six-row ul { grid-column: 2; } }
+
+/* 03、11 規則：沿用 logo.css 的 .steps，寬度照段落寬度規範 */
+.rules { max-width: var(--measure); }
+
+/* 04 對比表 */
+.matrix-c { border-collapse: collapse; border: 2px solid var(--ink); background: var(--white); font-size: var(--s-1); }
+.matrix-c th { font: 600 var(--s-1) var(--en); font-variation-settings: "wdth" 88; text-align: left; padding: .45rem .6rem; white-space: nowrap; }
+.matrix-c thead th { border-bottom: 2px solid var(--ink); }
+.matrix-c tbody th { border-right: 2px solid var(--ink); }
+.matrix-c td { width: 7rem; min-width: 5.5rem; padding: .5rem .6rem; border: 1px solid var(--rule); text-align: left; }
+.matrix-c td b { display: block; font-size: var(--s1); font-weight: 900; line-height: 1; }
+.matrix-c td span { font: 700 var(--s-1) var(--en); }
+.matrix-c td.used { outline: 3px solid var(--ink); outline-offset: -3px; }
+.matrix-c td.same { background: var(--white); color: var(--rule); text-align: center; }
+.matrix-c td.fail b { opacity: .55; }
+.chip { display: inline-block; width: .75rem; height: .75rem; margin-right: .4rem; border: 1px solid var(--ink); vertical-align: -.1em; }
+.pass, .large, .fail { font: 800 var(--s-1) var(--en); padding: .05rem .35rem; border: 1.5px solid var(--ink); }
+.pass { background: var(--ink); color: var(--paper); }
+.large { background: var(--white); color: var(--ink); }
+.fail { background: var(--paper); color: var(--steel); border-color: var(--rule); }
+
+/* 05 元件樣本 */
+.spec { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: 2px solid var(--ink); }
+.spec > div { padding: 1.4rem; display: flex; flex-wrap: wrap; gap: 1rem 1.2rem; align-items: center; }
+.spec .lab { flex-basis: 100%; font-size: var(--s-1); color: var(--steel); margin-bottom: -.4rem; }
+.on-paper { background: var(--paper); grid-column: 1 / -1; }
+.on-ink { background: var(--ink); color: var(--paper); }
+.on-signal { background: var(--signal); color: var(--paper); }
+:is(.on-ink, .on-signal) .lab { color: var(--mist); }
+@media (max-width: 760px) { .spec { grid-template-columns: 1fr; } }
+.s-link { color: var(--marker); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; font-weight: 500; }
+.s-tab { position: relative; width: 7rem; padding-top: .6rem; border-top: 2px solid var(--ink); font-size: var(--s-h); font-weight: 500; }
+.s-tab::before { content: ""; position: absolute; top: -2px; left: 0; width: 100%; height: 6px; background: var(--marker); }
+.s-year { font: 800 var(--s4)/1 var(--en); font-variation-settings: "wdth" 62; color: var(--marker); }
+.s-badge { padding: .1rem .4rem; background: var(--marker); color: var(--ink); font: 700 var(--s-1)/1.2 var(--en); }
+.s-dots { display: inline-flex; gap: 3px; }
+.s-dots i { width: 8px; height: 8px; box-shadow: inset 0 0 0 1.5px var(--steel); }
+.s-dots i.on { background: var(--ink); box-shadow: none; }
+.s-focus { padding: .25rem .6rem; font-size: var(--s-h); outline: 2px solid var(--marker); outline-offset: 3px; }
+.s-signal { font-size: var(--s-1); font-weight: 500; padding: .25rem .5rem; border: 1.5px solid var(--ink); background: var(--paper); box-shadow: 2px 2px 0 var(--marker); }
+.s-count { font: 800 var(--s1)/1 var(--en); font-variation-settings: "wdth" 62; color: var(--marker); }
+.s-reply { font-size: var(--s-h); font-weight: 500; color: var(--marker); }
+.s-btn { display: inline-flex; gap: 1.6rem; align-items: center; padding: .5rem .65rem; border: 2px solid var(--paper); background: var(--ink); color: var(--paper); font: 600 var(--s-h) var(--en); font-variation-settings: "wdth" 88; }
+.s-btn i { font-style: normal; color: var(--marker); }
+.s-btn.is-hover { background: var(--marker); border-color: var(--marker); color: var(--ink); }
+.s-btn.is-hover i { color: var(--ink); }
+.s-lit { color: var(--marker); font: 800 var(--s2) var(--en); font-variation-settings: "wdth" 62; }
+.s-big { font-weight: 900; font-size: var(--s1); }
+.s-sub { color: var(--mist); font-size: var(--s-h); }
+.s-mark { width: 14px; height: 14px; background: var(--marker); }
+.s-circle { width: 4.5rem; height: 4.5rem; margin-left: auto; }
+.on-ink .s-circle { color: var(--dim); }
+.on-signal .s-circle { color: var(--dim-signal); }
+
+/* 表格（01 特殊輔助色、06 各段配色、07 字級、08 行高） */
+.tables.one { grid-template-columns: 1fr; margin-top: 0; overflow-x: auto; }
+.tables.one + .tables.one { margin-top: 1.5rem; }
+.tables caption span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .4em; font-size: .85em; }
+.page-design .tables td { font-family: var(--zh); white-space: normal; }
+.page-design .tables td code { white-space: normal; overflow-wrap: anywhere; background: none; padding: 0; }
+.page-design .tables td.w1 { color: var(--ink); font-weight: 500; }
+.page-design .tables td.nt { min-width: 13rem; }
+.page-design .tables tbody th { white-space: normal; min-width: 9rem; }
+
+/* 02 分工：輔助色、特殊輔助色 */
+.six-row .tier { display: inline-block; margin-top: .3rem; font-size: var(--s-1); font-weight: 700; padding: 0 .35rem; border: 1.5px solid var(--ink); }
+.six-row.is-aux .tier { border-style: dashed; }
+.six-row.is-mix .tier { border-color: var(--steel); color: var(--steel); }
+.six-row.is-aux > i, .six-row.is-mix > i { border-style: dashed; }
+
+/* 01 特殊輔助色表 */
+#special th code { display: block; background: none; padding: 0; color: var(--steel); font-weight: 600; }
+
+/* 06 各段配色：每張表用同一組欄寬，上下對齊 */
+#sections table { table-layout: fixed; min-width: 720px; }
+#sections thead th:nth-child(1) { width: 30%; }
+#sections thead th:nth-child(2) { width: 9%; }
+#sections thead th:nth-child(3) { width: 37%; }
+#sections .tables td.nt { min-width: 0; }
+
+/* ---------- 頁首目錄與兩大部分 ---------- */
+.toc { display: flex; gap: 1rem; margin-top: 1.6rem; }
+.toc a { display: flex; align-items: baseline; gap: .5rem; padding: .5rem .8rem; border: 2px solid var(--ink); font-weight: 900; font-size: var(--s0); text-decoration: none; }
+.toc a b { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; color: var(--marker); }
+.toc a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; font-size: var(--s-h); color: var(--steel); }
+.toc a:hover { background: var(--ink); color: var(--paper); }
+.toc a:hover span { color: var(--mist); }
+.part { padding: clamp(3rem, 6vw, 4.5rem) 0 1.5rem; border-bottom: 2px solid var(--ink); }
+.part h2 { display: flex; align-items: baseline; gap: .8rem; font-weight: 900; font-size: clamp(var(--s4), 5.4vw, var(--s5)); line-height: 1; letter-spacing: .02em; }
+.part h2 b { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; color: var(--marker); }
+.part h2 span { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s2); color: var(--steel); }
+.part p { margin-top: 1rem; max-width: var(--measure); color: var(--steel); line-height: var(--lh-28); }
+.part p b { color: var(--ink); font-weight: 500; }
+
+/* ---------- 07 字級階梯 ---------- */
+.scale td .rem { display: block; color: var(--steel); font-size: var(--s-1); }
+.scale td.sample { width: 1%; white-space: nowrap; vertical-align: middle; font-family: var(--zh); color: var(--ink); line-height: 1; font-weight: 900; }
+
+/* ---------- 08 行高與網格 ---------- */
+.lead-grid { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1.5rem; align-items: start; }
+@media (max-width: 860px) { .lead-grid { grid-template-columns: 1fr; } }
+.grid-demo {
+  margin: 0; padding: 28px 1.2rem; border: 2px solid var(--ink);
+  /* 淡線每 4px，深線每 28px：行高都落在這組線上 */
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 27px, var(--rule) 27px 28px),
+    repeating-linear-gradient(to bottom, transparent 0 3px, var(--paper) 3px 4px),
+    var(--white);
+}
+.grid-demo .gd-body { font-size: var(--s0); line-height: var(--lh-28); }
+.grid-demo .gd-small { margin-top: 28px; font-size: var(--s-h); line-height: var(--lh-24); color: var(--steel); }
+.grid-demo figcaption { margin-top: 28px; font-size: var(--s-1); line-height: var(--lh-20); color: var(--steel); }
+
+/* ---------- 09 標題角色 ---------- */
+.roles { border-top: 2px solid var(--ink); }
+.role-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
+@media (max-width: 760px) { .role-row { grid-template-columns: 1fr; } }
+.role-meta strong { display: block; font-weight: 900; font-size: var(--s1); line-height: var(--lh-28); }
+.role-meta strong span { margin-left: .5em; font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; font-size: var(--s-h); color: var(--steel); }
+.role-meta dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin-top: .6rem; font-size: var(--s-h); line-height: var(--lh-24); color: var(--steel); }
+.role-meta dt { color: var(--ink); font-weight: 500; }
+.role-meta dd { margin: 0; }
+.role-meta code { white-space: normal; }
+.role-sample { font-weight: 900; line-height: 1; letter-spacing: .02em; overflow-wrap: anywhere; }
+
+/* ---------- 10 段落寬度 ---------- */
+.measure-demo { padding: 1.4rem; border: 2px solid var(--ink); background: var(--white); overflow-x: auto; }
+.md-ruler { display: flex; width: var(--measure); border-bottom: 2px solid var(--marker); }
+.md-ruler i { flex: 1 0 1em; height: 1.1rem; border-left: 1px solid var(--rule); font: 700 var(--s-1)/1 var(--en); font-style: normal; color: var(--steel); text-align: right; }
+.md-ruler i:nth-child(6n) { border-right: 0; color: var(--marker); }
+.md-text { width: var(--measure); margin-top: .8rem; line-height: var(--lh-28); }
+
+/* ---------- 12 排版樣本 ---------- */
+.type-spec { border: 2px solid var(--ink); background: var(--white); padding: 0 1.4rem; }
+.ts-row { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.2rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+.ts-row:last-child { border-bottom: 0; }
+.ts-lab { font-size: var(--s-1); line-height: var(--lh-20); color: var(--steel); }
+.ts-section { font-weight: 900; font-size: clamp(var(--s4), 5.4vw, var(--s5)); line-height: 1; letter-spacing: .02em; }
+.ts-section span { display: block; margin-top: .3rem; font-family: var(--en); font-weight: 600; font-size: var(--s0); color: var(--steel); letter-spacing: 0; }
+.ts-item { font-weight: 900; font-size: clamp(var(--s2), 3vw, var(--s3)); line-height: 1.25; letter-spacing: .02em; }
+.ts-lead { font-weight: 500; font-size: var(--s1); line-height: var(--lh-28); }
+.ts-body { font-size: var(--s0); line-height: var(--lh-28); max-width: var(--measure); }
+.ts-long { font-family: var(--serif); font-size: var(--s0); line-height: var(--lh-32); max-width: var(--measure); }
+.ts-small { font-size: var(--s-h); line-height: var(--lh-24); max-width: var(--measure); }
+.ts-caption { font-size: var(--s-1); line-height: var(--lh-20); color: var(--steel); }
+@media (max-width: 620px) { .ts-row { grid-template-columns: 1fr; gap: .3rem; } }

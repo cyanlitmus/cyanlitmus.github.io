@@ -1,5 +1,5 @@
-// 配色規範頁：色卡、分工、對比表、各段配色
-// 色碼的正本在 src/css/style.css 的 :root；這裡要同步
+// 設計規範頁：配色（色卡、分工、對比表、各段配色）與排版（字級、行高、標題角色）
+// 色碼、字級、行高的正本在 src/css/style.css 的 :root；這裡要同步
 
 // ---------- 色卡 ----------
 // 對比門檻：3.5 以上文字可用（本站標準），3 以上大字與圖形
@@ -9,9 +9,9 @@ const NEED = [
   ["ink", "#000000", "黑", "核心", "文字與粗線", ["所有文字", "Swiss 粗線、黑按鈕、開發技能色帶、頁尾", "粉色上的字"]],
   ["signal", "#3d3249", "梅紫", "核心", "唯一的深色塊", ["Hero 色塊、封面底、頭像", "宇宙的回答、404 大字", "開發技能色帶 hover"]],
   ["marker", "#d4517e", "玫瑰粉", "核心", "記號與互動", ["區塊粗條、分頁籤、選中小方塊", "按鈕箭頭、hover、焦點框", "標誌楔形、信號玩具、年份大字"]],
-  ["steel", "#66646f", "鋼灰", "核心", "淺底上的次要文字", ["英文副標、說明文字", "標誌圓環與平台", "程度量表的空格外框"]],
+  ["steel", "#66646f", "鋼灰", "核心", "淺底上的次要文字", ["英文標籤、說明文字、類型", "標誌圓環與平台", "程度量表的空格外框"]],
   ["rule", "#d3d1da", "細線灰", "核心", "裝飾線", ["細分隔線、構成圓", "低可視度標誌"]],
-  ["mist", "#b8b6c4", "霧灰", "輔助", "深底上的次要文字", ["聯絡我、回首頁的英文", "開發技能色帶的英文說明", "宇宙回答後的英文"]],
+  ["mist", "#b8b6c4", "霧灰", "輔助", "深底上的次要文字", ["宇宙回答後聯絡區的英文標籤", "跳轉索引 hover 時的說明"]],
   ["white", "#ffffff", "純白", "輔助", "白板", ["紙白上再浮一層的卡片、表格、展示框", "設計稿頁的色卡、對比表、構成圖底"]],
 ];
 // 特殊輔助色：只在一個地方用。[token, 色碼, 名稱, 用途, 範圍]
@@ -97,15 +97,14 @@ const SECTIONS = [
   ["開發技能色帶", "Dev band", [
     ["底色", "—", "ink；hover：signal", ""],
     ["粗條、英文標題、箭頭", "黑", "marker", "黑底上 5.28；梅紫上 3.01，大字"],
-    ["英文說明", "黑", "mist", ""],
     ["構成圓", "黑", "dim；hover：dim-signal", "底色換梅紫時跟著換"],
   ]],
   ["聯絡", "Contact", [
     ["標誌", "紙白", "steel 圓環與平台＋marker 楔形", "灰階下只差 1.46；需要灰階時用單色版"],
-    ["聯絡我按鈕", "黑", "paper 字、mist 英文；hover：marker 底＋ink 字", ""],
+    ["聯絡我按鈕", "黑", "paper 字、marker 圖示；hover：marker 底＋ink 字", "粉色上用黑"],
     ["信號按鈕、連擊數", "紙白", "ink 框、marker 陰影；連擊數 marker", ""],
     ["宇宙回話", "紙白", "marker 小字", "3.60，過 3.5"],
-    ["宇宙回答後", "梅紫", "paper 字、mist 英文、dim-signal 構成圓；歌曲連結 hover marker", ""],
+    ["宇宙回答後", "梅紫", "paper 字、mist 英文標籤、dim-signal 構成圓；歌曲連結 hover marker", ""],
     ["爆發動畫", "—", "marker／signal／ink；回答後 marker／paper／ink", "main.js 讀 CSS 色票"],
   ]],
   ["其他頁", "Other pages", [
@@ -124,3 +123,61 @@ document.getElementById("sections").innerHTML = SECTIONS.map(([zh, en, rows]) =>
     <tbody>${rows.map(([el, bg, c, note]) => `<tr>
       <th>${el}</th><td>${bg}</td><td class="w1">${c}</td><td class="nt">${note}</td></tr>`).join("")}
     </tbody></table></div>`).join("");
+
+// ---------- 排版 ----------
+// 字級：[變數, 名稱, 行高, 用在哪]。大小由瀏覽器從 :root 讀出，不在這裡寫數字
+const SCALE = [
+  ["s-1", "標註", "--lh-20", ["表格欄名、圖說、作品類型", "18+ 標章、電波按鈕"]],
+  ["s-h", "小字", "--lh-24", ["選單、按鈕、規格表與表格標題", "稱號說明、程度、頁尾、宇宙回話"]],
+  ["s0", "內文", "1.75（28px）", ["所有段落、技能名稱", "角色資料表內容"]],
+  ["s1", "強調", "--lh-28", ["職稱、經歷標題、email、帳號連結、計數器", "次頁導言、開發技能色帶說明、跳轉卡英文標籤"]],
+  ["s2", "項目標題下限", "1.25", ["項目標題在窄螢幕的大小", "開發技能色帶的英文標籤"]],
+  ["s3", "項目標題", "1.25", ["作品名、自我介紹標題、跳轉卡標題", "長區段標題的下限"]],
+  ["s4", "區段標題下限", "1", ["區段標題在窄螢幕的大小", "年份、次頁大標的下限"]],
+  ["s5", "區段標題", "1", ["遊戲、小說、關於、聯絡", "開發技能色帶標題"]],
+  ["s6", "展示字上限", "1", ["次頁大標"]],
+];
+// 行高：[變數, 搭配, 用在哪]
+const LEADING = [
+  ["lh-20", "標註、單行小字", "稱號標籤、作品類型、表格的分類英文"],
+  ["lh-24", "多行小字、清單", "稱號說明、跳轉說明、技能名稱、作品目錄"],
+  ["lh-28", "內文、強調", "段落、角色資料表、職稱、經歷標題、email"],
+  ["lh-32", "長文", "小說節錄（明體）"],
+];
+// 標題角色：[名稱, 英文, 規則, 行高, 用在哪, 樣本, 樣本的 font-size]
+const ROLES = [
+  ["展示字", "Display", "clamp(--s4, 8vw, --s6)；首頁名字與 404 數字依構圖可以更大", ".82～1", "首頁名字、次頁大標、404 數字", "開發技能", "clamp(var(--s4), 8vw, var(--s6))"],
+  ["區段標題", "Section", "clamp(--s4, 5.4vw, --s5)；長標題縮一級 clamp(--s3, 3.6vw, --s4)", "1", "左欄的區段標題、開發技能色帶標題", "小說", "clamp(var(--s4), 5.4vw, var(--s5))"],
+  ["項目標題", "Item", "clamp(--s2, 3vw, --s3)", "1.25", "作品名、自我介紹標題、跳轉卡標題、404 標題", "群青封鎖", "clamp(var(--s2), 3vw, var(--s3))"],
+];
+
+// 從 :root 讀出變數的實際像素
+const probe = document.createElement("span");
+probe.style.cssText = "position:absolute;visibility:hidden;line-height:1";
+document.body.append(probe);
+const px = (prop, v) => { probe.style[prop] = `var(--${v})`; const n = parseFloat(getComputedStyle(probe)[prop === "lineHeight" ? "lineHeight" : "fontSize"]); return Math.round(n * 100) / 100; };
+const raw = v => getComputedStyle(document.documentElement).getPropertyValue(`--${v}`).trim();
+
+document.getElementById("scale").innerHTML =
+  `<thead><tr><th>變數</th><th>大小</th><th>名稱</th><th>行高</th><th>用在哪</th><th>樣本</th></tr></thead><tbody>` +
+  SCALE.map(([v, name, lh, uses]) => `<tr>
+    <th><code>--${v}</code></th><td class="w1">${px("fontSize", v)}px<span class="rem">${raw(v)}</span></td>
+    <td class="w1">${name}</td><td>${lh.startsWith("--") ? `<code>${lh}</code>` : lh}</td>
+    <td class="nt">${uses.join("<br>")}</td>
+    <td class="sample"><span style="font-size:var(--${v})">永 Aa</span></td></tr>`).join("") + "</tbody>";
+
+document.getElementById("leading").innerHTML =
+  `<thead><tr><th>變數</th><th>行高</th><th>搭配</th><th>用在哪</th></tr></thead><tbody>` +
+  LEADING.map(([v, pair, uses]) => `<tr>
+    <th><code>--${v}</code></th><td class="w1">${px("lineHeight", v)}px</td><td class="w1">${pair}</td><td class="nt">${uses}</td></tr>`).join("") + "</tbody>";
+probe.remove();
+
+document.getElementById("roles").innerHTML = ROLES.map(([name, en, rule, lh, uses, sample, fs]) => `
+  <div class="role-row">
+    <div class="role-meta"><strong>${name}<span lang="en">${en}</span></strong>
+      <dl><dt>大小</dt><dd><code>${rule}</code></dd><dt>行高</dt><dd>${lh}</dd><dt>用在哪</dt><dd>${uses}</dd></dl></div>
+    <p class="role-sample" style="font-size:${fs}">${sample}</p>
+  </div>`).join("");
+
+// 段落寬度的尺標：36 格，一格一個字
+document.querySelector(".md-ruler").innerHTML = Array.from({ length: 36 }, (_, i) => `<i>${(i + 1) % 6 === 0 ? i + 1 : ""}</i>`).join("");
