@@ -36,7 +36,7 @@
   --s1: 1.25rem;    /* 20 強調 */
   --s2: 1.5rem;     /* 24 項目標題下限、英文標籤 */
   --s3: 2rem;       /* 32 項目標題 */
-  --s4: 3rem;       /* 48 區段標題下限、年份 */
+  --s4: 3rem;       /* 48 區段標題下限、展示字下限 */
   --s5: 4rem;       /* 64 區段標題 */
   --s6: 6rem;       /* 96 展示字 */
 
@@ -100,8 +100,8 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 .brand:hover { color: var(--ink); }
 
 .nav-menu { display: flex; gap: clamp(1rem, 2.4vw, 2rem); }
-.nav-menu a { display: flex; align-items: center; gap: .35em; font-size: var(--s-h); text-decoration: none; }
-.nav-menu a span { color: var(--steel); font-size: var(--s-1); font-variation-settings: "wdth" 80; }
+.nav-menu a { display: flex; align-items: center; gap: .35em; font-size: var(--s-h); line-height: var(--lh-24); text-decoration: none; }
+.nav-menu a span { color: var(--steel); font-size: var(--s-1); line-height: var(--lh-20); font-variation-settings: "wdth" 80; }
 /* 目前區塊：前方玫瑰粉小方塊 */
 .nav-menu a::before { content: ""; width: 7px; height: 7px; background: transparent; }
 .nav-menu a.active::before, .nav-menu a[aria-current="page"]::before { background: var(--marker); }
@@ -119,7 +119,7 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 .nav-toggle {
   display: none; padding: .35rem .8rem;
   border: 2px solid var(--ink); background: var(--paper);
-  font: 500 var(--s-h) var(--zh); cursor: pointer;
+  font: 500 var(--s-h)/var(--lh-24) var(--zh); cursor: pointer;
 }
 .nav-toggle[aria-expanded="true"] { background: var(--ink); color: var(--paper); }
 
@@ -169,10 +169,10 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
   display: grid; grid-template-columns: 4.6rem 1fr auto 14px; gap: .8rem; align-items: center;
   padding: .4rem 0; border-bottom: 1px solid var(--rule); text-decoration: none;
 }
-.hero-index .k { font-size: var(--s-1); font-weight: 500; }
+.hero-index .k { font-size: var(--s-1); line-height: var(--lh-20); font-weight: 500; }
 .hero-index .v { font-size: var(--s0); font-weight: 500; line-height: var(--lh-24); }
 .hero-index .v[lang="en"] { font-weight: 600; font-variation-settings: "wdth" 88; }
-.hero-index .s { font-size: var(--s-1); color: var(--steel); }
+.hero-index .s { font-size: var(--s-1); line-height: var(--lh-20); color: var(--steel); }
 .hero-index .s:empty { display: none; }
 .hero-index a:has(.s:empty) .v { grid-column: 2 / 4; }   /* 沒有狀態時，類型佔用狀態欄 */
 .hero-index .go { grid-column: 4; }
@@ -190,7 +190,7 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 .hero-links a {
   display: flex; justify-content: space-between; align-items: center; gap: .5rem;
   padding: .5rem .65rem; border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
-  font-family: var(--en); font-weight: 600; font-size: var(--s-h); font-variation-settings: "wdth" 88;
+  font-family: var(--en); font-weight: 600; font-size: var(--s-h); line-height: var(--lh-24); font-variation-settings: "wdth" 88;
   text-decoration: none; transition: background .2s, border-color .2s;
 }
 .hero-links .go { width: 14px; height: 14px; flex: none; color: var(--marker); transition: transform .2s, color .2s; }
@@ -214,7 +214,7 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 .mark { position: absolute; top: 1.5rem; right: -7px; width: 14px; height: 14px; background: var(--marker); }
 .plate figcaption {
   position: absolute; left: 1.25rem; bottom: 1.1rem;
-  color: var(--paper); font-size: var(--s-1); letter-spacing: .04em;
+  color: var(--paper); font-size: var(--s-1); line-height: var(--lh-20); letter-spacing: .04em;
 }
 
 /* 入場：色塊掃過名字後揭開文字（柯青縱向梅紫、Climus 橫向玫瑰），
@@ -298,7 +298,7 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
   display: grid; grid-template-columns: minmax(7rem, 1fr) 3fr; gap: var(--gutter);
   padding: .9rem 0; border-bottom: 1px solid var(--rule);
 }
-.spec dt { font-weight: 500; font-size: var(--s-h); }
+.spec dt { font-weight: 500; font-size: var(--s-h); line-height: var(--lh-24); }
 @media (max-width: 520px) {
   .spec > div { grid-template-columns: 1fr; gap: .2rem; }
 }
@@ -368,8 +368,9 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 }
 .timeline li:last-child { border-bottom: 1px solid var(--rule); }
 .year-muted { color: var(--steel) !important; }
-.year-tag { display: block; margin-top: .35rem; font-size: var(--s0); font-variation-settings: "wdth" 80; letter-spacing: .04em; }
-.year { color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s4); line-height: 1; }
+.year-tag { display: block; margin-top: .5rem; font-size: var(--s-h); line-height: var(--lh-20); font-variation-settings: "wdth" 80; letter-spacing: .04em; }
+/* 年份是時間軸每一項的標題：用項目標題的大小，不能比區段標題大 */
+.year { color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: clamp(var(--s2), 3vw, var(--s3)); line-height: 1; }
 .timeline h3 { font-weight: 500; font-size: var(--s1); line-height: var(--lh-28); }
 .timeline p { margin-top: .6rem; }
 
@@ -446,7 +447,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .contact-note { margin-bottom: 1.8rem; max-width: var(--measure); }
 .contact-note p:first-child { font-size: var(--s0); line-height: var(--lh-28); }
 .contact-links { grid-template-columns: max-content; margin-top: 1.2rem; }
-.contact-links a { gap: 1rem; padding: .6rem .85rem; font-family: var(--zh); font-weight: 500; font-size: var(--s-h); }
+.contact-links a { gap: 1rem; padding: .6rem .85rem; font-family: var(--zh); font-weight: 500; font-size: var(--s-h); line-height: var(--lh-24); }
 /* 信號圖形：右上角 */
 /* top 往下留空間：充能後天線頂端外會多出訊號弧（overflow: visible），不能壓到區塊上緣的黑線。
    寬螢幕再往下放（最多 6rem，伸進區塊下方的留白）：天線上方留更多空間，電波飛得比較遠 */
@@ -461,7 +462,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .signal-act { position: relative; display: flex; flex-wrap: nowrap; align-items: center; gap: .8rem; margin-top: auto; padding-top: 2.5rem; }
 .signal-btn {
   touch-action: manipulation;   /* 連點不會被當成雙擊縮放 */
-  font: inherit; font-size: var(--s-1); font-weight: 500; cursor: pointer; white-space: nowrap;
+  font: inherit; font-size: var(--s-1); line-height: var(--lh-20); font-weight: 500; cursor: pointer; white-space: nowrap;
   padding: .25rem .5rem; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink);
   box-shadow: 2px 2px 0 var(--marker); transition: background .15s, box-shadow .08s, transform .08s;
 }
@@ -469,9 +470,9 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .signal-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--marker); }
 .signal-count { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s1); line-height: 1; color: var(--marker); display: inline-block; font-variant-numeric: tabular-nums; }
 /* 宇宙的回話：疊在按鈕下方，不佔版面高度，出現時按鈕不會被往上擠 */
-.signal-reply { position: absolute; left: 0; top: calc(100% + .6rem); width: max-content; max-width: min(36rem, 100%); font-weight: 500; font-size: var(--s-h); color: var(--marker); }
+.signal-reply { position: absolute; left: 0; top: calc(100% + .6rem); width: max-content; max-width: min(36rem, 100%); font-weight: 500; font-size: var(--s-h); line-height: var(--lh-24); color: var(--marker); }
 .signal-reply:empty { display: none; }
-.signal-song { margin-left: .6rem; color: var(--ink); font-size: var(--s-h); text-decoration-color: var(--marker); text-decoration-thickness: 2px; white-space: nowrap; }
+.signal-song { margin-left: .6rem; color: var(--ink); font-size: var(--s-h); line-height: var(--lh-24); text-decoration-color: var(--marker); text-decoration-thickness: 2px; white-space: nowrap; }
 .signal-song:hover { color: var(--marker); }
 .fx-layer { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
 .fx { position: absolute; pointer-events: none; z-index: 2; }
@@ -547,26 +548,26 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 
 /* ---------- 開發者頁：連結、技能矩陣、專案 ---------- */
 .code-links { display: flex; flex-wrap: wrap; gap: 1rem 2.4rem; margin-top: 2rem; }
-.code-links dt { font-size: var(--s-1); color: var(--steel); }
-.code-links dd { font-family: var(--en); font-weight: 500; font-size: var(--s1); font-variation-settings: "wdth" 88; }
+.code-links dt { font-size: var(--s-1); line-height: var(--lh-20); color: var(--steel); }
+.code-links dd { font-family: var(--en); font-weight: 500; font-size: var(--s1); line-height: var(--lh-28); font-variation-settings: "wdth" 88; }
 
 .matrix { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
 .matrix th, .matrix td { text-align: left; vertical-align: top; padding: .85rem 1rem .85rem 0; }
-.matrix thead th { font-weight: 500; font-size: var(--s-1); border-bottom: 1px solid var(--ink); }
+.matrix thead th { font-weight: 500; font-size: var(--s-1); line-height: var(--lh-20); border-bottom: 1px solid var(--ink); }
 .matrix th span, .matrix td > span[lang="en"] {
   display: block; color: var(--steel); font-weight: 400; font-size: var(--s-1); line-height: var(--lh-20);
 }
 /* 技術項目的英文術語是保留的專業名詞，用「小字」而不是標註，才讀得清楚 */
-.matrix td > span[lang="en"] { font-size: var(--s-h); }
-.matrix tbody th { font-weight: 500; font-size: var(--s-h); }
+.matrix td > span[lang="en"] { font-size: var(--s-h); line-height: var(--lh-24); }
+.matrix tbody th { font-weight: 500; font-size: var(--s-h); line-height: var(--lh-24); }
 .matrix tbody td { border-bottom: 1px solid var(--rule); }
 .matrix tr.group-start > * { border-top: 1px solid var(--ink); }
-.matrix td:last-child { font-size: var(--s-h); }
+.matrix td:last-child { font-size: var(--s-h); line-height: var(--lh-24); }
 /* 技能名稱：中英文同字重、同字級 */
 .matrix .tech { font-weight: 500; font-size: var(--s0); line-height: var(--lh-24); }
 .matrix .tech[lang="en"] { font-variation-settings: "wdth" 92; }
 /* 程度量表：三格方塊 */
-.lv { display: inline-flex; align-items: baseline; font-size: var(--s-h); white-space: nowrap; }
+.lv { display: inline-flex; align-items: baseline; font-size: var(--s-h); line-height: var(--lh-24); white-space: nowrap; }
 .lv > span { display: inline !important; margin-left: .3em; }
 .lv::before {
   content: ""; flex: none; width: 8px; height: 8px; margin-right: 30px; align-self: center;
@@ -578,11 +579,21 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .lv-2 { --o3: var(--steel); --i3: var(--paper); }
 .lv-1 { --o2: var(--steel); --o3: var(--steel); --i2: var(--paper); --i3: var(--paper); }
 .lv-0 { --o1: var(--steel); --o2: var(--steel); --o3: var(--steel); --i1: var(--paper); --i2: var(--paper); --i3: var(--paper); }
-.matrix-key { margin-top: 1rem; font-size: var(--s-h); color: var(--steel); }
+.matrix-key { margin-top: 1rem; font-size: var(--s-h); line-height: var(--lh-24); color: var(--steel); }
 .matrix-key span { display: block; }
+/* 窄螢幕：表格改成直排清單，不橫向捲動。
+   類別獨立一行 → 技術與程度並排 → 備註在下方；欄名由內容自己說明，只留給讀屏器 */
 @media (max-width: 760px) {
-  .matrix { display: block; overflow-x: auto; }
-  .matrix thead th:last-child, .matrix td:last-child { min-width: 11rem; }
+  .matrix, .matrix tbody { display: block; }
+  .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .matrix tr { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: .25rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
+  .matrix th, .matrix td { padding: 0; border: 0 !important; }
+  .matrix tr.group-start { border-top: 1px solid var(--ink); }
+  .matrix tbody th { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  .matrix tbody th span { display: inline; }
+  .matrix td:nth-last-child(2) { justify-self: end; }
+  .matrix td:last-child { grid-column: 1 / -1; color: var(--steel); }
+  .matrix td:last-child:empty { display: none; }
 }
 
 /* 開發者頁：兩大區跳轉索引 */
@@ -590,7 +601,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .jump a { display: block; padding: 1.2rem 1.4rem 1.3rem; text-decoration: none; }
 .jump a + a { border-left: 2px solid var(--ink); }
 .jump-title { display: block; font-weight: 900; font-size: clamp(var(--s2), 3vw, var(--s3)); line-height: 1.25; letter-spacing: .02em; }
-.jump-en { display: block; margin-top: .2rem; color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s1); }
+.jump-en { display: block; margin-top: .2rem; color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s1); line-height: var(--lh-28); }
 .jump-desc { display: block; margin-top: .8rem; color: var(--steel); font-size: var(--s-h); line-height: var(--lh-24); }
 .jump a:hover { background: var(--ink); color: var(--paper); }
 .jump a:hover .jump-desc { color: var(--mist); }
@@ -614,7 +625,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .home-link {
   display: inline-flex; align-items: center; gap: 1.2rem;
   padding: .7rem 1rem; border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
-  font-weight: 500; font-size: var(--s-h); text-decoration: none; transition: background .2s, border-color .2s;
+  font-weight: 500; font-size: var(--s-h); line-height: var(--lh-24); text-decoration: none; transition: background .2s, border-color .2s;
 }
 .home-link .go { width: 14px; height: 14px; flex: none; color: var(--marker); transition: transform .2s, color .2s; }
 .home-link:hover { background: var(--marker); border-color: var(--marker); color: var(--ink); text-decoration: none; }
@@ -630,7 +641,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
   width: 340px; color: var(--dim); pointer-events: none;
 }
 @media (max-width: 640px) { .foot-circle { display: none; } }
-.foot-inner { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-size: var(--s-h); }
+.foot-inner { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-size: var(--s-h); line-height: var(--lh-24); }
 .foot a { color: var(--paper); }
 .foot a:hover { color: var(--paper); opacity: .7; }
 .foot a span { opacity: .65; margin-left: .3em; }
