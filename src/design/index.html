@@ -12,11 +12,12 @@ scripts: ["/design/design.js"]
 {# 隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt。版面沿用 /logo/ 的樣式 #}
   <header class="top">
     <div class="wrap">
-      <h1>設計規範<span lang="en">CLIMUS — DESIGN SYSTEM · COLOUR &amp; TYPE</span></h1>
-      <p>本頁是網站的配色與排版規範。色票、字級、行高、段落寬度的正本都在 <code>src/css/style.css</code> 的 <code>:root</code>；本頁的 <code>design.js</code> 要同步。</p>
+      <h1>設計規範<span lang="en">CLIMUS — DESIGN SYSTEM · COLOUR, TYPE &amp; LAYOUT</span></h1>
+      <p>本頁是網站的配色、排版、線條與對齊規範。色票、字級、行高、段落寬度、欄寬的正本都在 <code>src/css/style.css</code> 的 <code>:root</code>；本頁的 <code>design.js</code> 要同步。</p>
       <nav class="toc" aria-label="本頁分區">
         <a href="#colour"><b lang="en">A</b>配色<span lang="en">Colour</span></a>
         <a href="#type"><b lang="en">B</b>排版<span lang="en">Type</span></a>
+        <a href="#layout"><b lang="en">C</b>線條與對齊<span lang="en">Layout</span></a>
       </nav>
     </div>
   </header>
@@ -177,6 +178,69 @@ scripts: ["/design/design.js"]
         <div class="ts-row"><span class="ts-lab">小字</span><p class="ts-small">醬和飯的混合，只能發生在我嘴裡。不接受反駁。不接受。</p></div>
         <div class="ts-row"><span class="ts-lab">標註</span><p class="ts-caption">戀愛、旅行</p></div>
       </div>
+    </section>
+
+    <!-- ===== C 線條與對齊 ===== -->
+    <header class="part" id="layout">
+      <h2><b lang="en">C</b>線條與對齊<span lang="en">Lines &amp; alignment</span></h2>
+      <p>線條只有<b>三種墨黑線</b>（結構、分組、分列）和<b>兩種玫瑰粉線</b>（標記、引線）。粗細表示層級：越外層越粗。</p>
+      <p>版面放在 <b>12 欄網格</b>上。區段標題佔 1～3 欄，內容佔 4～12 欄；內容裡的每一欄起點都落在欄線上。</p>
+    </header>
+
+    <!-- 13 線條 -->
+    <section>
+      <div class="sec-title"><b lang="en">13</b><h2>線條<span lang="en">Rules &amp; strokes</span></h2></div>
+      <div class="tables one">
+        <table class="lines">
+          <thead><tr><th>樣本</th><th>名稱</th><th>規格</th><th>用在哪</th></tr></thead>
+          <tbody>
+            <tr><td class="ln-cell"><i class="ln ln-struct"></i></td><th>結構線</th><td class="w1"><code>2px</code> 墨黑</td><td class="nt">頂欄底線、區塊上緣、表格與清單的上緣<br>框線：按鈕、頭像、跳轉卡、回到頂端<br>分頁籤與稱號的頂線</td></tr>
+            <tr><td class="ln-cell"><i class="ln ln-group"></i></td><th>分組線</th><td class="w1"><code>1px</code> 墨黑</td><td class="nt">表頭下緣、技能分組、時間軸的每一項<br>首頁目錄上緣、作品類型下緣</td></tr>
+            <tr><td class="ln-cell"><i class="ln ln-row"></i></td><th>分列線</th><td class="w1"><code>1px</code> 細線</td><td class="nt">同一組裡的列與列：規格表、角色資料、技能表、首頁目錄、手機選單</td></tr>
+            <tr><td class="ln-cell"><i class="ln ln-mark"></i></td><th>標記</th><td class="w1"><code>6px</code> 玫瑰粉，橫向</td><td class="nt">區塊分頁籤、開發技能色帶的分頁籤<br>作品分頁與稱號的選中條</td></tr>
+            <tr><td class="ln-cell"><i class="ln ln-lead"></i></td><th>引線</th><td class="w1"><code>3px</code> 玫瑰粉，直向</td><td class="nt">座右銘、稱號說明的左側</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">例外只有兩種：焦點框（<code>2px</code> 玫瑰粉外框，鍵盤操作時才出現），以及圖示筆畫（程度方塊、信號圖形，依圖示本身的比例）。</p>
+    </section>
+
+    <!-- 14 網格與對齊 -->
+    <section>
+      <div class="sec-title"><b lang="en">14</b><h2>網格與對齊<span lang="en">Grid &amp; alignment</span></h2></div>
+      <figure class="gridmap" aria-label="12 欄網格上的元件位置">
+        <div class="gm-row gm-num" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+        <p class="gm-lab">頁面</p>
+        <div class="gm-row"><span style="grid-column:1/4">區段標題</span><span style="grid-column:4/13" class="on">內容區</span></div>
+        <p class="gm-lab">作品、關於、語言、時間軸</p>
+        <div class="gm-row"><span style="grid-column:4/7">左欄</span><span style="grid-column:7/13" class="on">第二欄</span></div>
+        <p class="gm-lab">作品規格、角色資料（在第二欄裡）</p>
+        <div class="gm-row"><span style="grid-column:7/8">標籤</span><span style="grid-column:8/13" class="on">值</span></div>
+        <p class="gm-lab">技能表</p>
+        <div class="gm-row"><span style="grid-column:4/6">類別</span><span style="grid-column:6/10" class="on">技術</span><span style="grid-column:10/11">程度</span><span style="grid-column:11/13">備註</span></div>
+        <p class="gm-lab">首頁主視覺</p>
+        <div class="gm-row"><span style="grid-column:1/8">名字、職稱、目錄</span><span style="grid-column:8/13" class="on">主視覺</span></div>
+        <p class="gm-lab">開發技能色帶</p>
+        <div class="gm-row"><span style="grid-column:1/6">標題</span><span style="grid-column:6/11" class="on">說明</span><span style="grid-column:11/13">箭頭</span></div>
+      </figure>
+      <p class="note">欄寬寫成 <code>:root</code> 的 <code>--c9</code>（內容區的一欄）與 <code>--c6</code>（第二欄裡的一欄），元件用欄數乘上欄寬、再加上間距 <code>--gutter</code>。表格欄寬改用容器單位 <code>cqw</code>。以上只在寬螢幕生效；760px 以下全部單欄，技能表在 1000px 以下改成直排清單。</p>
+    </section>
+
+    <!-- 15 線條與對齊規則 -->
+    <section>
+      <div class="sec-title"><b lang="en">15</b><h2>線條與對齊規則<span lang="en">Layout rules</span></h2></div>
+      <ol class="steps rules">
+        <li><b>線條只有五種</b>結構線、分組線、分列線、標記、引線（見 13）。不用 1.5px、5px 這類中間值。</li>
+        <li><b>由外往內越來越細</b>表格與清單的上緣用結構線，分組之間用分組線，同一組的列與列用分列線。</li>
+        <li><b>玫瑰粉線只做兩件事</b>橫的 6px 是標記與選中狀態；直的 3px 是引言與說明。</li>
+        <li><b>一切對齊 12 欄網格</b>區段標題佔 1～3 欄，內容佔 4～12 欄。物件的左緣落在某一欄的起點。</li>
+        <li><b>第二欄從第 7 欄開始</b>內容區裡的雙欄元件（作品、關於、語言、時間軸），左欄都佔 3 欄。</li>
+        <li><b>標籤欄佔一欄</b>第二欄裡的標籤與值（作品規格、角色資料），值從第 8 欄開始。</li>
+        <li><b>表格欄位落在欄線上</b>放不下時改成直排清單，不橫向捲動。</li>
+        <li><b>並排的文字以基線對齊</b>標籤與內容、年份與標題字級不同時，以第一行的基線對齊，不對齊頂端。</li>
+        <li><b>等分元件貼齊兩端</b>作品分頁、跳轉卡這類等分元件，左右兩端貼齊內容區，中間的分界不必落在欄線上。</li>
+        <li><b>窄螢幕單欄</b>760px 以下所有元件疊成單欄，靠左對齊。</li>
+      </ol>
     </section>
 
   </main>
