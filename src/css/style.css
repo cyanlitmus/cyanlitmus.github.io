@@ -440,15 +440,16 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .contact-links { grid-template-columns: max-content; margin-top: 1.2rem; }
 .contact-links a { gap: 1rem; padding: .6rem .85rem; font-family: var(--zh); font-weight: 500; font-size: .92rem; }
 /* 信號圖形：右上角 */
-/* top 往下留空間：充能後天線頂端外會多出訊號弧（overflow: visible），不能壓到區塊上緣的黑線 */
-.signal { position: absolute; z-index: -1; right: 0; top: 2rem; width: clamp(260px, 31vw, 420px); color: var(--steel); pointer-events: none; overflow: visible; transition: color .4s; }
+   寬螢幕再往下放（最多 6rem，伸進區塊下方的留白）：天線上方留更多空間，電波飛得比較遠 */
+.signal { position: absolute; z-index: -1; right: 0; top: clamp(2rem, 8vw - 4rem, 6rem); width: clamp(260px, 31vw, 420px); color: var(--steel); pointer-events: none; overflow: visible; transition: color .4s; }
 .signal .wedge { fill: var(--marker); transform-box: fill-box; transform-origin: 8% 100%; }   /* 天線從平台上的根部伸縮 */
 .signal .ring { transform-box: view-box; transform-origin: 200px 190px; }   /* 繞 C 的圓心晃動 */
 /* 充能訊號弧：空槽是細線色，亮起後和圓環同色；從天線頂端（297.9, -12.9）放大落位 */
 .signal .bar { stroke: var(--rule); transform-box: view-box; transform-origin: 300px -18.5px; }
 .signal .bar.on { stroke: currentColor; }
 /* 信號玩具：左下角的小按鈕 */
-.signal-act { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-top: auto; padding-top: 2.5rem; }
+/* 不換行：計數器變成三位數時也留在按鈕右側，不會換到下一行把按鈕往上頂 */
+.signal-act { position: relative; display: flex; flex-wrap: nowrap; align-items: center; gap: .8rem; margin-top: auto; padding-top: 2.5rem; }
 .signal-btn {
   touch-action: manipulation;   /* 連點不會被當成雙擊縮放 */
   font: inherit; font-size: .75rem; font-weight: 500; cursor: pointer; white-space: nowrap;
@@ -483,8 +484,9 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 @media (max-width: 760px) {
   .contact { min-height: 0; padding-bottom: 3.5rem; }   /* 先留好宇宙回話（兩行）的位置，不貼到頁尾 */
   .contact-info { padding-right: 0; }
-  .signal { top: -6.8rem; width: 140px; }   /* 窄螢幕：圖形移到右上、和「聯絡」標題並排，不擠到 email */
-  .signal-act { padding-top: 2rem; }
+  /* 窄螢幕：圖形放在右下、和電波按鈕同一列，按下時天線就在畫面裡（底部對齊按鈕列，宇宙回話在下方的留白裡） */
+  .signal { top: auto; bottom: 3.5rem; width: 130px; }
+  .signal-act { padding-top: 6rem; padding-right: 130px; }   /* 上方留空給天線，右側讓出圖形的位置 */
   .motto .hang { margin-left: 0; }   /* 窄螢幕沒有左側空間可懸掛 */
 }
 

@@ -9,8 +9,6 @@
     { "id": "contact", "zh": "聯絡", "en": "Contact" }
   ],
   "links": [
-    { "label": "Email", "href": "mailto:cyanlitmus@gmail.com" },
-    { "label": "GitHub", "href": "https://github.com/cyanlitmus", "external": true },
-    { "label": "GitGud", "href": "https://gitgud.io/Climus", "external": true }
+    { "label": "Email", "href": "mailto:cyanlitmus@gmail.com" }
   ]
 }
