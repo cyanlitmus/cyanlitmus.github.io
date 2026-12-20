@@ -37,7 +37,10 @@
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 1rem); }
+html {
+  scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-h) + 1rem);
+  scrollbar-gutter: stable;   /* 每頁都預留捲軸空間：短頁（如 404）沒有捲軸時，頁首的「柯青 Climus」才不會往右偏 */
+}
 body {
   margin: 0;
   background: var(--paper);
@@ -657,7 +660,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .nf-body h1 span, .nf-body p span { display: block; margin-top: .3rem; font-family: var(--en); font-weight: 600; font-size: 1rem; font-variation-settings: "wdth" 88; color: var(--steel); }
 .nf-body p { margin-top: 1rem; font-size: 1.05rem; }
 .nf-body p span { font-weight: 400; font-size: .9rem; }
-.nf-links { margin-top: 1.6rem; grid-template-columns: repeat(2, max-content); }
+.nf-links { margin-top: 1.6rem; grid-template-columns: max-content; }
 .nf-links a { gap: 1.2rem; padding: .7rem 1rem; font-family: var(--zh); font-weight: 500; font-size: .95rem; }
 .nf-links a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: #b8b6c4; margin-left: .3em; }
 .nf-links a:hover span { color: var(--paper); }

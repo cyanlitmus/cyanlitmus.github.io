@@ -1,34 +1,12 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>柯青 Climus ｜ CyanLitmus</title>
-  <meta name="description" content="柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL 與戀愛、喜劇、實驗性小說。Portfolio of Climus: game programming and narrative design.">
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="柯青 Climus ｜ CyanLitmus">
-  <meta property="og:description" content="遊戲程式／敘事設計 ｜ Game programming / Narrative design">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://cyanlitmus.github.io/">
-
-  <meta property="og:image" content="https://cyanlitmus.github.io/assets/images/og.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="柯青 Climus：遊戲程式／敘事設計">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" href="favicon.png" type="image/png">
-  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Noto+Sans+TC:wght@400;500;900&family=Noto+Serif+TC:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261219-6">
-</head>
-<body>
-  <a class="skip-link" href="#main">跳到主要內容 <span lang="en">Skip to content</span></a>
-
+---
+layout: layouts/base.njk
+permalink: /
+title: "柯青 Climus ｜ CyanLitmus"
+description: "柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL 與戀愛、喜劇、實驗性小說。Portfolio of Climus: game programming and narrative design."
+ogDescription: "遊戲程式／敘事設計 ｜ Game programming / Narrative design"
+ogType: website
+toTop: true
+---
   <!-- 註冊標記（取自 eraTCL 主視覺的十字準星），全頁共用 -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="reg" viewBox="0 0 40 40">
@@ -36,25 +14,6 @@
       <path d="M20 0v40M0 20h40" stroke="currentColor" stroke-width="1.2"/>
     </symbol>
   </svg>
-
-  <!-- ===== Bar ===== -->
-  <header class="bar">
-    <nav class="bar-inner wrap" aria-label="主選單 Main">
-      <a class="brand" href="#top">柯青 <span lang="en">Climus</span></a>
-
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav-toggle-label">選單 <span lang="en">Menu</span></span>
-      </button>
-
-      <ul class="nav-menu" id="nav-menu">
-        <li><a href="#games">遊戲 <span lang="en">Games</span></a></li>
-        <li><a href="#novels">小說 <span lang="en">Novels</span></a></li>
-        <li><a href="#about">關於 <span lang="en">About</span></a></li>
-        <li><a href="#contact">聯絡 <span lang="en">Contact</span></a></li>
-        <li class="nav-dev"><a href="developer/index.html">開發技能 <span lang="en">Dev Skills</span></a></li>
-      </ul>
-    </nav>
-  </header>
 
   <main id="main">
     <!-- ===== Hero ===== -->
@@ -316,7 +275,7 @@
 
     <!-- ===== Developer page entry ===== -->
     <section class="wrap dev-entry" aria-labelledby="dev-entry-title">
-      <a class="dev-band" href="developer/index.html">
+      <a class="dev-band" href="/developer/">
         <svg class="band-circle" viewBox="0 0 400 400" aria-hidden="true">
           <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1.5"/>
           <circle cx="200" cy="200" r="120" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -369,28 +328,3 @@
       </div>
     </section>
   </main>
-
-  <!-- ===== 回到頁首 ===== -->
-  <a class="to-top" href="#top" aria-label="回到頁首 Back to top">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26V7M7 15l9-9 9 9" fill="none" stroke="currentColor" stroke-width="2.5"/></svg>
-  </a>
-
-  <!-- ===== Footer ===== -->
-  <footer class="foot">
-    <svg class="foot-circle" viewBox="0 0 400 400" aria-hidden="true">
-      <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="2"/>
-      <path d="M200 0v400" stroke="currentColor" stroke-width="2"/>
-    </svg>
-    <div class="wrap foot-inner">
-      <p lang="en"><span id="year">2026</span> CyanLitmus ©</p>
-      <ul class="foot-links">
-        <li><a href="mailto:cyanlitmus@gmail.com" lang="en">Email</a></li>
-        <li><a href="https://github.com/cyanlitmus" target="_blank" rel="noopener" lang="en">GitHub</a></li>
-        <li><a href="https://gitgud.io/Climus" target="_blank" rel="noopener" lang="en">GitGud</a></li>
-      </ul>
-    </div>
-  </footer>
-
-  <script src="js/main.js?v=20261219-6"></script>
-</body>
-</html>
