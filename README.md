@@ -97,19 +97,19 @@ src/404.html        找不到頁面（GitHub Pages 自動使用）
 │   ├── developer/
 │   │   └── index.html         開發技能頁
 │   ├── 404.html               找不到頁面
-│   ├── logo/
-│   │   └── index.html         Logo 設計稿（隱藏頁、noindex，主站不連過去）
+│   ├── logo/                  Logo 設計稿（隱藏頁、noindex，主站不連過去）
+│   │   ├── index.html
+│   │   ├── logo.css           這頁專用樣式
+│   │   └── logo.js            這頁專用：尺寸測試、匯出 SVG／PNG
 │   ├── _includes/
 │   │   ├── layouts/base.njk   整頁骨架：<head>＋頁首＋內容＋頁尾＋script
 │   │   └── partials/          head.njk、header.njk、footer.njk、to-top.njk、home-link.njk
 │   ├── _data/
 │   │   └── site.json          網址、選單項目、頁尾連結、分享預覽圖
 │   ├── css/
-│   │   ├── style.css          主題色、版面、動態（全站）
-│   │   └── logo.css           Logo 設計稿頁專用
+│   │   └── style.css          主題色、版面、動態（全站共用）
 │   ├── js/
-│   │   ├── main.js            導覽列、區塊高亮、乾淨網址、小說切換、稱號標籤、信號玩具、鴿子、年份（全站）
-│   │   └── logo.js            Logo 設計稿頁專用：尺寸測試、匯出 SVG／PNG
+│   │   └── main.js            導覽列、區塊高亮、乾淨網址、小說切換、稱號標籤、信號玩具、鴿子、年份（全站共用）
 │   ├── assets/
 │   │   └── images/            網頁用圖片（已壓縮、已剝離中繼資料）
 │   │       ├── eraTCL-900.webp / eraTCL-540.webp   eraTCL 主視覺
@@ -126,6 +126,8 @@ src/404.html        找不到頁面（GitHub Pages 自動使用）
 ```
 
 `_site/` 是建置結果，不要直接改，也不會進 git。
+
+**CSS／JS 放哪裡**：`src/css/`、`src/js/` 只放全站共用的檔案；某一頁專用的，放在那一頁的資料夾裡（例如 `src/logo/logo.css`）。`src/` 底下的資料夾結構就是網址結構，所以 `src/logo/logo.css` 的網址是 `/logo/logo.css`。要刪一頁，刪掉它的資料夾就好。
 
 ### 新增一頁
 
@@ -146,14 +148,14 @@ toTop: true
 </main>
 ```
 
-可用的欄位：`title`、`description`、`ogDescription`、`ogType`（預設 `website`）、`bodyId`、`bodyClass`、`toTop`（顯示回到頁首按鈕）、`robots`（例如 `noindex`，不讓搜尋引擎收錄）、`styles`／`scripts`（這頁額外載入的 CSS／JS，例如 `["/css/logo.css"]`，會自動加快取版本號）。要放進選單的話，在 `src/_data/site.json` 的 `nav` 加一項。
+可用的欄位：`title`、`description`、`ogDescription`、`ogType`（預設 `website`）、`bodyId`、`bodyClass`、`toTop`（顯示回到頁首按鈕）、`robots`（例如 `noindex`，不讓搜尋引擎收錄）、`styles`／`scripts`（這頁額外載入的 CSS／JS，例如 `["/logo/logo.css"]`，會自動加快取版本號）。要放進選單的話，在 `src/_data/site.json` 的 `nav` 加一項。
 
 `resourse/`（高解析原檔、參考圖）只留在本機，已用 `.gitignore` 排除，不會公開到 GitHub Pages。注意：它曾經被 commit 過，舊的 git 歷史裡仍找得到。
 
 ## 發佈前檢查
 
 1. **圖片中繼資料**：新增圖片前先剝離 EXIF／XMP（Canva 匯出的 PNG 會帶作者名與帳號 ID）。
-2. `npm run build` 能成功，`node --check src/js/*.js`，並在本機看一次桌機與手機版。
+2. `npm run build` 能成功，`node --check` 檢查每個 JS 檔，並在本機看一次桌機與手機版。
 
 CSS、JS 的快取版本號（`?v=`）由建置時依檔案內容自動產生，不用手動改。
 

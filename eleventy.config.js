@@ -3,8 +3,10 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 
 export default function (eleventyConfig) {
-  // 不需要處理的靜態檔案，原樣複製
-  for (const path of ["css", "js", "assets", "favicon.ico", "favicon.png"]) {
+  // 不需要處理的靜態檔案，原樣複製（保留在 src/ 底下的路徑）
+  //   所有 .css／.js：src/css、src/js 放全站共用；
+  //   某一頁專用的放在那一頁的資料夾，例如 src/logo/logo.css → /logo/logo.css
+  for (const path of ["**/*.{css,js}", "assets", "favicon.ico", "favicon.png"]) {
     eleventyConfig.addPassthroughCopy(`src/${path}`);
   }
 
