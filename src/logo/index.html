@@ -1,0 +1,308 @@
+---
+layout: layouts/base.njk
+permalink: /logo/
+title: "Logo 設計稿 — 柯青 Climus"
+robots: "noindex, nofollow"
+bodyId: top
+bodyClass: page-logo
+toTop: true
+styles: ["/logo/logo.css"]
+scripts: ["/logo/logo.js"]
+---
+{# 隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt #}
+  <!-- ===== 標誌原件 ===== -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- 原圖：主站「聯絡」區塊的 .signal 構成圖（僅供對照） -->
+      <symbol id="m-original" viewBox="0 0 400 400">
+        <circle cx="240" cy="160" r="150" fill="none" stroke="currentColor" stroke-width="3"/>
+        <rect x="70" y="238" width="290" height="22" fill="currentColor"/>
+        <polygon points="35.8,365.8 354.4,24.4 385.6,55.6 44.2,374.2" style="fill:var(--wedge,#d4517e);stroke:var(--wedge,#d4517e)" stroke-width="8" stroke-linejoin="round"/>
+      </symbol>
+
+      <!--
+        CL 標誌 v7「平台上的天線」—— 完整規則見頁面「02 設計規則」
+        R=140、圓心 (200,190)、s=R/9；圓環線寬 s；粉色軸線 5:2 過圓心右 1s；平台上緣 cy+R/3、厚 2s
+        粉色 s→5s、伸出圓環外緣 5s；平台留邊 1s、右端伸出圓環外緣 1s；挖空 s/2；圓角 s/4
+      -->
+      <symbol id="m-cl" viewBox="3.3 -49.2 408.9 408.9"><defs><mask id="m-cl-ko" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="#fff"/><path d="M187.73 252.22Q183.84 252.22 184.88 248.48L260.76 -23.58Q261.80 -27.33 265.41 -25.88L330.40 0.12Q334.01 1.56 332.19 4.99L202.45 248.79Q200.62 252.22 196.73 252.22Z" fill="#000" stroke="#000" stroke-width="15.56" stroke-linejoin="round"/><path d="M171.58 240.41Q172.62 236.67 176.51 236.67L350.77 236.67Q354.66 236.67 355.70 240.41L362.29 264.03Q363.33 267.78 359.44 267.78L167.83 267.78Q163.94 267.78 164.99 264.03Z" fill="#000" stroke="#000" stroke-width="15.56" stroke-linejoin="round"/><polygon points="200.00,190.00 436.13,-250.73 666.24,9.40 671.40,356.67" fill="#000"/></mask></defs><circle cx="200" cy="190" r="140" fill="none" stroke="currentColor" stroke-width="15.56" mask="url(#m-cl-ko)"/><path d="M187.73 252.22Q183.84 252.22 184.88 248.48L260.76 -23.58Q261.80 -27.33 265.41 -25.88L330.40 0.12Q334.01 1.56 332.19 4.99L202.45 248.79Q200.62 252.22 196.73 252.22Z" style="fill:var(--wedge,#d4517e)"/><path d="M171.58 240.41Q172.62 236.67 176.51 236.67L350.77 236.67Q354.66 236.67 355.70 240.41L362.29 264.03Q363.33 267.78 359.44 267.78L167.83 267.78Q163.94 267.78 164.99 264.03Z" fill="currentColor"/></symbol>
+
+      <!-- 小尺寸：s=R/6，粉色伸出外緣 1s、上端寬 4s，其餘規則相同。
+           平台下緣（含挖空）到圓環內緣留 1s，C 的底部保持完整；見頁面「小尺寸版」表格 -->
+      <symbol id="m-cl-bold" viewBox="48.3 17.8 326.7 326.7"><defs><mask id="m-cl-bold-ko" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="4400" height="4400"><rect x="-2000" y="-2000" width="4400" height="4400" fill="#fff"/><polygon points="192.66,254.17 246.76,28.45 320.88,58.10 207.12,254.17" fill="#000" stroke="#000" stroke-width="35.00" stroke-linejoin="round"/><polygon points="163.73,277.50 172.12,242.50 359.21,242.50 367.60,277.50" fill="#000" stroke="#000" stroke-width="35.00" stroke-linejoin="round"/><polygon points="200.00,190.00 1241.88,-1517.18 2084.51,-479.81 2085.62,856.67" fill="#000"/></mask></defs><circle cx="200.0" cy="190.0" r="140.0" fill="none" stroke="currentColor" stroke-width="23.33" mask="url(#m-cl-bold-ko)"/><polygon points="192.66,254.17 246.76,28.45 320.88,58.10 207.12,254.17" style="fill:var(--wedge,#d4517e);stroke:var(--wedge,#d4517e)" stroke-width="11.67" stroke-linejoin="round"/><polygon points="163.73,277.50 172.12,242.50 359.21,242.50 367.60,277.50" fill="currentColor" stroke="currentColor" stroke-width="11.67" stroke-linejoin="round"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="top">
+    <div class="wrap">
+      <h1>個人標誌設計稿<span lang="en">CLIMUS — LOGO STUDY · v7 “ANTENNA ON A PLATFORM”</span></h1>
+      <p>從主站「聯絡」區塊的構成圖（大圓、黑橫條、玫瑰粉楔形）出發，總意象是<b>「平台上的天線」</b>：</p>
+      <p>圖案的元素為「CyanLitmus」中的字母「C」和「L」。<br>
+        其中，構成圓在右側打開成 <b>C</b>；<br>
+        粉色楔形立在平台上、穿過 C 的開口向宇宙發射愛的電波，同時是 <b>L</b> 的豎畫，灰色梯形平台則是 L 的橫畫。<br>
+        所有尺寸皆可由基本單位 s 推出並完整復刻（見下方「02 設計規則」）。</p>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+
+    <!-- 01 改了什麼 -->
+    <section>
+      <div class="sec-title"><b lang="en">01</b><h2>從原圖到 CL<span lang="en">From signal to CL</span></h2></div>
+      <div class="compare">
+        <figure class="card"><div class="stage"><svg class="logo-mark"><use href="#m-original"/></svg></div><figcaption><strong>原圖</strong><span class="en">Before</span></figcaption></figure>
+        <span class="arrow" aria-hidden="true">→</span>
+        <figure class="card"><div class="stage"><svg class="logo-mark"><use href="#m-cl"/></svg></div><figcaption><strong>CL 標誌</strong><span class="en">After</span></figcaption></figure>
+      </div>
+
+      <div class="concept">
+        <dl>
+          <dt>圓 → C</dt><dd>主站構成圖的大圓保留完整的幾何，只在右上打開一段，<b>C 是圓的一部分</b>，不是另外加上的字母。開口朝向右上方，像一面朝天的拋物面天線。</dd>
+          <dt>粉色楔形 → L 豎畫・電波</dt><dd>從平台上立起，下窄上寬，<b>穿過 C 的開口射出圓外</b>：天線向宇宙發射愛的電波。保留原圖的錐形與圓角，角度比原圖更直立，讀起來就是 L 的一豎。</dd>
+          <dt>灰色平台 → L 橫畫</dt><dd><b>上窄下寬</b>的梯形，給整個標誌一塊站得穩的地面；它也是 L 的一橫，和豎畫在左下角接成 L。</dd>
+          <dt>交會的空隙</dt><dd>粉色與平台壓過圓環的地方都挖出等寬的空隙，像圓環從後面繞過，讓三個元素有前後層次，而不是黏成一團。</dd>
+          <dt>合起來</dt><dd>一座站在自己平台上的天線，持續向外發出訊號：獨立創作者的姿態。</dd>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 02 設計規則 -->
+    <section>
+      <div class="sec-title"><b lang="en">02</b><h2>設計規則<span lang="en">Construction rules</span></h2></div>
+      <div class="construct">
+        <div class="stage">
+          <svg class="logo-mark" viewBox="3.3 -49.2 408.9 408.9" role="img" aria-label="CL 標誌構成圖">
+            <g stroke="#d3d1da" stroke-width="1.2" fill="none" stroke-dasharray="5 5">
+              <circle cx="200" cy="190" r="140"/>
+              <circle cx="200" cy="190" r="147.8"/>
+              <path d="M200 -49.2v408.9M3.3 190h408.9"/>
+              <path d="M3.3 236.7h408.9M3.3 267.8h408.9"/>
+              <path d="M200 190L266.1 66.6M200 190L332 236.7"/>
+            </g>
+            <path d="M312.4 -49.2L148.8 360" stroke="#d4517e" stroke-width="1.2" stroke-dasharray="6 4" fill="none" opacity=".7"/>
+            <use href="#m-cl" x="3.3" y="-49.2" width="408.9" height="408.9"/>
+            <g font-family="Archivo, 'Noto Sans TC', sans-serif" font-size="11" font-weight="600">
+              <!-- s 刻度：R = 9s -->
+              <g stroke="#66646f" stroke-width="1.2"><path d="M60 182h140"/>
+                <path d="M60 178v8M75.6 180v4M91.1 180v4M106.7 180v4M122.2 180v4M137.8 180v4M153.3 180v4M168.9 180v4M184.4 180v4M200 178v8"/></g>
+              <text x="88" y="173" fill="#66646f">R = 9s</text>
+              <circle cx="200" cy="190" r="3.5" fill="#000"/>
+              <circle cx="214.4" cy="195.8" r="3.5" fill="#d4517e"/>
+              <text x="187" y="207" fill="#000">O</text>
+              <path d="M214.4 195.8L240 190" stroke="#d4517e" stroke-width="1"/><text x="243" y="193" fill="#d4517e">P：軸線過 O 右 1s</text>
+              <circle cx="266.1" cy="66.6" r="3" fill="#000"/>
+              <circle cx="332" cy="236.7" r="3" fill="#000"/>
+              <text x="292" y="140" fill="#d4517e">C 開口 81.3°</text>
+              <text x="292" y="154" fill="#66646f">61.8° → −19.5°</text>
+              <text x="342" y="20" fill="#66646f">外緣＋5s</text>
+              <path d="M198.1 236.7h46" stroke="#000" stroke-width="1" stroke-dasharray="3 3"/>
+              <path d="M236.1 236.7A38 38 0 0 0 212.2 201.4" fill="none" stroke="#000" stroke-width="1.4"/>
+              <text x="246" y="226" fill="#000">5:2（68.2°）</text>
+              <text x="128" y="231" fill="#66646f">留邊 1s</text>
+              <text x="336" y="288" fill="#66646f">外緣＋1s</text>
+              <text x="188" y="290" fill="#66646f">上緣＝O 下 R/3</text><text x="188" y="304" fill="#66646f">厚 2s</text>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <ol class="steps">
+            <li><b>基準</b>圓心 O = (200, 190)，半徑 R = 140。基本單位 <code>s = R / 9 ≈ 15.56</code>；空隙 <code>g = s/2</code>，所有圓角半徑 <code>s/4</code>。換尺寸時整組等比縮放。</li>
+            <li><b>構成圓</b>半徑 R、線寬 s 的圓環（內緣 R − s/2，外緣 R + s/2）。</li>
+            <li><b>粉色軸線</b>斜率 <code>5:2</code>（往上 5、往右 2，與水平夾 68.2°）。軸線不過圓心，而是沿法線<b>往右平移 1s</b>，通過 P = O + s·(5, 2) ÷ √29 ≈ (214.4, 195.8)。</li>
+            <li><b>平台高度</b>上緣水平線 <code>y = O.y + R/3 ≈ 236.7</code>；厚 <code>2s</code>，下緣 ≈ 267.8，中線 ≈ 252.2。</li>
+            <li><b>粉色楔形</b>沿軸線的錐形，寬度（垂直軸線量）從下端 <code>s</code> 線性放大到上端 <code>5s</code>。上端：軸線穿出圓環<b>外緣</b>後再伸出 <code>5s</code>，端面垂直軸線。下端：水平切在平台中線，藏在平台底下。</li>
+            <li><b>平台</b>左端：在上緣比粉色左緣<b>再往左 1s</b>（留邊）。左斜邊<b>平行粉色左緣</b>，因此上窄下寬；右斜邊左右鏡射。右端：下緣伸到圓環外緣再外 <code>1s</code>（x = O.x + R + 1.5s ≈ 363.3）。</li>
+            <li><b>C 開口</b>圓環從軸線穿出圓環中線處（61.8°）打開到平台上緣與圓的交點（−19.5°），共 <b>81.3°</b>（角度從 O 的正右方逆時針量）。</li>
+            <li><b>挖空</b>粉色與平台壓過圓環的地方，圓環沿兩者輪廓外擴 <code>s/2</code> 挖掉（用遮罩，任何底色都透明）。</li>
+            <li><b>圖層</b>由下到上：圓環 → 粉色 → 平台。</li>
+          </ol>
+          <div class="swatches">
+            <div class="sw"><i style="background:#66646f"></i><span>STEEL<br>#66646F</span></div>
+            <div class="sw"><i style="background:#d4517e"></i><span>MARKER<br>#D4517E</span></div>
+            <div class="sw"><i style="background:#3d3249"></i><span>SIGNAL<br>#3D3249</span></div>
+            <div class="sw"><i style="background:#f4f3f6"></i><span>PAPER<br>#F4F3F6</span></div>
+            <div class="sw"><i style="background:#000"></i><span>INK<br>#000000</span></div>
+            <div class="sw"><i style="background:#d3d1da"></i><span>RULE<br>#D3D1DA</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tables">
+        <table>
+          <caption>關鍵座標・主案（圓角前的頂點）</caption>
+          <thead><tr><th></th><th>左下</th><th>左上</th><th>右上</th><th>右下</th></tr></thead>
+          <tbody>
+            <tr><th>粉色楔形</th><td>183.8, 252.2</td><td>261.8, −27.3</td><td>334.0, 1.6</td><td>200.6, 252.2</td></tr>
+            <tr><th>平台</th><td>163.9, 267.8</td><td>172.6, 236.7</td><td>354.7, 236.7</td><td>363.3, 267.8</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>檢查值</caption>
+          <tbody>
+            <tr><th>軸線通過點 P</th><td>214.4, 195.8</td></tr>
+            <tr><th>軸線穿出圓環</th><td>266.1, 66.6（61.8°）</td></tr>
+            <tr><th>平台上緣交圓</th><td>332.0, 236.7（−19.5°）</td></tr>
+            <tr><th>外框</th><td>311.1 × 365.1，置中於正方形畫框</td></tr>
+            <tr><th>視覺重心</th><td>外框高度 0.54 處（0 為頂）</td></tr>
+            <tr><th>平台左下角 ↔ 圓環內緣</th><td>46.5（不擦邊）</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>小尺寸版（給 32px 以下）</caption>
+          <tbody>
+            <tr><th>改動</th><td><code>s = R / 6 ≈ 23.33</code>；粉色伸出外緣 <code>1s</code>、上端寬 <code>4s</code>；其餘規則相同</td></tr>
+            <tr><th>限制</th><td>平台下緣＋挖空到圓環內緣至少留 <code>1s</code>：圓環再加粗或平台再加厚，挖空就會削進 C 的底部</td></tr>
+            <tr><th>像素格</th><td>圖示裡 16px 時 s = 1px、平台 = 2px；平台上緣對齊第 10 像素、圓環左緣對齊第 1 像素，32px、48px 時一樣對齊</td></tr>
+            <tr><th>粉色楔形</th><td>185.3, 260.0 ／ 242.7, 20.5 ／ 329.3, 55.2 ／ 210.5, 260.0</td></tr>
+            <tr><th>平台</th><td>156.3, 283.3 ／ 167.5, 236.7 ／ 363.8, 236.7 ／ 375.0, 283.3</td></tr>
+            <tr><th>C 開口</th><td>58.6° → −19.5°，共 78.1°</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>使用規範</caption>
+          <tbody>
+            <tr><th>留白</th><td>外框四周至少 <code>3s</code>（約圓半徑的 1/3）</td></tr>
+            <tr><th>最小尺寸</th><td>主案 48px／12mm；以下改用小尺寸版，最小 16px</td></tr>
+            <tr><th>配色</th><td>彩色：圓環與平台同色（主案鋼灰 #66646F，深色底上紙白），粉色固定 #D4517E。單色：三者同色（黑、紙白或細線灰 #D3D1DA），空隙保留。見「04 配色」</td></tr>
+            <tr><th>不要</th><td>拉長變形、旋轉、填滿空隙、把 C 補成完整的圓、改變圖層順序</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03 標誌 -->
+    <section>
+      <div class="sec-title"><b lang="en">03</b><h2>標誌<span lang="en">Mark</span></h2></div>
+      <div class="grid">
+        <figure class="card">
+          <div class="stage"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
+          <figcaption><strong>主案</strong><span class="en">Primary</span>
+            <span class="dl"><button data-v="cl" data-c="primary">SVG</button><button data-v="cl" data-c="primary" data-png="1024">PNG</button></span>
+            <p>48px 以上使用。</p></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="stage"><svg class="logo-mark"><use href="#m-cl-bold"/></svg></div>
+          <figcaption><strong>小尺寸</strong><span class="en">Small sizes</span>
+            <span class="dl"><button data-v="cl-bold" data-c="primary">SVG</button><button data-v="cl-bold" data-c="primary" data-png="512">PNG</button></span>
+            <p>同一套規則，s 改為 R/6（圓環、楔形、平台一起加粗），粉色只伸出 1s、上端寬 4s，外框收小，在圖示裡才能放大。給 favicon、App 圖示、頭像角標。</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 04 配色：彩色（粉色楔形固定）／單色（三個元素同色，挖空保留） -->
+    <section>
+      <div class="sec-title"><b lang="en">04</b><h2>配色<span lang="en">Colorways</span></h2></div>
+      <p class="ladder-label">彩色<span lang="en">Color — wedge stays #D4517E</span></p>
+      <div class="grid cols3">
+        <figure class="card">
+          <div class="stage"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
+          <figcaption><strong>主案</strong><span class="en">Primary</span>
+            <span class="dl"><button data-v="cl" data-c="primary">SVG</button><button data-v="cl" data-c="primary" data-png="1024">PNG</button></span>
+            <p>圓環與平台用鋼灰 #66646F。白底或透明底的標準用法。</p></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="stage bg-plum"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
+          <figcaption><strong>深梅紫底</strong><span class="en">On signal</span>
+            <span class="dl"><button data-v="cl" data-c="plum">SVG</button><button data-v="cl" data-c="plum" data-png="1024">PNG</button></span></figcaption>
+        </figure>
+      </div>
+      <p class="ladder-label">單色<span lang="en">Mono — one color, gaps kept</span></p>
+      <div class="grid cols3">
+        <figure class="card">
+          <div class="stage bg-paper mono-ink"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
+          <figcaption><strong>單色黑</strong><span class="en">Mono · print / stamp</span>
+            <span class="dl"><button data-v="cl" data-c="mono">SVG</button><button data-v="cl" data-c="mono" data-png="1024">PNG</button></span>
+            <p>網站 favicon、印刷、印章。</p></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="stage bg-ink mono-paper"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
+          <figcaption><strong>反白</strong><span class="en">Reversed</span>
+            <span class="dl"><button data-v="cl" data-c="black">SVG</button><button data-v="cl" data-c="black" data-png="1024">PNG</button></span>
+            <p>單色黑反過來：黑底上全部紙白。</p></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="stage bg-lowvis"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
+          <figcaption><strong>低可視度</strong><span class="en">Low visibility</span>
+            <span class="dl"><button data-v="cl" data-c="lowvis">SVG</button><button data-v="cl" data-c="lowvis" data-png="1024">PNG</button></span>
+            <p>紙白底上全部用細線灰 #D3D1DA，給浮水印、壓印、背景紋理等不搶主角的場合。</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 05 頭像 / App 圖示 -->
+    <section>
+      <div class="sec-title"><b lang="en">05</b><h2>頭像與圖示<span lang="en">Avatar &amp; app icon</span></h2></div>
+      <div class="grid">
+        <figure class="card">
+          <div class="stage"><svg class="logo-mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f4f3f6"/><svg x="6.25" y="3.865" width="87.5" height="87.5" style="color:#000;--wedge:#000"><use href="#m-cl-bold"/></svg></svg></div>
+          <figcaption><strong>圓角方塊</strong><span class="en">App icon</span>
+            <span class="dl"><button data-v="icon">SVG</button><button data-v="icon" data-png="1024">PNG</button></span>
+            <p>用小尺寸版、單色黑配色（紙白底，圓環、楔形、平台全黑，挖空保留），標誌佔畫面約 88%。位置對齊 16px 像素格：平台上緣在第 10 像素、圓環左緣在第 1 像素，重心略高於中心。<b>網站 favicon 與主畫面圖示用的就是這一款。</b></p></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="stage"><svg class="logo-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f4f3f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#000" stroke-width="3"/><svg x="21" y="21" width="58" height="58"><use href="#m-cl"/></svg></svg></div>
+          <figcaption><strong>圓形頭像</strong><span class="en">Social avatar</span>
+            <span class="dl"><button data-v="avatar">SVG</button><button data-v="avatar" data-png="1024">PNG</button></span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 06 組合標誌 -->
+    <section>
+      <div class="sec-title"><b lang="en">06</b><h2>組合標誌<span lang="en">Lockups</span></h2></div>
+      <div class="grid">
+        <figure class="card span2">
+          <div class="stage wide">
+            <div class="lockup-h">
+              <svg class="logo-mark"><use href="#m-cl"/></svg>
+              <div class="words"><span class="zh-name">柯青</span><span class="en-name" lang="en">CLIMUS</span><span class="en-sub" lang="en">CYANLITMUS</span></div>
+            </div>
+          </div>
+          <figcaption><strong>橫式</strong><span class="en">Horizontal</span></figcaption>
+        </figure>
+        <figure class="card">
+          <div class="stage">
+            <div class="lockup-v">
+              <svg class="logo-mark"><use href="#m-cl"/></svg>
+              <div class="words"><span class="zh-name">柯青</span><span class="en-name" lang="en">CLIMUS</span></div>
+            </div>
+          </div>
+          <figcaption><strong>直式</strong><span class="en">Stacked</span></figcaption>
+        </figure>
+        <figure class="card span2">
+          <div class="stage wide bg-plum">
+            <div class="lockup-h">
+              <svg class="logo-mark"><use href="#m-cl"/></svg>
+              <div class="words"><span class="zh-name">柯青</span><span class="en-name" lang="en">CLIMUS</span><span class="en-sub" lang="en">INDIE GAMES · FICTION</span></div>
+            </div>
+          </div>
+          <figcaption><strong>橫式・深梅紫</strong><span class="en">Horizontal on signal</span></figcaption>
+        </figure>
+      </div>
+      <p class="note">組合標誌用的是網頁字體（Noto Sans TC 900、Archivo 窄體 800），所以這裡不提供下載；要正式使用時再把文字轉成外框。</p>
+    </section>
+
+    <!-- 07 尺寸測試 -->
+    <section>
+      <div class="sec-title"><b lang="en">07</b><h2>尺寸測試<span lang="en">Size ladder</span></h2></div>
+      <p class="ladder-label">主案<span lang="en">Primary</span></p>
+      <div class="ladder" data-sym="m-cl"></div>
+      <p class="ladder-label">小尺寸<span lang="en">Small sizes</span></p>
+      <div class="ladder" data-sym="m-cl-bold"></div>
+      <p class="note">建議：48px 以上用主案，32px 以下（favicon、留言頭像）用小尺寸版。</p>
+    </section>
+
+    <!-- 08 舊圖標：CL 標誌之前的網站圖示，留存對照，不再使用 -->
+    <section>
+      <div class="sec-title"><b lang="en">08</b><h2>舊圖標<span lang="en">Legacy icon</span></h2></div>
+      <div class="grid">
+        <figure class="card">
+          <div class="stage"><img class="legacy-icon" src="/logo/legacy/apple-touch-icon.png" width="180" height="180" alt="舊圖標：深梅紫底上的白色「青」字，右上角一個玫瑰粉小方塊"></div>
+          <figcaption><strong>「青」字方塊</strong><span class="en">Until 2026-12</span>
+            <span class="dl"><a href="/logo/legacy/apple-touch-icon.png" download>PNG 180</a><a href="/logo/legacy/favicon-48.png" download>PNG 48</a><a href="/logo/legacy/favicon.ico" download>ICO</a></span>
+            <p>CL 標誌之前的網站圖示（favicon、主畫面圖示）。現在全站改用 05 的「圓角方塊」，這裡留存原檔。</p></figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>

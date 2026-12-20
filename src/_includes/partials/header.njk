@@ -1,0 +1,20 @@
+{#- 首頁的選單連結用 #games（才能捲動與標示目前段落），其他頁用 /#games 回首頁的段落 -#}
+{%- set isHome = page.url == "/" -%}
+{%- set base = "" if isHome else "/" -%}
+  <!-- ===== Bar ===== -->
+  <header class="bar">
+    <nav class="bar-inner wrap" aria-label="主選單 Main">
+      <a class="brand" href="{{ '#top' if isHome else '/' }}">柯青 <span lang="en">Climus</span></a>
+
+      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle-label">選單 <span lang="en">Menu</span></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+{%- for item in site.nav %}
+        <li><a href="{{ base }}#{{ item.id }}">{{ item.zh }} <span lang="en">{{ item.en }}</span></a></li>
+{%- endfor %}
+        <li class="nav-dev"><a href="/developer/"{% if page.url == "/developer/" %} aria-current="page"{% endif %}>開發技能 <span lang="en">Dev Skills</span></a></li>
+      </ul>
+    </nav>
+  </header>

@@ -1,0 +1,326 @@
+---
+layout: layouts/base.njk
+permalink: /
+title: "柯青 Climus ｜ CyanLitmus"
+description: "柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL 與戀愛、喜劇、實驗性小說。Portfolio of Climus: game programming and narrative design."
+ogDescription: "遊戲程式／敘事設計 ｜ Game programming / Narrative design"
+ogType: website
+toTop: true
+---
+  <!-- 註冊標記（取自 eraTCL 主視覺的十字準星），全頁共用 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="reg" viewBox="0 0 40 40">
+      <circle cx="20" cy="20" r="9" fill="none" stroke="currentColor" stroke-width="1.2"/>
+      <path d="M20 0v40M0 20h40" stroke="currentColor" stroke-width="1.2"/>
+    </symbol>
+  </svg>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero wrap" id="top">
+      <div class="hero-id">
+        <p class="name-zh" aria-hidden="true">柯青</p>
+        <div class="hero-col">
+          <h1 class="name-en"><span class="sr-only">柯青 </span><span lang="en">Climus</span></h1>
+          <div class="hero-meta">
+            <p class="role">遊戲程式／敘事設計</p>
+            <p class="role-en" lang="en">Game programming / Narrative design</p>
+
+            <!-- 作品目錄：跳到本頁段落（↓） -->
+            <ul class="hero-index" aria-label="作品目錄 Works index">
+              <li><a href="#games"><span class="k">遊戲 <span lang="en">Game</span></span><span class="v" lang="en">eraTCL</span><span class="s">開發中</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+              <li><a href="#novels"><span class="k">小說 <span lang="en">Novel</span></span><span class="v">戀愛、喜劇、實驗性小說</span><span class="s"></span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a></li>
+            </ul>
+
+            <!-- 外部連結：開新分頁（↗）。三欄格線，之後新增按鈕直接加一個 <li> -->
+            <ul class="hero-links" aria-label="外部連結 External links">
+              <li><a href="https://github.com/cyanlitmus" target="_blank" rel="noopener"><span lang="en">GitHub</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+              <li><a href="https://gitgud.io/Climus" target="_blank" rel="noopener"><span lang="en">GitGud</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12L12 4M5.5 4H12v6.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <figure class="plate">
+        <div class="plate-field" aria-hidden="true"></div>
+        <img decoding="async"
+          src="assets/images/eraTCL-900.webp"
+          srcset="assets/images/eraTCL-540.webp 540w, assets/images/eraTCL-900.webp 900w"
+          sizes="(max-width: 860px) 80vw, 480px"
+          width="900" height="1200"
+          alt="eraTCL 主視覺：紫灰色幾何構圖中的短髮角色 ／ eraTCL key visual: a short-haired character framed by violet and grey geometric shapes"
+          fetchpriority="high">
+        <svg class="reg reg-a" aria-hidden="true"><use href="#reg"/></svg>
+        <svg class="reg reg-b" aria-hidden="true"><use href="#reg"/></svg>
+        <span class="mark" aria-hidden="true"></span>
+        <figcaption>eraTCL 主視覺 <span lang="en">Key visual</span></figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== Games: eraTCL ===== -->
+    <section class="sec wrap" id="games">
+      <header class="sec-head">
+        <h2>遊戲 <span lang="en">Games</span></h2>
+      </header>
+      <div class="sec-body work">
+        <svg class="work-circle" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
+          <path d="M200 0v400" stroke="currentColor" stroke-width="1"/>
+        </svg>
+
+        <div class="work-title">
+          <h3 lang="en">eraTCL</h3>
+          <p class="work-sub" lang="en">#And this, they call making love.</p>
+        </div>
+
+        <div class="work-text">
+          <p>以基於 C# 的遊戲引擎 Emuera 開發中的獨立遊戲，一款 era-like 遊戲。</p>
+          <p class="text-en" lang="en">An era-like indie game in development, built on Emuera, a C#-based game engine.</p>
+
+          <dl class="spec spec-work">
+            <div><dt>類型 <span lang="en">Genre</span></dt><dd lang="en">era-like</dd></div>
+            <div><dt>引擎 <span lang="en">Engine</span></dt><dd lang="en">Emuera</dd></div>
+            <div><dt>狀態 <span lang="en">Status</span></dt><dd>開發中，Demo 尚未釋出<span lang="en">In development, no demo yet</span></dd></div>
+            <div><dt>開始 <span lang="en">Since</span></dt><dd lang="en">2026</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Novels ===== -->
+    <section class="sec wrap has-side" id="novels">
+      <svg class="side-circle side-circle-a" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="M0 200h400" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <header class="sec-head">
+        <h2>小說 <span lang="en">Novels</span></h2>
+      </header>
+      <div class="sec-body novels" data-novels>
+        <!-- 作品目錄：JS 啟用後變成切換面板，一次顯示一部；沒有 JS 時是錨點目錄，作品依序列出。
+             成人向作品請放在最後，避免訪客第一眼看到它的封面。 -->
+        <nav class="novel-index" aria-label="作品目錄 Novel index">
+          <a class="novel-tab" href="#novel-1-qunqing">
+            <span class="novel-tab-title">群青封鎖</span>
+            <span class="novel-tab-genre">戀愛、旅行</span>
+          </a>
+          <a class="novel-tab" href="#novel-2-meiyitian">
+            <span class="novel-tab-title">喜歡上妳的每一天</span>
+            <span class="novel-tab-genre">戀愛、喜劇</span>
+          </a>
+          <a class="novel-tab" href="#novel-3-ds">
+            <span class="novel-tab-title">D/s：無可救藥的我的一切</span>
+            <span class="novel-tab-genre">實驗性小說</span>
+          </a>
+          <a class="novel-tab" href="#novel-4-tcl">
+            <span class="novel-tab-title">這樣的行為就叫做愛 <span class="badge-18" title="成人向 Adult">18+</span></span>
+            <span class="novel-tab-genre">成人、喜劇、實驗型小說</span>
+          </a>
+        </nav>
+
+        <article class="novel" id="novel-1-qunqing">
+          <figure class="novel-cover">
+            <img decoding="async" src="assets/images/novels/1-qunqing-560.webp"
+                 srcset="assets/images/novels/1-qunqing-340.webp 340w, assets/images/novels/1-qunqing-560.webp 560w"
+                 sizes="(max-width: 640px) 60vw, 260px" width="560" height="894" loading="lazy"
+                 alt="《群青封鎖》封面：背著背包的女孩站在藍天與海邊小鎮前">
+          </figure>
+          <div class="novel-text">
+            <h3>群青封鎖</h3>
+            <p class="novel-genre">戀愛、旅行<span lang="en">Romance, Travel</span></p>
+            <!-- 預留：作品公開頁連結（esjzone.cc/detail/數字.html）
+            <p class="work-link"><a href="#" target="_blank" rel="noopener">在 ESJ Zone 閱讀 <span lang="en">Read on ESJ Zone</span></a></p>
+            -->
+            <div class="novel-synopsis">
+              <p>天氣晴朗的話，海的霧藍和天空微澀的青，會模糊得看不見界線。<br>──像是水彩的顏色融合在一起。不，那並不是漸層，而是眼睛所見的整片空與海，都幻化作同樣的顏色。<br>該怎麼形容呢？嗯、我思考了很久，最後還是決定這樣形容。<br>『蕩漾。』<br>──我所看見的天空，是群青色的蕩漾。</p>
+              <p class="synopsis-en" lang="en">On a clear day, the misty blue of the sea and the faintly bitter blue of the sky blur until you can no longer see where one ends and the other begins. Like watercolours bleeding into each other. No, not a gradient. Everything I could see, sea and sky alike, turned into the same colour.</p>
+              <p class="synopsis-en" lang="en">How do I describe it? I thought about it for a long time, and settled on this: “ripples.” The sky I saw was rippling ultramarine.</p>
+            </div>
+          </div>
+        </article>
+        <article class="novel" id="novel-2-meiyitian">
+          <figure class="novel-cover">
+            <img decoding="async" src="assets/images/novels/2-meiyitian-560.webp"
+                 srcset="assets/images/novels/2-meiyitian-340.webp 340w, assets/images/novels/2-meiyitian-560.webp 560w"
+                 sizes="(max-width: 640px) 60vw, 260px" width="560" height="894" loading="lazy"
+                 alt="《喜歡上妳的每一天》封面：戴圓框眼鏡、微笑回頭的長髮女孩">
+          </figure>
+          <div class="novel-text">
+            <h3>喜歡上妳的每一天</h3>
+            <p class="novel-genre">戀愛、喜劇<span lang="en">Romance, Comedy</span></p>
+            <!-- 預留：作品公開頁連結（esjzone.cc/detail/數字.html）
+            <p class="work-link"><a href="#" target="_blank" rel="noopener">在 ESJ Zone 閱讀 <span lang="en">Read on ESJ Zone</span></a></p>
+            -->
+            <div class="novel-synopsis">
+              <p>遇見她是我的幸運，能被如此深愛著，是曾經的我完全沒有想像過的。<br>是第一，也是我的唯一。<br>謹將這令人害羞的愛意獻給我的妳。</p>
+              <p>是遇見妳的第一天。<br>是被接住的那一天。<br>然後，<br>——是喜歡上妳的每一天。</p>
+              <p class="synopsis-en" lang="en">Meeting her was my good fortune. Being loved this deeply was something I had never even imagined. My first, and my only. I dedicate this embarrassingly earnest love to you.</p>
+              <p class="synopsis-en" lang="en">The first day I met you. The day you caught me. And then — every day I fell for you.</p>
+            </div>
+          </div>
+        </article>
+        <article class="novel" id="novel-3-ds">
+          <figure class="novel-cover">
+            <img decoding="async" src="assets/images/novels/3-ds-560.webp"
+                 srcset="assets/images/novels/3-ds-340.webp 340w, assets/images/novels/3-ds-560.webp 560w"
+                 sizes="(max-width: 640px) 60vw, 260px" width="560" height="894" loading="lazy"
+                 alt="《D/s：無可救藥的我的一切》封面：教室裡扶著眼鏡的制服女孩">
+          </figure>
+          <div class="novel-text">
+            <h3>D/s：無可救藥的我的一切</h3>
+            <p class="novel-genre">實驗性小說<span lang="en">Experimental fiction</span></p>
+            <!-- 預留：作品公開頁連結（esjzone.cc/detail/數字.html）
+            <p class="work-link"><a href="#" target="_blank" rel="noopener">在 ESJ Zone 閱讀 <span lang="en">Read on ESJ Zone</span></a></p>
+            -->
+            <div class="novel-synopsis">
+              <p>青梅竹馬，如同妹妹一樣的少女顏唯，父母出車禍去世了。<br>親戚都在國外的她，在頓失依靠、情緒崩潰而準備結束生命時，被前來關心的李子豫阻止。<br>「我已經沒有任何非活下去不可的理由了──但如果、如果你需要我的話，那我大概能......勉強再活著一下下。」</p>
+              <p>「我會給你我的一切，不只是身體、心或是尊嚴，你會擁有我的一切。」<br>「小豫，請你告訴我、該怎麼做，該喜歡什麼東西，該討厭什麼東西。」<br>「──請你，擁有我吧。」</p>
+              <p>兩人成為了互相擁有，互相渴求卻又互相限制的扭曲關係。<br>純愛，但並非戀愛的邪道戀愛喜劇。</p>
+              <p class="synopsis-en" lang="en">Yan Wei, the childhood friend who has always been like a little sister, loses both parents in a car accident. With all her relatives abroad and no one left to lean on, she breaks down and is about to end her life when Li Ziyu, who came to check on her, stops her. “I don’t have a single reason left that I have to live for. But if… if you need me, then maybe I can stay alive, just a little longer.”</p>
+              <p class="synopsis-en" lang="en">“I’ll give you everything I have. Not just my body, my heart or my pride. You’ll own all of me.” “Ziyu, tell me what to do, what to love and what to hate.” “Please, make me yours.”</p>
+              <p class="synopsis-en" lang="en">The two fall into a twisted bond of owning, craving and binding each other. A pure love that isn’t romance: a romantic comedy off the beaten path.</p>
+            </div>
+          </div>
+        </article>
+        <article class="novel" id="novel-4-tcl">
+          <figure class="novel-cover">
+            <img decoding="async" src="assets/images/novels/4-tcl-560.webp"
+                 srcset="assets/images/novels/4-tcl-340.webp 340w, assets/images/novels/4-tcl-560.webp 560w"
+                 sizes="(max-width: 640px) 60vw, 260px" width="560" height="894" loading="lazy"
+                 alt="《這樣的行為就叫做愛》Vol.1 封面：短髮女孩站在門口">
+          </figure>
+          <div class="novel-text">
+            <h3>這樣的行為就叫做愛 <span class="badge-18" title="成人向 Adult">18+</span></h3>
+            <p class="novel-genre">成人、喜劇、實驗型小說<span lang="en">Adult, Comedy, Experimental fiction</span></p>
+            <!-- 預留：作品公開頁連結（esjzone.cc/detail/數字.html）
+            <p class="work-link"><a href="#" target="_blank" rel="noopener">在 ESJ Zone 閱讀 <span lang="en">Read on ESJ Zone</span></a></p>
+            -->
+            <div class="novel-synopsis">
+              <p>為了解決少子化問題也好、單純作為社會風俗也罷──讓擅長於戀愛的孩子作為「初夜引領」帶領大家擺脫童貞，作為社會的默契，普通的產生出了這樣的約定成俗。<br>不論男性或是女性、不論高矮胖瘦美醜，初夜引領都會帶給你最美好的一夜。</p>
+              <p class="synopsis-en" lang="en">Whether to fix the falling birth rate or simply out of custom, society has quietly agreed on one thing: those who are good at love serve as “First-Night Guides” and help everyone else leave their virginity behind. Man or woman, tall or short, plain or pretty, your First-Night Guide will give you the best night of your life.</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section class="sec wrap" id="about">
+      <header class="sec-head">
+        <h2>關於 <span lang="en">About</span></h2>
+      </header>
+      <div class="sec-body about">
+        <!-- 頭像＋座右銘 -->
+        <div class="about-card">
+          <img decoding="async" class="avatar" src="assets/images/avatar-mark.png" width="220" height="220"
+               alt="柯青的標誌：深梅紫底上的白色「青」字 ／ Climus's monogram" loading="lazy">
+          <blockquote class="motto">
+            <p><span class="hang">「</span>在世界末日前<br>向宇宙發送愛的信號吧！」</p>
+            <p lang="en"><span class="hang">“</span>Beam some love into space before the world ends!”</p>
+          </blockquote>
+        </div>
+
+        <div class="about-text">
+          <p class="bio-lead">柯青，Lv.23 的村人A。<span lang="en">Climus. Lv.23 Villager A, the NPC you walk right past.</span></p>
+          <p class="bio">
+            寫程式也寫小說，最近則在研究怎麼把小說寫進程式裡。<br>
+            筆名的由來是喜歡的咖啡廳（倒了）。<br>
+            和小動物相處良好，尤其是鴿子。
+          </p>
+          <p class="bio-en" lang="en">
+            I write code. I write novels. Lately I’ve been trying to stuff the novels inside the code.
+            My pen name comes from my favourite café. (It closed. RIP.)
+            Gets along great with small animals. Pigeons especially.
+          </p>
+          <!-- 角色資料：細線規格表。稱號是標籤，點一下展開說明 -->
+          <dl class="sheet">
+            <div>
+              <dt>稱號 <span lang="en">Titles</span></dt>
+              <dd>
+                <ul class="chips">
+                  <li><button class="chip" type="button" aria-expanded="false" aria-controls="title-curry">咖哩飯不拌派</button></li>
+                  <li><button class="chip" type="button" aria-expanded="false" aria-controls="title-robot">巨大機器人擁護者</button></li>
+                  <li><button class="chip" type="button" aria-expanded="false" aria-controls="title-gamer">遊戲阿宅</button></li>
+                </ul>
+                <div class="title-desc" id="title-curry">
+                  <p>醬和飯的混合，只能發生在我嘴裡。不接受反駁。不接受。</p>
+                  <p class="title-en" lang="en"><b>Team Don’t-Stir-the-Curry</b> Sauce meets rice in my mouth and nowhere else. Not up for debate. At all.</p>
+                </div>
+                <div class="title-desc" id="title-robot">
+                  <p>那可是巨大機器人耶。真的有人不喜歡巨大機器人電影嗎？</p>
+                  <p class="title-en" lang="en"><b>Giant Robot Defender</b> Does anyone really not like giant robot movies?</p>
+                </div>
+                <div class="title-desc" id="title-gamer">
+                  <p>如果要分手遊和主機的話，毫無疑問是主機派。順便一提，單機遊戲就是該用手把對吧！</p>
+                  <p class="title-en" lang="en"><b>Certified Game Nerd</b> Mobile or console? Console, obviously. And single-player games get a controller. Right?!</p>
+                </div>
+              </dd>
+            </div>
+            <div>
+              <dt>裝備 <span lang="en">Equipment</span></dt>
+              <dd>+5 宅宅眼鏡、+3 宅宅鍵盤<span lang="en">+5 Nerd Glasses, +3 Nerd Keyboard</span></dd>
+            </div>
+            <div>
+              <dt>技能 <span lang="en">Skills</span></dt>
+              <dd>〈垃圾話〉〈雜談上手〉<span lang="en">〈Trash Talk〉〈Small Talk Pro〉</span></dd>
+            </div>
+            <div>
+              <dt>掉落物 <span lang="en">Drops</span></dt>
+              <dd>擊敗後不會掉落任何道具。<span lang="en">Drops nothing when defeated. Zero loot. Sorry.</span></dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Developer page entry ===== -->
+    <section class="wrap dev-entry" aria-labelledby="dev-entry-title">
+      <a class="dev-band" href="/developer/">
+        <svg class="band-circle" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="200" cy="200" r="120" fill="none" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M0 200h400" stroke="currentColor" stroke-width="1.5"/>
+        </svg>
+        <span class="dev-band-head">
+          <span class="dev-band-title" id="dev-entry-title">開發技能</span>
+          <span class="dev-band-title-en" lang="en">Development skills</span>
+        </span>
+        <span class="dev-band-body">
+          <span>技能與技術棧、eraTCL 技術概要、學歷與歷程。</span>
+          <span lang="en">Skills and stack, eraTCL technical overview, education and journey.</span>
+        </span>
+        <svg class="dev-band-arrow" viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M8 32h46M36 14l18 18-18 18" fill="none" stroke="currentColor" stroke-width="3"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="sec wrap has-side" id="contact">
+      <svg class="side-circle side-circle-g" viewBox="0 0 400 400" aria-hidden="true">
+        <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="1"/>
+        <circle cx="200" cy="200" r="110" fill="none" stroke="currentColor" stroke-width="1"/>
+        <path d="M200 0v400M40 40l320 320" stroke="currentColor" stroke-width="1"/>
+      </svg>
+      <header class="sec-head">
+        <h2>聯絡 <span lang="en">Contact</span></h2>
+      </header>
+      <div class="sec-body contact">
+        <div class="contact-info">
+          <p class="mail" lang="en">cyanlitmus@gmail.com</p>
+          <ul class="hero-links contact-links">
+            <li><a href="mailto:cyanlitmus@gmail.com">聯絡我 <span lang="en">Contact me</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v8H2zM2 4l6 5 6-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></a></li>
+          </ul>
+        </div>
+
+        <!-- CL 標誌（主案，規則見 /logo/）：圓環＝C、粉色楔形＝電波／L 豎畫、黑色平台＝L 橫畫 -->
+        <svg class="signal" viewBox="3.3 -49.2 408.9 408.9" aria-hidden="true"><defs><mask id="signal-ko" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="#fff"/><path d="M187.73 252.22Q183.84 252.22 184.88 248.48L260.76 -23.58Q261.80 -27.33 265.41 -25.88L330.40 0.12Q334.01 1.56 332.19 4.99L202.45 248.79Q200.62 252.22 196.73 252.22Z" fill="#000" stroke="#000" stroke-width="15.56" stroke-linejoin="round"/><path d="M171.58 240.41Q172.62 236.67 176.51 236.67L350.77 236.67Q354.66 236.67 355.70 240.41L362.29 264.03Q363.33 267.78 359.44 267.78L167.83 267.78Q163.94 267.78 164.99 264.03Z" fill="#000" stroke="#000" stroke-width="15.56" stroke-linejoin="round"/><polygon points="200.00,190.00 436.13,-250.73 666.24,9.40 671.40,356.67" fill="#000"/></mask></defs><circle class="ring" cx="200" cy="190" r="140" fill="none" stroke="currentColor" stroke-width="15.56" mask="url(#signal-ko)"/><path d="M187.73 252.22Q183.84 252.22 184.88 248.48L260.76 -23.58Q261.80 -27.33 265.41 -25.88L330.40 0.12Q334.01 1.56 332.19 4.99L202.45 248.79Q200.62 252.22 196.73 252.22Z" class="wedge"/><path class="deck" d="M171.58 240.41Q172.62 236.67 176.51 236.67L350.77 236.67Q354.66 236.67 355.70 240.41L362.29 264.03Q363.33 267.78 359.44 267.78L167.83 267.78Q163.94 267.78 164.99 264.03Z" fill="currentColor"/></svg>
+        <!-- 信號玩具：連按累積連擊、每 10 次大爆發、50～450 宇宙回話、每 100 次充能、第 500 次宇宙的回答 -->
+        <div class="signal-act">
+          <button class="signal-btn" type="button">向宇宙發射愛的電波 <span lang="en">Beam love to the universe</span></button>
+          <span class="signal-count" aria-hidden="true"></span>
+          <p class="signal-reply" role="status"></p>
+        </div>
+      </div>
+    </section>
+  </main>

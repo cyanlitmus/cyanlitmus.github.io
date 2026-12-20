@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+{% include "partials/head.njk" %}
+</head>
+<body{% if bodyId %} id="{{ bodyId }}"{% endif %}{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
+  <a class="skip-link" href="#main">跳到主要內容 <span lang="en">Skip to content</span></a>
+
+{% include "partials/header.njk" %}
+
+{{ content | safe }}
+{% if page.url != "/" %}
+{% include "partials/home-link.njk" %}
+{% endif %}
+{% if toTop %}
+{% include "partials/to-top.njk" %}
+{% endif %}
+{% include "partials/footer.njk" %}
+
+  <script src="{{ '/js/main.js' | v }}"></script>
+{%- for src in scripts %}
+  <script src="{{ src | v }}"></script>
+{%- endfor %}
+</body>
+</html>

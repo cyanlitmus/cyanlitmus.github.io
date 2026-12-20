@@ -1,0 +1,4 @@
+# 原始素材（高解析原檔、參考圖）只留在本機，不公開到 GitHub Pages
+resourse/
+node_modules/
+_site/

@@ -1,0 +1,16 @@
+{
+  "url": "https://cyanlitmus.github.io",
+  "ogImage": "/assets/images/og.jpg",
+  "ogImageAlt": "柯青 Climus：遊戲程式／敘事設計",
+  "nav": [
+    { "id": "games", "zh": "遊戲", "en": "Games" },
+    { "id": "novels", "zh": "小說", "en": "Novels" },
+    { "id": "about", "zh": "關於", "en": "About" },
+    { "id": "contact", "zh": "聯絡", "en": "Contact" }
+  ],
+  "links": [
+    { "label": "Email", "href": "mailto:cyanlitmus@gmail.com" },
+    { "label": "GitHub", "href": "https://github.com/cyanlitmus", "external": true },
+    { "label": "GitGud", "href": "https://gitgud.io/Climus", "external": true }
+  ]
+}
