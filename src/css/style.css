@@ -359,27 +359,9 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 @media (prefers-reduced-motion: no-preference) { .title-desc:not([hidden]) { animation: sweep .35s cubic-bezier(.7, 0, .2, 1) both; } }
 @media (max-width: 520px) { .sheet > div { grid-template-columns: 4.2rem 1fr; gap: .7rem; } }
 
-/* ---------- Work：以字本身為視覺 ---------- */
-.work { position: relative; display: grid; grid-template-columns: repeat(9, 1fr); column-gap: var(--gutter); }
-.work-circle {
-  position: absolute; z-index: -1; top: -2.5rem; right: -2rem;
-  width: clamp(220px, 32vw, 400px); color: var(--rule);
-}
-.work-title { grid-column: 1 / -1; margin-bottom: 2.5rem; }
-.work-title h3 {
-  font-weight: 800; font-variation-settings: "wdth" 62;
-  font-size: clamp(4.5rem, 13vw, 10rem); line-height: .85; letter-spacing: -.015em;
-}
-.work-sub { margin-top: .8rem; font-style: italic; font-size: var(--s1); color: var(--steel); }
-.work-text { grid-column: 1 / 6; }
-.work-text > p:first-child { font-size: var(--s1); line-height: 1.6; max-width: 34rem; }
-.spec-work { margin-top: 2.2rem; }
+/* ---------- 作品外部連結（預留，見小說段的註解） ---------- */
 .work-link { margin-top: 1.8rem; font-weight: 500; }
 .work-link span { color: var(--steel); font-weight: 400; font-size: .85em; margin-left: .3em; }
-@media (max-width: 860px) {
-  .work { grid-template-columns: 1fr; }
-  .work-text { grid-column: 1; }
-}
 
 /* ---------- Journey ---------- */
 .timeline li {
@@ -402,7 +384,7 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 .mail a { text-decoration-color: var(--marker); text-decoration-thickness: 2px; }
 .links { display: flex; gap: 1.6rem; margin-top: 1.4rem; font-weight: 500; }
 
-/* ---------- 小說：作品目錄＋切換面板 ---------- */
+/* ---------- 作品（小說、遊戲共用）：作品目錄＋切換面板 ---------- */
 .badge-18 {
   display: inline-block; vertical-align: middle;
   padding: .1rem .4rem; background: var(--marker); color: var(--ink);
@@ -410,63 +392,68 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 }
 h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 
-/* 目錄：四欄索引。每欄頂端一條黑線，選中時玫瑰色粗條由左畫出、文字轉黑 */
-.novel-index { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 3rem; }
-.novel-tab { position: relative; display: block; padding-top: .85rem; border-top: 2px solid var(--ink); color: var(--steel); text-decoration: none; transition: color .2s; }
-.novel-tab::before {
+/* 目錄（小說、遊戲共用）：四欄索引。每欄頂端一條黑線，選中時玫瑰色粗條由左畫出、文字轉黑 */
+.tab-index { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2rem; margin-bottom: 3rem; }
+.tab { position: relative; display: block; padding-top: .85rem; border-top: 2px solid var(--ink); color: var(--steel); text-decoration: none; transition: color .2s; }
+.tab::before {
   content: ""; position: absolute; top: -2px; left: 0; width: 100%; height: 6px; background: var(--marker);
   transform: scaleX(0); transform-origin: left; transition: transform .4s cubic-bezier(.7, 0, .2, 1);
 }
-.novel-tab-title { display: block; font-weight: 500; line-height: 1.45; }
-.novel-tab-genre { display: block; margin-top: .25rem; font-size: .78rem; color: var(--steel); }
-.novel-tab:hover { color: var(--ink); }
-.novel-tab:hover::before { transform: scaleX(.18); }
-.novel-tab[aria-selected="true"] { color: var(--ink); }
-.novel-tab[aria-selected="true"]::before { transform: scaleX(1); }
-.novel-tab .badge-18 { margin-left: .3rem; white-space: nowrap; vertical-align: .1em; }
-@media (prefers-reduced-motion: reduce) { .novel-tab::before { transition: none; } }
+.tab-title { display: block; font-weight: 500; line-height: 1.45; }
+.tab-sub { display: block; margin-top: .25rem; font-size: .78rem; color: var(--steel); }
+.tab:hover { color: var(--ink); }
+.tab:hover::before { transform: scaleX(.18); }
+.tab[aria-selected="true"] { color: var(--ink); }
+.tab[aria-selected="true"]::before { transform: scaleX(1); }
+.tab .badge-18 { margin-left: .3rem; white-space: nowrap; vertical-align: .1em; }
+@media (prefers-reduced-motion: reduce) { .tab::before { transition: none; } }
 
 /* 作品：封面從梅紫色塊上方破出（呼應 Hero 主視覺） */
-.novel { display: grid; grid-template-columns: 240px 1fr; gap: clamp(2.4rem, 5vw, 4rem); align-items: start; }
-.novel + .novel { margin-top: 4rem; }
-.novels.is-live .novel + .novel { margin-top: 0; }
-.novel[hidden] { display: none; }
-.novel-cover { position: relative; isolation: isolate; margin: 0 26px 26px 0; }
-.novel-cover::before {
+.entry { display: grid; grid-template-columns: 240px 1fr; gap: clamp(2.4rem, 5vw, 4rem); align-items: start; }
+.entry + .entry { margin-top: 4rem; }
+.works.is-live .entry + .entry { margin-top: 0; }
+.entry[hidden] { display: none; }
+.entry-cover { position: relative; isolation: isolate; margin: 0 26px 26px 0; }
+.entry-cover::before {
   content: ""; position: absolute; z-index: -1;
   top: 22%; left: 26px; right: -26px; bottom: -26px;
   background: var(--signal);
 }
-.novel-cover img { position: relative; display: block; width: 100%; height: auto; }
-.novel-text h3 { position: relative; width: fit-content; font-weight: 900; font-size: clamp(1.7rem, 3.2vw, var(--s3)); line-height: 1.25; letter-spacing: .02em; }
-.novel-genre { margin-top: .6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--ink); }
-.novel-genre span { display: block; color: var(--steel); font-size: .85em; }
-.novel-synopsis { margin-top: 1.3rem; }
-.novel-synopsis p { margin-bottom: 1rem; font-family: var(--serif); font-size: 1.05rem; line-height: 2; max-width: 34rem; }
-.novel-synopsis p:last-child { margin-bottom: 0; }
-.novel-synopsis .synopsis-en { color: var(--steel); font-size: .9rem; line-height: 1.75; }
-.novel-synopsis p:not(.synopsis-en) + .synopsis-en { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
+.entry-cover img { position: relative; display: block; width: 100%; height: auto; }
+.entry-text h3 { position: relative; width: fit-content; font-weight: 900; font-size: clamp(1.7rem, 3.2vw, var(--s3)); line-height: 1.25; letter-spacing: .02em; }
+.entry-genre { margin-top: .6rem; padding-bottom: 1.2rem; border-bottom: 1px solid var(--ink); }
+.entry-genre span { display: block; color: var(--steel); font-size: .85em; }
+.entry-synopsis { margin-top: 1.3rem; }
+.entry-synopsis p { margin-bottom: 1rem; font-family: var(--serif); font-size: 1.05rem; line-height: 2; max-width: 34rem; }
+.entry-synopsis p:last-child { margin-bottom: 0; }
+.entry-synopsis .synopsis-en { color: var(--steel); font-size: .9rem; line-height: 1.75; }
+.entry-synopsis .entry-tagline { font-family: var(--en); font-style: italic; color: var(--steel); }
+.entry-spec { margin-top: 2rem; max-width: 34rem; }
+.entry-synopsis p:not(.synopsis-en) + .synopsis-en { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); }
 @media (prefers-reduced-motion: no-preference) {
   /* 切換小說：梅紫色塊升起 → 封面從色塊裡破出；書名被玫瑰色塊掃過揭開；簡介由左掃開。指示燈由左畫出 */
-  .novels.is-live .novel:not([hidden]) .novel-cover::before { transform-origin: bottom; animation: rise .45s cubic-bezier(.7, 0, .2, 1) both; }
-  .novels.is-live .novel:not([hidden]) .novel-cover img { animation: emerge .6s cubic-bezier(.2, .7, .2, 1) .2s both; }
-  .novels.is-live .novel:not([hidden]) h3 { animation: show 0s .38s both; }
-  .novels.is-live .novel:not([hidden]) h3::after {
+  .works.is-live .entry:not([hidden]) .entry-cover::before { transform-origin: bottom; animation: rise .45s cubic-bezier(.7, 0, .2, 1) both; }
+  .works.is-live .entry:not([hidden]) .entry-cover img { animation: emerge .6s cubic-bezier(.2, .7, .2, 1) .2s both; }
+  .works.is-live .entry:not([hidden]) h3 { animation: show 0s .38s both; }
+  .works.is-live .entry:not([hidden]) h3::after {
     content: ""; position: absolute; inset: 0 -.1em; background: var(--marker); visibility: visible; pointer-events: none;
     animation: wipe-x .56s cubic-bezier(.7, 0, .2, 1) .1s both;
   }
-  .novels.is-live .novel:not([hidden]) .novel-genre,
-  .novels.is-live .novel:not([hidden]) .novel-synopsis { animation: sweep .5s cubic-bezier(.7, 0, .2, 1) .4s both; }
+  .works.is-live .entry:not([hidden]) .entry-genre,
+  .works.is-live .entry:not([hidden]) .entry-synopsis,
+  .works.is-live .entry:not([hidden]) .entry-spec { animation: sweep .5s cubic-bezier(.7, 0, .2, 1) .4s both; }
 }
 @media (max-width: 760px) {
-  .novel-index { grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; }
-  .novel { grid-template-columns: 1fr; }
-  .novel-cover { width: min(62vw, 240px); }
+  .tab-index { grid-template-columns: 1fr 1fr; gap: 1.2rem 1rem; }
+  .entry { grid-template-columns: 1fr; }
+  .entry-cover { width: min(62vw, 240px); }
 }
 
 /* ---------- Contact：信號構成線 ---------- */
 .contact { position: relative; display: flex; flex-direction: column; min-height: clamp(300px, 32vw, 430px); }
 .contact-info { padding-right: clamp(280px, 33vw, 440px); }   /* 讓出右上角給信號圖形 */
+.contact-note { margin-bottom: 1.8rem; max-width: 38rem; }
+.contact-note p:first-child { font-size: 1.05rem; line-height: 1.85; }
 .contact-links { grid-template-columns: max-content; margin-top: 1.2rem; }
 .contact-links a { gap: 1rem; padding: .6rem .85rem; font-family: var(--zh); font-weight: 500; font-size: .92rem; }
 .contact-links a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--mist); margin-left: .3em; }
@@ -626,10 +613,6 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
   .jump { grid-template-columns: 1fr; }
   .jump a + a { border-left: 0; border-top: 2px solid var(--ink); }
 }
-.proj { margin-top: clamp(3rem, 7vw, 5rem); }
-
-.proj-name { font-weight: 800; font-variation-settings: "wdth" 62; font-size: clamp(3rem, 7vw, var(--s5)); line-height: .9; margin-bottom: 1.6rem; }
-
 /* ---------- 回到頁首 ---------- */
 .to-top {
   position: fixed; right: clamp(1rem, 3vw, 2rem); bottom: clamp(1rem, 3vw, 2rem); z-index: 40;

@@ -76,11 +76,18 @@ if (toTop) {
   update();
 }
 
-// ===== 小說：目錄切換（一次顯示一部，預設第一部） =====
-document.querySelectorAll('[data-novels]').forEach((box) => {
-  const tabs = [...box.querySelectorAll('.novel-tab')];
+// ===== 作品目錄切換（小說、遊戲共用；一次顯示一部，預設第一部） =====
+document.querySelectorAll('[data-tabs]').forEach((box) => {
+  // 目錄連結的 href 要對得上面板 id。對不上的那顆略過（主控台提示），
+  // 不讓單一錯字丟出錯誤、連帶讓整支 main.js 停擺（稱號說明、彩蛋都會失效）。
+  const tabs = [...box.querySelectorAll('.tab')].filter((t) => {
+    const ok = !!box.querySelector(t.getAttribute('href'));
+    if (!ok) console.warn('作品目錄：找不到面板', t.getAttribute('href'));
+    return ok;
+  });
+  const nav = box.querySelector('.tab-index');
+  if (!tabs.length || !nav) return;
   const panels = tabs.map((t) => box.querySelector(t.getAttribute('href')));
-  const nav = box.querySelector('.novel-index');
 
   nav.setAttribute('role', 'tablist');
   tabs.forEach((t, i) => {
@@ -91,7 +98,7 @@ document.querySelectorAll('[data-novels]').forEach((box) => {
 
   // 封面預載：藏起來的分頁原本不會載入，第一次切換時圖還沒到，「破出」動畫會播在空白上。
   // 在頁面載入完、瀏覽器閒下來時才抓並先解碼，避免和捲動（例如用選單跳轉經過小說區）搶資源而卡頓。
-  const covers = panels.map((p) => p.querySelector('.novel-cover img')).filter(Boolean);
+  const covers = panels.map((p) => p.querySelector('.entry-cover img')).filter(Boolean);
   let warmed = false;
   const warm = () => {
     if (warmed) return;
@@ -127,7 +134,7 @@ document.querySelectorAll('[data-novels]').forEach((box) => {
     });
     if (focus) tabs[i].focus();
     const mine = ++ticket;
-    if (!instant) await ready(panels[i].querySelector('.novel-cover img'));
+    if (!instant) await ready(panels[i].querySelector('.entry-cover img'));
     if (mine !== ticket) return;   // 等待中又切到別本：以最後一次為準
     panels.forEach((p, k) => { p.hidden = k !== i; });
   };
