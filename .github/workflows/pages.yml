@@ -1,10 +1,10 @@
-# 推上 main 時，用 Eleventy 建置網站並發布到 GitHub Pages
+# 推上 master 時，用 Eleventy 建置網站並發布到 GitHub Pages
 # 需要先在 repo 的 Settings → Pages → Source 選「GitHub Actions」
 name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [main]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
