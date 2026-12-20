@@ -18,5 +18,8 @@
 {% include "partials/footer.njk" %}
 
   <script src="{{ '/js/main.js' | v }}"></script>
+{%- for src in scripts %}
+  <script src="{{ src | v }}"></script>
+{%- endfor %}
 </body>
 </html>

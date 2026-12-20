@@ -1,0 +1,73 @@
+// Logo 設計稿頁：尺寸測試、匯出 SVG／PNG
+// 尺寸測試
+document.querySelectorAll(".ladder").forEach(el => {
+  [16, 24, 32, 48, 64, 96, 128].forEach(s => {
+    el.insertAdjacentHTML("beforeend",
+      `<figure><svg width="${s}" height="${s}"><use href="#${el.dataset.sym}"/></svg>${s}px</figure>`);
+  });
+});
+
+// 匯出：組出獨立的 SVG（顏色寫死，不依賴本頁 CSS）
+const COLORS = {
+  ink:   { bg: null,      fg: "#000000", wedge: "#d4517e" },
+  plum:  { bg: "#3d3249", fg: "#f4f3f6", wedge: "#d4517e" },
+  black: { bg: "#000000", fg: "#f4f3f6", wedge: "#d4517e" },
+  mono:  { bg: null,      fg: "#000000", wedge: "#000000" },
+  lowvis: { bg: "#f4f3f6", fg: "#cfcdd6", wedge: "#e2b9c8" },
+};
+
+function symbolInner(id, fg, wedge) {
+  const sym = document.getElementById("m-" + id);
+  const clone = sym.cloneNode(true);
+  // 用 style 掛 --wedge 的元素：粉色楔形（只有填色）
+  clone.querySelectorAll("[style]").forEach(n => {
+    n.removeAttribute("style");
+    n.setAttribute("fill", wedge);
+  });
+  return { body: clone.innerHTML.replaceAll("currentColor", fg).replace(/<!--[\s\S]*?-->/g, "").trim(), viewBox: sym.getAttribute("viewBox") };
+}
+
+function buildSVG(v, c) {
+  if (v === "icon") {
+    // 小尺寸版；往左上偏移，讓視覺重心落在 (50, 49.5)，略高於幾何中心
+    const m = symbolInner("cl-bold", "#f4f3f6", "#d4517e");
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#3d3249"/><svg x="15.3" y="13.7" width="66" height="66" viewBox="${m.viewBox}">${m.body}</svg></svg>`;
+  }
+  if (v === "avatar") {
+    const m = symbolInner("cl", "#000000", "#d4517e");
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f4f3f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#000" stroke-width="3"/><svg x="21" y="21" width="58" height="58" viewBox="${m.viewBox}">${m.body}</svg></svg>`;
+  }
+  const col = COLORS[c];
+  const m = symbolInner(v, col.fg, col.wedge);
+  if (!col.bg) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${m.viewBox}">${m.body}</svg>`;
+  // 有底色：外加 14% 留白
+  const [x, y, w, h] = m.viewBox.split(" ").map(Number);
+  const pad = w * 0.14;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x - pad} ${y - pad} ${w + pad * 2} ${h + pad * 2}"><rect x="${x - pad}" y="${y - pad}" width="${w + pad * 2}" height="${h + pad * 2}" fill="${col.bg}"/>${m.body}</svg>`;
+}
+
+function download(blob, name) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+document.querySelectorAll(".dl button").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const { v, c, png } = btn.dataset;
+    const svg = buildSVG(v, c);
+    const name = `climus-logo-${v}${c ? "-" + c : ""}`;
+    if (!png) return download(new Blob([svg], { type: "image/svg+xml" }), name + ".svg");
+    const size = Number(png);
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement("canvas");
+      cv.width = cv.height = size;
+      cv.getContext("2d").drawImage(img, 0, 0, size, size);
+      cv.toBlob(b => download(b, `${name}-${size}.png`), "image/png");
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  });
+});

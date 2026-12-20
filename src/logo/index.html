@@ -1,138 +1,15 @@
-<!DOCTYPE html>
-<html lang="zh-Hant">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <!-- 隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt -->
-  <title>Logo 設計稿 — 柯青 Climus</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=Noto+Sans+TC:wght@400;500;900&display=swap" rel="stylesheet">
-  <style>
-    /* 色彩與字體沿用主站 css/style.css，不引用該檔以免互相影響 */
-    :root {
-      --paper: #f4f3f6;
-      --ink: #000;
-      --signal: #3d3249;
-      --marker: #d4517e;
-      --steel: #66646f;
-      --rule: #d3d1da;
-      --zh: "Noto Sans TC", "Archivo", system-ui, sans-serif;
-      --en: "Archivo", "Noto Sans TC", system-ui, sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--zh); line-height: 1.7; -webkit-font-smoothing: antialiased; }
-    [lang="en"] { font-family: var(--en); }
-    h1, h2, h3, p, figure { margin: 0; }
-    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
-
-    header.top { border-bottom: 2px solid var(--ink); padding: 3rem 0 1.5rem; }
-    .top h1 { font-weight: 900; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
-    .top h1 span { display: block; font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: .55em; letter-spacing: .02em; color: var(--steel); margin-top: .3rem; }
-    .top p { margin-top: 1rem; max-width: 42rem; color: var(--steel); font-size: .95rem; }
-
-    /* 回首頁按鈕：沿用主站 .page-end .home-link 的樣式，放在頁面最尾端 */
-    .page-end { padding-top: 1.4rem; padding-bottom: 2rem; }
-    .back { list-style: none; margin: 0; padding: 0; display: flex; }
-    .back a { display: flex; align-items: center; gap: 1.2rem; padding: .7rem 1rem; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-family: var(--zh); font-weight: 500; font-size: .95rem; text-decoration: none; transition: background .2s, border-color .2s; }
-    .back a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: #b8b6c4; margin-left: .3em; }
-    .back .go { width: 14px; height: 14px; flex: none; color: var(--marker); transition: transform .2s, color .2s; }
-    .back a:hover { background: var(--marker); border-color: var(--marker); }
-    .back a:hover span, .back a:hover .go { color: var(--paper); }
-    .back a:hover .go { transform: translateX(-2px); }
-    :focus-visible { outline: 2px solid var(--marker); outline-offset: 3px; }
-
-    section { padding: 3rem 0; border-bottom: 1px solid var(--rule); }
-    .sec-title { display: flex; align-items: baseline; gap: .8rem; margin-bottom: 1.5rem; }
-    .sec-title b { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: 1.4rem; color: var(--marker); }
-    .sec-title h2 { font-weight: 900; font-size: 1.35rem; }
-    .sec-title h2 span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--steel); font-size: .8em; margin-left: .4em; }
-    .note { margin-top: 1rem; font-size: .85rem; color: var(--steel); max-width: 46rem; }
-
-    .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-    .card { display: flex; flex-direction: column; border: 2px solid var(--ink); background: #fff; }
-    .card .stage { aspect-ratio: 1; display: grid; place-items: center; padding: 14%; }
-    .card .stage.wide { aspect-ratio: 16 / 9; padding: 6% 8%; }
-    .card figcaption { border-top: 2px solid var(--ink); padding: .7rem .85rem; font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
-    .card figcaption strong { font-weight: 900; }
-    .card figcaption .en { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--steel); }
-    .card figcaption p { flex-basis: 100%; color: var(--steel); font-size: .8rem; line-height: 1.6; }
-    .dl { margin-left: auto; display: flex; gap: .3rem; }
-    .dl button { font: 600 .72rem/1 var(--en); font-variation-settings: "wdth" 88; letter-spacing: .03em; padding: .4rem .5rem; border: 1.5px solid var(--ink); background: var(--paper); cursor: pointer; }
-    .dl button:hover { background: var(--ink); color: var(--paper); }
-    .span2 { grid-column: span 2; }
-    @media (max-width: 620px) { .span2 { grid-column: auto; } }
-
-    .bg-paper { background: var(--paper); }
-    .bg-plum { background: var(--signal); color: var(--paper); }
-    .bg-ink { background: var(--ink); color: var(--paper); }
-    .bg-lowvis { background: var(--paper); color: #cfcdd6; --wedge: #e2b9c8; }
-
-    svg.mark { width: 100%; height: auto; display: block; overflow: visible; }
-
-    /* 組合標誌 */
-    .lockup-h { display: flex; align-items: center; gap: 6%; width: 100%; }
-    .lockup-h svg { width: 34%; flex: none; }
-    .words { line-height: 1; }
-    .zh-name { font-weight: 900; font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: .02em; display: block; }
-    .en-name { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: clamp(2.2rem, 5.4vw, 3.8rem); line-height: .85; letter-spacing: -.01em; display: block; margin-top: .25em; }
-    .en-sub { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; font-size: clamp(.7rem, 1.3vw, .9rem); letter-spacing: .18em; color: var(--steel); display: block; margin-top: .9em; border-top: 2px solid currentColor; padding-top: .6em; }
-    .bg-plum .en-sub, .bg-ink .en-sub { color: #b8b6c4; border-color: var(--paper); }
-    .lockup-v { width: 70%; }
-    .lockup-v svg { width: 52%; margin-bottom: 9%; }
-    .lockup-v .zh-name { font-size: clamp(2rem, 4.6vw, 3rem); }
-    .lockup-v .en-name { font-size: clamp(1.8rem, 4.2vw, 2.7rem); }
-
-    /* 尺寸測試 */
-    .ladder { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 2rem; padding: 1.5rem; border: 2px solid var(--ink); background: #fff; }
-    .ladder figure { display: flex; flex-direction: column; align-items: center; gap: .4rem; font: 600 .72rem var(--en); font-variation-settings: "wdth" 88; color: var(--steel); }
-    .ladder-label { font-size: .85rem; font-weight: 900; margin: 1.2rem 0 .5rem; }
-    .ladder-label span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .4em; }
-
-    /* 構成圖 */
-    .construct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
-    @media (max-width: 760px) { .construct { grid-template-columns: 1fr; } }
-    .construct .stage { border: 2px solid var(--ink); background: #fff; padding: 5%; }
-    .construct dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1.2rem; font-size: .92rem; }
-    .construct dt { font-weight: 900; }
-    .construct dd { margin: 0; color: var(--steel); }
-    .construct dd b { color: var(--ink); font-weight: 500; }
-
-    .concept dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1.4rem; font-size: .92rem; max-width: 52rem; }
-    .concept dt { font-weight: 900; }
-    .concept dd { margin: 0; color: var(--steel); }
-    .concept dd b { color: var(--ink); font-weight: 500; }
-    @media (max-width: 620px) { .concept dl { grid-template-columns: 1fr; gap: .2rem; } .concept dd { margin-bottom: .6rem; } }
-    .steps { margin: 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: .65rem; font-size: .9rem; color: var(--steel); }
-    .steps li { counter-increment: st; position: relative; padding-left: 1.8rem; }
-    .steps li::before { content: counter(st); position: absolute; left: 0; top: 0; font: 800 1.05rem/1.55 var(--en); font-variation-settings: "wdth" 62; color: var(--marker); }
-    .steps li b { color: var(--ink); font-weight: 900; }
-    .steps li > b:first-child { margin-right: .6em; }
-    code { font: 600 .85em var(--en); font-variation-settings: "wdth" 88; color: var(--ink); background: #e8e6ed; padding: .05em .35em; white-space: nowrap; }
-    .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.5rem; margin-top: 2.5rem; align-items: start; }
-    .tables thead ~ tbody td { white-space: nowrap; }
-    .tables table { border-collapse: collapse; width: 100%; font-size: .82rem; background: #fff; border: 2px solid var(--ink); }
-    .tables caption { text-align: left; font-weight: 900; font-size: .9rem; padding-bottom: .4rem; }
-    .tables th, .tables td { padding: .45rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-    .tables td { font-family: var(--en); font-variation-settings: "wdth" 88; color: var(--steel); }
-    .tables tbody th { font-weight: 500; white-space: nowrap; }
-    .tables thead th { font: 600 .75rem var(--en); font-variation-settings: "wdth" 88; color: var(--steel); border-bottom: 2px solid var(--ink); }
-
-    .compare { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1rem; max-width: 640px; margin-bottom: 2rem; }
-    .compare .card .stage { padding: 12%; }
-    .compare .arrow { font: 800 2rem var(--en); font-variation-settings: "wdth" 62; color: var(--marker); }
-
-    .swatches { display: flex; gap: .6rem; margin-top: 1.5rem; flex-wrap: wrap; }
-    .sw { width: 7.5rem; border: 2px solid var(--ink); font: 600 .72rem/1.4 var(--en); font-variation-settings: "wdth" 88; }
-    .sw i { display: block; height: 3.5rem; border-bottom: 2px solid var(--ink); }
-    .sw span { display: block; padding: .35rem .5rem; }
-
-    footer { padding: 2rem 0 3rem; font-size: .8rem; color: var(--steel); }
-  </style>
-</head>
-<body>
-
+---
+layout: layouts/base.njk
+permalink: /logo/
+title: "Logo 設計稿 — 柯青 Climus"
+robots: "noindex, nofollow"
+bodyId: top
+bodyClass: page-logo
+toTop: true
+styles: ["/css/logo.css"]
+scripts: ["/js/logo.js"]
+---
+{# 隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt #}
   <!-- ===== 標誌原件 ===== -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <defs>
@@ -158,19 +35,23 @@
   <header class="top">
     <div class="wrap">
       <h1>個人標誌設計稿<span lang="en">CLIMUS — LOGO STUDY · v7 “ANTENNA ON A PLATFORM”</span></h1>
-      <p>從主站「聯絡」區塊的構成圖（大圓、黑橫條、玫瑰粉楔形）出發，總意象是<b>「平台上的天線」</b>：構成圓在右側打開成 <b>C</b>；粉色楔形立在平台上、穿過 C 的開口向宇宙發射愛的電波，同時是 <b>L</b> 的豎畫；黑色梯形平台是 L 的橫畫。所有尺寸都由一個基本單位 s 推出，照「02 設計規則」可以完整復刻。主站檔案沒有任何修改。</p>
+      <p>從主站「聯絡」區塊的構成圖（大圓、黑橫條、玫瑰粉楔形）出發，總意象是<b>「平台上的天線」</b>：</p>
+      <p>圖案的元素為「CyanLitmus」中的字母「C」和「L」。<br>
+        其中，構成圓在右側打開成 <b>C</b>；<br>
+        粉色楔形立在平台上、穿過 C 的開口向宇宙發射愛的電波，同時是 <b>L</b> 的豎畫，黑色梯形平台則是 L 的橫畫。<br>
+        所有尺寸皆可由基本單位 s 推出並完整復刻（見下方「02 設計規則」）。</p>
     </div>
   </header>
 
-  <main class="wrap">
+  <main class="wrap" id="main">
 
     <!-- 01 改了什麼 -->
     <section>
       <div class="sec-title"><b lang="en">01</b><h2>從原圖到 CL<span lang="en">From signal to CL</span></h2></div>
       <div class="compare">
-        <figure class="card"><div class="stage"><svg class="mark"><use href="#m-original"/></svg></div><figcaption><strong>原圖</strong><span class="en">Before</span></figcaption></figure>
+        <figure class="card"><div class="stage"><svg class="logo-mark"><use href="#m-original"/></svg></div><figcaption><strong>原圖</strong><span class="en">Before</span></figcaption></figure>
         <span class="arrow" aria-hidden="true">→</span>
-        <figure class="card"><div class="stage"><svg class="mark"><use href="#m-cl"/></svg></div><figcaption><strong>CL 標誌</strong><span class="en">After</span></figcaption></figure>
+        <figure class="card"><div class="stage"><svg class="logo-mark"><use href="#m-cl"/></svg></div><figcaption><strong>CL 標誌</strong><span class="en">After</span></figcaption></figure>
       </div>
 
       <div class="concept">
@@ -189,7 +70,7 @@
       <div class="sec-title"><b lang="en">02</b><h2>設計規則<span lang="en">Construction rules</span></h2></div>
       <div class="construct">
         <div class="stage">
-          <svg class="mark" viewBox="3.3 -49.2 408.9 408.9" role="img" aria-label="CL 標誌構成圖">
+          <svg class="logo-mark" viewBox="3.3 -49.2 408.9 408.9" role="img" aria-label="CL 標誌構成圖">
             <g stroke="#d3d1da" stroke-width="1.2" fill="none" stroke-dasharray="5 5">
               <circle cx="200" cy="190" r="140"/>
               <circle cx="200" cy="190" r="147.8"/>
@@ -289,13 +170,13 @@
       <div class="sec-title"><b lang="en">03</b><h2>標誌<span lang="en">Mark</span></h2></div>
       <div class="grid">
         <figure class="card">
-          <div class="stage"><svg class="mark"><use href="#m-cl"/></svg></div>
+          <div class="stage"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>主案</strong><span class="en">Primary</span>
             <span class="dl"><button data-v="cl" data-c="ink">SVG</button><button data-v="cl" data-c="ink" data-png="1024">PNG</button></span>
             <p>48px 以上使用。</p></figcaption>
         </figure>
         <figure class="card">
-          <div class="stage"><svg class="mark"><use href="#m-cl-bold"/></svg></div>
+          <div class="stage"><svg class="logo-mark"><use href="#m-cl-bold"/></svg></div>
           <figcaption><strong>小尺寸</strong><span class="en">Small sizes</span>
             <span class="dl"><button data-v="cl-bold" data-c="ink">SVG</button><button data-v="cl-bold" data-c="ink" data-png="512">PNG</button></span>
             <p>同一套規則，s 改為 R/6（圓環、楔形、平台一起加粗），給 favicon、頭像角標。</p></figcaption>
@@ -308,22 +189,22 @@
       <div class="sec-title"><b lang="en">04</b><h2>底色變化<span lang="en">Colorways</span></h2></div>
       <div class="grid">
         <figure class="card">
-          <div class="stage bg-plum"><svg class="mark"><use href="#m-cl"/></svg></div>
+          <div class="stage bg-plum"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>深梅紫底</strong><span class="en">On signal</span>
             <span class="dl"><button data-v="cl" data-c="plum">SVG</button><button data-v="cl" data-c="plum" data-png="1024">PNG</button></span></figcaption>
         </figure>
         <figure class="card">
-          <div class="stage bg-ink"><svg class="mark"><use href="#m-cl"/></svg></div>
+          <div class="stage bg-ink"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>反白</strong><span class="en">Reversed</span>
             <span class="dl"><button data-v="cl" data-c="black">SVG</button><button data-v="cl" data-c="black" data-png="1024">PNG</button></span></figcaption>
         </figure>
         <figure class="card">
-          <div class="stage bg-paper" style="--wedge:#000"><svg class="mark"><use href="#m-cl"/></svg></div>
+          <div class="stage bg-paper" style="--wedge:#000"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>單色黑</strong><span class="en">Mono · print / stamp</span>
             <span class="dl"><button data-v="cl" data-c="mono">SVG</button><button data-v="cl" data-c="mono" data-png="1024">PNG</button></span></figcaption>
         </figure>
         <figure class="card">
-          <div class="stage bg-lowvis"><svg class="mark"><use href="#m-cl"/></svg></div>
+          <div class="stage bg-lowvis"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>低可視度</strong><span class="en">Low visibility</span>
             <span class="dl"><button data-v="cl" data-c="lowvis">SVG</button><button data-v="cl" data-c="lowvis" data-png="1024">PNG</button></span>
             <p>紙白底上的淡灰＋淡玫瑰，給浮水印、壓印、背景紋理等不搶主角的場合。</p></figcaption>
@@ -336,13 +217,13 @@
       <div class="sec-title"><b lang="en">05</b><h2>頭像與圖示<span lang="en">Avatar &amp; app icon</span></h2></div>
       <div class="grid">
         <figure class="card">
-          <div class="stage"><svg class="mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#3d3249"/><svg x="15.3" y="13.7" width="66" height="66" style="color:#f4f3f6"><use href="#m-cl-bold"/></svg></svg></div>
+          <div class="stage"><svg class="logo-mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#3d3249"/><svg x="15.3" y="13.7" width="66" height="66" style="color:#f4f3f6"><use href="#m-cl-bold"/></svg></svg></div>
           <figcaption><strong>圓角方塊</strong><span class="en">App icon</span>
             <span class="dl"><button data-v="icon">SVG</button><button data-v="icon" data-png="1024">PNG</button></span>
             <p>用小尺寸版（圖示常顯示在 24–64px）。標誌往左上偏移，視覺重心落在略高於中心處，不往下沉。</p></figcaption>
         </figure>
         <figure class="card">
-          <div class="stage"><svg class="mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f4f3f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#000" stroke-width="3"/><svg x="21" y="21" width="58" height="58"><use href="#m-cl"/></svg></svg></div>
+          <div class="stage"><svg class="logo-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f4f3f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#000" stroke-width="3"/><svg x="21" y="21" width="58" height="58"><use href="#m-cl"/></svg></svg></div>
           <figcaption><strong>圓形頭像</strong><span class="en">Social avatar</span>
             <span class="dl"><button data-v="avatar">SVG</button><button data-v="avatar" data-png="1024">PNG</button></span></figcaption>
         </figure>
@@ -356,7 +237,7 @@
         <figure class="card span2">
           <div class="stage wide">
             <div class="lockup-h">
-              <svg class="mark"><use href="#m-cl"/></svg>
+              <svg class="logo-mark"><use href="#m-cl"/></svg>
               <div class="words"><span class="zh-name">柯青</span><span class="en-name" lang="en">CLIMUS</span><span class="en-sub" lang="en">CYANLITMUS</span></div>
             </div>
           </div>
@@ -365,7 +246,7 @@
         <figure class="card">
           <div class="stage">
             <div class="lockup-v">
-              <svg class="mark"><use href="#m-cl"/></svg>
+              <svg class="logo-mark"><use href="#m-cl"/></svg>
               <div class="words"><span class="zh-name">柯青</span><span class="en-name" lang="en">CLIMUS</span></div>
             </div>
           </div>
@@ -374,7 +255,7 @@
         <figure class="card span2">
           <div class="stage wide bg-plum">
             <div class="lockup-h">
-              <svg class="mark"><use href="#m-cl"/></svg>
+              <svg class="logo-mark"><use href="#m-cl"/></svg>
               <div class="words"><span class="zh-name">柯青</span><span class="en-name" lang="en">CLIMUS</span><span class="en-sub" lang="en">INDIE GAMES · FICTION</span></div>
             </div>
           </div>
@@ -395,89 +276,3 @@
     </section>
 
   </main>
-
-  <!-- 回首頁：和主站各頁一致，固定放在頁面最尾端（頁尾正上方） -->
-  <nav class="wrap page-end" aria-label="回首頁 Back to home">
-    <ul class="back">
-      <li><a href="/">回首頁 <span lang="en">Home</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H2.5M7 3.5L2.5 8 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
-    </ul>
-  </nav>
-
-  <footer class="wrap">設計稿・不連結到主站・<span lang="en">noindex</span></footer>
-
-  <script>
-    // 尺寸測試
-    document.querySelectorAll(".ladder").forEach(el => {
-      [16, 24, 32, 48, 64, 96, 128].forEach(s => {
-        el.insertAdjacentHTML("beforeend",
-          `<figure><svg width="${s}" height="${s}"><use href="#${el.dataset.sym}"/></svg>${s}px</figure>`);
-      });
-    });
-
-    // 匯出：組出獨立的 SVG（顏色寫死，不依賴本頁 CSS）
-    const COLORS = {
-      ink:   { bg: null,      fg: "#000000", wedge: "#d4517e" },
-      plum:  { bg: "#3d3249", fg: "#f4f3f6", wedge: "#d4517e" },
-      black: { bg: "#000000", fg: "#f4f3f6", wedge: "#d4517e" },
-      mono:  { bg: null,      fg: "#000000", wedge: "#000000" },
-      lowvis: { bg: "#f4f3f6", fg: "#cfcdd6", wedge: "#e2b9c8" },
-    };
-
-    function symbolInner(id, fg, wedge) {
-      const sym = document.getElementById("m-" + id);
-      const clone = sym.cloneNode(true);
-      // 用 style 掛 --wedge 的元素：粉色楔形（只有填色）
-      clone.querySelectorAll("[style]").forEach(n => {
-        n.removeAttribute("style");
-        n.setAttribute("fill", wedge);
-      });
-      return { body: clone.innerHTML.replaceAll("currentColor", fg).replace(/<!--[\s\S]*?-->/g, "").trim(), viewBox: sym.getAttribute("viewBox") };
-    }
-
-    function buildSVG(v, c) {
-      if (v === "icon") {
-        // 小尺寸版；往左上偏移，讓視覺重心落在 (50, 49.5)，略高於幾何中心
-        const m = symbolInner("cl-bold", "#f4f3f6", "#d4517e");
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#3d3249"/><svg x="15.3" y="13.7" width="66" height="66" viewBox="${m.viewBox}">${m.body}</svg></svg>`;
-      }
-      if (v === "avatar") {
-        const m = symbolInner("cl", "#000000", "#d4517e");
-        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f4f3f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#000" stroke-width="3"/><svg x="21" y="21" width="58" height="58" viewBox="${m.viewBox}">${m.body}</svg></svg>`;
-      }
-      const col = COLORS[c];
-      const m = symbolInner(v, col.fg, col.wedge);
-      if (!col.bg) return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${m.viewBox}">${m.body}</svg>`;
-      // 有底色：外加 14% 留白
-      const [x, y, w, h] = m.viewBox.split(" ").map(Number);
-      const pad = w * 0.14;
-      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${x - pad} ${y - pad} ${w + pad * 2} ${h + pad * 2}"><rect x="${x - pad}" y="${y - pad}" width="${w + pad * 2}" height="${h + pad * 2}" fill="${col.bg}"/>${m.body}</svg>`;
-    }
-
-    function download(blob, name) {
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = name;
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
-    }
-
-    document.querySelectorAll(".dl button").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const { v, c, png } = btn.dataset;
-        const svg = buildSVG(v, c);
-        const name = `climus-logo-${v}${c ? "-" + c : ""}`;
-        if (!png) return download(new Blob([svg], { type: "image/svg+xml" }), name + ".svg");
-        const size = Number(png);
-        const img = new Image();
-        img.onload = () => {
-          const cv = document.createElement("canvas");
-          cv.width = cv.height = size;
-          cv.getContext("2d").drawImage(img, 0, 0, size, size);
-          cv.toBlob(b => download(b, `${name}-${size}.png`), "image/png");
-        };
-        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-      });
-    });
-  </script>
-</body>
-</html>

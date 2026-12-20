@@ -4,11 +4,9 @@ import { readFileSync } from "node:fs";
 
 export default function (eleventyConfig) {
   // 不需要處理的靜態檔案，原樣複製
-  // logo/ 是獨立的設計稿頁（自帶版面、不套頁首頁尾），原樣複製
-  for (const path of ["css", "js", "assets", "logo", "favicon.ico", "favicon.png"]) {
+  for (const path of ["css", "js", "assets", "favicon.ico", "favicon.png"]) {
     eleventyConfig.addPassthroughCopy(`src/${path}`);
   }
-  eleventyConfig.ignores.add("src/logo/**");   // 只複製，不當模板處理（裡面的 JS 有 ${} 等語法）
 
   // 快取版本號：依檔案內容自動產生，例如 /css/style.css?v=3f9a1c2e
   // 內容沒變，網址就不變；內容一改，訪客的瀏覽器就會抓新檔，不必再手動改 ?v=

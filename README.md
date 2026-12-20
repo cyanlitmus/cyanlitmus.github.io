@@ -32,9 +32,9 @@ src/404.html        找不到頁面（GitHub Pages 自動使用）
 
 ### 頁首、頁尾（共用模板）
 
-`<head>`、頁首、回到頁首按鈕、回首頁按鈕、頁尾都只寫一份，放在 `src/_includes/`，由 Eleventy 在建置時套進每一頁。
+`<head>`、頁首、回到頁首按鈕、回首頁按鈕、頁尾都只寫一份，放在 `src/_includes/`，由 Eleventy 在建置時套進每一頁。選單項目和頁尾連結寫在 `src/_data/site.json`，改那裡就會改到所有頁面。
 
-**回首頁按鈕**：首頁以外的每一頁，都固定放在頁面最尾端（頁尾正上方、上方一條粗線），由 `partials/home-link.njk` 自動加上，頁面本身不要再另外放。獨立的 `logo/` 頁用同樣的位置與樣式手動放一份。選單項目和頁尾連結寫在 `src/_data/site.json`，改那裡就會改到所有頁面。
+**回首頁按鈕**：首頁以外的每一頁，都固定放在頁面最尾端（頁尾正上方、上方一條粗線），由 `partials/home-link.njk` 自動加上，頁面本身不要再另外放。
 
 導覽列連結由模板自動決定：
 
@@ -98,16 +98,18 @@ src/404.html        找不到頁面（GitHub Pages 自動使用）
 │   │   └── index.html         開發技能頁
 │   ├── 404.html               找不到頁面
 │   ├── logo/
-│   │   └── index.html         Logo 設計稿（隱藏頁、noindex，主站不連過去；原樣複製，不套頁首頁尾）
+│   │   └── index.html         Logo 設計稿（隱藏頁、noindex，主站不連過去）
 │   ├── _includes/
 │   │   ├── layouts/base.njk   整頁骨架：<head>＋頁首＋內容＋頁尾＋script
 │   │   └── partials/          head.njk、header.njk、footer.njk、to-top.njk、home-link.njk
 │   ├── _data/
 │   │   └── site.json          網址、選單項目、頁尾連結、分享預覽圖
 │   ├── css/
-│   │   └── style.css          主題色、版面、動態
+│   │   ├── style.css          主題色、版面、動態（全站）
+│   │   └── logo.css           Logo 設計稿頁專用
 │   ├── js/
-│   │   └── main.js            導覽列、區塊高亮、乾淨網址、小說切換、稱號標籤、信號玩具、鴿子、年份
+│   │   ├── main.js            導覽列、區塊高亮、乾淨網址、小說切換、稱號標籤、信號玩具、鴿子、年份（全站）
+│   │   └── logo.js            Logo 設計稿頁專用：尺寸測試、匯出 SVG／PNG
 │   ├── assets/
 │   │   └── images/            網頁用圖片（已壓縮、已剝離中繼資料）
 │   │       ├── eraTCL-900.webp / eraTCL-540.webp   eraTCL 主視覺
@@ -144,14 +146,14 @@ toTop: true
 </main>
 ```
 
-可用的欄位：`title`、`description`、`ogDescription`、`ogType`（預設 `website`）、`bodyId`、`bodyClass`、`toTop`（顯示回到頁首按鈕）、`noindex`（不讓搜尋引擎收錄）。要放進選單的話，在 `src/_data/site.json` 的 `nav` 加一項。
+可用的欄位：`title`、`description`、`ogDescription`、`ogType`（預設 `website`）、`bodyId`、`bodyClass`、`toTop`（顯示回到頁首按鈕）、`robots`（例如 `noindex`，不讓搜尋引擎收錄）、`styles`／`scripts`（這頁額外載入的 CSS／JS，例如 `["/css/logo.css"]`，會自動加快取版本號）。要放進選單的話，在 `src/_data/site.json` 的 `nav` 加一項。
 
 `resourse/`（高解析原檔、參考圖）只留在本機，已用 `.gitignore` 排除，不會公開到 GitHub Pages。注意：它曾經被 commit 過，舊的 git 歷史裡仍找得到。
 
 ## 發佈前檢查
 
 1. **圖片中繼資料**：新增圖片前先剝離 EXIF／XMP（Canva 匯出的 PNG 會帶作者名與帳號 ID）。
-2. `npm run build` 能成功，`node --check src/js/main.js`，並在本機看一次桌機與手機版。
+2. `npm run build` 能成功，`node --check src/js/*.js`，並在本機看一次桌機與手機版。
 
 CSS、JS 的快取版本號（`?v=`）由建置時依檔案內容自動產生，不用手動改。
 
