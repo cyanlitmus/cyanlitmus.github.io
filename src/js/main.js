@@ -341,17 +341,17 @@ if (sigBtn) {
 
   // 宇宙回應連載：到這些次數時，宇宙會回一句話
   const REPLIES = {
-    50: ['收到了。', 'Received.'],
-    100: ['你還在？', 'Still there?'],
-    200: ['宇宙開始覺得你有點可愛了。', 'The universe is starting to find you kind of cute.'],
-    300: ['宇宙在想要怎麼回應你的心意。', 'The universe is thinking about how to answer you.'],
-    400: ['宇宙似乎準備好了。', 'The universe seems almost ready.'],
-    450: ['宇宙有點害羞，所以它決定用唱的。', 'The universe is a little shy, so it decided to sing.'],
-    500: ['這是宇宙的回答。', 'Here is the universe’s answer.', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+    50: ['收到了。'],
+    100: ['你還在？'],
+    200: ['宇宙開始覺得你有點可愛了。'],
+    300: ['宇宙在想要怎麼回應你的心意。'],
+    400: ['宇宙似乎準備好了。'],
+    450: ['宇宙有點害羞，所以它決定用唱的。'],
+    500: ['這是宇宙的回答。', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
   };
-  const answer = (at100, [zh, en, song]) => {
-    reply.innerHTML = `${zh}──宇宙 <span lang="en">${en} — The Universe</span>`
-      + (song ? ` <a class="signal-song" href="${song}" target="_blank" rel="noopener">▶ 收聽 <span lang="en">Listen</span></a>` : '');
+  const answer = (at100, [zh, song]) => {
+    reply.innerHTML = `${zh}──宇宙`
+      + (song ? ` <a class="signal-song" href="${song}" target="_blank" rel="noopener">▶ 收聽</a>` : '');
     if (still.matches) {
       if (at100) charge(at100);
       if (song) finale(0);
