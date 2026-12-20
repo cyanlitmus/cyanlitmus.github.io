@@ -465,9 +465,13 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .contact-links a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: #b8b6c4; margin-left: .3em; }
 .contact-links a:hover span { color: var(--paper); }
 /* 信號圖形：右上角 */
-.signal { position: absolute; z-index: -1; right: 0; top: -1.5rem; width: clamp(260px, 31vw, 420px); color: var(--ink); pointer-events: none; }
-.signal .wedge { transform-box: fill-box; transform-origin: center; }
-.signal .charge { transform-box: fill-box; transform-origin: center; }
+/* top 往下留空間：充能後天線頂端外會多出訊號弧（overflow: visible），不能壓到區塊上緣的黑線 */
+.signal { position: absolute; z-index: -1; right: 0; top: 2rem; width: clamp(260px, 31vw, 420px); color: var(--ink); pointer-events: none; overflow: visible; transition: color .4s; }
+.signal .wedge { transform-box: fill-box; transform-origin: 8% 100%; }   /* 天線從平台上的根部伸縮 */
+.signal .ring { transform-box: view-box; transform-origin: 200px 190px; }   /* 繞 C 的圓心晃動 */
+/* 充能訊號弧：空槽是細線色，亮起後和圓環同色；從天線頂端（297.9, -12.9）放大落位 */
+.signal .bar { stroke: var(--rule); transform-box: view-box; transform-origin: 300px -18.5px; }
+.signal .bar.on { stroke: currentColor; }
 /* 信號玩具：左下角的小按鈕 */
 .signal-act { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin-top: auto; padding-top: 2.5rem; }
 .signal-btn {
@@ -490,8 +494,16 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .signal-reply span { font-family: var(--en); font-weight: 600; font-size: .72rem; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .5em; }
 .fx-layer { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
 .fx { position: absolute; pointer-events: none; z-index: 2; }
-.fx-ring { border-radius: 50%; border-style: solid; background: none; }
-.fx-half { border-radius: 999px 999px 0 0; }
+.fx-beam { transform-origin: 50% 100%; }   /* 光束：從天線頂端往外長 */
+.fx-ring { border-radius: 50%; border-style: solid; }   /* 衝擊波 */
+.fx-arc svg { display: block; width: 100%; height: 100%; overflow: visible; }   /* 電波：平頭粗圓弧 */
+/* 宇宙的回答（第 500 次）：聯絡區換成深梅紫底（/logo 的「深梅紫底」配色），之後不會變回去 */
+.contact-flood { position: absolute; inset: 0; z-index: -2; background: var(--signal); box-shadow: 0 0 0 100vmax var(--signal); clip-path: inset(0 -100vmax 0); pointer-events: none; }
+.is-answered { color: var(--paper); transition: color .4s; }
+.is-answered :is(.signal, .signal-count, .signal-reply, .signal-song) { color: var(--paper); }
+.is-answered :is(.sec-head h2 span, .signal-reply span) { color: #b8b6c4; }
+.is-answered .signal-song:hover { color: var(--marker); }
+.is-answered .side-circle { color: #5a4e66; }
 /* 座右銘：放在頭像下方，粗玫瑰條標示，字級低於開頭那一行 */
 .motto { position: relative; margin-top: 1.4rem; padding: .2rem 0 .2rem 1rem; border-left: 6px solid var(--marker); }
 .motto p { font-family: var(--serif); }

@@ -161,42 +161,177 @@ chips.forEach((chip) => {
 });
 
 // ===== Contact: send a signal =====
-// 每按一次：信號圖形回彈、楔形往外推、放出粗圓環衝擊波和構成碎片。
-// 連按（間隔 < 450ms）會累積連擊讓爆發變大；
-// 每 10 次一次大爆發；50～450 宇宙會回話，每 100 次信號充能一圈；
-// 第 500 次宇宙給出回答：一首歌（Never Gonna Give You Up，訪客自己點開，新分頁）。
+// 「平台上的天線」：圖形是 CL 標誌（座標規則見 /logo/），viewBox 3.3 -49.2 408.9 408.9。
+// 每按一次：粉色天線壓進平台蓄力再彈起，粗圓弧沿 5:2 軸線從 C 的開口射出去；連按圓弧越多、射得越遠。
+// 每 10 次：一道粗光束沿軸線貫穿畫面、C 轉一整圈、計數器反白。
+// 50～450 宇宙回話：圓弧反方向飛回來被 C 接住，標誌一震，台詞才出現。
+// 每 100 次（充能）：接住訊號的瞬間，衝擊波從 C 掃過整個畫面，天線頂端多亮一道訊號弧（4 道滿格）。
+// 第 500 次宇宙給出回答：一首歌（Never Gonna Give You Up，訪客自己點開，新分頁）；
+//   同時聯絡區整塊由下往上換成深梅紫底、標誌反白，之後天線自己持續發送訊號——不會再變回去。
 const sigBtn = document.querySelector('.signal-btn');
 if (sigBtn) {
+  const section = sigBtn.closest('.sec');
   const box = sigBtn.closest('.contact');
   const sig = box.querySelector('.signal');
+  const ring = sig.querySelector('.ring');
   const wedge = sig.querySelector('.wedge');
   const count = box.querySelector('.signal-count');
   const reply = box.querySelector('.signal-reply');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const colors = ['#d4517e', '#3d3249', '#000'];
-  const rand = (a, b) => a + Math.random() * (b - a);
+  const PINK = '#d4517e', PLUM = '#3d3249', INK = '#000', PAPER = '#f4f3f6';
+  let pal = [PINK, PLUM, INK];          // 回答之後換成 [PINK, PAPER, INK]（深梅紫底上看得見）
   let n = 0, combo = 0, last = 0;
 
-  // 特效層：固定在視窗上、自己裁切。碎片飛出去不會撐大頁面——
+  // 標誌幾何（viewBox 座標）
+  const VB = { x: 3.3, y: -49.2, w: 408.9 };
+  const O = [200, 190];                       // C 的圓心
+  const TIP = [297.9, -12.9];                 // 楔形上端面的中點：電波從這裡出發
+  const AXIS = [2 / Math.sqrt(29), -5 / Math.sqrt(29)];   // 軸線 5:2，往右上
+  const TILT = 21.8;                          // 軸線和正上方的夾角（度）
+
+  // 特效層：固定在視窗上、自己裁切。圓弧飛出去不會撐大頁面——
   // 之前碎片放在聯絡區裡，飛到頁面底部以下會讓頁面變長又縮回，手機上整頁就跟著上下跳
   const layer = document.createElement('div');
   layer.className = 'fx-layer';
   layer.setAttribute('aria-hidden', 'true');
   document.body.appendChild(layer);
-  const spawn = (cls, x, y, w, h, css) => {
+
+  // viewBox 座標 → 視窗座標；k：1 個 viewBox 單位等於幾 px
+  const screen = ([ux, uy]) => {
+    const r = sig.getBoundingClientRect();
+    const k = r.width / VB.w;
+    return { x: r.left + (ux - VB.x) * k, y: r.top + (uy - VB.y) * k, k };
+  };
+  const fx = (cls, x, y, w, h, html = '') => {
     const el = document.createElement('span');
     el.className = 'fx ' + cls;
-    Object.assign(el.style, { left: `${x - w / 2}px`, top: `${y - h / 2}px`, width: `${w}px`, height: `${h}px` }, css);
+    Object.assign(el.style, { left: `${x - w / 2}px`, top: `${y - h / 2}px`, width: `${w}px`, height: `${h}px` });
+    el.innerHTML = html;
     layer.appendChild(el);
     return el;
   };
+  const gone = (anim, el) => { anim.onfinish = () => el.remove(); };
 
-  const origin = () => {   // 視窗座標
-    const s = sig.getBoundingClientRect();
-    return { x: s.left + s.width * 0.6, y: s.top + s.height * 0.4, w: s.width }; // 圓心：viewBox (240, 160)
+  // 一段平頭粗圓弧（±35°），圓心在元素中心、開口朝上；再轉 TILT 度對準軸線
+  const arc = (size, color) => {
+    const { x, y } = screen(TIP);
+    return fx('fx-arc', x, y, size, size,
+      `<svg viewBox="-50 -50 100 100"><path d="M-22.94 -32.77A40 40 0 0 1 22.94 -32.77" fill="none" stroke="${color}" stroke-width="16"/></svg>`);
+  };
+  const at = (d, s) => `rotate(${TILT}deg) translateY(${-d}px) scale(${s})`;
+
+  // 發射：count 段圓弧依序射出，dist 是飛行距離（px）
+  const emit = (count, dist, size, delay = 0, offset = 0, colors = pal) => {
+    for (let i = 0; i < count; i += 1) {
+      const el = arc(size, colors[(offset + i) % colors.length]);
+      gone(el.animate([
+        { transform: at(0, 0.3), opacity: 1 },
+        { transform: at(dist * 0.5, 0.7), opacity: 1, offset: 0.55 },
+        { transform: at(dist, 1), opacity: 0 },
+      ], { duration: 800, delay: delay + i * 100, easing: 'cubic-bezier(.3,.5,.4,1)', fill: 'backwards' }), el);
+    }
   };
 
-  // 宇宙回應連載：到這些次數時，宇宙會回一句話（圓環由外往內收回圓心，回覆由左掃開）
+  // 接收：圓弧從遠處沿軸線飛回 C 的開口，回傳最後一段到達的時間（ms）
+  const receive = (count, dist, size) => {
+    for (let i = 0; i < count; i += 1) {
+      const el = arc(size, pal[i % 3]);
+      gone(el.animate([
+        { transform: at(dist, 1.1), opacity: 0 },
+        { transform: at(dist * 0.4, 0.6), opacity: 1, offset: 0.5 },
+        { transform: at(-dist * 0.08, 0.3), opacity: 0 },
+      ], { duration: 700, delay: i * 120, easing: 'cubic-bezier(.6,0,.8,.5)', fill: 'backwards' }), el);
+    }
+    return 700 + (count - 1) * 120;
+  };
+
+  // 光束（每 10 次）：楔形上端那麼寬的粗條，沿軸線一路射出畫面，再收細消失
+  const beam = () => {
+    const { x, y, k } = screen(TIP);
+    const len = Math.hypot(innerWidth, innerHeight);
+    [[PINK, 70, 0], [pal[2], 26, 70]].forEach(([color, w, delay]) => {
+      const el = fx('fx-beam', x, y - len / 2, w * k, len);
+      el.style.background = color;
+      gone(el.animate([
+        { transform: `rotate(${TILT}deg) scale(1, 0)` },
+        { transform: `rotate(${TILT}deg) scale(1, 1)`, offset: 0.35 },
+        { transform: `rotate(${TILT}deg) scale(0, 1)` },
+      ], { duration: 650, delay, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }), el);
+    });
+  };
+
+  // 衝擊波（每 100 次）：三道粗圓環從 C 的圓心掃過整個畫面
+  const shockwave = (delay, rings = 3) => {
+    const { x, y } = screen(O);
+    const d = 2 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    for (let i = 0; i < rings; i += 1) {
+      const el = fx('fx-ring', x, y, d, d);
+      Object.assign(el.style, { borderColor: pal[i % 3], borderWidth: `${d * 0.018}px` });
+      gone(el.animate([
+        { transform: 'scale(.03)', opacity: 1 },
+        { transform: 'scale(.55)', opacity: 1, offset: 0.6 },
+        { transform: 'scale(1)', opacity: 0 },
+      ], { duration: 1100, delay: delay + i * 140, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'backwards' }), el);
+    }
+  };
+
+  // 標誌一震：接住訊號
+  const jolt = (delay, f = 1) => sig.animate([
+    { transform: 'translate(0, 0) scale(1)' }, { transform: `translate(${-4 * f}px, ${4 * f}px) scale(${1 + 0.04 * f})` },
+    { transform: `translate(${3 * f}px, ${-3 * f}px)` }, { transform: 'translate(0, 0) scale(1)' },
+  ], { duration: 320, delay, easing: 'ease-out' });
+
+  // 充能：天線頂端外的 4 道同心訊號弧（像收訊格）。第一次充能時 4 道空槽一起出現
+  const slots = [];
+  const arcPath = (r) => {
+    const a0 = Math.atan2(AXIS[1], AXIS[0]), span = 32 * Math.PI / 180;
+    const c = [TIP[0] + AXIS[0] * 6, TIP[1] + AXIS[1] * 6];
+    const p = (a) => `${(c[0] + r * Math.cos(a)).toFixed(1)} ${(c[1] + r * Math.sin(a)).toFixed(1)}`;
+    return `M${p(a0 - span)}A${r} ${r} 0 0 1 ${p(a0 + span)}`;
+  };
+  const charge = (level, delay = 0) => {
+    if (!slots.length) {
+      [28, 46, 64, 82].forEach((r, i) => {
+        const s = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        Object.entries({ d: arcPath(r), class: 'bar', fill: 'none', 'stroke-width': 11 }).forEach(([key, v]) => s.setAttribute(key, v));
+        sig.appendChild(s);
+        slots.push(s);
+        if (!still.matches) s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + i * 60, fill: 'backwards' });
+      });
+    }
+    const s = slots[level - 1];
+    s.classList.add('on');
+    if (still.matches) return;
+    s.animate([
+      { transform: 'scale(2.4)', opacity: 0, stroke: PINK },
+      { transform: 'scale(.9)', opacity: 1, stroke: PINK, offset: 0.45 },
+      { transform: 'scale(1)', opacity: 1, stroke: PINK, offset: 0.7 },
+      { transform: 'scale(1)', opacity: 1 },
+    ], { duration: 900, delay, easing: 'cubic-bezier(.3,.6,.3,1)', fill: 'backwards' });
+  };
+
+  // 宇宙的回答（第 500 次）：聯絡區由下往上換成深梅紫底，之後天線自己持續發送
+  const finale = (delay) => {
+    const flood = document.createElement('div');
+    flood.className = 'contact-flood';
+    flood.setAttribute('aria-hidden', 'true');
+    section.prepend(flood);
+    pal = [PINK, PAPER, INK];
+    if (still.matches) { section.classList.add('is-answered'); return; }
+    flood.animate([{ clipPath: 'inset(100% -100vmax 0)' }, { clipPath: 'inset(0 -100vmax 0)' }],
+      { duration: 900, delay, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
+    setTimeout(() => section.classList.add('is-answered'), delay + 700);   // 底色快蓋到上緣時，文字再轉白
+    sig.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.15)', offset: 0.4 }, { transform: 'scale(1)' }],
+      { duration: 700, delay: delay + 500, easing: 'cubic-bezier(.3,.7,.3,1)' });
+    // 持續發送：畫面上看得到標誌時，每 2.4 秒自己射一段粉色圓弧
+    setTimeout(() => setInterval(() => {
+      const r = sig.getBoundingClientRect();
+      if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+      emit(1, 140 * (r.width / VB.w), 210 * (r.width / VB.w), 0, 0, [PINK]);
+    }, 2400), delay + 1600);
+  };
+
+  // 宇宙回應連載：到這些次數時，宇宙會回一句話
   const REPLIES = {
     50: ['收到了。', 'Received.'],
     100: ['你還在？', 'Still there?'],
@@ -206,33 +341,34 @@ if (sigBtn) {
     450: ['宇宙有點害羞，所以它決定用唱的。', 'The universe is a little shy, so it decided to sing.'],
     500: ['這是宇宙的回答。', 'Here is the universe’s answer.', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
   };
-  const answer = ([zh, en, song]) => {
+  const answer = (at100, [zh, en, song]) => {
     reply.innerHTML = `${zh}──宇宙 <span lang="en">${en} — The Universe</span>`
       + (song ? ` <a class="signal-song" href="${song}" target="_blank" rel="noopener">▶ 收聽 <span lang="en">Listen</span></a>` : '');
-    if (still.matches) return;
-    const { x, y, w } = origin();
-    for (let i = 0; i < 3; i += 1) {
-      const r = spawn('fx-ring', x, y, w * 0.75, w * 0.75, { borderColor: colors[i], borderWidth: '10px' });
-      r.animate([
-        { transform: 'scale(2.6)', opacity: 0 },
-        { transform: 'scale(1.2)', opacity: 1, offset: 0.6 },
-        { transform: 'scale(.05)', opacity: 0 },
-      ], { duration: 800, delay: i * 160, easing: 'cubic-bezier(.6,0,.8,.4)', fill: 'backwards' }).onfinish = () => r.remove();
+    if (still.matches) {
+      if (at100) charge(at100);
+      if (song) finale(0);
+      return;
     }
-    sig.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.12)' }, { transform: 'scale(1)' }],
-      { duration: 400, delay: 1100, easing: 'ease-out' });
+    const { k } = screen(TIP);
+    const arrive = receive(song ? 6 : 3, 200 * k, 230 * k);
+    let text = arrive;
+    if (at100) {                      // 充能：接住的瞬間衝擊波＋新的一道訊號弧
+      jolt(arrive - 120, 2);
+      shockwave(arrive - 60);
+      charge(at100, arrive);
+      text = arrive + 500;
+    } else if (song) {                // 回答：4 道訊號弧依序閃，衝擊波，然後整塊換色
+      jolt(arrive - 120, 3);
+      slots.forEach((s, i) => s.animate([{ stroke: PINK }, { stroke: PINK, offset: 0.6 }, { stroke: 'currentColor' }],
+        { duration: 500, delay: arrive + i * 90 }));
+      shockwave(arrive + 300, 4);
+      finale(arrive + 700);
+      text = arrive + 1700;
+    } else {
+      jolt(arrive - 120);
+    }
     reply.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }],
-      { duration: 500, delay: 1150, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
-  };
-
-  // 充能：每 100 下，信號大圓裡多一圈同心圓
-  const charge = (level) => {
-    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    Object.entries({ cx: 240, cy: 160, r: 150 - level * 28, fill: 'none', stroke: 'currentColor', 'stroke-width': 3, class: 'charge' })
-      .forEach(([k, v]) => c.setAttribute(k, v));
-    sig.insertBefore(c, wedge);
-    if (!still.matches) c.animate([{ transform: 'scale(0)' }, { transform: 'scale(1.15)', offset: 0.7 }, { transform: 'scale(1)' }],
-      { duration: 600, delay: 900, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' });
+      { duration: 500, delay: text, easing: 'cubic-bezier(.7,0,.2,1)', fill: 'backwards' });
   };
 
   sigBtn.addEventListener('click', () => {
@@ -243,58 +379,40 @@ if (sigBtn) {
     const big = n % 10 === 0;
     count.textContent = `×${n}`;
     const line = REPLIES[n];
-    if (line) setTimeout(() => answer(line), 600);
-    if (n % 100 === 0 && n <= 400) charge(n / 100);
+    const at100 = n % 100 === 0 && n <= 400 ? n / 100 : 0;
+    if (line) setTimeout(() => answer(at100, line), 600);
     if (still.matches) return;
 
-    count.animate([{ transform: `scale(${big ? 2.2 : 1.5})` }, { transform: 'scale(1)' }],
-      { duration: 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    const tone = getComputedStyle(count).color;
+    count.animate(big
+      ? [{ transform: 'scale(2.6)', background: PINK, color: PAPER }, { transform: 'scale(2.6)', background: PINK, color: PAPER, offset: 0.3 }, { transform: 'scale(1)', background: 'transparent', color: tone }]
+      : [{ transform: 'scale(1.5)' }, { transform: 'scale(1)' }],
+      { duration: big ? 600 : 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
 
-    const { x, y, w: sw } = origin();
-    const power = 1 + combo * 0.12 + (big ? 0.8 : 0);
-
-    sig.animate([
-      { transform: 'scale(1)' },
-      { transform: 'scale(.9) rotate(-4deg)', offset: 0.25 },
-      { transform: `scale(${1 + 0.05 * power})`, offset: 0.55 },
-      { transform: 'scale(1)' },
-    ], { duration: 450, easing: 'ease-out' });
+    const power = 1 + combo * 0.12 + (big ? 0.6 : 0);
+    // 天線：壓進平台蓄力，再沿軸線彈出去（單位是 viewBox 座標）
+    const [ax, ay] = AXIS;
+    const push = 10 * power;
     wedge.animate([
-      { transform: 'translate(0, 0)' },
-      { transform: `translate(${22 * power}px, ${-24 * power}px)`, offset: 0.3 },
-      { transform: 'translate(0, 0)' },
-    ], { duration: 450, easing: 'cubic-bezier(.2,.7,.2,1)' });
+      { transform: 'translate(0, 0) scale(1)' },
+      { transform: `translate(${-ax * 6}px, ${-ay * 6}px) scale(.84)`, offset: 0.25 },
+      { transform: `translate(${ax * push}px, ${ay * push}px) scale(1.06)`, offset: 0.5 },
+      { transform: 'translate(0, 0) scale(1)' },
+    ], { duration: 420, easing: 'cubic-bezier(.3,.7,.3,1)' });
 
-    // 粗圓環衝擊波
-    const size = sw * 0.75;
-    for (let i = 0; i < (big ? 3 : 1); i += 1) {
-      const r = spawn('fx-ring', x, y, size, size, { borderColor: colors[(n + i) % 3], borderWidth: `${big ? 14 : 8}px` });
-      r.animate([
-        { transform: 'scale(.15)', opacity: 1 },
-        { transform: `scale(${1.6 * power})`, opacity: 0 },
-      ], { duration: 900, delay: i * 130, easing: 'cubic-bezier(.2,.7,.2,1)', fill: 'backwards' }).onfinish = () => r.remove();
+    // 每 10 次：光束貫穿畫面、C 轉一整圈
+    if (big) {
+      beam();
+      ring.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-360deg)' }],
+        { duration: 800, easing: 'cubic-bezier(.5,0,.2,1)' });
     }
 
-    // 構成碎片：方塊、長條、半圓
-    if (layer.childElementCount > 240) return;
-    const shards = Math.round((big ? 28 : 9) * Math.min(power, 2));
-    for (let i = 0; i < shards; i += 1) {
-      const kind = ['fx-sq', 'fx-bar', 'fx-half'][i % 3];
-      const k = rand(10, 22);
-      const w = kind === 'fx-bar' ? k * 2.6 : k;
-      const h = kind === 'fx-half' ? k / 2 : k;
-      const el = spawn(kind, x, y, w, h, { background: colors[Math.floor(rand(0, 3))] });
-      const a = rand(0, Math.PI * 2);
-      const d = rand(110, 230) * power;
-      const rot = rand(-360, 360);
-      const dx = Math.cos(a) * d;
-      const dy = Math.sin(a) * d;
-      el.animate([
-        { transform: 'translate(0, 0) rotate(0) scale(.4)', opacity: 1 },
-        { transform: `translate(${dx}px, ${dy}px) rotate(${rot}deg) scale(1)`, opacity: 1, offset: 0.7 },
-        { transform: `translate(${dx * 1.08}px, ${dy * 1.08 + 30}px) rotate(${rot * 1.2}deg) scale(.9)`, opacity: 0 },
-      ], { duration: rand(800, 1100), easing: 'cubic-bezier(.15,.8,.25,1)' }).onfinish = () => el.remove();
-    }
+    // 電波：在天線彈起的那一刻射出
+    if (layer.childElementCount > 120) return;
+    const { k } = screen(TIP);
+    const arcs = Math.min(2 + Math.floor(combo / 3), 5);   // 單按兩段，連按越疊越多
+    emit(arcs, 120 * k * power, 210 * k, 110, n);
+    if (big) [1, 2].forEach((w) => emit(3, 160 * k * power, (210 + w * 40) * k, 110 + w * 220, n + w));
   });
 }
 
