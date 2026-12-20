@@ -12,18 +12,18 @@ npm start       # 本機預覽 http://localhost:8080（改檔自動重新整理�
 npm run build   # 建置到 _site/
 ```
 
-推上 `master` 就會自動發布（`.github/workflows/pages.yml`）。
+推上 `develop` 就會自動發布（`.github/workflows/pages.yml`）。
 GitHub repo 的 Settings → Pages → Source 必須是 **GitHub Actions**。
 
 ### 分支
 
-- `develop`：日常開發，commit 可以細。
-- `master`：預設分支，也是發布分支。一個 commit 代表一次發布，只從 `develop` squash merge 進來。
+- `develop`：開發分支，也是發布分支：推上去就會部署。還沒準備好的東西先放在其他分支。
+- `master`：預設分支，整理過的版本紀錄。一個 commit 代表一個版本，只從 `develop` squash merge 進來，不會觸發部署。
 
 ```sh
 git checkout master && git merge --squash develop
 git commit                        # 寫這次發布的重點
-git push origin master            # 自動部署
+git push origin master
 git checkout develop && git merge master && git push origin develop
 ```
 
