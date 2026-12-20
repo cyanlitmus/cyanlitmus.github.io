@@ -178,7 +178,8 @@ if (sigBtn) {
   const count = box.querySelector('.signal-count');
   const reply = box.querySelector('.signal-reply');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const PINK = '#d4517e', PLUM = '#3d3249', INK = '#000', PAPER = '#f4f3f6';
+  const css = getComputedStyle(document.documentElement), tok = (n) => css.getPropertyValue(n).trim();   // 顏色讀 CSS 色票，不寫死
+  const PINK = tok('--marker'), PLUM = tok('--signal'), INK = tok('--ink'), PAPER = tok('--paper');
   let pal = [PINK, PLUM, INK];          // 回答之後換成 [PINK, PAPER, INK]（深梅紫底上看得見）
   let n = 0, combo = 0, last = 0;
 
@@ -424,21 +425,21 @@ if (avatar) {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const PIGEON = `
     <svg viewBox="0 0 120 96" aria-hidden="true">
-      <polygon points="4,50 36,44 36,62" fill="#000"/>
-      <g class="p-leg"><rect x="55" y="72" width="3" height="16" fill="#d4517e"/><rect x="51" y="86" width="10" height="3" fill="#d4517e"/></g>
-      <g class="p-leg p-leg-b"><rect x="66" y="72" width="3" height="16" fill="#d4517e"/><rect x="62" y="86" width="10" height="3" fill="#d4517e"/></g>
+      <polygon points="4,50 36,44 36,62" style="fill:var(--ink)"/>
+      <g class="p-leg"><rect x="55" y="72" width="3" height="16" style="fill:var(--marker)"/><rect x="51" y="86" width="10" height="3" style="fill:var(--marker)"/></g>
+      <g class="p-leg p-leg-b"><rect x="66" y="72" width="3" height="16" style="fill:var(--marker)"/><rect x="62" y="86" width="10" height="3" style="fill:var(--marker)"/></g>
       <g class="p-body">
-        <ellipse cx="60" cy="58" rx="33" ry="19" fill="#9b98a6"/>
+        <ellipse cx="60" cy="58" rx="33" ry="19" style="fill:var(--pigeon)"/>
         <g class="p-wing">
-          <polygon points="34,50 78,44 58,68" fill="#3d3249"/>
-          <rect x="44" y="51" width="22" height="4" fill="#000" transform="rotate(-8 55 53)"/>
-          <rect x="46" y="58" width="16" height="4" fill="#000" transform="rotate(-8 54 60)"/>
+          <polygon points="34,50 78,44 58,68" style="fill:var(--signal)"/>
+          <rect x="44" y="51" width="22" height="4" style="fill:var(--ink)" transform="rotate(-8 55 53)"/>
+          <rect x="46" y="58" width="16" height="4" style="fill:var(--ink)" transform="rotate(-8 54 60)"/>
         </g>
-        <rect x="77" y="35" width="14" height="22" fill="#d4517e"/>
+        <rect x="77" y="35" width="14" height="22" style="fill:var(--marker)"/>
         <g class="p-head">
-          <circle cx="92" cy="30" r="11" fill="#66646f"/>
-          <circle cx="95" cy="27" r="3" fill="#d4517e"/><circle cx="95.5" cy="27" r="1.3" fill="#000"/>
-          <polygon points="102,28 113,32 102,35" fill="#000"/>
+          <circle cx="92" cy="30" r="11" style="fill:var(--steel)"/>
+          <circle cx="95" cy="27" r="3" style="fill:var(--marker)"/><circle cx="95.5" cy="27" r="1.3" style="fill:var(--ink)"/>
+          <polygon points="102,28 113,32 102,35" style="fill:var(--ink)"/>
         </g>
       </g>
     </svg>`;

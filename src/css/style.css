@@ -16,6 +16,13 @@
   --marker: #d4517e;      /* 玫瑰粉標記 */
   --steel: #66646f;       /* 鋼灰：次要文字；標誌主案的圓環與平台 */
   --rule: #d3d1da;        /* 細線灰：細線；低可視度標誌 */
+  --mist: #b8b6c4;        /* 霧灰（輔助色）：深底上的次要文字 */
+  --white: #ffffff;       /* 純白（輔助色）：白板，紙白上再浮一層的卡片、表格、展示框 */
+  /* 特殊輔助色：只在一個地方用，各自標明用途。分工與規則見 /palette/，不要在程式裡現場混色 */
+  --dim: #262626;         /* 暗灰：黑底上的構成圓（開發技能色帶、頁尾） */
+  --dim-signal: #5a4e66;  /* 暗梅紫：梅紫底上的構成圓（開發技能色帶 hover、宇宙回答後） */
+  --pigeon: #9b98a6;      /* 鴿灰：鴿子彩蛋的身體 */
+  --code-bg: #e8e6ed;     /* 淡紫灰：只在設計稿頁當 code 底色 */
 
   --zh: "Noto Sans TC", "Archivo", system-ui, sans-serif;
   --en: "Archivo", "Noto Sans TC", system-ui, sans-serif;
@@ -179,8 +186,8 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
   text-decoration: none; transition: background .2s, border-color .2s;
 }
 .hero-links .go { width: 14px; height: 14px; flex: none; color: var(--marker); transition: transform .2s, color .2s; }
-.hero-links a:hover { background: var(--marker); border-color: var(--marker); color: var(--paper); }
-.hero-links a:hover .go { color: var(--paper); transform: translate(2px, -2px); }
+.hero-links a:hover { background: var(--marker); border-color: var(--marker); color: var(--ink); }   /* 粉色上的字用黑 */
+.hero-links a:hover .go { color: var(--ink); transform: translate(2px, -2px); }
 
 /* 深梅紫色塊 + 主視覺：插畫突破色塊上緣 */
 .plate {
@@ -398,7 +405,7 @@ dd > span[lang="en"], .timeline p > span[lang="en"] {
 /* ---------- 小說：作品目錄＋切換面板 ---------- */
 .badge-18 {
   display: inline-block; vertical-align: middle;
-  padding: .1rem .4rem; background: var(--marker); color: var(--paper);
+  padding: .1rem .4rem; background: var(--marker); color: var(--ink);
   font: 700 .75rem/1.2 var(--en); letter-spacing: .04em;
 }
 h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
@@ -462,12 +469,12 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .contact-info { padding-right: clamp(280px, 33vw, 440px); }   /* 讓出右上角給信號圖形 */
 .contact-links { grid-template-columns: max-content; margin-top: 1.2rem; }
 .contact-links a { gap: 1rem; padding: .6rem .85rem; font-family: var(--zh); font-weight: 500; font-size: .92rem; }
-.contact-links a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: #b8b6c4; margin-left: .3em; }
-.contact-links a:hover span { color: var(--paper); }
+.contact-links a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--mist); margin-left: .3em; }
+.contact-links a:hover span { color: var(--ink); }
 /* 信號圖形：右上角 */
 /* top 往下留空間：充能後天線頂端外會多出訊號弧（overflow: visible），不能壓到區塊上緣的黑線 */
 .signal { position: absolute; z-index: -1; right: 0; top: 2rem; width: clamp(260px, 31vw, 420px); color: var(--steel); pointer-events: none; overflow: visible; transition: color .4s; }
-.signal .wedge { transform-box: fill-box; transform-origin: 8% 100%; }   /* 天線從平台上的根部伸縮 */
+.signal .wedge { fill: var(--marker); transform-box: fill-box; transform-origin: 8% 100%; }   /* 天線從平台上的根部伸縮 */
 .signal .ring { transform-box: view-box; transform-origin: 200px 190px; }   /* 繞 C 的圓心晃動 */
 /* 充能訊號弧：空槽是細線色，亮起後和圓環同色；從天線頂端（297.9, -12.9）放大落位 */
 .signal .bar { stroke: var(--rule); transform-box: view-box; transform-origin: 300px -18.5px; }
@@ -482,7 +489,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 }
 .signal-btn span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .3em; }
 .signal-btn:hover { background: var(--ink); color: var(--paper); }
-.signal-btn:hover span { color: #b8b6c4; }
+.signal-btn:hover span { color: var(--mist); }
 .signal-btn:active { transform: translate(2px, 2px); box-shadow: 0 0 0 var(--marker); }
 .signal-count { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: 1.1rem; line-height: 1; color: var(--marker); display: inline-block; font-variant-numeric: tabular-nums; }
 /* 宇宙的回話：疊在按鈕下方，不佔版面高度，出現時按鈕不會被往上擠 */
@@ -501,9 +508,9 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .contact-flood { position: absolute; inset: 0; z-index: -2; background: var(--signal); box-shadow: 0 0 0 100vmax var(--signal); clip-path: inset(0 -100vmax 0); pointer-events: none; }
 .is-answered { color: var(--paper); transition: color .4s; }
 .is-answered :is(.signal, .signal-count, .signal-reply, .signal-song) { color: var(--paper); }
-.is-answered :is(.sec-head h2 span, .signal-reply span) { color: #b8b6c4; }
+.is-answered :is(.sec-head h2 span, .signal-reply span) { color: var(--mist); }
 .is-answered .signal-song:hover { color: var(--marker); }
-.is-answered .side-circle { color: #5a4e66; }
+.is-answered .side-circle { color: var(--dim-signal); }
 /* 座右銘：放在頭像下方，粗玫瑰條標示，字級低於開頭那一行 */
 .motto { position: relative; margin-top: 1.4rem; padding: .2rem 0 .2rem 1rem; border-left: 6px solid var(--marker); }
 .motto p { font-family: var(--serif); }
@@ -544,11 +551,11 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 /* 黑塊裡的同色調構成圓：平常幾乎看不見，hover 變梅紫時淡淡浮現 */
 .band-circle {
   position: absolute; right: -7rem; top: 50%; transform: translateY(-50%);
-  width: clamp(240px, 24vw, 340px); color: #262626; pointer-events: none;
+  width: clamp(240px, 24vw, 340px); color: var(--dim); pointer-events: none;
   transition: color .8s ease, rotate 1.4s cubic-bezier(.2, .7, .2, 1);
 }
 /* hover（沉穩）：底色慢慢轉梅紫、構成圓緩緩轉動、上緣玫瑰條拉滿、箭頭往前推 */
-.dev-band:is(:hover, :focus-visible) .band-circle { color: rgba(255, 255, 255, .16); rotate: -35deg; }
+.dev-band:is(:hover, :focus-visible) .band-circle { color: var(--dim-signal); rotate: -35deg; }   /* hover 時底色轉梅紫，構成圓跟著換 */
 @media (max-width: 760px) { .band-circle { right: -6rem; top: 1rem; transform: none; width: 220px; } }
 .dev-band::before { content: ""; position: absolute; left: 0; top: 0; width: 2.5rem; height: 6px; background: var(--marker); transition: width .9s cubic-bezier(.2, .7, .2, 1); }
 .dev-band:is(:hover, :focus-visible)::before { width: 100%; }
@@ -558,7 +565,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .dev-band-title-en { display: block; margin-top: .3rem; color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s2); line-height: 1; }
 .dev-band-body { grid-column: 6 / 11; font-size: var(--s1); line-height: 1.5; }
 .dev-band-body span { display: block; }
-.dev-band-body span[lang="en"] { margin-top: .4rem; font-size: .75em; color: #b8b6c4; }
+.dev-band-body span[lang="en"] { margin-top: .4rem; font-size: .75em; color: var(--mist); }
 .dev-band-arrow { grid-column: 11 / 13; justify-self: end; width: clamp(40px, 5vw, 64px); color: var(--marker); transition: transform .7s cubic-bezier(.2, .7, .2, 1); }
 .dev-band:is(:hover, :focus-visible) .dev-band-arrow { transform: translateX(10px); }
 @media (prefers-reduced-motion: reduce) { .dev-band::before, .band-circle, .dev-band-arrow { transition: none; } }
@@ -591,12 +598,14 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .lv > span { display: inline !important; margin-left: .3em; }
 .lv::before {
   content: ""; flex: none; width: 8px; height: 8px; margin-right: 30px; align-self: center;
-  background: var(--c1); box-shadow: 11px 0 0 var(--c2), 22px 0 0 var(--c3);
+  /* 每格＝外層 --oN＋內縮 1.5px 的 --iN：實心格兩層都是黑；空格是鋼灰外框、紙白內裡 */
+  background: var(--i1);
+  box-shadow: inset 0 0 0 1.5px var(--o1), 11px 0 0 -1.5px var(--i2), 11px 0 0 0 var(--o2), 22px 0 0 -1.5px var(--i3), 22px 0 0 0 var(--o3);
 }
-.lv-3 { --c1: var(--ink); --c2: var(--ink); --c3: var(--ink); }
-.lv-2 { --c1: var(--ink); --c2: var(--ink); --c3: var(--rule); }
-.lv-1 { --c1: var(--ink); --c2: var(--rule); --c3: var(--rule); }
-.lv-0 { --c1: var(--rule); --c2: var(--rule); --c3: var(--rule); }
+.lv { --o1: var(--ink); --o2: var(--ink); --o3: var(--ink); --i1: var(--ink); --i2: var(--ink); --i3: var(--ink); }
+.lv-2 { --o3: var(--steel); --i3: var(--paper); }
+.lv-1 { --o2: var(--steel); --o3: var(--steel); --i2: var(--paper); --i3: var(--paper); }
+.lv-0 { --o1: var(--steel); --o2: var(--steel); --o3: var(--steel); --i1: var(--paper); --i2: var(--paper); --i3: var(--paper); }
 .matrix-key { margin-top: 1rem; font-size: .85rem; color: var(--steel); }
 .matrix-key span { display: block; }
 @media (max-width: 760px) {
@@ -612,7 +621,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .jump-en { display: block; margin-top: .2rem; color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s1); }
 .jump-desc { display: block; margin-top: .8rem; color: var(--steel); font-size: .9rem; line-height: 1.5; }
 .jump a:hover { background: var(--ink); color: var(--paper); }
-.jump a:hover .jump-desc { color: #b8b6c4; }
+.jump a:hover .jump-desc { color: var(--mist); }
 @media (max-width: 640px) {
   .jump { grid-template-columns: 1fr; }
   .jump a + a { border-left: 0; border-top: 2px solid var(--ink); }
@@ -630,7 +639,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 }
 .to-top svg { width: 22px; height: 22px; }
 .to-top.show { opacity: 1; visibility: visible; }
-.to-top:hover { background: var(--marker); color: var(--paper); border-color: var(--marker); }
+.to-top:hover { background: var(--marker); color: var(--ink); border-color: var(--marker); }
 
 /* ---------- 回首頁：首頁以外每一頁的最尾端，頁尾正上方 ---------- */
 .page-end { border-top: 2px solid var(--ink); padding: 1.4rem 0 clamp(3rem, 6vw, 4.5rem); }
@@ -639,10 +648,10 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
   padding: .7rem 1rem; border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
   font-weight: 500; font-size: .95rem; text-decoration: none; transition: background .2s, border-color .2s;
 }
-.home-link span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: #b8b6c4; margin-left: .3em; }
+.home-link span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--mist); margin-left: .3em; }
 .home-link .go { width: 14px; height: 14px; flex: none; color: var(--marker); transition: transform .2s, color .2s; }
-.home-link:hover { background: var(--marker); border-color: var(--marker); color: var(--paper); text-decoration: none; }
-.home-link:hover span, .home-link:hover .go { color: var(--paper); }
+.home-link:hover { background: var(--marker); border-color: var(--marker); color: var(--ink); text-decoration: none; }
+.home-link:hover span, .home-link:hover .go { color: var(--ink); }
 .home-link:hover .go { transform: translateX(-2px); }
 
 /* ---------- Footer ---------- */
@@ -651,7 +660,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 /* 頁尾：從底部冒出的同色調半圓，像地平線上的行星 */
 .foot-circle {
   position: absolute; left: 58%; top: 14px; transform: translateX(-50%);
-  width: 340px; color: #2a2a2a; pointer-events: none;
+  width: 340px; color: var(--dim); pointer-events: none;
 }
 @media (max-width: 640px) { .foot-circle { display: none; } }
 .foot-inner { display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 0; font-size: .85rem; }

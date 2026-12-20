@@ -18,7 +18,7 @@ section:last-of-type { border-bottom: 0; }   /* 最後一段下面接共用的�
 .note { margin-top: 1rem; font-size: .85rem; color: var(--steel); max-width: 46rem; }
 
 .grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
-.card { display: flex; flex-direction: column; border: 2px solid var(--ink); background: #fff; }
+.card { display: flex; flex-direction: column; border: 2px solid var(--ink); background: var(--white); }
 .card .stage { aspect-ratio: 1; display: grid; place-items: center; padding: 14%; }
 .card .stage.wide { aspect-ratio: 16 / 9; padding: 6% 8%; }
 .card figcaption { border-top: 2px solid var(--ink); padding: .7rem .85rem; font-size: .85rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .6rem; }
@@ -55,14 +55,14 @@ svg.logo-mark { color: var(--steel); }
 .zh-name { font-weight: 900; font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: .02em; display: block; }
 .en-name { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: clamp(2.2rem, 5.4vw, 3.8rem); line-height: .85; letter-spacing: -.01em; display: block; margin-top: .25em; }
 .en-sub { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; font-size: clamp(.7rem, 1.3vw, .9rem); letter-spacing: .18em; color: var(--steel); display: block; margin-top: .9em; border-top: 2px solid currentColor; padding-top: .6em; }
-.bg-plum .en-sub, .bg-ink .en-sub { color: #b8b6c4; border-color: var(--paper); }
+.bg-plum .en-sub, .bg-ink .en-sub { color: var(--mist); border-color: var(--paper); }
 .lockup-v { width: 70%; }
 .lockup-v svg { width: 52%; margin-bottom: 9%; }
 .lockup-v .zh-name { font-size: clamp(2rem, 4.6vw, 3rem); }
 .lockup-v .en-name { font-size: clamp(1.8rem, 4.2vw, 2.7rem); }
 
 /* 尺寸測試 */
-.ladder { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 2rem; padding: 1.5rem; border: 2px solid var(--ink); background: #fff; }
+.ladder { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.5rem 2rem; padding: 1.5rem; border: 2px solid var(--ink); background: var(--white); }
 .ladder figure { display: flex; flex-direction: column; align-items: center; gap: .4rem; font: 600 .72rem var(--en); font-variation-settings: "wdth" 88; color: var(--steel); }
 .ladder-label { font-size: .85rem; font-weight: 900; margin: 1.2rem 0 .5rem; }
 .ladder-label span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .4em; }
@@ -70,7 +70,7 @@ svg.logo-mark { color: var(--steel); }
 /* 構成圖 */
 .construct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
 @media (max-width: 760px) { .construct { grid-template-columns: 1fr; } }
-.construct .stage { border: 2px solid var(--ink); background: #fff; padding: 5%; }
+.construct .stage { border: 2px solid var(--ink); background: var(--white); padding: 5%; }
 .construct dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1.2rem; font-size: .92rem; }
 .construct dt { font-weight: 900; }
 .construct dd { margin: 0; color: var(--steel); }
@@ -86,10 +86,10 @@ svg.logo-mark { color: var(--steel); }
 .steps li::before { content: counter(st); position: absolute; left: 0; top: 0; font: 800 1.05rem/1.55 var(--en); font-variation-settings: "wdth" 62; color: var(--marker); }
 .steps li b { color: var(--ink); font-weight: 900; }
 .steps li > b:first-child { margin-right: .6em; }
-code { font: 600 .85em var(--en); font-variation-settings: "wdth" 88; color: var(--ink); background: #e8e6ed; padding: .05em .35em; white-space: nowrap; }
+code { font: 600 .85em var(--en); font-variation-settings: "wdth" 88; color: var(--ink); background: var(--code-bg); padding: .05em .35em; white-space: nowrap; }
 .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.5rem; margin-top: 2.5rem; align-items: start; }
 .tables thead ~ tbody td { white-space: nowrap; }
-.tables table { border-collapse: collapse; width: 100%; font-size: .82rem; background: #fff; border: 2px solid var(--ink); }
+.tables table { border-collapse: collapse; width: 100%; font-size: .82rem; background: var(--white); border: 2px solid var(--ink); }
 .tables caption { text-align: left; font-weight: 900; font-size: .9rem; padding-bottom: .4rem; }
 .tables th, .tables td { padding: .45rem .6rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
 .tables td { font-family: var(--en); font-variation-settings: "wdth" 88; color: var(--steel); }
