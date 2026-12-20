@@ -93,7 +93,7 @@ eleventy.config.js         複製靜態檔、快取版本號
   - 飛出去的圓弧必須放在固定於視窗的 `.fx-layer`，放回聯絡區會讓手機版頁面跳動。
 - **彩蛋：鴿子**：連點頭像 3 次觸發。唯一的提示是自介裡的「尤其是鴿子」，請保留這句。
 - **新增圖片**：先剝離 EXIF／XMP（Canva 匯出的 PNG 會帶作者名與帳號 ID）。
-- **網站圖示與聯絡區圖形都是 CL 標誌**：規則以 `/logo/` 為準。`favicon.ico`、`favicon.svg`、`assets/images/apple-touch-icon.png` 用小尺寸版＋深梅紫底；apple-touch-icon 不做圓角（iOS 會自己裁）。舊的「青」字圖標只留在 `/logo/`，不要刪。
+- **網站圖示與聯絡區圖形都是 CL 標誌**：規則以 `/logo/` 為準。`favicon.ico`、`favicon.svg`、`assets/images/apple-touch-icon.png` 用小尺寸版＋單色黑（紙白底、全黑標誌）；apple-touch-icon 不做圓角（iOS 會自己裁）。舊的「青」字圖標只留在 `/logo/`，不要刪。
 
 ## 待補
 

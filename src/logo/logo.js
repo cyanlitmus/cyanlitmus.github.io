@@ -19,19 +19,20 @@ const COLORS = {
 function symbolInner(id, fg, wedge) {
   const sym = document.getElementById("m-" + id);
   const clone = sym.cloneNode(true);
-  // 用 style 掛 --wedge 的元素：粉色楔形（只有填色）
+  // 用 style 掛 --wedge 的元素：粉色楔形（填色；有描邊寬度的也一起描邊，圓角靠描邊做出來）
   clone.querySelectorAll("[style]").forEach(n => {
     n.removeAttribute("style");
     n.setAttribute("fill", wedge);
+    if (n.hasAttribute("stroke-width")) n.setAttribute("stroke", wedge);
   });
   return { body: clone.innerHTML.replaceAll("currentColor", fg).replace(/<!--[\s\S]*?-->/g, "").trim(), viewBox: sym.getAttribute("viewBox") };
 }
 
 function buildSVG(v, c) {
   if (v === "icon") {
-    // 小尺寸版；往左上偏移，讓視覺重心落在 (50, 49.5)，略高於幾何中心
-    const m = symbolInner("cl-bold", "#f4f3f6", "#d4517e");
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#3d3249"/><svg x="15.3" y="13.7" width="66" height="66" viewBox="${m.viewBox}">${m.body}</svg></svg>`;
+    // 小尺寸版；位置對齊 16px 像素格（平台上緣第 10 像素、圓環左緣第 1 像素）
+    const m = symbolInner("cl-bold", "#000000", "#000000");   // 單色黑：網站 favicon 用的配色
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f4f3f6"/><svg x="6.25" y="3.865" width="87.5" height="87.5" viewBox="${m.viewBox}">${m.body}</svg></svg>`;
   }
   if (v === "avatar") {
     const m = symbolInner("cl", "#000000", "#d4517e");
