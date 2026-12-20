@@ -32,8 +32,9 @@
     .top h1 span { display: block; font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: .55em; letter-spacing: .02em; color: var(--steel); margin-top: .3rem; }
     .top p { margin-top: 1rem; max-width: 42rem; color: var(--steel); font-size: .95rem; }
 
-    /* 回主站按鈕：沿用主站 404 的 .hero-links .nf-links 樣式 */
-    .back { list-style: none; margin: 1.6rem 0 0; padding: 0; display: flex; }
+    /* 回首頁按鈕：沿用主站 .page-end .home-link 的樣式，放在頁面最尾端 */
+    .page-end { padding-top: 1.4rem; padding-bottom: 2rem; }
+    .back { list-style: none; margin: 0; padding: 0; display: flex; }
     .back a { display: flex; align-items: center; gap: 1.2rem; padding: .7rem 1rem; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-family: var(--zh); font-weight: 500; font-size: .95rem; text-decoration: none; transition: background .2s, border-color .2s; }
     .back a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: #b8b6c4; margin-left: .3em; }
     .back .go { width: 14px; height: 14px; flex: none; color: var(--marker); transition: transform .2s, color .2s; }
@@ -158,9 +159,6 @@
     <div class="wrap">
       <h1>個人標誌設計稿<span lang="en">CLIMUS — LOGO STUDY · v7 “ANTENNA ON A PLATFORM”</span></h1>
       <p>從主站「聯絡」區塊的構成圖（大圓、黑橫條、玫瑰粉楔形）出發，總意象是<b>「平台上的天線」</b>：構成圓在右側打開成 <b>C</b>；粉色楔形立在平台上、穿過 C 的開口向宇宙發射愛的電波，同時是 <b>L</b> 的豎畫；黑色梯形平台是 L 的橫畫。所有尺寸都由一個基本單位 s 推出，照「02 設計規則」可以完整復刻。主站檔案沒有任何修改。</p>
-      <ul class="back">
-        <li><a href="/">回主站 <span lang="en">Home</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H2.5M7 3.5L2.5 8 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
-      </ul>
     </div>
   </header>
 
@@ -397,6 +395,13 @@
     </section>
 
   </main>
+
+  <!-- 回首頁：和主站各頁一致，固定放在頁面最尾端（頁尾正上方） -->
+  <nav class="wrap page-end" aria-label="回首頁 Back to home">
+    <ul class="back">
+      <li><a href="/">回首頁 <span lang="en">Home</span><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H2.5M7 3.5L2.5 8 7 12.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a></li>
+    </ul>
+  </nav>
 
   <footer class="wrap">設計稿・不連結到主站・<span lang="en">noindex</span></footer>
 

@@ -32,7 +32,9 @@ src/404.html        找不到頁面（GitHub Pages 自動使用）
 
 ### 頁首、頁尾（共用模板）
 
-`<head>`、頁首、回到頁首按鈕、頁尾都只寫一份，放在 `src/_includes/`，由 Eleventy 在建置時套進每一頁。選單項目和頁尾連結寫在 `src/_data/site.json`，改那裡就會改到所有頁面。
+`<head>`、頁首、回到頁首按鈕、回首頁按鈕、頁尾都只寫一份，放在 `src/_includes/`，由 Eleventy 在建置時套進每一頁。
+
+**回首頁按鈕**：首頁以外的每一頁，都固定放在頁面最尾端（頁尾正上方、上方一條粗線），由 `partials/home-link.njk` 自動加上，頁面本身不要再另外放。獨立的 `logo/` 頁用同樣的位置與樣式手動放一份。選單項目和頁尾連結寫在 `src/_data/site.json`，改那裡就會改到所有頁面。
 
 導覽列連結由模板自動決定：
 
@@ -99,7 +101,7 @@ src/404.html        找不到頁面（GitHub Pages 自動使用）
 │   │   └── index.html         Logo 設計稿（隱藏頁、noindex，主站不連過去；原樣複製，不套頁首頁尾）
 │   ├── _includes/
 │   │   ├── layouts/base.njk   整頁骨架：<head>＋頁首＋內容＋頁尾＋script
-│   │   └── partials/          head.njk、header.njk、footer.njk、to-top.njk
+│   │   └── partials/          head.njk、header.njk、footer.njk、to-top.njk、home-link.njk
 │   ├── _data/
 │   │   └── site.json          網址、選單項目、頁尾連結、分享預覽圖
 │   ├── css/

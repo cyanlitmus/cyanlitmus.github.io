@@ -9,6 +9,9 @@
 {% include "partials/header.njk" %}
 
 {{ content | safe }}
+{% if page.url != "/" %}
+{% include "partials/home-link.njk" %}
+{% endif %}
 {% if toTop %}
 {% include "partials/to-top.njk" %}
 {% endif %}

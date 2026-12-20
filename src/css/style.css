@@ -620,6 +620,19 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .to-top.show { opacity: 1; visibility: visible; }
 .to-top:hover { background: var(--marker); color: var(--paper); border-color: var(--marker); }
 
+/* ---------- 回首頁：首頁以外每一頁的最尾端，頁尾正上方 ---------- */
+.page-end { border-top: 2px solid var(--ink); padding: 1.4rem 0 clamp(3rem, 6vw, 4.5rem); }
+.home-link {
+  display: inline-flex; align-items: center; gap: 1.2rem;
+  padding: .7rem 1rem; border: 2px solid var(--ink); background: var(--ink); color: var(--paper);
+  font-weight: 500; font-size: .95rem; text-decoration: none; transition: background .2s, border-color .2s;
+}
+.home-link span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: #b8b6c4; margin-left: .3em; }
+.home-link .go { width: 14px; height: 14px; flex: none; color: var(--marker); transition: transform .2s, color .2s; }
+.home-link:hover { background: var(--marker); border-color: var(--marker); color: var(--paper); text-decoration: none; }
+.home-link:hover span, .home-link:hover .go { color: var(--paper); }
+.home-link:hover .go { transform: translateX(-2px); }
+
 /* ---------- Footer ---------- */
 .foot { position: relative; overflow: hidden; background: var(--ink); color: var(--paper); }
 .foot-inner { position: relative; }
@@ -660,13 +673,8 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .nf-body h1 span, .nf-body p span { display: block; margin-top: .3rem; font-family: var(--en); font-weight: 600; font-size: 1rem; font-variation-settings: "wdth" 88; color: var(--steel); }
 .nf-body p { margin-top: 1rem; font-size: 1.05rem; }
 .nf-body p span { font-weight: 400; font-size: .9rem; }
-.nf-links { margin-top: 1.6rem; grid-template-columns: max-content; }
-.nf-links a { gap: 1.2rem; padding: .7rem 1rem; font-family: var(--zh); font-weight: 500; font-size: .95rem; }
-.nf-links a span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: #b8b6c4; margin-left: .3em; }
-.nf-links a:hover span { color: var(--paper); }
 @media (max-width: 760px) {
   .nf { grid-template-columns: 1fr; align-items: start; min-height: 0; }
   .nf-code, .nf-body { grid-column: 1; }
   .nf-body { margin-top: 1.5rem; }
-  .nf-links { grid-template-columns: max-content; }
 }
