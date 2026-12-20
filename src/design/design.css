@@ -82,7 +82,7 @@
 .on-ink .s-circle { color: var(--dim); }
 .on-signal .s-circle { color: var(--dim-signal); }
 
-/* 表格（01 特殊輔助色、06 各段配色、07 字級、08 行高、13 線條） */
+/* 表格（01 特殊輔助色、06 各段配色、07 字級、08 行高、13 裝飾性文字、14 線條） */
 .tables.one { grid-template-columns: 1fr; margin-top: 0; overflow-x: auto; }
 .tables.one + .tables.one { margin-top: 1.5rem; }
 .tables caption span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .4em; font-size: .85em; }
@@ -175,7 +175,18 @@
 .ts-caption { font-size: var(--s-1); line-height: var(--lh-20); color: var(--steel); }
 @media (max-width: 620px) { .ts-row { grid-template-columns: 1fr; gap: .3rem; } }
 
-/* ---------- 13 線條 ---------- */
+/* ---------- 13 裝飾性文字（樣本與網站同一組規格） ---------- */
+.tables.one + .rules { margin-top: 1.6rem; }
+.deco td.deco-cell { width: 11rem; vertical-align: middle; }
+.deco tbody th span { display: block; font-weight: 400; font-size: var(--s-1); line-height: var(--lh-20); color: var(--steel); }
+.dc-word { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s5); line-height: .78; color: var(--rule); }
+.dc-tag { display: block; font-size: var(--s-1); line-height: var(--lh-20); color: var(--steel); }
+.dc-tag + .dc-tag { margin-top: .6rem; }
+.dc-tag b { margin-right: .6em; font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: .04em; }
+.dc-dark { width: fit-content; padding: .3rem .6rem; background: var(--signal); color: var(--paper); }
+.dc-dark b { color: var(--mist); letter-spacing: .06em; }
+
+/* ---------- 14 線條 ---------- */
 .lines td.ln-cell { width: 8rem; vertical-align: middle; }
 .ln { display: block; width: 6rem; }
 .ln-struct { border-top: 2px solid var(--ink); }
@@ -184,7 +195,7 @@
 .ln-mark { height: 6px; background: var(--marker); }
 .ln-lead { width: 3px; height: var(--lh-28); background: var(--marker); }
 
-/* ---------- 14 網格與對齊 ---------- */
+/* ---------- 15 網格與對齊 ---------- */
 .gridmap { margin: 0; padding: 1.4rem; border: 2px solid var(--ink); background: var(--white); overflow-x: auto; }
 .gm-row { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: .5rem; min-width: 40rem; }
 .gm-row span { padding: .3rem .5rem; border-top: 2px solid var(--ink); background: var(--paper); font-size: var(--s-1); line-height: var(--lh-20); white-space: nowrap; overflow: hidden; }

@@ -161,7 +161,7 @@ scripts: ["/design/design.js"]
         <li><b>行高落在 4px 網格</b>段落用 <code>--lh-20</code>～<code>--lh-32</code>；標題用 1～1.25 倍。只有一行的元件（按鈕、標章、計數器）可以用 1，讓框貼著字。</li>
         <li><b>段落寬度用字數</b>多行的文字一律加 <code>max-width: var(--measure)</code>，每行 36 字。</li>
         <li><b>明體只給寫作者的聲音</b>Noto Serif TC 只用在小說節錄與座右銘。小說節錄用長文行高 <code>--lh-32</code>。</li>
-        <li><b>英文只當標籤、名稱與術語</b>內容只寫中文，不附英文翻譯。英文只出現在三種地方：區段與頁面標題的裝飾標籤、名稱（Climus、eraTCL、GitHub）、開發技能表的專業術語。英文標籤用 Archivo，以 <code>wdth</code> 軸切換窄體（62～88）。</li>
+        <li><b>英文只當標籤、名稱與術語</b>內容只寫中文，不附英文翻譯。英文只出現在四種地方：區段與頁面標題的裝飾標籤、名稱（Climus、eraTCL、GitHub）、開發技能表的專業術語、裝飾性文字（見 13）。英文標籤用 Archivo，以 <code>wdth</code> 軸切換窄體（62～88）。</li>
         <li><b>窄螢幕不另外縮小段落</b>標題靠 <code>clamp()</code> 自動縮放，內文段落在任何寬度都是 16。空間有限的元件（手機選單、首頁目錄）可以換相鄰的一級。</li>
       </ol>
     </section>
@@ -180,6 +180,32 @@ scripts: ["/design/design.js"]
       </div>
     </section>
 
+    <!-- 13 裝飾性文字 -->
+    <section>
+      <div class="sec-title"><b lang="en">13</b><h2>裝飾性文字<span lang="en">Decorative type</span></h2></div>
+      <div class="tables one">
+        <table class="deco">
+          <thead><tr><th>樣本</th><th>手法</th><th>放在哪</th><th>規格</th></tr></thead>
+          <tbody>
+            <tr><td class="deco-cell"><span class="dc-word" lang="en">NOVELS</span></td><th>直排巨字<span lang="en">構成主義</span></th>
+              <td class="nt">區段左欄的下半部，寫區段的英文名或短詞（GAMES、NOVELS、ABOUT、MAIL、GAMEDEV、SOFTWARE）</td>
+              <td class="nt"><code>clamp(--s5, 8vw, 120px)</code>、行高 .78<br>轉 90°，由下往上讀；壓在構成圓下層<br>細線灰；梅紫底上改暗梅紫；760px 以下不顯示</td></tr>
+            <tr><td class="deco-cell"><span class="dc-tag"><b lang="en">01</b>戀愛、旅行</span><span class="dc-tag dc-dark"><b lang="en">FIG.01</b>eraTCL 主視覺</span></td><th>規格標籤<span lang="en">工業機能風</span></th>
+              <td class="nt">作品分頁的編號（類型那一行的開頭）、主視覺的圖號</td>
+              <td class="nt">跟著所在那一行的字級<br>鋼灰；選中的分頁改玫瑰粉；梅紫底上用霧灰</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ol class="steps rules">
+        <li><b>只用英文窄體</b>Archivo 800，<code>wdth</code> 62。中文不做裝飾字。</li>
+        <li><b>不帶資訊</b>拿掉也不影響閱讀。讀屏器不讀：CSS 產生的字把替代文字留空（<code>content: … / ""</code>）。</li>
+        <li><b>比內容淡</b>大字只用細線灰或暗梅紫，小標籤用鋼灰或霧灰；玫瑰粉只給選中狀態。</li>
+        <li><b>只放在固定位置</b>直排巨字只在左欄留白，規格標籤只在編號與圖說。不壓在內文或圖片上。</li>
+        <li><b>字要完整</b>直排巨字只放放得下的短詞；區段太短就不放，不讓字被切在中間。</li>
+        <li><b>窄螢幕只留規格標籤</b>760px 以下沒有左欄留白，直排巨字不顯示。</li>
+      </ol>
+    </section>
+
     <!-- ===== C 線條與對齊 ===== -->
     <header class="part" id="layout">
       <h2><b lang="en">C</b>線條與對齊<span lang="en">Lines &amp; alignment</span></h2>
@@ -187,9 +213,9 @@ scripts: ["/design/design.js"]
       <p>版面放在 <b>12 欄網格</b>上。區段標題佔 1～3 欄，內容佔 4～12 欄；內容裡的每一欄起點都落在欄線上。</p>
     </header>
 
-    <!-- 13 線條 -->
+    <!-- 14 線條 -->
     <section>
-      <div class="sec-title"><b lang="en">13</b><h2>線條<span lang="en">Rules &amp; strokes</span></h2></div>
+      <div class="sec-title"><b lang="en">14</b><h2>線條<span lang="en">Rules &amp; strokes</span></h2></div>
       <div class="tables one">
         <table class="lines">
           <thead><tr><th>樣本</th><th>名稱</th><th>規格</th><th>用在哪</th></tr></thead>
@@ -205,9 +231,9 @@ scripts: ["/design/design.js"]
       <p class="note">例外只有兩種：焦點框（<code>2px</code> 玫瑰粉外框，鍵盤操作時才出現），以及圖示筆畫（程度方塊、信號圖形，依圖示本身的比例）。</p>
     </section>
 
-    <!-- 14 網格與對齊 -->
+    <!-- 15 網格與對齊 -->
     <section>
-      <div class="sec-title"><b lang="en">14</b><h2>網格與對齊<span lang="en">Grid &amp; alignment</span></h2></div>
+      <div class="sec-title"><b lang="en">15</b><h2>網格與對齊<span lang="en">Grid &amp; alignment</span></h2></div>
       <figure class="gridmap" aria-label="12 欄網格上的元件位置">
         <div class="gm-row gm-num" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
         <p class="gm-lab">頁面</p>
@@ -226,11 +252,11 @@ scripts: ["/design/design.js"]
       <p class="note">欄寬寫成 <code>:root</code> 的 <code>--c9</code>（內容區的一欄）與 <code>--c6</code>（第二欄裡的一欄），元件用欄數乘上欄寬、再加上間距 <code>--gutter</code>。表格欄寬改用容器單位 <code>cqw</code>。以上只在寬螢幕生效；760px 以下全部單欄，技能表在 1000px 以下改成直排清單。</p>
     </section>
 
-    <!-- 15 線條與對齊規則 -->
+    <!-- 16 線條與對齊規則 -->
     <section>
-      <div class="sec-title"><b lang="en">15</b><h2>線條與對齊規則<span lang="en">Layout rules</span></h2></div>
+      <div class="sec-title"><b lang="en">16</b><h2>線條與對齊規則<span lang="en">Layout rules</span></h2></div>
       <ol class="steps rules">
-        <li><b>線條只有五種</b>結構線、分組線、分列線、標記、引線（見 13）。不用 1.5px、5px 這類中間值。</li>
+        <li><b>線條只有五種</b>結構線、分組線、分列線、標記、引線（見 14）。不用 1.5px、5px 這類中間值。</li>
         <li><b>由外往內越來越細</b>表格與清單的上緣用結構線，分組之間用分組線，同一組的列與列用分列線。</li>
         <li><b>玫瑰粉線只做兩件事</b>橫的 6px 是標記與選中狀態；直的 3px 是引言與說明。</li>
         <li><b>一切對齊 12 欄網格</b>區段標題佔 1～3 欄，內容佔 4～12 欄。物件的左緣落在某一欄的起點。</li>

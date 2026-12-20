@@ -527,6 +527,29 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
   .matrix th:last-child, .matrix td:last-child { padding-right: 0; }
 }
 
+/* ---------- 裝飾性文字：工業機能風、構成主義、Swiss design ----------
+   只用英文窄體（Archivo wdth 62），不帶資訊、讀屏器不讀。規則見 /design/ */
+/* 直排巨字：構成主義的出血大字，壓在左欄下半部、被區段下緣裁切 */
+@media (min-width: 761px) {
+  .sec-head { position: relative; }
+  .sec-head[data-word]::after {
+    content: attr(data-word) / ""; position: absolute; z-index: -1; left: 0; bottom: 0; max-height: calc(100% - 10rem); overflow: hidden;
+    writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap;
+    font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: clamp(var(--s5), 8vw, calc(var(--s6) * 1.25)); line-height: .78;
+    color: var(--rule); pointer-events: none;
+  }
+  .is-answered .sec-head[data-word]::after { color: var(--dim-signal); }
+}
+/* 規格標籤：工業機能風的型號與圖號 */
+.tab-index { counter-reset: tab; }
+.tab { counter-increment: tab; }
+.tab-sub::before {
+  content: counter(tab, decimal-leading-zero) / ""; margin-right: .6em;
+  font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: .04em; color: var(--steel);
+}
+.tab[aria-selected="true"] .tab-sub::before { color: var(--marker); }
+.plate figcaption b { margin-right: .6em; font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: .06em; color: var(--mist); }
+
 /* ---------- Page head（次頁頂部） ---------- */
 .page-head { padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem); }
 .page-head h1 { font-weight: 900; font-size: clamp(var(--s4), 8vw, var(--s6)); line-height: 1; letter-spacing: .02em; }
