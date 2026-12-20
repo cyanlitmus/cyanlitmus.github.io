@@ -9,11 +9,13 @@ document.querySelectorAll(".ladder").forEach(el => {
 
 // 匯出：組出獨立的 SVG（顏色寫死，不依賴本頁 CSS）
 const COLORS = {
-  ink:   { bg: null,      fg: "#000000", wedge: "#d4517e" },
-  plum:  { bg: "#3d3249", fg: "#f4f3f6", wedge: "#d4517e" },
-  black: { bg: "#000000", fg: "#f4f3f6", wedge: "#d4517e" },
-  mono:  { bg: null,      fg: "#000000", wedge: "#000000" },
-  lowvis: { bg: "#f4f3f6", fg: "#cfcdd6", wedge: "#e2b9c8" },
+  // 彩色：粉色楔形固定
+  primary: { bg: null,     fg: "#66646f", wedge: "#d4517e" },   // 主案：鋼灰
+  plum:   { bg: "#3d3249", fg: "#f4f3f6", wedge: "#d4517e" },   // 深梅紫底
+  // 單色：三個元素同色
+  mono:   { bg: null,      fg: "#000000", wedge: "#000000" },   // 單色黑
+  black:  { bg: "#000000", fg: "#f4f3f6", wedge: "#f4f3f6" },   // 反白
+  lowvis: { bg: "#f4f3f6", fg: "#d3d1da", wedge: "#d3d1da" },   // 低可視度
 };
 
 function symbolInner(id, fg, wedge) {

@@ -35,9 +35,18 @@ section:last-of-type { border-bottom: 0; }   /* 最後一段下面接共用的�
 .bg-paper { background: var(--paper); }
 .bg-plum { background: var(--signal); color: var(--paper); }
 .bg-ink { background: var(--ink); color: var(--paper); }
-.bg-lowvis { background: var(--paper); color: #cfcdd6; --wedge: #e2b9c8; }
+.bg-lowvis { background: var(--paper); color: var(--rule); --wedge: var(--rule); }   /* 低可視度：全部細線灰 */
+.mono-ink { --wedge: var(--ink); }                    /* 單色：楔形和圓環同色 */
+.mono-paper { --wedge: var(--paper); }
+.grid.cols3 { grid-template-columns: repeat(3, 1fr); }   /* 04 配色：一組三款排一列 */
+@media (max-width: 860px) { .grid.cols3 { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); } }
+.grid + .ladder-label { margin-top: 2rem; }
 
 svg.logo-mark { width: 100%; height: auto; display: block; overflow: visible; }
+/* 主案配色：圓環與平台鋼灰。有底色或單色的卡片改用底色設定的顏色 */
+svg.logo-mark { color: var(--steel); }
+:is(.bg-plum, .bg-ink, .bg-lowvis, .mono-ink) svg.logo-mark { color: inherit; }
+.mono-ink { color: var(--ink); }
 
 /* 組合標誌 */
 .lockup-h { display: flex; align-items: center; gap: 6%; width: 100%; }

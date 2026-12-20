@@ -14,8 +14,8 @@
   --ink: #000000;
   --signal: #3d3249;      /* 深梅紫：取自 eraTCL 主視覺，Hero 色塊 */
   --marker: #d4517e;      /* 玫瑰粉標記 */
-  --steel: #66646f;       /* 次要文字 */
-  --rule: #d3d1da;        /* 細線 */
+  --steel: #66646f;       /* 鋼灰：次要文字；標誌主案的圓環與平台 */
+  --rule: #d3d1da;        /* 細線灰：細線；低可視度標誌 */
 
   --zh: "Noto Sans TC", "Archivo", system-ui, sans-serif;
   --en: "Archivo", "Noto Sans TC", system-ui, sans-serif;
@@ -466,7 +466,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .contact-links a:hover span { color: var(--paper); }
 /* 信號圖形：右上角 */
 /* top 往下留空間：充能後天線頂端外會多出訊號弧（overflow: visible），不能壓到區塊上緣的黑線 */
-.signal { position: absolute; z-index: -1; right: 0; top: 2rem; width: clamp(260px, 31vw, 420px); color: var(--ink); pointer-events: none; overflow: visible; transition: color .4s; }
+.signal { position: absolute; z-index: -1; right: 0; top: 2rem; width: clamp(260px, 31vw, 420px); color: var(--steel); pointer-events: none; overflow: visible; transition: color .4s; }
 .signal .wedge { transform-box: fill-box; transform-origin: 8% 100%; }   /* 天線從平台上的根部伸縮 */
 .signal .ring { transform-box: view-box; transform-origin: 200px 190px; }   /* 繞 C 的圓心晃動 */
 /* 充能訊號弧：空槽是細線色，亮起後和圓環同色；從天線頂端（297.9, -12.9）放大落位 */
