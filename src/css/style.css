@@ -293,7 +293,7 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 
 /* 補充說明：值的下方、鋼灰（例如語言能力 N87 的裝飾性英文） */
 .dd-note {
-  display: block; color: var(--steel); font-size: var(--s-h); line-height: var(--lh-24);
+  display: block; color: var(--steel); font-weight: 400; font-style: italic; font-size: var(--s-h); line-height: var(--lh-24);
 }
 
 /* ---------- Spec 表（工業規格表） ---------- */
@@ -303,8 +303,10 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
   padding: .9rem 0; border-bottom: 1px solid var(--rule); align-items: baseline;
 }
 .spec dt { font-weight: 500; font-size: var(--s-h); line-height: var(--lh-24); }
+.sec-body > .spec dd { font-weight: 700; }
+/* 窄螢幕：標籤與值仍左右並排，標籤欄固定寬 */
 @media (max-width: 520px) {
-  .spec > div { grid-template-columns: 1fr; gap: .2rem; }
+  .spec > div { grid-template-columns: 4.5rem 1fr; gap: .7rem; }
 }
 
 /* ---------- About ---------- */
@@ -378,6 +380,11 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 .year { color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: clamp(var(--s2), 3vw, var(--s3)); line-height: 1; }
 .timeline h3 { font-weight: 500; font-size: var(--s1); line-height: var(--lh-28); }
 .timeline p { margin-top: .6rem; }
+/* 窄螢幕：年份放在上方當標籤，標題與說明用整行寬度 */
+@media (max-width: 520px) {
+  .timeline li { grid-template-columns: 1fr; row-gap: .6rem; }
+  .year-tag { display: inline; margin: 0 0 0 .6em; }
+}
 
 /* ---------- Contact ---------- */
 .mail { font-family: var(--en); font-weight: 500; font-size: var(--s1); line-height: var(--lh-28); font-variation-settings: "wdth" 85; }
@@ -604,17 +611,19 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .matrix { width: 100%; border-collapse: collapse; border-top: 2px solid var(--ink); }
 .matrix th, .matrix td { text-align: left; vertical-align: top; padding: .85rem 1rem .85rem 0; }
 .matrix thead th { font-weight: 500; font-size: var(--s-1); line-height: var(--lh-20); border-bottom: 1px solid var(--ink); }
+/* 英文是術語標註：斜體鋼灰，和中文主名分開 */
 .matrix th span, .matrix td > span[lang="en"] {
-  display: block; color: var(--steel); font-weight: 400; font-size: var(--s-1); line-height: var(--lh-20);
+  display: block; color: var(--steel); font-weight: 400; font-style: italic; font-size: var(--s-1); line-height: var(--lh-20);
 }
 /* 技術項目的英文術語是保留的專業名詞，用「小字」而不是標註，才讀得清楚 */
 .matrix td > span[lang="en"] { font-size: var(--s-h); line-height: var(--lh-24); }
-.matrix tbody th { font-weight: 500; font-size: var(--s-h); line-height: var(--lh-24); }
+/* 類別是分組標題：粗體 */
+.matrix tbody th { font-weight: 700; font-size: var(--s-h); line-height: var(--lh-24); }
 .matrix tbody td { border-bottom: 1px solid var(--rule); }
 .matrix tr.group-start > * { border-top: 1px solid var(--ink); }
 .matrix td:last-child { font-size: var(--s-h); line-height: var(--lh-24); }
 /* 技能名稱：中英文同字重、同字級 */
-.matrix .tech { font-weight: 500; font-size: var(--s0); line-height: var(--lh-24); }
+.matrix .tech { font-weight: 700; font-size: var(--s0); line-height: var(--lh-24); }   /* 技能名稱：粗體，是每一列的主角 */
 .matrix .tech[lang="en"] { font-variation-settings: "wdth" 92; }
 /* 程度量表：三格方塊 */
 .lv { display: inline-flex; align-items: baseline; font-size: var(--s-h); line-height: var(--lh-24); white-space: nowrap; }
@@ -628,21 +637,29 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .lv { --o1: var(--ink); --o2: var(--ink); --o3: var(--ink); --i1: var(--ink); --i2: var(--ink); --i3: var(--ink); }
 .lv-2 { --o3: var(--steel); --i3: var(--paper); }
 .lv-1 { --o2: var(--steel); --o3: var(--steel); --i2: var(--paper); --i3: var(--paper); }
+/* 最高程度的文字加粗，掃一眼就找得到強項 */
+.lv-3 { font-weight: 700; }
 .lv-0 { --o1: var(--steel); --o2: var(--steel); --o3: var(--steel); --i1: var(--paper); --i2: var(--paper); --i3: var(--paper); }
-.matrix-key { margin-top: 1rem; font-size: var(--s-h); line-height: var(--lh-24); color: var(--steel); }
-.matrix-key span { display: block; }
+/* 程度圖例：放在第一張表上方，先看懂方塊再讀表 */
+.lv-key { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: 1.2rem; }
+.lv-key .lv { color: var(--ink); }
 /* 窄螢幕與中等寬度：表格改成直排清單，不橫向捲動。
    類別獨立一行 → 技術與程度並排 → 備註在下方；欄名由內容自己說明，只留給讀屏器 */
 @media (max-width: 1000px) {
   .matrix, .matrix tbody { display: block; }
   .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .matrix tr { display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: .25rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
+  /* 程度欄固定寬、靠左：每一列都是獨立的網格，欄寬固定，方塊才會上下對齊（最長是「■■□ 規劃中」） */
+  .matrix tr { display: grid; grid-template-columns: 1fr 5rem; column-gap: 1rem; row-gap: .15rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); }
+  .matrix td { line-height: var(--lh-24); }
   .matrix th, .matrix td { padding: 0; border: 0 !important; }
   .matrix tr.group-start { border-top: 1px solid var(--ink); }
-  .matrix tbody th { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .6rem; margin-bottom: .6rem; }
+  /* 類別升成分組標題：比項目大一級，組與組之間拉開 */
+  .matrix tbody th { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .6rem; margin: .6rem 0 .8rem; font-weight: 900; font-size: var(--s1); line-height: var(--lh-28); }
+  .matrix tr.group-start:first-child th { margin-top: 0; }
+  .matrix tbody th span { font-size: var(--s-h); line-height: var(--lh-24); }
   .matrix tbody th span { display: inline; }
-  .matrix td:nth-last-child(2) { justify-self: end; }
-  .matrix td:last-child { grid-column: 1 / -1; color: var(--steel); }
+  .matrix td:nth-last-child(2) { justify-self: start; }
+  .matrix td:last-child { grid-column: 1 / -1; color: var(--steel); font-size: var(--s-h); }
   .matrix td:last-child:empty { display: none; }
 }
 
