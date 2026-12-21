@@ -1,0 +1,249 @@
+---
+layout: layouts/base.njk
+permalink: /design/
+title: "設計規範 — 柯青 Climus"
+robots: "noindex, nofollow"
+bodyId: top
+bodyClass: page-design
+toTop: true
+styles: ["/logo/logo.css", "/design/design.css"]
+scripts: ["/design/design.js"]
+---
+{# 隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt。版面沿用 /logo/ 的樣式 #}
+  <header class="top">
+    <div class="wrap">
+      <h1>設計規範<span lang="en">CLIMUS — DESIGN SYSTEM · COLOUR, TYPE &amp; LAYOUT</span></h1>
+      <p>本頁是網站的配色、排版、線條與對齊規範。色票、字級、行高、段落寬度、欄寬的正本都在 <code>src/css/style.css</code> 的 <code>:root</code>。</p>
+      <nav class="toc" aria-label="本頁分區">
+        <a href="#colour"><b lang="en">A</b>配色<span lang="en">Colour</span></a>
+        <a href="#type"><b lang="en">B</b>排版<span lang="en">Type</span></a>
+        <a href="#layout"><b lang="en">C</b>線條與對齊<span lang="en">Layout</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="main">
+
+    <!-- ===== A 配色 ===== -->
+    <header class="part" id="colour">
+      <h2><b lang="en">A</b>配色<span lang="en">Colour</span></h2>
+      <p>網站以<b>梅紫＋玫瑰粉</b>為主，兩色都取自 eraTCL 主視覺。原則是<b>色系在精不在多</b>：每個顏色都要有名字、有工作。</p>
+      <p>對比門檻：<b>3.5 以上</b>文字可用；3 到 3.5 只用在大字和圖形；3 以下只當裝飾。這是本站自訂的標準，比 WCAG AA 的 4.5 寬。</p>
+      <p>顏色分三層：<b>核心色</b>撐起整個網站；<b>輔助色</b>在特定場合出現；<b>特殊輔助色</b>只用在一個地方。</p>
+    </header>
+
+    <!-- 01 色卡 -->
+    <section>
+      <div class="sec-title"><b lang="en">01</b><h2>色卡<span lang="en">Colour cards</span></h2></div>
+      <p class="ladder-label">核心色與輔助色<span lang="en">Core &amp; auxiliary</span></p>
+      <div class="tk-grid" id="named"></div>
+      <p class="ladder-label">特殊輔助色<span lang="en">Special — one job each</span></p>
+      <div class="tables one"><table id="special"></table></div>
+      <p class="note">要在新的地方用，先看能不能用核心色或輔助色；真的需要，就在這張表加一列，寫清楚用途和範圍。暗灰、暗梅紫是配合黑、梅紫挑的，調整這兩個核心色時要一起檢查。</p>
+    </section>
+
+    <!-- 02 分工 -->
+    <section>
+      <div class="sec-title"><b lang="en">02</b><h2>分工<span lang="en">Jobs</span></h2></div>
+      <div class="six" id="six"></div>
+    </section>
+
+    <!-- 03 配色規則 -->
+    <section>
+      <div class="sec-title"><b lang="en">03</b><h2>配色規則<span lang="en">Colour rules</span></h2></div>
+      <ol class="steps rules">
+        <li><b>每個顏色都要有名字</b>核心色、輔助色、特殊輔助色都寫在 <code>:root</code>，用固定色碼，不在程式裡現場混色。CSS、JS、SVG 裡不准出現沒有名字的色碼。新增顏色前，先看能不能併進現有的顏色。</li>
+        <li><b>玫瑰粉是唯一的粉</b>用在線、條、方塊、圖示、楔形、大字和文字。粉色字在紙白上是 3.60，過 3.5 門檻，可以當文字用；在梅紫上只有 3.01，只當圖形、大字和 hover 回饋。</li>
+        <li><b>粉色上的字用黑</b>紙白在粉色上是 3.60，雖然過門檻，黑字有 5.28，更清楚。hover 按鈕、18+ 標章都照這條。</li>
+        <li><b>梅紫是唯一的深色塊</b>黑色是文字和 Swiss 粗線；梅紫負責 Hero、封面底、頭像、宇宙的回答、404。</li>
+        <li><b>細線灰只當裝飾</b>細線灰在紙白上只有 1.37。「看不到就少了資訊」的東西（程度量表的空格）用鋼灰。</li>
+        <li><b>暗底上的構成圓用特殊輔助色</b>黑底用暗灰 <code>--dim</code>，梅紫底用暗梅紫 <code>--dim-signal</code>；底色在 hover 時換色，構成圓也跟著換。</li>
+        <li><b>白板要有黑框</b>純白和紙白只差 1.11，白板一定要配黑框（設計規範頁用 2px），不要只靠底色分層。白板上的字照紙白的規則；粉色字在白底上是 3.98。</li>
+        <li><b>JS、SVG 也引用色票</b>用 <code>getComputedStyle</code> 讀 CSS 變數，或讓 SVG 用 <code>currentColor</code>／<code>var()</code>。只有離開網站的檔案（favicon、標誌匯出）可以寫色碼。</li>
+      </ol>
+    </section>
+
+    <!-- 04 對比表 -->
+    <section>
+      <div class="sec-title"><b lang="en">04</b><h2>對比表<span lang="en">Contrast matrix (WCAG 2.2)</span></h2></div>
+      <p class="note" style="margin:0 0 1rem">數值由本頁即時計算。<b class="pass">可用</b> 文字可用（3.5 以上，本站標準）；<b class="large">大字</b> 只能用在大字和圖形（3 到 3.5）；<b class="fail">—</b> 只能當裝飾。粗框是規則允許的組合。</p>
+      <div class="scroll"><table class="matrix-c" id="matrix"></table></div>
+    </section>
+
+    <!-- 05 元件樣本 -->
+    <section>
+      <div class="sec-title"><b lang="en">05</b><h2>元件樣本<span lang="en">Specimens</span></h2></div>
+      <div class="spec">
+        <div class="on-paper"><span class="lab">紙白底</span>
+          <a class="s-link" href="#main">hover 連結</a>
+          <span class="s-tab">群青封鎖</span>
+          <span class="s-year">2026</span>
+          <span class="s-badge">18+</span>
+          <span class="s-dots"><i class="on"></i><i class="on"></i><i></i></span>
+          <span class="s-dots"><i></i><i></i><i></i></span>
+          <span class="s-focus">焦點框</span>
+          <span class="s-signal">向宇宙發射愛的電波</span><span class="s-count">×12</span>
+          <span class="s-reply">收到了。──宇宙</span>
+        </div>
+        <div class="on-ink"><span class="lab">黑底</span>
+          <span class="s-btn">GitHub <i>↗</i></span>
+          <span class="s-btn is-hover">GitGud <i>↗</i></span>
+          <span class="s-lit">Development skills →</span>
+          <span class="s-sub">引擎與腳本、遊戲設計（hover 說明）</span>
+          <svg class="s-circle" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+        <div class="on-signal"><span class="lab">梅紫底</span>
+          <span class="s-big">這是宇宙的回答。──宇宙</span>
+          <span class="s-sub" lang="en">Contact</span>
+          <span class="s-mark"></span>
+          <svg class="s-circle" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="50" cy="50" r="26" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 各段配色 -->
+    <section>
+      <div class="sec-title"><b lang="en">06</b><h2>各段配色<span lang="en">Where each colour goes</span></h2></div>
+      <div id="sections"></div>
+    </section>
+
+    <!-- ===== B 排版 ===== -->
+    <header class="part" id="type">
+      <h2><b lang="en">B</b>排版<span lang="en">Type</span></h2>
+      <p>排版照瑞士風格的做法：<b>層級少、每一級之間拉開差距</b>。字級是整數像素，行高落在 <b>4px 網格</b>上，段落寬度以<b>字數</b>計。</p>
+      <p>裝飾不靠另外加的字或圖形，而是把<b>已經存在的標題與資訊</b>推到極端：巨字配上極小的規格標籤、標題撐滿版心、數值放大成數據塊。</p>
+    </header>
+
+    <!-- 07 字級階梯 -->
+    <section>
+      <div class="sec-title"><b lang="en">07</b><h2>字級階梯<span lang="en">Type scale</span></h2></div>
+      <div class="tables one"><table class="scale" id="scale"></table></div>
+      <p class="note">字級是整數像素，倍率在 1.25 到 1.5 之間，接近純四度（1.333）。中文是方塊字，整數像素下字距才均勻。數值由本頁從 <code>:root</code> 即時讀取。</p>
+    </section>
+
+    <!-- 08 行高與網格 -->
+    <section>
+      <div class="sec-title"><b lang="en">08</b><h2>行高與網格<span lang="en">Leading &amp; baseline grid</span></h2></div>
+      <div class="lead-grid">
+        <div class="tables one"><table id="leading"></table></div>
+        <figure class="grid-demo" aria-label="4px 網格示範">
+          <p class="gd-body">內文 16／28。行高是 4px 的倍數，左右兩欄的文字行就會落在同一組橫線上，跨欄也對得齊。</p>
+          <p class="gd-small">小字 14／24，同樣落在 4px 網格上。</p>
+          <figcaption>淡線每 4px，深線每 28px（一行內文）</figcaption>
+        </figure>
+      </div>
+      <p class="note">內文的行高寫在 <code>body</code>（1.75 倍，16px 時剛好 28px）。</p>
+    </section>
+
+    <!-- 09 標題角色 -->
+    <section>
+      <div class="sec-title"><b lang="en">09</b><h2>標題角色<span lang="en">Heading roles</span></h2></div>
+      <div class="roles" id="roles"></div>
+    </section>
+
+    <!-- 10 段落寬度 -->
+    <section>
+      <div class="sec-title"><b lang="en">10</b><h2>段落寬度<span lang="en">Measure</span></h2></div>
+      <div class="measure-demo">
+        <p class="md-ruler" aria-hidden="true"></p>
+        <p class="md-text">段落寬度寫成 <code>--measure</code>（36em），單位是字級，所以等於每行 36 個字。中文排版的習慣是讓版心寬度是字級的整數倍，每行字數固定，右邊緣才會整齊。這一段就是 36em 寬，上方的尺標一格是一個字。</p>
+      </div>
+      <p class="note">小字段落用同一個變數，寬度會跟著字級等比縮小，每行仍是 36 字。</p>
+    </section>
+
+    <!-- 11 排版規則 -->
+    <section>
+      <div class="sec-title"><b lang="en">11</b><h2>排版規則<span lang="en">Type rules</span></h2></div>
+      <ol class="steps rules">
+        <li><b>每個字級都要有名字</b>文字大小一律用 <code>--s-1</code>～<code>--s7</code>，不在兩級之間取中間值。例外只有兩種：展示字撐滿版心或依構圖用 <code>cqw</code>／<code>vw</code> 計算；標題裡的連接詞用 <code>.5em</code>（見「長標題斷行」）。</li>
+        <li><b>文字只有四級</b>標註 12、小字 14、內文 16、強調 20。各級用在哪見 07。</li>
+        <li><b>標題只有四個角色</b>展示字、區段標題、項目標題、數據字（見 09）。大標題字距收緊到 <code>-.04em</code>，讓字形成一塊。</li>
+        <li><b>長標題斷行，不縮字</b>區段標題一行最多兩字：「遊戲／開發」「資訊／工程」。中間有連接詞時，連接詞自成一行、縮成 <code>.5em</code>、靠左：「學歷／與／經歷」。字重和標題相同（900），巨字之間才有重量。連接詞靠大小退後，不靠變細；靠左是為了不打斷全站的左緣軸線。760px 以下版面滿寬、一行放得下，取消斷行，連接詞改成接在同一行（大小與字重不變）。</li>
+        <li><b>規格標籤在標題上方</b>區段與頁面標題的英文副標放在中文前面（畫面與讀屏器順序一致）：標註 12、700、全大寫、字距 <code>.28em</code>、黑色。用巨字與小標籤的極端反差做層級。</li>
+        <li><b>欄名是標籤，值是主角</b>規格表、角色資料表、作品規格的欄名用標註 12、字距 <code>.2em</code>、鋼灰。作品規格與角色資料排成數據塊：標籤在上、值在下（強調 20、粗體），格與格用分列線隔開；值裡的英文與數字（EMUERA、2026、+5）用數據字。</li>
+        <li><b>行高落在 4px 網格</b>段落用 <code>--lh-20</code>～<code>--lh-32</code>；標題用 1～1.25 倍（中文字身佔滿字框，低於 1 會讓兩行筆畫相碰）。只有一行的元件（按鈕、標章、計數器）可以用 1，讓框貼著字。首頁的 Climus 是唯一的例外：單行拉丁展示字用 .74，字底坐在地平線上。</li>
+        <li><b>段落寬度用字數</b>多行的文字一律加 <code>max-width: var(--measure)</code>，每行 36 字。</li>
+        <li><b>明體只給寫作者的聲音</b>Noto Serif TC 只用在小說節錄與座右銘。小說節錄用長文行高 <code>--lh-32</code>，手機用 <code>--lh-28</code>。</li>
+        <li><b>英文只當標籤、名稱、術語、副標與標語</b>內文段落只寫中文，不附英文翻譯。英文只出現在五種地方：區段與頁面標題的規格標籤；名稱（Climus、eraTCL、GitHub）；開發技能表的專業術語；導覽列、跳轉卡、開發技能色帶的英文副標；作品標語與補充說明（斜體）。英文用 Archivo：規格標籤用標準寬（<code>wdth</code> 100），數據字與副標用窄體（62）。</li>
+        <li><b>粗體與斜體各有一份工作</b>粗體（700）標出「掃一眼要找到的東西」：分組標題、每一列的主名、清單的值、最高程度。斜體只給英文：術語標註、英文補充與標語；中文不用斜體。</li>
+        <li><b>窄螢幕資訊量優先</b>內文段落在任何寬度都是 16。標題靠 <code>clamp()</code> 縮放，區段標題在手機固定用下限 <code>--s5</code>。元件（手機選單、首頁索引、作品名與規格、跳轉卡、次頁導言）可以往下換級，但不低於標註 12。</li>
+      </ol>
+    </section>
+
+    <!-- 12 排版樣本 -->
+    <section>
+      <div class="sec-title"><b lang="en">12</b><h2>排版樣本<span lang="en">Type specimen</span></h2></div>
+      <div class="type-spec">
+        <div class="ts-row"><span class="ts-lab">區段標題</span><p class="ts-section"><span lang="en">Novels</span>小說</p></div>
+        <div class="ts-row"><span class="ts-lab">區段標題（斷行）</span><p class="ts-section"><span lang="en">Education &amp; experience</span>學歷<span class="ts-and">與</span>經歷</p></div>
+        <div class="ts-row"><span class="ts-lab">數據字</span><p class="ts-figure" lang="en">2026–</p></div>
+        <div class="ts-row"><span class="ts-lab">項目標題</span><p class="ts-item">群青封鎖</p></div>
+        <div class="ts-row"><span class="ts-lab">強調</span><p class="ts-lead">遊戲程式／敘事設計</p></div>
+        <div class="ts-row"><span class="ts-lab">內文</span><p class="ts-body">寫程式也寫小說，最近則在研究怎麼把小說寫進程式裡。筆名的由來是喜歡的咖啡廳（倒了）。和小動物相處良好，尤其是鴿子。</p></div>
+        <div class="ts-row"><span class="ts-lab">長文（明體）</span><p class="ts-long">天氣晴朗的話，海的霧藍和天空微澀的青，會模糊得看不見界線。──像是水彩的顏色融合在一起。</p></div>
+        <div class="ts-row"><span class="ts-lab">小字</span><p class="ts-small">醬和飯的混合，只能發生在我嘴裡。不接受反駁。不接受。</p></div>
+        <div class="ts-row"><span class="ts-lab">標註</span><p class="ts-caption">戀愛、旅行</p></div>
+      </div>
+    </section>
+
+    <!-- ===== C 線條與對齊 ===== -->
+    <header class="part" id="layout">
+      <h2><b lang="en">C</b>線條與對齊<span lang="en">Lines &amp; alignment</span></h2>
+    </header>
+
+    <!-- 13 線條 -->
+    <section>
+      <div class="sec-title"><b lang="en">13</b><h2>線條<span lang="en">Rules &amp; strokes</span></h2></div>
+      <div class="tables one">
+        <table class="lines">
+          <thead><tr><th>樣本</th><th>名稱</th><th>規格</th><th>用在哪</th></tr></thead>
+          <tbody>
+            <tr><td class="ln-cell"><i class="ln ln-struct"></i></td><th>結構線</th><td class="w1"><code>2px</code> 墨黑</td><td class="nt">頂欄底線、區塊上緣、表格與清單的上緣<br>首頁地平線（Climus 的字底）、首頁按鈕頂線、手機首頁索引的第一列<br>框線：按鈕、頭像、跳轉卡、回到頂端<br>分頁籤與稱號的頂線</td></tr>
+            <tr><td class="ln-cell"><i class="ln ln-group"></i></td><th>分組線</th><td class="w1"><code>1px</code> 墨黑</td><td class="nt">表頭下緣、技能分組、時間軸的每一項<br>手機首頁索引的列與列、作品類型下緣</td></tr>
+            <tr><td class="ln-cell"><i class="ln ln-row"></i></td><th>分列線</th><td class="w1"><code>1px</code> 細線</td><td class="nt">同一組裡的列與列：規格表、角色資料、技能表、手機選單</td></tr>
+            <tr><td class="ln-cell"><i class="ln ln-mark"></i></td><th>標記</th><td class="w1"><code>6px</code> 玫瑰粉，橫向</td><td class="nt">區塊分頁籤、開發技能色帶的分頁籤<br>作品分頁與稱號的選中條</td></tr>
+            <tr><td class="ln-cell"><i class="ln ln-lead"></i></td><th>引線</th><td class="w1"><code>3px</code> 玫瑰粉，直向</td><td class="nt">座右銘、稱號說明的左側</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">例外只有兩種：焦點框（<code>2px</code> 玫瑰粉外框，鍵盤操作時才出現），以及圖示筆畫（程度方塊、信號圖形，依圖示本身的比例）。</p>
+    </section>
+
+    <!-- 14 網格與對齊 -->
+    <section>
+      <div class="sec-title"><b lang="en">14</b><h2>網格與對齊<span lang="en">Grid &amp; alignment</span></h2></div>
+      <figure class="gridmap" aria-label="12 欄網格上的元件位置">
+        <div class="gm-row gm-num" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
+        <p class="gm-lab">頁面</p>
+        <div class="gm-row"><span style="grid-column:1/4">區段標題</span><span style="grid-column:4/13" class="on">內容區</span></div>
+        <p class="gm-lab">作品、關於、語言、時間軸</p>
+        <div class="gm-row"><span style="grid-column:4/7">左欄</span><span style="grid-column:7/13" class="on">第二欄</span></div>
+        <p class="gm-lab">作品規格、角色資料（在第二欄裡）</p>
+        <div class="gm-row"><span style="grid-column:7/8">標籤</span><span style="grid-column:8/13" class="on">值</span></div>
+        <p class="gm-lab">技能表</p>
+        <div class="gm-row"><span style="grid-column:4/6">類別</span><span style="grid-column:6/10" class="on">技術</span><span style="grid-column:10/11">程度</span><span style="grid-column:11/13">備註</span></div>
+        <p class="gm-lab">首頁主視覺</p>
+        <div class="gm-row"><span style="grid-column:1/10">名字、職稱、按鈕</span><span style="grid-column:10/13" class="on">主視覺</span></div>
+        <p class="gm-lab">開發技能色帶</p>
+        <div class="gm-row"><span style="grid-column:1/6">標題</span><span style="grid-column:6/11" class="on">說明</span><span style="grid-column:11/13">箭頭</span></div>
+      </figure>
+      <p class="note">欄寬寫成 <code>:root</code> 的 <code>--c9</code>（內容區的一欄）與 <code>--c6</code>（第二欄裡的一欄），元件用欄數乘上欄寬、再加上間距 <code>--gutter</code>。表格欄寬改用容器單位 <code>cqw</code>。中等寬度（1100px 以下）首頁的名字與面板縮到 1～8 欄。</p>
+    </section>
+
+    <!-- 15 線條與對齊規則 -->
+    <section>
+      <div class="sec-title"><b lang="en">15</b><h2>線條與對齊規則<span lang="en">Layout rules</span></h2></div>
+      <ol class="steps rules">
+        <li><b>線條只有五種</b>結構線、分組線、分列線、標記、引線（見 13）。不用 1.5px、5px 這類中間值。</li>
+        <li><b>由外往內越來越細</b>表格與清單的上緣用結構線，分組之間用分組線，同一組的列與列用分列線。</li>
+        <li><b>一切對齊 12 欄網格</b>區段標題佔 1～3 欄，內容佔 4～12 欄。物件的左緣落在某一欄的起點。</li>
+        <li><b>第二欄從第 7 欄開始</b>內容區裡的雙欄元件（作品、關於、語言、時間軸），左欄都佔 3 欄。</li>
+        <li><b>標籤欄佔一欄</b>第二欄裡的標籤與值（作品規格、角色資料），值從第 8 欄開始。</li>
+        <li><b>表格欄位落在欄線上</b>放不下時改成直排清單，不橫向捲動；技能表在 1000px 以下就改。</li>
+        <li><b>並排的文字以基線對齊</b>標籤與內容、年份與標題字級不同時，以第一行的基線對齊，不對齊頂端。</li>
+        <li><b>等分元件貼齊兩端</b>作品分頁、跳轉卡這類等分元件，左右兩端貼齊內容區，中間的分界不必落在欄線上。</li>
+        <li><b>窄螢幕先疊大結構，保留小並排</b>760px 以下（首頁 860px）區段標題與內容疊成單欄，靠左對齊。元件內部可以保留兩欄來提高資訊量：首頁索引＋主視覺、作品封面＋資訊、跳轉卡、開發技能頁的連結。</li>
+      </ol>
+    </section>
+
+  </main>
