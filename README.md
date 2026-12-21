@@ -9,7 +9,7 @@
 ```bash
 npm install     # 第一次
 npm start       # 本機預覽 http://localhost:8080（改檔自動重新整理）
-npm run build   # 建置到 _site/
+npm run build   # 建置到 _site/（每次都會先清空）
 ```
 
 推上 `develop` 就會自動發布（`.github/workflows/pages.yml`）。
