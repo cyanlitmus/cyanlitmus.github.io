@@ -269,18 +269,47 @@ if (sigBtn) {
   };
 
   // 衝擊波（每 100 次）：三道粗圓環從 C 的圓心掃過整個畫面
+  // 畫在一張和視窗一樣大的 canvas 上。圓環直徑是螢幕對角線的兩倍，若做成元素再縮放，
+  // 手機（3 倍螢幕）每道要配置約 100 MB 的貼圖，三道同時出現就會卡住
   const shockwave = (delay, rings = 3) => {
     const { x, y } = screen(O);
-    const d = 2 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-    for (let i = 0; i < rings; i += 1) {
-      const el = fx('fx-ring', x, y, d, d);
-      Object.assign(el.style, { borderColor: pal[i % 3], borderWidth: `${d * 0.018}px` });
-      gone(el.animate([
-        { transform: 'scale(.03)', opacity: 1 },
-        { transform: 'scale(.55)', opacity: 1, offset: 0.6 },
-        { transform: 'scale(1)', opacity: 0 },
-      ], { duration: 1100, delay: delay + i * 140, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'backwards' }), el);
-    }
+    const W = innerWidth, H = innerHeight;
+    const d = 2 * Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
+    const ratio = Math.min(devicePixelRatio || 1, 2);   // 粗圓環不需要 3 倍解析度
+    const cv = document.createElement('canvas');
+    cv.className = 'fx';
+    cv.width = Math.round(W * ratio);
+    cv.height = Math.round(H * ratio);
+    Object.assign(cv.style, { left: 0, top: 0, width: `${W}px`, height: `${H}px` });
+    layer.appendChild(cv);
+    const c = cv.getContext('2d');
+    c.scale(ratio, ratio);
+    // 沒有對象的動畫，只用來計時：delay 和 easing 交給瀏覽器算
+    const waves = Array.from({ length: rings }, (_, i) => {
+      const a = new Animation(new KeyframeEffect(null, null,
+        { duration: 1100, delay: delay + i * 140, easing: 'cubic-bezier(.2,.6,.3,1)', fill: 'backwards' }));
+      a.play();
+      return { a, color: pal[i % 3] };
+    });
+    const draw = () => {
+      c.clearRect(0, 0, W, H);
+      let alive = false;
+      waves.forEach(({ a, color }) => {
+        const p = a.effect.getComputedTiming().progress;   // 播完是 null
+        if (p === null) return;
+        alive = true;
+        const s = p < 0.6 ? 0.03 + 0.52 * p / 0.6 : 0.55 + 0.45 * (p - 0.6) / 0.4;   // 大小：.03 → .55 → 1
+        const line = d * 0.018 * s;
+        c.globalAlpha = p < 0.6 ? 1 : (1 - p) / 0.4;     // 後段淡出
+        c.strokeStyle = color;
+        c.lineWidth = line;
+        c.beginPath();
+        c.arc(x, y, (d * s - line) / 2, 0, 2 * Math.PI);
+        c.stroke();
+      });
+      if (alive) requestAnimationFrame(draw); else cv.remove();
+    };
+    draw();
   };
 
   // 標誌一震：接住訊號
