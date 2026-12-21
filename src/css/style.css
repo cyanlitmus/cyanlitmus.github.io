@@ -175,9 +175,9 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 .hero-index, .hero-links { display: contents; }
 .hero-index li, .hero-links li { grid-row: 2; min-width: 0; }
 /* 職稱拆兩行，原有的「／」放大成玫瑰粉斜線 */
-.role { position: relative; grid-column: 1 / -1; font-weight: 900; font-size: var(--s2); line-height: 1.15; letter-spacing: -.02em; }
+.role { position: relative; grid-column: 1 / -1; font-weight: 900; font-size: var(--s2); line-height: var(--lh-28); letter-spacing: -.02em; }
 .role .rl { display: block; position: relative; z-index: 1; }
-.role .sl { position: absolute; z-index: 0; left: 1.55em; top: -.12em; font-size: 2.6em; line-height: 1; color: var(--marker); }
+.role .sl { position: absolute; z-index: 0; left: calc(var(--s2) * 4.4); top: -.12em; font-size: var(--s5); line-height: 1; color: var(--marker); }
 /* 按鈕：每塊頂端一條結構線。作品目錄跳到本頁段落（↓），外部連結開新分頁（↗） */
 .hero-index a, .hero-links a {
   display: grid; grid-template-columns: 1fr auto; height: 100%; box-sizing: border-box;
@@ -252,20 +252,9 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 @keyframes hx-rise { from { clip-path: inset(100% -1em 0 -1em); } to { clip-path: inset(-1em -1em 0 -1em); } }
 @keyframes hx-blink { 0% { background: var(--marker); color: var(--ink); } 100% { background: var(--ink); color: var(--paper); } }
 
-/* 主視覺：玫瑰粉掃描線由上往下掃，角色逐行顯現。掃描線與揭開用同一條曲線，邊緣才黏在一起 */
-.plate::after {
-  content: ""; position: absolute; z-index: 3; left: -14%; right: -6%; top: calc(-1 * var(--bo)); height: 2px;
-  background: var(--marker); opacity: 0; pointer-events: none;
-}
+/* 主視覺：角色由上往下逐行顯現 */
 @media (prefers-reduced-motion: no-preference) {
   .plate img { animation: hx-down .8s cubic-bezier(.6, 0, .3, 1) calc(var(--t0) + .75s) both; }
-  .plate::after { animation: hx-scan .8s cubic-bezier(.6, 0, .3, 1) calc(var(--t0) + .75s) both; }
-}
-/* 0% 透明：fill-mode both 會在延遲期間套用 0%，線不能先掛在畫面上 */
-@keyframes hx-scan { 0% { top: calc(-1 * var(--bo)); opacity: 0; } 3% { opacity: 1; } 94% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; } }
-
-@media (max-width: 860px) and (prefers-reduced-motion: no-preference) {
-  .plate::after { left: -4%; right: -4%; }   /* 掃描線不劃進左欄索引 */
 }
 @keyframes rise { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
@@ -296,7 +285,7 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
   .name-en { grid-column: 1 / -1; grid-row: 1; font-size: calc((100vw - 2 * clamp(1.25rem, 4vw, 3rem) - var(--in)) / 2.35); }
   .hero-meta { display: contents; }
   .role { grid-column: 1 / -1; grid-row: 2; margin-left: var(--in); padding-top: .8rem; border-top: 2px solid var(--ink); font-size: var(--s1); }   /* 窄螢幕的地平線畫在職稱頂端 */
-  .role .sl { top: .6rem; }   /* 斜線從文字區開始，不戳進上方的 Climus */
+  .role .sl { left: calc(var(--s1) * 4.4); top: calc(1.1rem - 4px); font-size: var(--s4); }   /* 斜線上下都落在兩行字的範圍內，上緣與「遊」齊平 */   /* 斜線從文字區開始，不戳進上方的 Climus */
   .hero-index, .hero-links { display: grid; grid-column: 1; grid-template-columns: 1fr; }
   .hero-index { grid-row: 3; margin-top: 1.2rem; }
   .hero-links { grid-row: 4; margin-top: .5rem; gap: .4rem; }
@@ -468,7 +457,7 @@ a:hover { color: var(--marker); text-decoration-thickness: 2px; }
 .badge-18 {
   display: inline-block; vertical-align: middle;
   padding: .1rem .4rem; background: var(--marker); color: var(--ink);
-  font: 700 var(--s-1)/1.2 var(--en); letter-spacing: .04em;
+  font: 700 var(--s-1)/1 var(--en); letter-spacing: .04em;
 }
 h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 
@@ -664,7 +653,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 .dev-band:is(:hover, :focus-visible)::before { width: 100%; }
 .dev-band:is(:hover, :focus-visible) { background: var(--signal); color: var(--paper); }
 .dev-band-head { grid-column: 1 / 6; }
-.dev-band-title { display: block; font-weight: 900; font-size: clamp(var(--s4), 5.4vw, var(--s5)); line-height: 1; letter-spacing: .02em; }
+.dev-band-title { display: block; font-weight: 900; font-size: clamp(var(--s4), 5.4vw, var(--s5)); line-height: 1; letter-spacing: -.04em; }
 .dev-band-title-en { display: block; margin-top: .3rem; color: var(--marker); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--s2); line-height: 1; }
 .dev-band-body { grid-column: 6 / 11; font-size: var(--s1); line-height: var(--lh-28); }
 .dev-band-body span { display: block; }
