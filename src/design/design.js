@@ -1,9 +1,16 @@
-// 設計規範頁：由資料產生色票、對比、元件狀態、字級、標題、字體、斷點，以及輔助圖
-// 色碼、字級、行高都從 src/css/style.css 的 :root 即時讀出，這裡只寫名稱與用途
+// 設計規範頁：表格、色票、元件樣本與輔助圖都由這裡的資料產生
+// 色碼、字級、行高從 src/css/style.css 的 :root 即時讀出，這裡只寫名稱與用途
 
 const $ = id => document.getElementById(id);
 const raw = v => getComputedStyle(document.documentElement).getPropertyValue(`--${v}`).trim();
 const table = (heads, rows) => `<thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody>`;
+// 一般的列：第一欄是名稱，最後一欄是說明（nt），中間是短欄位（w1）
+const row = ([name, ...cells]) => {
+  const last = cells.length - 1;
+  return `<tr><th>${name}</th>${cells.map((c, i) => `<td class="${i === last ? "nt" : "w1"}">${c}</td>`).join("")}</tr>`;
+};
+const swatch = k => `<i class="chip" style="background:var(--${k})"></i>`;
+const SIZES = ["手機", "分頁視窗", "全螢幕"];
 
 // ---------- 規範用語 ----------
 const LEVELS = [
@@ -11,7 +18,8 @@ const LEVELS = [
   ["可", "允許，但不要求"],
   ["未使用以上詞語的敘述", "目前採用的規格。變更時必須同步更新本頁"],
 ];
-$("levels").innerHTML = table(["用詞", "意義"], LEVELS.map(([w, t]) => `<tr><th>${w}</th><td class="nt">${t}</td></tr>`));
+$("levels").innerHTML = table(["用詞", "意義"], LEVELS.map(row));
+
 const TERMS = [
   ["手機", "視窗寬 719px 以下"],
   ["分頁視窗", "視窗寬 720～1279px，包含平板"],
@@ -30,7 +38,7 @@ const TERMS = [
   ["舞台、名冊", "舞台顯示目前選取的作品；名冊列出全部作品，用於切換"],
   ["字磚", "稱號使用的斜切按鈕"],
 ];
-$("terms").innerHTML = table(["名詞", "定義"], TERMS.map(([w, t]) => `<tr><th>${w}</th><td class="nt">${t}</td></tr>`));
+$("terms").innerHTML = table(["名詞", "定義"], TERMS.map(row));
 
 // ---------- 01 色票 ----------
 // [變數, 名稱, 工作, 用在哪]
@@ -54,22 +62,28 @@ const SPECIAL = [
 ];
 const NAME = Object.fromEntries([...CORE, ...AUX].map(([k, n]) => [k, n]));
 
-const card = ([k, n, job, uses]) => `
+const card = ([k, name, job, uses]) => `
   <figure class="tk"><i style="background:var(--${k})"></i>
-    <figcaption><strong>${n}</strong><code>--${k}</code><span class="hex">${raw(k).toUpperCase()}</span><b>${job}</b><p>${uses}</p></figcaption></figure>`;
+    <figcaption><strong>${name}</strong><code>--${k}</code><span class="hex">${raw(k).toUpperCase()}</span><b>${job}</b><p>${uses}</p></figcaption></figure>`;
 $("core").innerHTML = CORE.map(card).join("");
 $("aux").innerHTML = AUX.map(card).join("");
-$("special").innerHTML = table(["名稱", "色碼", "用途", "適用範圍"], SPECIAL.map(([k, n, use, where]) => `<tr>
-  <th><i class="chip" style="background:var(--${k})"></i>${n}<code>--${k}</code></th><td class="w1">${raw(k).toUpperCase()}</td>
+$("special").innerHTML = table(["名稱", "色碼", "用途", "適用範圍"], SPECIAL.map(([k, name, use, where]) => `<tr>
+  <th>${swatch(k)}${name}<code>--${k}</code></th><td class="w1">${raw(k).toUpperCase()}</td>
   <td class="w1">${use}</td><td>${where}</td></tr>`));
 
 // ---------- 03 對比 ----------
-const lum = h => {
-  const c = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255)
-    .map(x => x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4);
-  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+// WCAG 的相對亮度與對比值
+const luminance = hex => {
+  const [r, g, b] = [1, 3, 5]
+    .map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+    .map(c => c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
 };
-const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+const contrast = (a, b) => {
+  const [light, dark] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+  return (light + 0.05) / (dark + 0.05);
+};
+const TEXT_MIN = 3.5;   // 文字的最低對比，低於此值只能用於圖形
 // 底色由淺到深、文字由深到淺：網站使用的組合會聚成左上（淺底深字）和右下（深底淺字）兩區
 const BG = ["paper", "white", "marker", "signal", "ink"];
 const FG = ["ink", "signal", "steel", "marker", "mist", "rule", "paper", "white"];
@@ -78,18 +92,25 @@ const OK = new Set(["ink/paper", "signal/paper", "marker/paper", "steel/paper", 
   "ink/white", "marker/white", "steel/white", "rule/white",
   "paper/ink", "white/ink", "marker/ink", "mist/ink", "white/signal", "marker/signal", "mist/signal",
   "ink/marker", "white/marker", "paper/marker"]);
-$("matrix").innerHTML = table([`<span class="mx-corner">底色 →<br>文字 ↓</span>`, ...BG.map(b => `<i class="chip" style="background:var(--${b})"></i>${NAME[b]}`)],
-  FG.map(f => `<tr><th><i class="chip" style="background:var(--${f})"></i>${NAME[f]}</th>${BG.map(b => {
-    if (f === b) return `<td></td>`;
-    const r = ratio(raw(f), raw(b)), num = `<span>${r.toFixed(2)}</span>`;
-    if (!OK.has(`${f}/${b}`)) return `<td>${num}</td>`;
-    return `<td class="mx ${r >= 3.5 ? "is-text" : "is-shape"}" style="background-color:var(--${b});color:var(--${f})"><b>Aa</b>${num}</td>`;
-  }).join("")}</tr>`));
+const matrixCell = (text, bg) => {
+  if (text === bg) return `<td></td>`;
+  const value = contrast(raw(text), raw(bg));
+  const label = `<span>${value.toFixed(2)}</span>`;
+  if (!OK.has(`${text}/${bg}`)) return `<td>${label}</td>`;
+  return `<td class="mx ${value >= TEXT_MIN ? "is-text" : "is-shape"}" style="background-color:var(--${bg});color:var(--${text})"><b>Aa</b>${label}</td>`;
+};
+$("matrix").innerHTML = table(
+  [`<span class="mx-corner">底色 →<br>文字 ↓</span>`, ...BG.map(bg => swatch(bg) + NAME[bg])],
+  FG.map(text => `<tr><th>${swatch(text)}${NAME[text]}</th>${BG.map(bg => matrixCell(text, bg)).join("")}</tr>`),
+);
 
 // ---------- 15 操作與狀態 ----------
-// [元件, 平常的樣本, 平常的說明, 操作時的樣本, 操作時的說明]
 const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const DOWN = icon("M12 3v17M5 13l7 7 7-7"), RIGHT = icon("M3 12h17M13 5l7 7-7 7"), UP = icon("M12 22V3M4 11l8-8 8 8");
+const DOWN = icon("M12 3v17M5 13l7 7 7-7");
+const RIGHT = icon("M3 12h17M13 5l7 7-7 7");
+const UP = icon("M12 22V3M4 11l8-8 8 8");
+const LEFT = icon("M21 12H4M11 5l-7 7 7 7");
+// [元件, 預設的樣本, 預設的說明, 操作時的樣本, 操作時的說明]
 const STATES = [
   ["文字連結", `<span style="color:var(--ink);text-decoration:underline;text-underline-offset:.25em">文字連結</span>`, "底線 1px", `<span class="s-link">文字連結</span>`, "玫瑰粉，底線 2px"],
   ["導軌", `<span class="st-nav">小說</span>`, "白底黑字", `<span class="st-nav is-hover">小說</span><span class="st-nav is-now">小說</span>`, "hover：細線灰底。目前位置：左緣加玫瑰粉線段"],
@@ -105,25 +126,36 @@ const STATES = [
   ["跳轉卡", `<span class="st-jump">遊戲開發<small>引擎與腳本</small></span>`, "黑框，說明為鋼灰字", `<span class="st-jump is-hover">遊戲開發<small>引擎與腳本</small></span>`, "黑底，說明為霧灰字"],
   ["鍵盤焦點", `<span class="s-focus is-off">任何可操作的元件</span>`, "無焦點框", `<span class="s-focus">任何可操作的元件</span>`, "玫瑰粉框 3px，間距 3px。名冊與稱號改為純白底或加粗內框"],
 ];
-const cell = (label, s, note) => `<td class="nt" data-label="${label}"><div class="st">${s}</div>${note ? `<span class="st-note">${note}</span>` : ""}</td>`;
-$("states").innerHTML = table(["元件", "預設", "hover／選中／焦點"], STATES.map(([el, a, an, b, bn]) =>
-  `<tr><th>${el}</th>${cell("預設", a, an)}${cell("hover／選中／焦點", b, bn)}</tr>`));
+const stateCell = (label, sample, note) =>
+  `<td class="nt" data-label="${label}"><div class="st">${sample}</div><span class="st-note">${note}</span></td>`;
+$("states").innerHTML = table(["元件", "預設", "hover／選中／焦點"], STATES.map(([name, idle, idleNote, active, activeNote]) =>
+  `<tr><th>${name}</th>${stateCell("預設", idle, idleNote)}${stateCell("hover／選中／焦點", active, activeNote)}</tr>`));
 
 // ---------- 04 字級與行高 ----------
-// 三種畫面的值直接從 style.css 的三段 :root 讀出，改了那邊，這裡就跟著變
+// 三種畫面的值直接從 style.css 的三段 :root 讀出，改了那邊，這裡就跟著變。順序和 SIZES 相同
 const ROOTS = [{}, {}, {}];
-[...document.styleSheets].filter(s => (s.href || "").includes("/css/style.css")).forEach(s => {
-  const take = (rule, n) => { if (rule.selectorText === ":root") for (const p of rule.style) if (p.startsWith("--")) ROOTS[n][p] ??= rule.style.getPropertyValue(p).trim(); };
-  [...s.cssRules].forEach(r => {
-    if (r.selectorText) return take(r, 0);
-    const n = ["(min-width: 720px)", "(min-width: 1280px)"].indexOf(r.media?.mediaText);
-    if (n >= 0) [...r.cssRules].forEach(q => take(q, n + 1));
-  });
-});
-const at = (name, n) => { while (n > 0 && !(name in ROOTS[n])) n -= 1; return ROOTS[n][name] || ""; };
-const px = v => {
-  const [lo, hi] = v.startsWith("clamp") ? [v.match(/\(([\d.]+)rem/), v.match(/([\d.]+)rem\)/)] : [v.match(/([\d.]+)rem/)];
-  return [lo, hi].filter(Boolean).map(m => +(m[1] * 16).toFixed(1)).join("～");
+const readRoot = (rule, size) => {
+  if (rule.selectorText !== ":root") return;
+  for (const name of rule.style) {
+    if (name.startsWith("--")) ROOTS[size][name] = rule.style.getPropertyValue(name).trim();
+  }
+};
+const siteCss = [...document.styleSheets].find(sheet => (sheet.href || "").includes("/css/style.css"));
+for (const rule of siteCss ? siteCss.cssRules : []) {
+  const media = rule.media && rule.media.mediaText;
+  if (!media) readRoot(rule, 0);
+  else if (media === "(min-width: 720px)") [...rule.cssRules].forEach(inner => readRoot(inner, 1));
+  else if (media === "(min-width: 1280px)") [...rule.cssRules].forEach(inner => readRoot(inner, 2));
+}
+// 某個變數在某種畫面的值：這一段沒寫，就沿用較窄的那一段
+const valueAt = (name, size) => {
+  while (size > 0 && !(name in ROOTS[size])) size -= 1;
+  return ROOTS[size][name] || "";
+};
+// 換算成 px。clamp 只取上下限，例如 clamp(48px, 4.2vw, 104px) → 48～104
+const toPx = value => {
+  const lengths = [...value.matchAll(/([\d.]+)(px|rem)/g)].map(([, n, unit]) => unit === "rem" ? n * 16 : Number(n));
+  return [...new Set(lengths)].join("～");
 };
 // [變數, 名稱, 行高變數, 用在哪]
 const SCALE = [
@@ -134,25 +166,29 @@ const SCALE = [
   ["fs-sub", "區段", "lh-sub", "欄名牌、欄位值、作品類型、404 頁標題"],
   ["fs-title", "大標題", "", "次頁區段標題、開發技能色帶、年份"],
 ];
-$("scale").innerHTML = table(["變數", "名稱", "手機", "分頁視窗", "全螢幕", "適用範圍", "樣本"], SCALE.map(([v, name, lh, uses]) => `<tr>
-  <th><code>--${v}</code></th><td class="w1">${name}</td>
-  ${["手機", "分頁視窗", "全螢幕"].map((l, n) => `<td class="num" data-label="${l}"><b>${px(at(`--${v}`, n))}</b>${lh ? `<span>／${px(at(`--${lh}`, n))}</span>` : ""}</td>`).join("")}
+const scaleCell = (font, leading, size) => {
+  const lineHeight = leading ? `<span>／${toPx(valueAt(`--${leading}`, size))}</span>` : "";
+  return `<td class="num" data-label="${SIZES[size]}"><b>${toPx(valueAt(`--${font}`, size))}</b>${lineHeight}</td>`;
+};
+$("scale").innerHTML = table(["變數", "名稱", ...SIZES, "適用範圍", "樣本"], SCALE.map(([font, name, leading, uses]) => `<tr>
+  <th><code>--${font}</code></th><td class="w1">${name}</td>
+  ${SIZES.map((_, size) => scaleCell(font, leading, size)).join("")}
   <td class="nt">${uses}</td>
-  <td class="sample"><span style="font-size:var(--${v})">永<span class="latin"> Aa</span></span></td></tr>`));
+  <td class="sample"><span style="font-size:var(--${font})">永<span class="latin"> Aa</span></span></td></tr>`));
 
 // ---------- 05 標題 ----------
 // [名稱, 英文, 大小, 行高, 字距, 用在哪, 樣本, 樣本樣式]
 const EN = "font-family:var(--en);font-weight:800";
 const ROLES = [
-  ["展示字", "Display", "依版心寬度計算，單行填滿", "中文 1，英文與數字 .74", "-.05～-.02em", "首頁名稱、遊戲名、等級、次頁頁面標題、404", "eraTCL", `${EN};font-size:clamp(4rem, 11vw, 9rem);line-height:.74;letter-spacing:-.035em`],
-  ["作品名", "Title", "全螢幕 60～120px，分頁視窗 40～76px，手機 22～26px", "1.1～1.22", "-.02～0em", "小說的書名", "群青封鎖", "font-size:clamp(2.5rem, 5.3vw, 5rem);line-height:1.1;letter-spacing:-.02em"],
+  ["展示字", "Display", "依版心寬度計算，單行填滿", "中文 1～1.06，英文與數字 .74～.8", "-.045～0em", "首頁名稱、遊戲名、等級、次頁頁面標題、404", "eraTCL", `${EN};font-size:clamp(4rem, 11vw, 9rem);line-height:.74;letter-spacing:-.035em`],
+  ["作品名", "Title", "全螢幕 44～120px，分頁視窗 36～76px，手機 21～26px", "1.1～1.22", "-.02～0em", "小說的書名", "群青封鎖", "font-size:clamp(2.5rem, 5.3vw, 5rem);line-height:1.1;letter-spacing:-.02em"],
   ["標語", "Tagline", "全螢幕 44～104px，分頁視窗 40～84px，手機 19～40px", "1.2", "-.02em", "遊戲區的標語", "Making Love.", `${EN};font-size:clamp(2.1rem, 4.2vw, 4.5rem);line-height:1.2;letter-spacing:-.02em`],
-  ["數據字", "Figure", "依欄寬計算，72～220px", ".74～.9", "-.03em", "裝備的數值、年份、連擊數、信箱", "+5", `${EN};font-variation-settings:'wdth' 62;font-size:clamp(5rem, 9vw, 8rem);line-height:.86;letter-spacing:-.03em`],
+  ["數據字", "Figure", "裝備 72～220px；年份使用「大標題」字級；連擊數與信箱依所在區塊計算", ".86～1.08", "-.03～-.012em", "裝備的數值、年份、連擊數、信箱", "+5", `${EN};font-variation-settings:'wdth' 62;font-size:clamp(5rem, 9vw, 8rem);line-height:.86;letter-spacing:-.03em`],
 ];
-$("roles").innerHTML = ROLES.map(([name, en, size, lh, ls, uses, sample, css]) => `
+$("roles").innerHTML = ROLES.map(([name, en, size, leading, spacing, uses, sample, css]) => `
   <div class="role-row">
     <div class="role-meta"><strong>${name}<span lang="en">${en}</span></strong>
-      <dl><dt>適用</dt><dd>${uses}</dd><dt>字級</dt><dd>${size}</dd><dt>行高</dt><dd>${lh}</dd><dt>字距</dt><dd>${ls}</dd></dl></div>
+      <dl><dt>適用</dt><dd>${uses}</dd><dt>字級</dt><dd>${size}</dd><dt>行高</dt><dd>${leading}</dd><dt>字距</dt><dd>${spacing}</dd></dl></div>
     <p class="role-sample" style="${css}">${sample}</p>
   </div>`).join("");
 
@@ -160,13 +196,14 @@ $("roles").innerHTML = ROLES.map(([name, en, size, lh, ls, uses, sample, css]) =
 // [字體, 用在哪, 字重與寬度, 樣本, 樣本樣式]
 const FACES = [
   ["Noto Sans TC", "所有中文", "標題、欄位值 900；選單、按鈕 700；欄名 500；內文 400", "遊戲程式", "font-weight:900"],
-  ["Archivo", "英文與數字", "作品名、標語、等級：800，寬度 100。Climus、信箱、數值：800，寬度 62。標籤：600。次頁的技能名稱與連結：500～700，寬度 88～92", "eraTCL 2026", "font-family:var(--en);font-weight:800"],
+  ["Archivo", "英文與數字", "作品名、標語、等級：800，寬度 100。Climus、信箱、數值：800，寬度 62。標籤：600～700。次頁的技能名稱與連結：500～700，寬度 88～92", "eraTCL 2026", "font-family:var(--en);font-weight:800"],
 ];
-$("faces").innerHTML = table(["字體", "適用範圍", "字重與寬度", "樣本"], FACES.map(([n, use, w, s, css]) =>
-  `<tr><th>${n}</th><td class="nt">${use}</td><td class="nt">${w}</td><td class="face"><span style="${css}">${s}</span></td></tr>`));
+$("faces").innerHTML = table(["字體", "適用範圍", "字重與寬度", "樣本"], FACES.map(([name, uses, weights, sample, css]) =>
+  `<tr><th>${name}</th><td class="nt">${uses}</td><td class="nt">${weights}</td><td class="face"><span style="${css}">${sample}</span></td></tr>`));
 
-// ---------- 07 段落寬度的尺標：36 格，一格一個字 ----------
-document.querySelector(".md-ruler").innerHTML = Array.from({ length: 36 }, (_, i) => `<i>${(i + 1) % 6 === 0 ? i + 1 : ""}</i>`).join("");
+// ---------- 07 段落寬度的尺標：36 格，一格一個字，每 6 格標一次數字 ----------
+const RULER = Array.from({ length: 36 }, (_, i) => i + 1);
+document.querySelector(".md-ruler").innerHTML = RULER.map(n => `<i>${n % 6 === 0 ? n : ""}</i>`).join("");
 
 // ---------- 08 線條 ----------
 // [樣式, 名稱, 規格, 用在哪]
@@ -175,18 +212,20 @@ const LINES = [
   ["cut", "小斜線", "寬 <code>5～8px</code> 玫瑰粉", "分隔裝備的數值"],
   ["ground", "地平線", "<code>2px</code> 黑，梅紫底使用純白", "首頁名稱、遊戲名、等級"],
   ["struct", "結構線", "<code>2px</code> 黑", "導軌、首屏入口的框線；次頁的區段、表格、外框"],
-  ["gap", "格線", "<code>3px</code> 間隙，顯示底色", "名冊各格之間"],
+  ["gap", "格線", "<code>3px</code> 間隙，手機 <code>4px</code>，顯示底色", "名冊各格之間"],
   ["under", "底線", "<code>4～10px</code> 玫瑰粉", "信箱、次頁區段上緣、手機選單的目前位置。導軌的目前位置為垂直方向"],
   ["thin", "細線", "<code>1px</code> 黑", "手機的選單按鈕、窄版構圖的入口列表；技能表的類別之間、時間軸"],
   ["row", "分列線", "<code>1px</code> 細線灰", "技能表的同一類別內"],
 ];
-$("lines").innerHTML = table(["樣本", "名稱", "規格", "適用範圍"], LINES.map(([c, n, spec, use]) =>
-  `<tr><td class="ln-cell"><i class="ln ln-${c}"></i></td><th>${n}</th><td class="w1">${spec}</td><td class="nt">${use}</td></tr>`));
+$("lines").innerHTML = table(["樣本", "名稱", "規格", "適用範圍"], LINES.map(([style, name, spec, uses]) =>
+  `<tr><td class="ln-cell"><i class="ln ln-${style}"></i></td><th>${name}</th><td class="w1">${spec}</td><td class="nt">${uses}</td></tr>`));
 
-// 斜率示意：左邊數格子（高 5、寬 2），右邊是職稱的退階。兩張分開，窄的視窗才不用把字縮小
+// 斜率示意：左邊數格子（高 5、寬 2，一格 50），右邊是職稱的退階。兩張分開，窄的視窗才不用把字縮小
+const rowsOfGrid = [0, 1, 2, 3, 4, 5].map(i => `<path d="M30 ${10 + i * 50}h100"/>`).join("");
+const colsOfGrid = [0, 1, 2].map(i => `<path d="M${30 + i * 50} 10v250"/>`).join("");
 $("slope").innerHTML = `
   <figure class="sl-count"><svg viewBox="0 0 220 304" role="img" aria-label="斜線每升高 5 格，往右移 2 格">
-    <g class="sl-grid">${Array.from({ length: 6 }, (_, i) => `<path d="M30 ${10 + i * 50}h100"/>`).join("")}${Array.from({ length: 3 }, (_, i) => `<path d="M${30 + i * 50} 10v250"/>`).join("")}</g>
+    <g class="sl-grid">${rowsOfGrid}${colsOfGrid}</g>
     <path class="w-m" d="M6 260 106 10h24L30 260z"/>
     <path class="sl-mark" d="M142 10h8v250h-8M30 268v8h100v-8"/>
     <text x="160" y="141">高 5</text><text x="80" y="297" text-anchor="middle">寬 2</text>
@@ -212,26 +251,35 @@ const fill = (bg, words) => `<span class="x-fill" style="background:var(--${bg})
 // ---------- 02 用色比例 ----------
 // 首頁 1440×900、整頁截圖的像素比例，不含插圖與封面。首頁大改版後要重新量
 const SHARE = [["paper", 52.5], ["signal", 25.7], ["ink", 11.3], ["marker", 7.3], ["white", 3.2]];
-$("share").innerHTML = `<div class="share-bar">${SHARE.map(([k, v]) => `<i style="flex-grow:${v};background:var(--${k})"></i>`).join("")}</div>
-  <ul>${SHARE.map(([k, v]) => `<li><i class="chip" style="background:var(--${k})"></i>${NAME[k]}<b>${v}%</b></li>`).join("")}</ul>`;
+const shareBar = SHARE.map(([k, percent]) => `<i style="flex-grow:${percent};background:var(--${k})"></i>`).join("");
+const shareList = SHARE.map(([k, percent]) => `<li>${swatch(k)}${NAME[k]}<b>${percent}%</b></li>`).join("");
+$("share").innerHTML = `<div class="share-bar">${shareBar}</div><ul>${shareList}</ul>`;
 
+const colourWord = (k, words) => `<b style="color:var(--${k})">${words}</b>`;
 $("dd-colour").innerHTML = [
-  ["玫瑰粉底上的字", fill("marker", `<b>黑</b><b style="color:var(--white)">純白</b><b style="color:var(--paper)">紙白</b>`), "黑、純白、紙白", fill("marker", `<b style="color:var(--steel)">鋼灰</b><b style="color:var(--mist)">霧灰</b>`), "鋼灰與霧灰，對比低於 2"],
-  ["梅紫底上的字", fill("signal", `<b style="color:var(--white)" lang="en">Called</b>`), "整個單字使用同一顏色", fill("signal", `<b style="color:var(--white)" lang="en"><em>C</em>alled</b>`), "字首改用玫瑰粉，產生大小不一的錯覺"],
+  ["玫瑰粉底上的字",
+    fill("marker", `<b>黑</b>` + colourWord("white", "純白") + colourWord("paper", "紙白")), "黑、純白、紙白",
+    fill("marker", colourWord("steel", "鋼灰") + colourWord("mist", "霧灰")), "鋼灰與霧灰，對比低於 2"],
+  ["梅紫底上的字",
+    fill("signal", `<b style="color:var(--white)" lang="en">Called</b>`), "整個單字使用同一顏色",
+    fill("signal", `<b style="color:var(--white)" lang="en"><em>C</em>alled</b>`), "字首改用玫瑰粉，產生大小不一的錯覺"],
 ].map(pair).join("");
 
 // ---------- 08 斜線的正確與避免 ----------
 const page = inner => `<svg class="x-page" viewBox="0 0 120 68" aria-hidden="true">${inner}</svg>`;
 $("dd-slash").innerHTML = [
-  ["斜線的數量", page(`<path class="w-s" d="M72.2 0H120v68H45z"/><path class="w-m" d="M65.2 0h7L45 68h-7z"/><path class="w-k" d="M8 12h36v8H8zM8 24h24v8H8z"/>`), "一條，分隔兩個面",
+  ["斜線的數量",
+    page(`<path class="w-s" d="M72.2 0H120v68H45z"/><path class="w-m" d="M65.2 0h7L45 68h-7z"/><path class="w-k" d="M8 12h36v8H8zM8 24h24v8H8z"/>`), "一條，分隔兩個面",
     page(`<path class="w-s" d="M96 0h24v68H69z"/><path class="w-m" d="M35.2 0h7L15 68H8zM62.2 0h7L42 68h-7zM89 0h7L69 68h-7z"/>`), "多條，失去分隔作用"],
-  ["切邊的方向", `<span class="x-cuts"><i></i><i></i><i></i></span>`, "方向與角度一致", `<span class="x-cuts is-bad"><i></i><i></i><i></i></span>`, "方向或角度不一致"],
+  ["切邊的方向",
+    `<span class="x-cuts"><i></i><i></i><i></i></span>`, "方向與角度一致",
+    `<span class="x-cuts is-bad"><i></i><i></i><i></i></span>`, "方向或角度不一致"],
 ].map(pair).join("");
 
 // ---------- 11 首屏：縮圖 ----------
 // 從實際頁面量出的位置，單位 10px，各畫面同一個比例。改了首屏構圖要重新量
 // line：地平線 [左, 上, 寬]。zh、en、art、field、lock：柯青、Climus、主視覺、梅紫方塊、資訊塊的 [左, 上, 寬, 高]
-// slash（只有寬版構圖）：斜線底端的右緣、寬、上緣、高、位移。role：職稱的大字 [左, 基線, 字]。jobs（窄螢幕）：職稱 [左, 基線, 斜線的左]
+// slash（只有寬版構圖）：斜線底端的右緣、寬、上緣、高、位移。role：職稱的大字 [左, 基線, 字]。jobs（窄版構圖）：職稱 [左, 基線, 斜線的左]
 // rows：用線分列的入口；ent：方塊入口 [字, 箭頭, 左, 上, 寬, 高]
 const FRAMES = [
   ["1440 × 810", "寬版構圖", { vw: 144, vh: 81, rail: 8.8, slash: [58.8, 5.2, 24.1, 56.9, 22.8], line: [37.2, 24.1, 106.8], zh: [14.8, 3.4, 20.7, 41.4], en: [37.2, .5, 58.5, 29.3],
@@ -247,97 +295,226 @@ const FRAMES = [
     jobs: [12.1, 31.4, 20.9], art: [21.5, 32.1, 13.9, 29.7], field: [26.5, 40.5, 10.5, 21.3], lock: [2, 40.4, 18.3, 4.2],
     rows: [[2, 39.1, 18.4, 6.7], [2, 45.7, 18.4, 6.4, "小說"]], ent: [["聯絡", "down", 2, 52.9, 18.4, 4.1], ["開發技能", "right", 2, 57.7, 18.4, 4.1]] }],
 ];
+// 畫圖的零件。色塊與線條的 class（w-k、w-s…）見 design.css
 const word = (t, x, y, size, cls = "", more = "") => `<text class="w-t ${cls}" x="${x}" y="${y}" font-size="${size}" ${more}>${t}</text>`;
+const CENTERED = `text-anchor="middle"`;
 const rect = (c, [x, y, w, h]) => `<rect class="w-${c}" x="${x}" y="${y}" width="${w}" height="${h}"/>`;
 const hline = ([x, y, w]) => `<path class="w-e" d="M${x} ${y}h${w}"/>`;
-// 箭頭：右緣 x、中線 y、大小 a
-const tip = (dir, x, y, a, c) => `<path class="w-a" style="stroke:var(--${c})" stroke-width="${a * .14}" d="${dir === "down" ? `M${x - a / 2} ${y - a / 2}v${a}m${-a * .4} ${-a * .4}l${a * .4} ${a * .4}l${a * .4} ${-a * .4}` : `M${x - a} ${y}h${a}m${-a * .4} ${-a * .4}l${a * .4} ${a * .4}l${-a * .4} ${a * .4}`}"/>`;
-const drawNav = f => f.rail
-  ? rect("w", [0, 0, f.rail, f.vh]) + `<path class="w-e" d="M${f.rail} 0v${f.vh}"/>` + ["遊戲", "小說", "關於", "聯絡", "開發"].map((t, i) => word(t, f.rail / 2, f.vh / 2 + (i - 2) * 5.2 + .5, 1.6, "", `text-anchor="middle"`)).join("")
-  : word("柯青", 2, 3.5, 1.6) + word("Climus", 5.8, 3.5, 1.6, "is-en") + `<rect class="w-o" x="31.4" y="1.4" width="5.6" height="3"/>` + word("選單", 34.2, 3.4, 1.4, "", `text-anchor="middle"`) + hline([0, f.bar, f.vw]);
-// 資訊塊：em 是整塊寬度的 1/16.4，和 home.css 的 .lock 相同
-const drawLock = ([x, y, w], c, on) => {
-  const e = w / 16.4, h = 2.114 * e, l = x + LOCK * e;
-  return word("eraTCL", x, y + h, 3.02 * e, `is-lock is-${c}`) + `<path class="w-${c}" d="M${l + .77 * e} ${y}H${x + w}v${h}H${l}z"/>`
-    + word("開發中", (l + x + w) / 2 + .25 * e, y + h * .5 + .4 * e, 1.1 * e, `is-${on}`, `text-anchor="middle"`) + word("#And this, they called making love.", x, y + h + 1.45 * e, e, `is-tag is-${c}`, `textLength="${w}"`);
+// 箭頭：右緣 x、中線 y、大小 a、顏色 c
+const arrow = (dir, x, y, a, c) => {
+  const wing = a * .4;
+  const d = dir === "down"
+    ? `M${x - a / 2} ${y - a / 2}v${a}m${-wing} ${-wing}l${wing} ${wing}l${wing} ${-wing}`
+    : `M${x - a} ${y}h${a}m${-wing} ${-wing}l${wing} ${wing}l${-wing} ${wing}`;
+  return `<path class="w-a" style="stroke:var(--${c})" stroke-width="${a * .14}" d="${d}"/>`;
 };
-const LOCK = 11.1;
-$("frames").innerHTML = FRAMES.map(([size, name, f]) => {
-  const wide = !!f.slash, [X, bw, top, h, dx] = f.slash || [], ch = f.zh[3] / 2, big = wide ? 3.4 : 2.6;
-  return `<figure style="--w:${f.vw}"><svg viewBox="0 0 ${f.vw} ${f.vh}" role="img" aria-label="${name}的首屏構圖">
-    ${wide ? `<path class="w-s" d="M${X + dx} ${top}H${f.vw}V${top + h}H${X}z"/>` : rect("s", f.field)}
-    ${hline(f.line)}${wide ? `<path class="w-m" d="M${X + dx - bw} ${top}h${bw}L${X} ${top + h}h${-bw}z"/>` : ""}
-    <image href="/assets/images/eraTCL-hero${wide ? "-plum" : ""}.webp" x="${f.art[0]}" y="${f.art[1]}" width="${f.art[2]}" height="${f.art[3]}"/>
-    ${word("柯", f.zh[0], f.zh[1] + ch * .88, ch)}${word("青", f.zh[0], f.zh[1] + ch * 1.88, ch)}${word("Climus", f.en[0], f.line[1] - .1, f.en[3] / 1.088, "is-en is-name")}
-    ${wide ? f.role.map(([x, y, t], i) => word(t, x, y, 6.9, i > 1 ? "is-w" : "")).join("")
-      : word("遊戲程式", f.jobs[0], f.jobs[1], f.bar || f.vh > 100 ? 2 : 2.4) + word("敘事設計", f.jobs[0], f.jobs[1] + 2.8, f.bar || f.vh > 100 ? 2 : 2.4) + `<path class="w-m" d="M${f.jobs[2] + .6} ${f.jobs[1] + 3.1}l2.2 -5.5h.6l-2.2 5.5z"/>`}
-    ${(f.rows || []).map(([x, y, w, rh, t]) => hline([x, y, w]) + (t ? word(t, x, y + rh / 2 + .8, 2) + tip("down", x + w - .4, y + rh / 2, 1.8, "steel") : "")).join("")}
-    ${drawLock(f.lock, wide ? "w" : "k", wide ? "k" : "w")}
-    ${f.ent.map(([t, dir, x, y, w, eh], i) => {
-      const line = wide && i > 0;
-      return (line ? `<rect class="w-o" x="${x + .1}" y="${y + .1}" width="${w - .2}" height="${eh - .2}"/>` : rect("k", [x, y, w, eh]))
-        + word(t, x + 1.6, y + eh / 2 + big * .37, big, line ? "" : "is-w") + tip(dir, x + w - 1.4, y + eh / 2, big * .75, line ? "ink" : "marker");
-    }).join("")}
-    ${drawNav(f)}
-  </svg><figcaption><b>${name}</b>${size}</figcaption></figure>`;
-}).join("");
+// 導覽：有 rail 的畫左側導軌，其餘畫手機頁首
+const drawNav = ({ vw, vh, rail, bar }) => {
+  if (rail) {
+    const items = ["遊戲", "小說", "關於", "聯絡", "開發"].map((t, i) => word(t, rail / 2, vh / 2 + (i - 2) * 5.2 + .5, 1.6, "", CENTERED));
+    return rect("w", [0, 0, rail, vh]) + `<path class="w-e" d="M${rail} 0v${vh}"/>` + items.join("");
+  }
+  return word("柯青", 2, 3.5, 1.6) + word("Climus", 5.8, 3.5, 1.6, "is-en")
+    + rect("o", [31.4, 1.4, 5.6, 3]) + word("選單", 34.2, 3.4, 1.4, "", CENTERED)
+    + hline([0, bar, vw]);
+};
+// 資訊塊：em 是整塊寬度的 1/16.4，尺寸和 home.css 的 .lock 相同。colour：字與色塊的顏色，on：色塊上的字
+const drawLock = ([x, y, w], colour, on) => {
+  const em = w / 16.4;
+  const h = 2.114 * em;           // 第一行的高度，等於大寫字高
+  const state = x + 11.1 * em;    // 「開發中」色塊的左下角
+  return word("eraTCL", x, y + h, 3.02 * em, `is-lock is-${colour}`)
+    + `<path class="w-${colour}" d="M${state + .77 * em} ${y}H${x + w}v${h}H${state}z"/>`
+    + word("開發中", (state + x + w) / 2 + .25 * em, y + h * .5 + .4 * em, 1.1 * em, `is-${on}`, CENTERED)
+    + word("#And this, they called making love.", x, y + h + 1.45 * em, em, `is-tag is-${colour}`, `textLength="${w}"`);
+};
 
-// 10 手機選單展開的三格：收起、擴散、展開
-const bar = (btn, inner, cls) => `<div class="mn ${cls}"><div class="mn-top"><span class="mn-brand">柯青<span lang="en">Climus</span></span><span class="mn-btn">${btn}</span></div>${inner}</div>`;
+// 首屏的零件：兩種構圖各自的色面、職稱、入口
+const drawSlash = ([x, w, top, h, dx], vw) => ({
+  field: `<path class="w-s" d="M${x + dx} ${top}H${vw}V${top + h}H${x}z"/>`,
+  slash: `<path class="w-m" d="M${x + dx - w} ${top}h${w}L${x} ${top + h}h${-w}z"/>`,
+});
+const drawJobs = ([x, y, slash], size) =>
+  word("遊戲程式", x, y, size) + word("敘事設計", x, y + 2.8, size)
+  + `<path class="w-m" d="M${slash + .6} ${y + 3.1}l2.2 -5.5h.6l-2.2 5.5z"/>`;
+const drawRow = ([x, y, w, h, t]) => {
+  const label = t ? word(t, x, y + h / 2 + .8, 2) + arrow("down", x + w - .4, y + h / 2, 1.8, "steel") : "";
+  return hline([x, y, w]) + label;
+};
+const drawEntry = ([t, dir, x, y, w, h], size, outlined) => {
+  const box = outlined ? rect("o", [x + .1, y + .1, w - .2, h - .2]) : rect("k", [x, y, w, h]);
+  return box + word(t, x + 1.6, y + h / 2 + size * .37, size, outlined ? "" : "is-w")
+    + arrow(dir, x + w - 1.4, y + h / 2, size * .75, outlined ? "ink" : "marker");
+};
+const drawFrame = f => {
+  const wide = !!f.slash;
+  const { field, slash } = wide ? drawSlash(f.slash, f.vw) : { field: rect("s", f.field), slash: "" };
+  const [artX, artY, artW, artH] = f.art;
+  const [zhX, zhY, , zhH] = f.zh;
+  const ch = zhH / 2;   // 一個中文字的大小
+  const role = wide
+    ? f.role.map(([x, y, t], i) => word(t, x, y, 6.9, i > 1 ? "is-w" : "")).join("")
+    : drawJobs(f.jobs, f.bar || f.vh > 100 ? 2 : 2.4);
+  // 後面的蓋住前面的
+  return [
+    field, hline(f.line), slash,
+    `<image href="/assets/images/eraTCL-hero${wide ? "-plum" : ""}.webp" x="${artX}" y="${artY}" width="${artW}" height="${artH}"/>`,
+    word("柯", zhX, zhY + ch * .88, ch), word("青", zhX, zhY + ch * 1.88, ch),
+    word("Climus", f.en[0], f.line[1] - .1, f.en[3] / 1.088, "is-en is-name"),
+    role,
+    ...(f.rows || []).map(drawRow),
+    wide ? drawLock(f.lock, "w", "k") : drawLock(f.lock, "k", "w"),
+    ...f.ent.map((entry, i) => drawEntry(entry, wide ? 3.4 : 2.6, wide && i > 0)),   // 寬版只有第一塊是黑底
+    drawNav(f),
+  ].join("");
+};
+$("frames").innerHTML = FRAMES.map(([size, name, f]) => `<figure style="--w:${f.vw}">
+  <svg viewBox="0 0 ${f.vw} ${f.vh}" role="img" aria-label="${name}的首屏構圖">${drawFrame(f)}</svg>
+  <figcaption><b>${name}</b>${size}</figcaption></figure>`).join("");
+
+// ---------- 10 手機選單展開的三格：收合、展開中、展開 ----------
+const menuStep = (state, button, inner = "") => `<div class="mn is-${state}">
+  <div class="mn-top"><span class="mn-brand">柯青<span lang="en">Climus</span></span><span class="mn-btn">${button}</span></div>${inner}</div>`;
+const MENU_AXIS = `<div class="mn-axis"><span>遊戲</span><span class="is-now">小說</span><span>關於</span><span>聯絡</span><span>開發技能</span></div>`;
 $("menu-steps").innerHTML = [
-  [bar("選單", "", "is-closed"), "收合", "頁首僅顯示名稱與按鈕"],
-  [bar("關閉", `<i class="mn-short"></i>`, "is-short"), "展開中", "下緣線縮短至按鈕寬度，再展開並下移"],
-  [bar("關閉", `<div class="mn-axis"><span>遊戲</span><span class="is-now">小說</span><span>關於</span><span>聯絡</span><span>開發技能</span></div>`, "is-open"), "展開", "線條成為選單的軸線，玫瑰粉標示目前段落"],
+  [menuStep("closed", "選單"), "收合", "頁首僅顯示名稱與按鈕"],
+  [menuStep("short", "關閉", `<i class="mn-short"></i>`), "展開中", "下緣線縮短至按鈕寬度，再展開並下移"],
+  [menuStep("open", "關閉", MENU_AXIS), "展開", "線條成為選單的軸線，玫瑰粉標示目前段落"],
 ].map(([html, name, note]) => `<figure>${html}<figcaption><b>${name}</b>${note}</figcaption></figure>`).join("");
 
-// 資訊塊
-$("lock").innerHTML = `<span class="lock-demo"><span class="ld-top"><b>eraTCL</b><i lang="zh-Hant">開發中</i></span><span class="ld-tag">#And this, they called making love.</span></span><span class="lock-w">寬 16.4em</span>`;
+// ---------- 11 資訊塊 ----------
+$("lock").innerHTML = `<span class="lock-demo">
+  <span class="ld-top"><b>eraTCL</b><i lang="zh-Hant">開發中</i></span>
+  <span class="ld-tag">#And this, they called making love.</span></span>
+  <span class="lock-w">寬 16.4em</span>`;
 
 // ---------- 12 遊戲與小說：縮圖 ----------
-// 位置同樣量自實際頁面（1440 × 810、390 × 780），單位 10px。slash：斜線底端的左緣、寬、上緣、高
-let clips = 0;
-const para = ([x, y, w, h], l = h * .4, r = h * .4) => `M${x + l} ${y}H${x + w}L${x + w - r} ${y + h}H${x}z`;
-const clipped = (d, inner) => `<clipPath id="c${++clips}"><path d="${d}"/></clipPath><g clip-path="url(#c${clips})">${inner}</g>`;
+// 位置同樣量自實際頁面（1440 × 810、390 × 780），單位 10px
+let clips = 0;   // 每個裁切要有自己的 id
+const clipped = (d, inner) => {
+  clips += 1;
+  return `<clipPath id="c${clips}"><path d="${d}"/></clipPath><g clip-path="url(#c${clips})">${inner}</g>`;
+};
 const photo = (src, [x, y, w, h], more = "") => `<image href="/assets/images/${src}.webp" x="${x}" y="${y}" width="${w}" height="${h}" ${more}/>`;
-const bars = ([x, y, w], n, c) => Array.from({ length: n }, (_, i) => `<path d="M${x} ${y + i * 3.2}h${w * [1, .92, .97, .55][i % 4]}" stroke="var(--${c})" stroke-width=".7"/>`).join("");
-const plate = (t, w, h, x) => rect("k", [x, 0, w, h]) + word(t, x + (x ? 6 : 2), h / 2 + (x ? 1 : .75), x ? 2.8 : 2, "is-w");
-// 名冊的格子：[封面, 倍率, 臉的 x, 臉的 y, 書名]，和 works.js 相同。最後一格是成人作品
-const CELLS = [["1-qunqing", 2.25, .39, .5, "群青封鎖"], ["2-meiyitian", 1.6, .38, .21, "喜歡上妳的每一天"], ["3-ds", 2.35, .51, .49, "D/s"], [null, 0, 0, 0, "18+"]];
-const drawCells = (boxes, picW) => boxes.map((b, i) => {
-  const [file, zoom, fx, fy, title] = CELLS[i], [x, y, w, h] = b, s = h * .4;
-  const l = i ? s : 0, r = i === 3 ? 0 : s, pw = picW || w, iw = pw * zoom, ih = iw * 894 / 560;
-  const pic = file ? photo(`novels/${file}-340`, [x + pw / 2 - iw * fx, y + h / 2 - ih * fy, iw, ih]) : `<rect class="w-d" x="${x}" y="${y}" width="${pw}" height="${h}"/>` + word("18+", x + pw / 2, y + h / 2 + .8, 2.2, "is-lock is-w", `text-anchor="middle"`);
-  const base = `<path d="${para(b, l, r)}" fill="var(--${i ? "ink" : "marker"})"/>`;
-  if (picW) return base + clipped(para([x, y, pw, h], l, s), pic) + (file ? word(title, x + pw + 1, y + h / 2 + .7, 1.9, i ? "is-w" : "") : "");
-  const p = i ? .2 : .6;
-  return base + clipped(para([x + (i ? p : 0), y + p, w - p * (i ? 2 : 1), h - 2 * p], i ? s : 0, r), pic);
+const BRIGHTER = `style="filter:brightness(1.35) contrast(1.08)"`;   // 和 home.css 的遊戲封面相同
+// 內文：n 條長短不一的線
+const textLines = ([x, y, w], n, c) => Array.from({ length: n }, (_, i) => {
+  const length = w * [1, .92, .97, .55][i % 4];
+  return `<path d="M${x} ${y + i * 3.2}h${length}" stroke="var(--${c})" stroke-width=".7"/>`;
 }).join("");
-const WORKS = [
-  ["遊戲", "全螢幕", 144, 81, `${rect("s", [0, 0, 144, 81])}${clipped("M8.8 0H93.3L53.4 81H8.8z", photo("games/1-eratcl-560", [3.4, -9.6, 95.6, 139.7], `style="filter:brightness(1.35) contrast(1.08)"`))}
-    <path class="w-s" d="M89.3 0H144V81H56.9z"/><path class="w-m" d="M85.8 0h3.5L56.9 81h-3.5z"/><path d="M65.4 59.9H144" stroke="var(--white)" stroke-width=".3"/>
-    ${[["#And This,", 87.4, 10.9], ["They Called", 85.3, 17.7], ["Making Love.", 82.3, 24.5]].map(([t, x, y]) => word(t, x, y, 5.68, "is-lock is-w")).join("")}${word("eraTCL", 79.8, 59.8, 16.75, "is-lock is-w", `style="letter-spacing:-.035em"`)}
-    ${[["Emuera", 80.3], ["開發中", 98], ["尚未釋出", 113.1], ["2026", 131.1]].map(([t, x]) => word(t, x, 67.2, 2.8, "is-w")).join("")}${bars([80.3, 71.4, 40], 1, "mist")}${plate("遊戲", 21, 6.4, 8.8)}`],
-  ["遊戲", "手機", 39, 78, `${rect("s", [0, 5.8, 39, 72.2])}<g transform="translate(0 5.8)"><svg y="18.8" width="39" height="29.8" viewBox="0 18.8 39 29.8">${photo("games/1-eratcl-340", [8.7, 15.1, 44.7, 65.3], `style="filter:brightness(1.35) contrast(1.08)"`)}<path class="w-s" d="M0 18.8H28.2L16.3 48.6H0z"/><path class="w-m" d="M26.6 18.8h1.6L16.3 48.6h-1.6z"/></svg>
-    ${word("eraTCL", 1.6, 18.6, 10.2, "is-lock is-w", `style="letter-spacing:-.035em"`)}<path d="M0 18.7H39" stroke="var(--white)" stroke-width=".2"/>
-    ${[["#And This,", 4.2, 23.1], ["They Called", 3.3, 26.1], ["Making Love.", 2, 29.1]].map(([t, x, y]) => word(t, x, y, 2.5, "is-lock is-w")).join("")}
-    ${[["Emuera", 2, 55], ["開發中", 20.5, 55], ["尚未釋出", 2, 61.5], ["2026", 20.5, 61.5]].map(([t, x, y]) => word(t, x, y, 2, "is-w")).join("")}${bars([2, 65.6, 32], 2, "mist")}${plate("遊戲", 14.5, 4.6, 0)}</g>`],
-  ["小說", "全螢幕", 144, 81, `<path class="w-s" d="M100.2 0H144V70.3H72.1z"/><path class="w-m" d="M96.7 0h3.5L72.1 70.3h-3.5z"/>${photo("novels/1-qunqing-560", [99.9, 0, 44.1, 70.3])}
-    ${word("群青", 14.8, 15.2, 7.17)}${word("封鎖", 14.8, 23.1, 7.17)}${word("戀愛、旅行", 14.8, 30.2, 2.8)}${bars([14.8, 35, 58], 6, "steel")}
-    ${rect("k", [134, 70.6, 10, 11.2])}${drawCells([[8.8, 70.6, 34.2, 11.2], [38.8, 70.6, 36.4, 11.2], [71, 70.6, 36.4, 11.2], [103.2, 70.6, 34.5, 11.2]], 15.9)}${word("這樣的行為就叫做愛", 120.1, 77, 1.6, "is-w")}${plate("小說", 21.6, 6.4, 8.8)}`],
-  ["小說", "手機", 39, 78, `<g transform="translate(0 5.8)"><path class="w-s" d="M22.3 4.6H39V31H11.7z"/><path class="w-m" d="M20.7 4.6h1.6L11.7 31h-1.6z"/>${photo("novels/1-qunqing-340", [22.5, 4.6, 16.5, 26.4])}
-    ${word("群青", 2, 9.1, 2.6)}${word("封鎖", 2, 12.3, 2.6)}${word("戀愛、旅行", 2, 15, 1.4)}${drawCells([[0, 31, 11.8, 10.4], [7.7, 31, 13.9, 10.4], [17.4, 31, 13.9, 10.4], [27.2, 31, 11.8, 10.4]])}${bars([2, 45, 34], 8, "steel")}${plate("小說", 15.2, 4.6, 0)}</g>`],
-];
-$("works").innerHTML = WORKS.map(([name, size, vw, vh, art]) => `<figure style="--w:${vw}"><svg viewBox="0 0 ${vw} ${vh}" role="img" aria-label="${name}區在${size}的版面">${art}${drawNav(vw > 100 ? { rail: 8.8, vh } : { bar: 5.8, vw })}</svg><figcaption><b>${name}</b>${size}</figcaption></figure>`).join("");
+const plate = (t, w) => rect("k", [8.8, 0, w, 6.4]) + word(t, 14.8, 4.2, 2.8, "is-w");
+const phonePlate = (t, w) => rect("k", [0, 0, w, 4.6]) + word(t, 2, 3.05, 2, "is-w");
 
-// ---------- 09 斷點、12 名冊 ----------
+// 名冊的格子：[封面, 倍率, 臉的 x, 臉的 y, 書名]，和 works.js 相同。最後一格是成人作品
+const CELLS = [
+  ["1-qunqing", 2.25, .39, .5, "群青封鎖"],
+  ["2-meiyitian", 1.6, .38, .21, "喜歡上妳的每一天"],
+  ["3-ds", 2.35, .51, .49, "D/s"],
+  [null, 0, 0, 0, "18+"],
+];
+// 斜切的格子：left、right 是左右兩邊的位移，0 是直邊
+const slanted = ([x, y, w, h], left, right) => `M${x + left} ${y}H${x + w}L${x + w - right} ${y + h}H${x}z`;
+// 寬螢幕的格子左邊是圖（寬 picW）、右邊是書名；手機不給 picW，圖佔滿整格
+const drawCells = (boxes, picW) => boxes.map((box, i) => {
+  const [file, zoom, faceX, faceY, title] = CELLS[i];
+  const [x, y, w, h] = box;
+  const slant = h * .4, frameW = picW || w;
+  const left = i === 0 ? 0 : slant, right = i === boxes.length - 1 ? 0 : slant;   // 頭尾兩格的外側切直
+  const selected = i === 0;
+
+  const imgW = frameW * zoom, imgH = imgW * 894 / 560;
+  const pic = file
+    ? photo(`novels/${file}-340`, [x + frameW / 2 - imgW * faceX, y + h / 2 - imgH * faceY, imgW, imgH])
+    : rect("d", [x, y, frameW, h]) + word("18+", x + frameW / 2, y + h / 2 + .8, 2.2, "is-lock is-w", CENTERED);
+  const base = `<path d="${slanted(box, left, right)}" fill="var(--${selected ? "marker" : "ink"})"/>`;
+  if (picW) {
+    const label = file ? word(title, x + picW + 1, y + h / 2 + .7, 1.9, selected ? "" : "is-w") : "";
+    return base + clipped(slanted([x, y, picW, h], left, slant), pic) + label;
+  }
+  const edge = selected ? .6 : .2;   // 圖的四周露出底色；選中的那格露得比較多。第一格貼齊畫面左緣
+  const inner = i === 0 ? [x, y + edge, w - edge, h - 2 * edge] : [x + edge, y + edge, w - edge * 2, h - 2 * edge];
+  return base + clipped(slanted(inner, left, right), pic);
+}).join("");
+
+const ERATCL = `style="letter-spacing:-.035em"`;
+const gamesFull = [
+  rect("s", [0, 0, 144, 81]),
+  clipped("M8.8 0H93.3L53.4 81H8.8z", photo("games/1-eratcl-560", [3.4, -9.6, 95.6, 139.7], BRIGHTER)),
+  `<path class="w-s" d="M89.3 0H144V81H56.9z"/><path class="w-m" d="M85.8 0h3.5L56.9 81h-3.5z"/>`,
+  `<path d="M65.4 59.9H144" stroke="var(--white)" stroke-width=".3"/>`,
+  word("#And This,", 87.4, 10.9, 5.68, "is-lock is-w"),
+  word("They Called", 85.3, 17.7, 5.68, "is-lock is-w"),
+  word("Making Love.", 82.3, 24.5, 5.68, "is-lock is-w"),
+  word("eraTCL", 79.8, 59.8, 16.75, "is-lock is-w", ERATCL),
+  word("Emuera", 80.3, 67.2, 2.8, "is-w"),
+  word("開發中", 98, 67.2, 2.8, "is-w"),
+  word("尚未釋出", 113.1, 67.2, 2.8, "is-w"),
+  word("2026", 131.1, 67.2, 2.8, "is-w"),
+  textLines([80.3, 71.4, 40], 1, "mist"),
+  plate("遊戲", 21),
+].join("");
+const gamesPhone = [
+  rect("s", [0, 5.8, 39, 72.2]),
+  `<g transform="translate(0 5.8)">`,
+  `<svg y="18.8" width="39" height="29.8" viewBox="0 18.8 39 29.8">`,
+  photo("games/1-eratcl-340", [8.7, 15.1, 44.7, 65.3], BRIGHTER),
+  `<path class="w-s" d="M0 18.8H28.2L16.3 48.6H0z"/><path class="w-m" d="M26.6 18.8h1.6L16.3 48.6h-1.6z"/></svg>`,
+  word("eraTCL", 1.6, 18.6, 10.2, "is-lock is-w", ERATCL),
+  `<path d="M0 18.7H39" stroke="var(--white)" stroke-width=".2"/>`,
+  word("#And This,", 4.2, 23.1, 2.5, "is-lock is-w"),
+  word("They Called", 3.3, 26.1, 2.5, "is-lock is-w"),
+  word("Making Love.", 2, 29.1, 2.5, "is-lock is-w"),
+  word("Emuera", 2, 55, 2, "is-w"),
+  word("開發中", 20.5, 55, 2, "is-w"),
+  word("尚未釋出", 2, 61.5, 2, "is-w"),
+  word("2026", 20.5, 61.5, 2, "is-w"),
+  textLines([2, 65.6, 32], 2, "mist"),
+  phonePlate("遊戲", 14.5),
+  `</g>`,
+].join("");
+const novelsFull = [
+  `<path class="w-s" d="M100.2 0H144V70.3H72.1z"/><path class="w-m" d="M96.7 0h3.5L72.1 70.3h-3.5z"/>`,
+  photo("novels/1-qunqing-560", [99.9, 0, 44.1, 70.3]),
+  word("群青", 14.8, 15.2, 7.17), word("封鎖", 14.8, 23.1, 7.17), word("戀愛、旅行", 14.8, 30.2, 2.8),
+  textLines([14.8, 35, 58], 6, "steel"),
+  rect("k", [134, 70.6, 10, 11.2]),   // 名冊最右邊留給箭頭方塊的位置
+  drawCells([[8.8, 70.6, 34.2, 11.2], [38.8, 70.6, 36.4, 11.2], [71, 70.6, 36.4, 11.2], [103.2, 70.6, 34.5, 11.2]], 15.9),
+  word("這樣的行為就叫做愛", 120.1, 77, 1.6, "is-w"),
+  plate("小說", 21.6),
+].join("");
+const novelsPhone = [
+  `<g transform="translate(0 5.8)">`,
+  `<path class="w-s" d="M22.3 4.6H39V31H11.7z"/><path class="w-m" d="M20.7 4.6h1.6L11.7 31h-1.6z"/>`,
+  photo("novels/1-qunqing-340", [22.5, 4.6, 16.5, 26.4]),
+  word("群青", 2, 9.1, 2.6), word("封鎖", 2, 12.3, 2.6), word("戀愛、旅行", 2, 15, 1.4),
+  drawCells([[0, 31, 11.8, 10.4], [7.7, 31, 13.9, 10.4], [17.4, 31, 13.9, 10.4], [27.2, 31, 11.8, 10.4]]),
+  textLines([2, 45, 34], 8, "steel"),
+  phonePlate("小說", 15.2),
+  `</g>`,
+].join("");
+const FULL = { vw: 144, vh: 81, rail: 8.8 }, PHONE = { vw: 39, vh: 78, bar: 5.8 };
+$("works").innerHTML = [
+  ["遊戲", "全螢幕", FULL, gamesFull],
+  ["遊戲", "手機", PHONE, gamesPhone],
+  ["小說", "全螢幕", FULL, novelsFull],
+  ["小說", "手機", PHONE, novelsPhone],
+].map(([name, size, view, art]) => `<figure style="--w:${view.vw}">
+  <svg viewBox="0 0 ${view.vw} ${view.vh}" role="img" aria-label="${name}區在${size}的版面">${art}${drawNav(view)}</svg>
+  <figcaption><b>${name}</b>${size}</figcaption></figure>`).join("");
+
+// ---------- 12 名冊的欄數 ----------
+const ROSTER_HEADS = ["2～4 部", "5～10 部", "11 部以上"];
 const ROSTERS = [
   ["手機", "依數量平分", "5 欄", "6 欄", "僅圖片。格高依序為 104／84／76px"],
   ["720～899px", "2 欄", "3 欄", "3 欄", "圖和名稱"],
   ["900～1279px", "2 欄；視窗高 760px 以下為單列", "4 欄", "4 欄", "圖和名稱"],
   ["1280px 以上", "依數量平分", "6 欄", "6 欄", "圖和名稱"],
 ];
-$("rosters").innerHTML = table(["視窗寬度", "2～4 部", "5～10 部", "11 部以上", "顯示內容"], ROSTERS.map(([w, ...c]) =>
-  `<tr><th>${w}</th>${c.map((t, i) => `<td class="${i === 3 ? "nt" : "w1"}" data-label="${["2～4 部", "5～10 部", "11 部以上", ""][i]}">${t}</td>`).join("")}</tr>`));
+$("rosters").innerHTML = table(["視窗寬度", ...ROSTER_HEADS, "顯示內容"], ROSTERS.map(([width, few, mid, many, shows]) => `<tr>
+  <th>${width}</th>${[few, mid, many].map((t, i) => `<td class="w1" data-label="${ROSTER_HEADS[i]}">${t}</td>`).join("")}
+  <td class="nt">${shows}</td></tr>`));
+
+// ---------- 09 斷點 ----------
 const BREAKS = [
   ["寬 719px 以下", "手機級距。導軌改為頂端頁首，名冊僅顯示圖片"],
   ["寬 720～1279px", "分頁視窗級距。作品封面在上、內文在下，狀態欄為兩欄"],
@@ -351,7 +528,7 @@ const BREAKS = [
   ["寬 1000px 以下", "開發技能頁的技能表改為直向清單"],
   ["寬 860px 以下", "次頁的區段標題移至內容上方"],
 ];
-$("breaks").innerHTML = table(["條件", "版面變化"], BREAKS.map(([w, t]) => `<tr><th>${w}</th><td class="nt">${t}</td></tr>`));
+$("breaks").innerHTML = table(["條件", "版面變化"], BREAKS.map(row));
 
 // 尺寸變數：和字級一樣，從 style.css 的三段 :root 讀出
 const SPACE = [
@@ -361,37 +538,57 @@ const SPACE = [
   ["bar-h", "頁首", "高度"],
   ["tile", "回到頁首按鈕", "邊長"],
 ];
-const len = v => [...new Set([...v.matchAll(/([\d.]+)(px|rem)/g)].map(([, n, u]) => u === "rem" ? n * 16 : +n))].join("～");
-$("space").innerHTML = table(["變數", "名稱", "手機", "分頁視窗", "全螢幕", "說明"], SPACE.map(([v, name, uses]) => `<tr><th><code>--${v}</code></th><td class="w1">${name}</td>
-  ${["手機", "分頁視窗", "全螢幕"].map((l, n) => { const x = len(at(`--${v}`, n)); return `<td class="num" data-label="${l}"><b>${x}</b></td>`; }).join("")}<td class="nt">${uses}</td></tr>`));
+$("space").innerHTML = table(["變數", "名稱", ...SIZES, "說明"], SPACE.map(([v, name, uses]) => `<tr>
+  <th><code>--${v}</code></th><td class="w1">${name}</td>
+  ${SIZES.map((label, size) => `<td class="num" data-label="${label}"><b>${toPx(valueAt(`--${v}`, size))}</b></td>`).join("")}
+  <td class="nt">${uses}</td></tr>`));
 
 // 12 欄網格：照實際的欄位擺成縮圖
 // [標題, 條件, 區塊：[名稱, 起始欄, 結束欄, 起始列, 結束列, 樣式], 補充]
 const GRIDS = [
-  ["狀態欄：全螢幕", "1280px 以上", [["自我介紹", 1, 3, 1, 2], ["稱號", 4, 7, 1, 2], ["裝備", 8, 10, 1, 2], ["技能", 11, 12, 1, 1], ["掉落物", 11, 12, 2, 2]]],
-  ["狀態欄：分頁視窗", "720～1279px", [["自我介紹", 1, 6, 1, 1], ["稱號", 7, 12, 1, 1], ["裝備", 1, 6, 2, 3], ["技能", 7, 12, 2, 2], ["掉落物", 7, 12, 3, 3]]],
-  ["開發技能頁", "1001px 以上", [["區段標題", 1, 3, 1, 3, "is-head"], ["內容區", 4, 12, 1, 1], ["類別", 4, 5, 2, 3, "is-sub"], ["技術", 6, 9, 2, 3, "is-sub"], ["程度", 10, 12, 2, 3, "is-sub"]], "技能表位於內容區內，分為三欄"],
+  ["狀態欄：全螢幕", "1280px 以上", [
+    ["自我介紹", 1, 3, 1, 2], ["稱號", 4, 7, 1, 2], ["裝備", 8, 10, 1, 2], ["技能", 11, 12, 1, 1], ["掉落物", 11, 12, 2, 2],
+  ]],
+  ["狀態欄：分頁視窗", "720～1279px", [
+    ["自我介紹", 1, 6, 1, 1], ["稱號", 7, 12, 1, 1], ["裝備", 1, 6, 2, 3], ["技能", 7, 12, 2, 2], ["掉落物", 7, 12, 3, 3],
+  ]],
+  ["開發技能頁", "1001px 以上", [
+    ["區段標題", 1, 3, 1, 3, "is-head"], ["內容區", 4, 12, 1, 1],
+    ["類別", 4, 5, 2, 3, "is-sub"], ["技術", 6, 9, 2, 3, "is-sub"], ["程度", 10, 12, 2, 3, "is-sub"],
+  ], "技能表位於內容區內，分為三欄"],
 ];
-$("grids").innerHTML = GRIDS.map(([name, when, blocks, note]) => `<figure><figcaption><b>${name}</b>${when}</figcaption>
-  <div class="gd"><div class="gd-row gd-num" aria-hidden="true">${Array.from({ length: 12 }, (_, i) => `<i>${i + 1}</i>`).join("")}</div>
-    <div class="gd-row gd-map" style="--rows:${Math.max(...blocks.map(b => b[4]))}">${Array.from({ length: 12 }, (_, i) => `<i style="grid-column:${i + 1}"></i>`).join("")}${blocks.map(([t, a, b, r, q, c = ""]) =>
-      `<span class="${c}" style="grid-area:${r}/${a}/${q + 1}/${b + 1}"><b>${t}</b><small>${b - a + 1} 欄</small></span>`).join("")}</div></div>
-  ${note ? `<p>${note}</p>` : ""}</figure>`).join("")
-  + `<figure><figcaption><b>手機</b>719px 以下</figcaption><div class="gd is-phone">${["自我介紹", "稱號", "裝備", "技能", "掉落物"].map(t => `<span><b>${t}</b></span>`).join("")}</div><p>不使用網格，單欄由上至下排列</p></figure>`;
+const COLUMNS = Array.from({ length: 12 }, (_, i) => i + 1);
+const gridNumbers = COLUMNS.map(n => `<i>${n}</i>`).join("");
+const gridStripes = COLUMNS.map(n => `<i style="grid-column:${n}"></i>`).join("");
+const gridBlock = ([name, from, to, top, bottom, cls = ""]) =>
+  `<span class="${cls}" style="grid-area:${top}/${from}/${bottom + 1}/${to + 1}"><b>${name}</b><small>${to - from + 1} 欄</small></span>`;
+const gridFigure = ([title, when, blocks, note]) => {
+  const rows = Math.max(...blocks.map(([, , , , bottom]) => bottom));
+  return `<figure><figcaption><b>${title}</b>${when}</figcaption>
+  <div class="gd">
+    <div class="gd-row gd-num" aria-hidden="true">${gridNumbers}</div>
+    <div class="gd-row gd-map" style="--rows:${rows}">${gridStripes}${blocks.map(gridBlock).join("")}</div>
+  </div>
+  ${note ? `<p>${note}</p>` : ""}</figure>`;
+};
+const phoneStack = ["自我介紹", "稱號", "裝備", "技能", "掉落物"].map(t => `<span><b>${t}</b></span>`).join("");
+$("grids").innerHTML = GRIDS.map(gridFigure).join("")
+  + `<figure><figcaption><b>手機</b>719px 以下</figcaption><div class="gd is-phone">${phoneStack}</div><p>不使用網格，單欄由上至下排列</p></figure>`;
 
 // ---------- 16 動態 ----------
-// [名稱, 延遲, 長度, 方式, 看得到動作的起訖比例]，延遲和長度跟 home.css 的首屏入場一致
+// 時間和 home.css 的首屏入場一致（寬版構圖，已乘上 1.3 倍），那邊改了這裡要跟著改
+// [名稱, 延遲, 長度, 方式, 顏色, 看得到動作的起訖比例（省略時為 VISIBLE）]
 const MOTION = [
-  ["柯青", 0.0, 0.65, "由上往下"],
-  ["地平線", 0.13, 0.65, "由左往右"],
-  ["主斜線", 0.2, 0.78, "由上往下"],
-  ["Climus", 0.52, 0.65, "由地平線往上"],
-  ["梅紫色面", 0.81, 0.91, "由主斜線往右"],
-  ["職稱", 0.91, 0.65, "由主斜線往兩側"],
-  ["主視覺", 1.1, 1.17, "由上往下"],
-  ["入口", 1.23, 0.73, "由左往右，依序"],
-  ["eraTCL", 1.62, 0.59, "由左往右"],
-  ["開發中", 2.34, 1.17, "玫瑰粉底短暫顯示", [0, 1]],
+  ["柯青", 0, .65, "由上往下", "signal"],
+  ["地平線", .13, .65, "由左往右", "signal"],
+  ["主斜線", .2, .78, "由上往下", "marker"],
+  ["Climus", .52, .65, "由地平線往上", "signal"],
+  ["梅紫色面", .81, .91, "由主斜線往右", "signal"],
+  ["職稱", .91, .65, "由主斜線往兩側", "signal"],
+  ["主視覺", 1.1, 1.17, "由上往下", "signal"],
+  ["入口", 1.23, .73, "由左往右，依序", "signal"],
+  ["eraTCL", 1.62, .59, "由左往右", "signal"],
+  ["開發中", 2.34, 1.17, "玫瑰粉底短暫顯示", "marker", [0, 1]],
 ];
 // [操作, 時間, 動作]
 const FEEDBACK = [
@@ -403,11 +600,16 @@ const FEEDBACK = [
   ["開發技能色帶", "0.5 秒", "黑色區塊向左擴大，箭頭向右位移"],
   ["手機選單", "展開 0.56 秒，收合 0.45 秒", "過程見 10，收合時反向播放"],
 ];
-$("feedback").innerHTML = table(["操作", "時間", "動作"], FEEDBACK.map(([a, t, how]) => `<tr><th>${a}</th><td class="w1">${t}</td><td class="nt">${how}</td></tr>`));
+$("feedback").innerHTML = table(["操作", "時間", "動作"], FEEDBACK.map(row));
 
-const END = 3.6;
-$("timeline").innerHTML = MOTION.map(([n, s, d, how, [a, b] = [.21, .76]]) => `<div><b>${n}</b><span class="tl-bar"><i style="left:${(s + d * a) / END * 100}%;width:${d * (b - a) / END * 100}%"></i></span><span>${how}</span></div>`).join("")
-  + `<div class="tl-axis" aria-hidden="true"><b></b><span class="tl-bar">${[0, 1, 2, 3].map(t => `<em style="left:${t / END * 100}%">${t}</em>`).join("")}</span><span></span></div>`;
+const END = 3.6;                // 時間軸的長度（秒）
+const VISIBLE = [.21, .76];     // 緩動的頭尾幾乎看不出移動，長條只畫看得到動作的這一段
+const toPercent = seconds => `${seconds / END * 100}%`;
+const motionRow = ([name, delay, length, how, colour, [from, to] = VISIBLE]) =>
+  `<div><b>${name}</b><span class="tl-bar"><i style="left:${toPercent(delay + length * from)};width:${toPercent(length * (to - from))};background:var(--${colour})"></i></span><span>${how}</span></div>`;
+const ticks = [0, 1, 2, 3].map(t => `<em style="left:${toPercent(t)}">${t}</em>`).join("");
+$("timeline").innerHTML = MOTION.map(motionRow).join("")
+  + `<div class="tl-axis" aria-hidden="true"><b></b><span class="tl-bar">${ticks}</span><span></span></div>`;
 
 // ---------- 14 圖片與圖示 ----------
 // [圖片, 檔案寬度, 處理]
@@ -415,11 +617,15 @@ const IMAGES = [
   ["首屏主視覺", "543", "使用無臉版本。寬版構圖用梅紫底版，窄版構圖用淺底版"],
   ["作品封面", "340、560、832～840", "提供三種寬度，由瀏覽器依顯示尺寸選擇"],
   ["名冊縮圖", "560，與作品封面共用", "以臉部為中心放大裁切。倍率與位置記錄於 <code>works.js</code>"],
-  ["頭像", "220", "貼齊關於區右上角"],
+  ["頭像", "440", "貼齊關於區右上角"],
 ];
-$("images").innerHTML = table(["圖片", "寬度 px", "處理"], IMAGES.map(([n, w, how]) => `<tr><th>${n}</th><td class="w1">${w}</td><td class="nt">${how}</td></tr>`));
-$("icons").innerHTML = [[DOWN, "向下", "前往本頁區段"], [RIGHT, "向右", "前往其他頁面"], [UP, "向上", "回到頁首"], [icon("M21 12H4M11 5l-7 7 7 7"), "向左", "回首頁"]]
-  .map(([i, n, t]) => `<li>${i}<b>${n}</b>${t}</li>`).join("");
+$("images").innerHTML = table(["圖片", "寬度 px", "處理"], IMAGES.map(row));
+$("icons").innerHTML = [
+  [DOWN, "向下", "前往本頁區段"],
+  [RIGHT, "向右", "前往其他頁面"],
+  [UP, "向上", "回到頁首"],
+  [LEFT, "向左", "回首頁"],
+].map(([svg, name, meaning]) => `<li>${svg}<b>${name}</b>${meaning}</li>`).join("");
 
 // ---------- 17 彩蛋 ----------
 // [名稱, 怎麼觸發, 會發生什麼]
@@ -432,4 +638,4 @@ const EGGS = [
   ["鴿子", "連點頭像 3 次", "鴿子由畫面下緣走過"],
   ["隱藏入口", "連點首屏人物 5 次，再連點「柯青」5 次", "顯示標誌與設計規範的連結。重複操作後隱藏"],
 ];
-$("eggs").innerHTML = table(["名稱", "觸發", "效果"], EGGS.map(([n, how, what]) => `<tr><th>${n}</th><td class="w1">${how}</td><td class="nt">${what}</td></tr>`));
+$("eggs").innerHTML = table(["名稱", "觸發", "效果"], EGGS.map(row));

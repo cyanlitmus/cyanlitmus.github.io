@@ -3,8 +3,6 @@
    色彩、字級、行高一律引用 style.css 的變數
    ========================================================= */
 
-.top p b { color: var(--ink); font-weight: 500; }
-.note b { color: var(--ink); font-weight: 500; }
 .page-design code { font-size: max(var(--fs-label), .9em); }
 
 /* 01 色卡 */
@@ -48,14 +46,14 @@
 .pass { background: var(--ink); color: var(--paper); }
 .fail { background: var(--paper); color: var(--steel); border-color: var(--rule); }
 
-/* 04 元件狀態 */
+/* 15 操作與狀態：文字連結與焦點框（其餘樣本在下面） */
 .s-link { color: var(--marker); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .25em; font-weight: 500; }
 .s-focus { padding: .25rem .6rem; color: var(--ink); font-size: var(--fs-small); outline: 3px solid var(--marker); outline-offset: 3px; }
 .s-focus.is-off { outline: 0; }
-/* 表格 */
+
+/* 表格：一張佔滿一行 */
 .tables.one { grid-template-columns: 1fr; margin-top: 0; overflow-x: auto; }
-.tables.one + .tables.one { margin-top: 1.5rem; }
-.tables caption span { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; color: var(--steel); margin-left: .4em; font-size: .85em; }
+.rules + .tables.one { margin-top: 2rem; }
 .page-design .tables td { font-family: var(--zh); white-space: normal; }
 .page-design .tables td code { white-space: normal; overflow-wrap: anywhere; background: none; padding: 0; }
 .page-design .tables td.w1 { color: var(--ink); font-weight: 500; }
@@ -89,7 +87,7 @@
 .page-design td.num b { color: var(--ink); font-weight: 700; }
 .scale td.sample { width: 1%; white-space: nowrap; vertical-align: middle; font-family: var(--zh); color: var(--ink); line-height: 1; font-weight: 900; }
 
-/* ---------- 06 標題 ---------- */
+/* ---------- 05 標題 ---------- */
 .roles { border-top: 2px solid var(--ink); }
 .role-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.5rem; align-items: center; padding: 1.4rem 0; border-bottom: 1px solid var(--rule); }
 @media (max-width: 760px) { .role-row { grid-template-columns: 1fr; } }
@@ -98,26 +96,25 @@
 .role-meta dl { display: grid; grid-template-columns: max-content 1fr; gap: .2rem 1rem; margin-top: .6rem; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--steel); }
 .role-meta dt { color: var(--ink); font-weight: 500; }
 .role-meta dd { margin: 0; }
-.role-meta code { white-space: normal; }
 .role-sample { font-weight: 900; line-height: 1; overflow-wrap: anywhere; }
 
-/* ---------- 07 字體 ---------- */
+/* ---------- 06 字體 ---------- */
 .page-design .tables td.face { color: var(--ink); font-size: var(--fs-sub); line-height: var(--lh-lead); white-space: nowrap; }
 
-/* ---------- 08 段落寬度 ---------- */
+/* ---------- 07 段落寬度 ---------- */
 .measure-demo { padding: 1.4rem; border: 2px solid var(--ink); background: var(--white); overflow-x: auto; }
 .md-ruler { display: flex; width: var(--measure); border-bottom: 2px solid var(--marker); }
 .md-ruler i { flex: 1 0 1em; height: 1.1rem; border-left: 1px solid var(--rule); font: 700 var(--fs-label)/1 var(--en); font-style: normal; color: var(--steel); text-align: right; }
-.md-ruler i:nth-child(6n) { border-right: 0; color: var(--marker); }
+.md-ruler i:nth-child(6n) { color: var(--marker); }
 .md-text { width: var(--measure); margin-top: .8rem; line-height: var(--lh-body); }
 
-/* ---------- 09 線條 ---------- */
+/* ---------- 08 線條 ---------- */
 .lines td.ln-cell { width: 8rem; vertical-align: middle; }
 .ln { display: block; width: 6rem; }
 .ln-slash { height: 2.5rem; background: var(--marker); clip-path: polygon(1rem 0, 2.5rem 0, 1.5rem 100%, 0 100%); }
 .ln-ground, .ln-struct { border-top: 2px solid var(--ink); }
-.ln-ground::before { content: "Lv."; display: block; height: 1.5rem; margin-top: -1.5rem; font: 800 2rem/.74 var(--en); letter-spacing: -.04em; }
 .ln-ground { margin-top: 1.5rem; color: var(--ink); }
+.ln-ground::before { content: "Lv."; display: block; height: 1.5rem; margin-top: -1.5rem; font: 800 2rem/.74 var(--en); letter-spacing: -.04em; }
 .ln-gap { height: 1.5rem; background: linear-gradient(90deg, var(--ink) calc(50% - 1.5px), var(--white) 0 calc(50% + 1.5px), var(--ink) 0); }
 .ln-under { height: 6px; background: var(--marker); }
 .ln-cut { height: 1.5rem; background: var(--marker); width: 1rem; clip-path: polygon(.6rem 0, 1rem 0, .4rem 100%, 0 100%); }
@@ -135,7 +132,7 @@
 #slope text.is-big { font-weight: 900; font-size: 66px; letter-spacing: -.02em; }
 #slope text.is-white { fill: var(--white); }
 
-/* ---------- 11 十二欄網格：每張圖是一個版面的縮圖，底紋是 12 欄 ---------- */
+/* ---------- 09 十二欄網格：每張圖是一個版面的縮圖，底紋是 12 欄 ---------- */
 #grids { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.25rem 2rem; }
 #grids figcaption, #grids p { font-size: var(--fs-small); line-height: var(--lh-small); color: var(--steel); }
 #grids figcaption { margin-bottom: .5rem; }
@@ -157,10 +154,9 @@
    輔助圖：物件用網站原本的樣式，標註一律是玫瑰粉線＋小字
    ========================================================= */
 .dg { margin: 0 0 1.5rem; padding: 1.4rem; border: 2px solid var(--ink); background: var(--paper); container-type: inline-size; }
-.dg-cap { margin: 0 0 .6rem; font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 700; }
-.rules + :is(.dg-cap, .dds) { margin-top: 2.5rem; }
-.rules + .dg { margin-top: 1.5rem; }
-.dg + .dg-cap { margin-top: 2rem; }
+.dg-cap { margin: 2rem 0 .6rem; font-size: var(--fs-small); line-height: var(--lh-small); font-weight: 700; }
+.sec-title + .dg-cap { margin-top: 0; }
+.rules + .dds { margin-top: 2.5rem; }
 
 /* 正確／避免 */
 .dds { display: grid; gap: 1.5rem; margin-bottom: 1.5rem; }
@@ -183,7 +179,9 @@
 .x-cuts.is-bad i:nth-child(2) { clip-path: polygon(2.2rem 0, 100% 0, calc(100% - 2.2rem) 100%, 0 100%); }
 .x-cuts.is-bad i:nth-child(3) { clip-path: polygon(.3rem 0, 100% 0, calc(100% - .3rem) 100%, 0 100%); }
 .x-page { display: block; width: 100%; }
-/* 標語、資訊塊：樣式和 home.css 的 .tagline、.lock 相同，那邊改了這裡要跟著改 */
+.dd-stage:has(.x-page) { padding: 0; }
+
+/* 12 標語、11 資訊塊：樣式和 home.css 的 .tagline、.lock 相同，那邊改了這裡要跟著改 */
 .dg.is-plum { background: var(--signal); color: var(--white); }
 .tag-demo { --row: 1.2em; --st: calc(var(--row) * .4); position: relative; width: max-content; margin: .5em .3em; font: 800 clamp(1.75rem, 9cqw, 5rem)/var(--row) var(--en); letter-spacing: -.02em; white-space: nowrap; }
 .tag-demo > span { display: block; padding-left: calc(var(--dx, 0em) + var(--n)); word-spacing: .03em; }
@@ -200,7 +198,6 @@
 .ld-top b { flex: none; font-weight: 800; font-size: calc(var(--size) * 1em); line-height: .7; letter-spacing: -.015em; }
 .ld-top i { flex: 1; display: grid; place-items: center; padding-left: .5em; background: var(--white); color: var(--ink); font: 900 1.1em/1 var(--zh); letter-spacing: .02em; clip-path: polygon(.77em 0, 100% 0, 100% 100%, 0 100%); }
 .ld-tag { display: block; margin-top: .52em; line-height: 1.1; }
-.dd-stage:has(.x-page) { padding: 0; }
 
 /* 02 用色比例 */
 .share-bar { display: flex; height: 7rem; border: 2px solid var(--ink); }
@@ -208,9 +205,8 @@
 #share ul { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin-top: .8rem; font-size: var(--fs-small); line-height: var(--lh-small); }
 #share b { margin-left: .5em; font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: var(--fs-lead); }
 
-/* 04 元件狀態：表格裡直接放樣本 */
-#states td { vertical-align: middle; }
-#states tbody th { vertical-align: middle; }
+/* 15 操作與狀態：表格裡直接放樣本 */
+#states :is(td, tbody th) { vertical-align: middle; }
 #states .s-focus:not(.is-off) { margin: 8px 6px; }
 #states .st { display: flex; flex-wrap: wrap; gap: .4rem 1rem; align-items: center; min-height: 2.75rem; }
 #states .st-note { display: block; font-size: var(--fs-label); line-height: var(--lh-label); }
@@ -243,7 +239,7 @@
 .st-jump.is-hover { background: var(--ink); color: var(--paper); }
 .st-jump.is-hover small { color: var(--mist); }
 
-/* 06、08、09 標註圖：左邊是實物，粉線指到右邊的說明 */
+/* 07 欄名牌與欄位：左邊是實物，粉線指到右邊的說明 */
 .ana { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); }
 .ana > div { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: center; }
 /* 粉線從實物右緣一路畫到說明；說明排成一行，不撐開實物原本的間距 */
@@ -258,7 +254,7 @@
 .ana-plate span { font-weight: 600; font-size: var(--fs-label); letter-spacing: .08em; text-transform: uppercase; }
 .ana-dt { font-size: var(--fs-label); font-weight: 500; line-height: var(--lh-label); letter-spacing: .06em; color: var(--steel); }
 .ana-dd { font-weight: 900; font-size: var(--fs-sub); line-height: 1.4; }
-/* 06 首頁名字：以一個中文字高為單位 */
+/* 05 首頁名字：以一個中文字高為單位 */
 .hero-ana { --u: min(9rem, 19.5cqw); position: relative; height: calc(var(--u) * 2); margin-block: .5rem; }
 .hero-ana .zh { position: absolute; left: 0; top: 0; writing-mode: vertical-rl; font-weight: 900; font-size: var(--u); line-height: 1; white-space: nowrap; }
 .hero-ana .en { position: absolute; left: calc(var(--u) * 1.08); bottom: 50%; margin-bottom: calc(var(--u) * -.048); font: 800 calc(var(--u) * 1.3)/.74 var(--en); font-variation-settings: "wdth" 62; letter-spacing: -.03em; }
@@ -316,41 +312,19 @@
 #timeline { display: grid; gap: .4rem; font-size: var(--fs-small); line-height: var(--lh-small); }
 #timeline > div { display: grid; grid-template-columns: 6em minmax(0, 1fr) 9em; gap: 1rem; align-items: center; }
 .tl-bar { position: relative; height: 1.1rem; background: var(--code-bg); }
-.tl-bar i { position: absolute; top: 0; bottom: 0; background: var(--signal); }
-#timeline > div:is(:nth-child(3), :nth-child(10)) .tl-bar i { background: var(--marker); }
+.tl-bar i { position: absolute; top: 0; bottom: 0; }
 #timeline > div > span:last-child { color: var(--steel); }
 .tl-axis .tl-bar { background: none; }
 .tl-axis em { position: absolute; translate: -50% 0; font: 700 var(--fs-label)/1 var(--en); color: var(--steel); }
 .tl-axis em:first-child { translate: 0 0; }
 
-@media (max-width: 1000px) {
-  .dds.is-2, #menu-steps, #grids { grid-template-columns: 1fr; }
-  .mn { max-width: 24rem; }
-  #states .st { min-height: 0; padding: .35rem 0; }
-  #states td[data-label]::before { display: block; }
-  /* 平常與操作並排，直接比較 */
-  #states tbody th { flex-basis: 100%; }
-  .page-design #states td.nt { flex: 1 1 40%; min-width: 0; }
-}
-@media (max-width: 760px) {
-  .dg { padding: 1rem; }
-  .share-bar { height: 5rem; }
-  .gd-row { column-gap: 3px; }
-  .gd-map { row-gap: 3px; }
-  .gd span { padding-inline: .3rem; white-space: normal; }
-  #timeline > div { grid-template-columns: 5em minmax(0, 1fr); gap: .75rem; }
-  #timeline > div > span:last-child { display: none; }
-  .ana { grid-template-columns: minmax(0, 1fr) auto; }
-  .ana-note span { display: none; }   /* 窄螢幕只留名稱，數值見規則 */
-  .hero-ana .ground-note { font-size: var(--fs-label); line-height: var(--lh-label); }
-}
-
 /* =========================================================
    窄螢幕：放不下就改直排，不橫向捲動（規則見 09）
    ========================================================= */
 
-/* 表格改成清單：短欄位並排在第一行，說明佔滿下一行。1000px 與技能表同一個斷點 */
+/* 1000px：和開發技能頁的技能表同一個斷點 */
 @media (max-width: 1000px) {
+  /* 表格改成清單：短欄位並排在第一行，說明佔滿下一行 */
   .tables.one thead { display: none; }
   .tables.one tbody { display: block; }
   .tables.one tr { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: .75rem; padding: .5rem .75rem; }
@@ -358,7 +332,6 @@
   .tables.one :is(tbody th, td) { padding: 0; border: 0; line-height: var(--lh-small); }
   .page-design .tables.one tbody th { min-width: 0; font-weight: 700; }
   .page-design .tables.one td.nt { flex-basis: 100%; min-width: 0; }
-  .tables.one td:empty { display: none; }
   .tables.one td[data-label]::before { content: attr(data-label) " "; font-size: var(--fs-label); }
 
   #special th { flex: 1; }
@@ -375,6 +348,15 @@
 
   .lines td.ln-cell { width: 4rem; align-self: center; }
   .ln { width: 100%; }
+
+  .dds.is-2, #menu-steps, #grids { grid-template-columns: 1fr; }
+  .mn { max-width: 24rem; }
+
+  /* 狀態表：平常與操作並排，直接比較 */
+  #states .st { min-height: 0; padding: .35rem 0; }
+  #states td[data-label]::before { display: block; }
+  #states tbody th { flex-basis: 100%; }
+  .page-design #states td.nt { flex: 1 1 40%; min-width: 0; }
 }
 
 @media (max-width: 760px) {
@@ -404,4 +386,16 @@
   .md-ruler, .md-text { width: 100%; width: min(var(--measure), round(down, 100%, 1em)); }
   .md-ruler { overflow: hidden; }
   .md-ruler i { flex: none; width: 1rem; }
+
+  /* 圖：收緊內距與間距，放不下的說明先省略 */
+  .dg { padding: 1rem; }
+  .share-bar { height: 5rem; }
+  .gd-row { column-gap: 3px; }
+  .gd-map { row-gap: 3px; }
+  .gd span { padding-inline: .3rem; white-space: normal; }
+  #timeline > div { grid-template-columns: 5em minmax(0, 1fr); gap: .75rem; }
+  #timeline > div > span:last-child { display: none; }
+  .ana { grid-template-columns: minmax(0, 1fr) auto; }
+  .ana-note span { display: none; }   /* 窄螢幕只留名稱，數值見規則 */
+  .hero-ana .ground-note { font-size: var(--fs-label); line-height: var(--lh-label); }
 }

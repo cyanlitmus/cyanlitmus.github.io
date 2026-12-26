@@ -56,7 +56,7 @@ svg.logo-mark { color: var(--steel); }
 .zh-name { font-weight: 900; font-size: clamp(2.4rem, 6vw, 4.2rem); letter-spacing: .02em; display: block; }
 .en-name { font-family: var(--en); font-weight: 800; font-variation-settings: "wdth" 62; font-size: clamp(2.2rem, 5.4vw, 3.8rem); line-height: .85; letter-spacing: -.01em; display: block; margin-top: .25em; }
 .en-sub { font-family: var(--en); font-weight: 600; font-variation-settings: "wdth" 88; font-size: clamp(.7rem, 1.3vw, .9rem); letter-spacing: .18em; color: var(--steel); display: block; margin-top: .9em; border-top: 2px solid currentColor; padding-top: .6em; }
-.bg-plum .en-sub, .bg-ink .en-sub { color: var(--mist); border-color: var(--paper); }
+.bg-plum .en-sub { color: var(--mist); border-color: var(--paper); }
 .lockup-v { width: 70%; }
 .lockup-v svg { width: 52%; margin-bottom: 9%; }
 .lockup-v .zh-name { font-size: clamp(2rem, 4.6vw, 3rem); }
@@ -72,10 +72,6 @@ svg.logo-mark { color: var(--steel); }
 .construct { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: center; }
 @media (max-width: 760px) { .construct { grid-template-columns: 1fr; } }
 .construct .stage { border: 2px solid var(--ink); background: var(--white); padding: 5%; }
-.construct dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1.2rem; font-size: var(--fs-small); line-height: var(--lh-small); }
-.construct dt { font-weight: 900; }
-.construct dd { margin: 0; color: var(--steel); }
-.construct dd b { color: var(--ink); font-weight: 500; }
 
 .concept dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .7rem 1.4rem; font-size: var(--fs-small); line-height: var(--lh-small); max-width: 52rem; }
 .concept dt { font-weight: 900; }
@@ -105,4 +101,3 @@ code { font: 600 .85em var(--en); font-variation-settings: "wdth" 88; color: var
 .sw { width: 7.5rem; border: 2px solid var(--ink); font: 600 var(--fs-label)/var(--lh-label) var(--en); font-variation-settings: "wdth" 88; }
 .sw i { display: block; height: 3.5rem; border-bottom: 2px solid var(--ink); }
 .sw span { display: block; padding: .35rem .5rem; }
-

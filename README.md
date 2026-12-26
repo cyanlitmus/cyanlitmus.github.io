@@ -44,7 +44,7 @@ git checkout develop && git merge master && git push origin develop
 | `/logo/` | `src/logo/` | 標誌設計稿（未公開連結） |
 | 404 | `src/404.html` | 錯誤頁面 |
 
-標示「未公開連結」的頁面已設定 `noindex`，主站亦不提供連結。
+標示「未公開連結」的頁面已設定 `noindex`，主站亦不提供公開連結。
 
 ## 專案結構
 
@@ -52,7 +52,7 @@ git checkout develop && git merge master && git push origin develop
 | --- | --- |
 | 導覽選單、頁尾連結、社群分享預覽圖 | `src/_data/site.json` |
 | 遊戲與小說的作品資料 | `src/_data/works.js` |
-| 共用模板：`<head>`、頁首、頁尾、導覽按鈕 | `src/_includes/` |
+| 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊 | `src/_includes/` |
 | 全站樣式與腳本 | `src/css/style.css`、`src/js/main.js` |
 | 首頁樣式與腳本 | `src/css/home.css`、`src/js/home.js`（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
 | 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/logo/logo.css` |
@@ -82,7 +82,7 @@ description: "頁面描述（供搜尋引擎使用）"
 | `ogDescription` | 社群分享描述。設定後才會輸出 Open Graph 標籤 |
 | `ogType` | Open Graph 類型，預設為 `website` |
 | `styles`、`scripts` | 頁面專屬的 CSS、JS 路徑陣列，例如 `["/logo/logo.css"]` |
-| `toTop` | 設為 `true` 時顯示「回到頁首」按鈕 |
+| `toTop` | 設為 `true` 時顯示「回到頁首」按鈕，須同時設定 `bodyId: top` |
 | `menu` | 頁面自己的分區選單，格式為 `{ id, zh }` 陣列；`id` 對應頁內區段。未設定時使用全站選單 |
 | `robots` | 搜尋引擎索引設定，例如 `noindex` |
 | `bodyId`、`bodyClass` | `<body>` 元素的 `id` 與 `class` |
@@ -91,14 +91,14 @@ description: "頁面描述（供搜尋引擎使用）"
 
 - **路徑**：站內連結一律使用以 `/` 開頭的根目錄相對路徑，確保 404 頁面在任何層級的網址下皆能正確載入資源。
 - **快取**：靜態資源的版本參數（`?v=`）於建置時依檔案內容自動產生，請勿手動設定。
-- **設計**：樣式須遵循 `/design/` 的設計規範；調整設計變數時，須同步更新該頁面。
+- **設計**：樣式須遵循 `/design/` 的設計規範；該頁面會自動讀取設計變數的數值，但名稱、用途與規則變更時須手動更新。
 - **無障礙**：所有動態效果須支援 `prefers-reduced-motion`。
 
 ## 待辦事項
 
 - [ ] eraTCL：補上遊戲截圖與 GitGud 儲存庫連結
 - [ ] eraTCL Demo 釋出後：補上下載連結與授權資訊
-- [ ] 小說：補上四部作品的 ESJ Zone 公開頁面連結（格式為 `esjzone.cc/detail/{id}.html`；網址加在 `src/_data/works.js`，並於 `src/_includes/partials/works.njk` 輸出連結）
+- [ ] 小說：補上四部作品的 ESJ Zone 公開頁面連結（格式為 `esjzone.cc/detail/{id}.html`；網址加在 `src/_data/works.js`，並於 `src/index.html` 的小說區輸出連結）
 - [ ] 新增其他作品
 
 ## 授權

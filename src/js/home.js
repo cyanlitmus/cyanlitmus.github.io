@@ -7,7 +7,9 @@
 {
   const root = document.documentElement;
   const cover = document.querySelector('.first');
-  const seen = new IntersectionObserver((entries) => root.classList.toggle('is-held', entries.at(-1).intersectionRatio < 0.25), { threshold: 0.25 });
+  const seen = new IntersectionObserver((entries) => {
+    root.classList.toggle('is-held', entries.at(-1).intersectionRatio < 0.25);
+  }, { threshold: 0.25 });
   seen.observe(cover);
   const enter = (e) => {
     if (e.type === 'keydown' && e.key !== 'Tab') return;
@@ -24,9 +26,11 @@
 // 人物和名字上面可能疊著其他圖層，所以用點擊的座標找
 {
   const keys = document.querySelector('.keys');
+  const targets = '.hero-art img, .slim-art img, .hero-name .zh, .slim-zh';
   let art = 0, name = 0, last = 0;
   document.addEventListener('click', (e) => {
-    const hit = !e.target.closest('a, button') && document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.matches('.hero-art img, .slim-art img, .hero-name .zh, .slim-zh'));
+    const onControl = e.target.closest('a, button');
+    const hit = !onControl && document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches(targets));
     if (!hit || e.timeStamp - last > 3000) art = name = 0;
     last = e.timeStamp;
     if (!hit) return;
@@ -66,18 +70,19 @@ document.querySelectorAll('[data-roster]').forEach((box) => {
   if (!list) { box.querySelector('.work').classList.add('is-on'); return; }   // 只有一部
 
   // 目錄連結的 href 要對得上作品 id。對不上的那格略過（主控台提示），不讓單一錯字連帶讓整支程式停擺
-  const cells = [...list.querySelectorAll('.cell')].filter((c) => {
-    const ok = !!box.querySelector(c.getAttribute('href'));
-    if (!ok) console.warn('作品名冊：找不到作品', c.getAttribute('href'));
-    return ok;
+  const workOf = (cell) => document.getElementById(cell.getAttribute('href').slice(1));
+  const cells = [...list.querySelectorAll('.cell')].filter((cell) => {
+    if (workOf(cell)) return true;
+    console.warn('作品名冊：找不到作品', cell.getAttribute('href'));
+    return false;
   });
-  const works = cells.map((c) => box.querySelector(c.getAttribute('href')));
+  const works = cells.map(workOf);
   list.setAttribute('role', 'tablist');
   cells.forEach((c, i) => {
     c.setAttribute('role', 'tab');
     c.setAttribute('aria-controls', works[i].id);
     works[i].setAttribute('role', 'tabpanel');
-    works[i].setAttribute('aria-label', cells[i].getAttribute('aria-label'));
+    works[i].setAttribute('aria-label', c.getAttribute('aria-label'));
   });
 
   // 封面預載：沒顯示的作品原本不會載入，第一次切換時圖還沒到，動畫會播在空白上。
@@ -102,12 +107,13 @@ document.querySelectorAll('[data-roster]').forEach((box) => {
     works.forEach((w, k) => { w.classList.toggle('is-on', k === i); });
     fitTitles();
     if (instant) return;
-    box.classList.remove('is-entering', 'is-waiting', 'is-swapping');
+    box.classList.remove('is-swapping');
     void box.offsetWidth;   // 先讓瀏覽器套用移除，同一個動畫才會從頭播
     box.classList.add('is-swapping');
   };
   cells.forEach((c, i) => c.addEventListener('click', (e) => { e.preventDefault(); select(i); }));
   list.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;   // Alt＋← 是瀏覽器的上一頁，不要攔下來
     const i = cells.indexOf(document.activeElement), n = cells.length;
     const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i - 1 + n) % n, Home: 0, End: n - 1 }[e.key];
     if (i < 0 || to === undefined) return;
@@ -145,19 +151,20 @@ if (!calm.matches) {
 
 function enterOnScroll(box) {
   const cover = box.querySelector('.is-on .cover img');
-  const level = box.querySelector('.level b');
+  const level = box.querySelector('.level b');   // 只有「關於」有
   const levelText = level && level.textContent;
-  let ready = false, inView = false, held = false, started = false, finished = false;
+  let ready = false, inView = false, held = false;   // 封面載好、在畫面中間、還在往頁內連結的目標捲動
+  let playing = false, started = false, finished = false;
 
   const update = () => {
     if (finished) return;
-    const playing = ready && inView && !held;
+    playing = ready && inView && !held;
     box.classList.toggle('is-waiting', !playing);
     if (!playing || started) return;
     started = true;
     const motions = box.getAnimations({ subtree: true }).map((a) => a.finished);
-    if (level) motions.push(countUp(level, () => finished, () => !box.classList.contains('is-waiting')));
-    Promise.all(motions).then(finish, () => {});   // 動畫被取消時不處理：finish 已經執行過
+    if (level) motions.push(countUp(level, () => finished, () => playing));
+    Promise.allSettled(motions).then(finish);   // 手機中途轉向會取消一部分動畫，其餘播完後一樣要收尾
   };
   const finish = () => {
     finished = true;
@@ -165,12 +172,15 @@ function enterOnScroll(box) {
     box.classList.remove('is-entering', 'is-waiting');
     middle.disconnect();
     near.disconnect();
-    box.removeEventListener('click', finish);
+    box.removeEventListener('click', finish, true);
     box.removeEventListener('focusin', onFocus);
   };
   const onFocus = (e) => { if (e.target !== box) finish(); };   // 點頁內連結時，焦點會移到段落本身，不算訪客在操作
 
-  const middle = new IntersectionObserver((entries) => { inView = entries.at(-1).isIntersecting; update(); }, { rootMargin: '-25% 0px' });
+  const middle = new IntersectionObserver((entries) => {
+    inView = entries.at(-1).isIntersecting;
+    update();
+  }, { rootMargin: '-25% 0px' });
   // 封面是延遲載入，而且一開始被裁切藏住，瀏覽器可能不會去抓。快捲到時主動載入，載好（或等滿 0.8 秒）才開演
   const near = new IntersectionObserver(async (entries) => {
     if (!entries.at(-1).isIntersecting) return;
@@ -186,7 +196,7 @@ function enterOnScroll(box) {
   box.classList.add('is-entering', 'is-waiting');
   middle.observe(box);
   near.observe(box);
-  box.addEventListener('click', finish);
+  box.addEventListener('click', finish, true);   // 捕獲階段：要比名冊格子自己的點擊先執行，切換動畫才不會和進場疊在一起
   box.addEventListener('focusin', onFocus);
   return { hold: (on) => { held = on; update(); } };
 }
@@ -224,14 +234,17 @@ function countUp(el, isCancelled, isPlaying) {
 }
 
 // ===== 聯絡區的高度：和開發技能色帶、頁尾合起來是一屏 =====
-// 字型載入、視窗縮放都會改變色帶和頁尾的高度，所以直接盯著它們
+// 字型載入、視窗縮放都會改變色帶和頁尾的高度，所以直接盯著它們。矮視窗只縮色帶的內距，要看 border-box 才會發現
 {
   const contact = document.querySelector('.contact');
   const below = [document.querySelector('.dev-band'), document.querySelector('.foot')];
-  const measure = () => contact.style.setProperty('--tail', `${below.reduce((sum, el) => sum + el.offsetHeight, 0)}px`);
+  const measure = () => {
+    const tail = below.reduce((sum, el) => sum + el.offsetHeight, 0);
+    contact.style.setProperty('--tail', `${tail}px`);
+  };
   measure();
   const watch = new ResizeObserver(measure);
-  below.forEach((el) => watch.observe(el));
+  below.forEach((el) => watch.observe(el, { box: 'border-box' }));
 }
 
 // ===== 複製信箱：瀏覽器不允許寫入剪貼簿時，改成選取信箱讓訪客自己複製 =====

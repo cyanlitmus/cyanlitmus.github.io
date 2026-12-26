@@ -38,7 +38,7 @@ scripts: ["/design/design.js"]
       <div class="sec-title"><h2>規範用語<span lang="en">Terms</span></h2></div>
       <p class="dg-cap">強制程度</p>
       <div class="tables one"><table id="levels"></table></div>
-      <p class="dg-cap" style="margin-top:2rem">名詞定義</p>
+      <p class="dg-cap">名詞定義</p>
       <div class="tables one"><table id="terms"></table></div>
     </section>
 
@@ -99,7 +99,7 @@ scripts: ["/design/design.js"]
       <ol class="steps rules after">
         <li><b>字級依視窗級距切換</b>三個級距各有一組數值。元件只引用變數，不得在元件內改寫。<span class="ex">視窗高寬比特殊時，首頁內文可依視窗高度調整，條件見 09。</span></li>
         <li><b>閱讀文字限用表列字級</b>不得使用兩級之間的數值。<span class="ex">展示字依版心寬度計算，見 05。首頁的按鈕、名冊、字磚、裝備、技能依所在容器計算。</span></li>
-        <li><b>字級下限為 14px</b>空間不足時，必須換行或改變排列方式，不得繼續縮小。<span class="ex">以下可小於 14px：eraTCL 資訊塊（整塊等比縮放）；窄版構圖的直排圖說（12px）；手機的座右銘與宇宙回話（12～14px）。</span></li>
+        <li><b>字級下限為 14px</b>空間不足時，必須換行或改變排列方式，不得繼續縮小。<span class="ex">以下可小於 14px：eraTCL 資訊塊（整塊等比縮放）；窄版構圖的直排圖說（12px）；手機與分頁視窗的座右銘與宇宙回話（12～14px）。</span></li>
         <li><b>行高為 4px 的倍數</b>用於維持跨欄文字的基線對齊。<span class="ex">標題行高見 05。單行的按鈕與字磚可使用行高 1。</span></li>
       </ol>
     </section>
@@ -107,7 +107,7 @@ scripts: ["/design/design.js"]
     <section id="s05">
       <div class="sec-title"><b lang="en">05</b><h2>標題<span lang="en">Headings</span></h2></div>
       <div class="roles" id="roles"></div>
-      <p class="dg-cap" style="margin-top:2rem">首頁名稱的組成</p>
+      <p class="dg-cap">首頁名稱的組成</p>
       <figure class="dg"><div class="hero-ana">
         <span class="zh">柯青</span><span class="en" lang="en">Climus</span><i class="ground"></i>
         <i class="unit" style="top:0"><span>1 字高</span></i><i class="unit" style="top:calc(50% + 4px)"><span>1 字高</span></i>
@@ -115,7 +115,7 @@ scripts: ["/design/design.js"]
       </div></figure>
       <ol class="steps rules after">
         <li><b>以筆畫邊緣對齊</b>字框左右含有留白，字級越大，誤差越明顯。展示字必須以筆畫的左右緣對齊版心，不以字框對齊。</li>
-        <li><b>長標題先斷行，後縮小</b>依語意斷行。書名在分頁視窗與全螢幕最多兩行，手機最多三行。遊戲名以一行填滿欄寬；中文名稱過長時可排成兩行。</li>
+        <li><b>長標題先斷行，後縮小</b>依語意斷行。書名在全螢幕最多兩行，分頁視窗與手機最多三行；分頁視窗高 760px 以下時最多兩行。遊戲名以一行填滿欄寬；中文名稱過長時可排成兩行。</li>
         <li><b>中文標題行高不得低於 1</b>低於 1 時，相鄰兩行的筆畫會重疊。<span class="ex">單行的英文與數字使用 .74，使基線落在地平線上。</span></li>
         <li><b>不得變形</b>不得拉伸、壓縮字形，也不得為了對齊而單獨調整某一行的字距。只可調整各行的起始位置。</li>
       </ol>
@@ -137,7 +137,7 @@ scripts: ["/design/design.js"]
         <p class="md-ruler" aria-hidden="true"></p>
         <p class="md-text">段落寬度上限為 <code>--measure</code>（36em），即每行最多 36 個中文字，並隨字級等比縮放。尺標每格為一個字。可用寬度不足時，依可容納的整數字數縮減。</p>
       </div>
-      <p class="dg-cap" style="margin-top:2rem">欄名牌與欄位的組成</p>
+      <p class="dg-cap">欄名牌與欄位的組成</p>
       <figure class="dg"><div class="ana">
         <div><p><span class="ana-plate"><b>小說</b><span lang="en">Novels</span></span></p><p class="ana-note"><b>欄名牌</b><span>黑底，區段左上角</span></p></div>
         <div class="gap"></div>
@@ -167,7 +167,7 @@ scripts: ["/design/design.js"]
         <li><b>每屏僅一條主斜線</b>主斜線用於分隔兩個面：一側為名稱或封面，另一側為梅紫。其餘斜邊僅可作為元件的切邊。</li>
         <li><b>文字沿斜線排列</b>多行大字的每一行，必須比上一行向左位移「行高 × <code>.4</code>」。內文鄰近主斜線時，行寬沿斜線調整。</li>
       </ol>
-      <div class="tables one" style="margin-top:2rem"><table class="lines" id="lines"></table></div>
+      <div class="tables one"><table class="lines" id="lines"></table></div>
       <ol class="steps rules after">
         <li><b>線條限用表列規格</b>新增線條時必須選用現有規格，不得自訂粗細。<span class="ex">圖示、標誌、構成圓的線寬依各自的圖形比例。</span></li>
         <li><b>相鄰線條不得重疊</b>兩條線緊鄰時，僅保留較粗的一條。</li>
@@ -179,9 +179,9 @@ scripts: ["/design/design.js"]
       <div class="sec-title"><b lang="en">09</b><h2>斷點與網格<span lang="en">Breakpoints &amp; grid</span></h2></div>
       <p class="dg-cap">版面切換條件。未註明時均指視窗尺寸</p>
       <div class="tables one"><table id="breaks"></table></div>
-      <p class="dg-cap" style="margin-top:2rem">12 欄網格。數字為欄位編號，色塊為元件佔用的範圍</p>
+      <p class="dg-cap">12 欄網格。數字為欄位編號，色塊為元件佔用的範圍</p>
       <div class="dg"><div id="grids"></div></div>
-      <p class="dg-cap" style="margin-top:2rem">版面尺寸，單位 px</p>
+      <p class="dg-cap">版面尺寸，單位 px</p>
       <div class="tables one"><table id="space"></table></div>
       <ol class="steps rules after">
         <li><b>以內容區寬度計算</b>首頁的版面寬度使用 <code>cqw</code>（內容區寬度，不含導軌與捲軸），不使用 <code>vw</code>。</li>
@@ -237,9 +237,9 @@ scripts: ["/design/design.js"]
         <li><b>切換作品時版面固定</b>分頁視窗與全螢幕以內文最長的作品決定舞台高度。手機的名冊緊接封面，內文置於最後。</li>
         <li><b>成人作品</b>必須排在最後。名冊僅顯示「18+」，選取後才顯示封面。</li>
       </ol>
-      <p class="dg-cap" style="margin-top:2rem">名冊的欄數</p>
+      <p class="dg-cap">名冊的欄數</p>
       <div class="tables one"><table id="rosters"></table></div>
-      <p class="dg-cap" style="margin-top:2rem">eraTCL 標語的對齊方式。細線為輔助線，不顯示於網站</p>
+      <p class="dg-cap">eraTCL 標語的對齊方式。細線為輔助線，不顯示於網站</p>
       <figure class="dg is-plum">{% for w in works.games %}{% if w.tagline %}<p class="tag-demo" lang="en">{% for line in w.tagline %}<span style="--n:{{ line[1] }}em">{{ line[0] }}</span> {% endfor %}<i style="--l:.411em;--a:-21.8deg"></i><i style="--l:6.182em;--a:9.6deg"></i></p>{% endif %}{% endfor %}</figure>
       <ol class="steps rules after">
         <li><b>三行排列</b>各行起點位於同一條 5:2 斜線上，與主斜線平行；各行終點依序向右增加 <code>.2em</code>。三行字級相同，均為白字。</li>
@@ -270,7 +270,7 @@ scripts: ["/design/design.js"]
         <li><b>圖片外框</b>不得使用圓角或陰影。切邊限直角與 5:2 斜邊。</li>
         <li><b>檔案處理</b>格式為 <code>.webp</code>。上傳前必須移除 EXIF。內容圖片必須撰寫替代文字，裝飾圖片的替代文字留空。</li>
       </ol>
-      <p class="dg-cap" style="margin-top:2rem">箭頭方向的意義</p>
+      <p class="dg-cap">箭頭方向的意義</p>
       <div class="dg"><ul class="icons" id="icons"></ul></div>
       <ol class="steps rules after">
         <li><b>圖示樣式</b>單色線條，轉角不加圓角，顏色與文字相同。黑底按鈕的箭頭使用玫瑰粉。<span class="ex">GitHub 與 GitGud 使用實心標誌。「回到頁首」的箭頭為純白。</span></li>
@@ -312,7 +312,7 @@ scripts: ["/design/design.js"]
         <li><b>等級計數</b>關於區的等級由 1 遞增至 23，速度為慢、快、慢，全長 1.7 秒。</li>
         <li><b>減少動態</b>系統啟用「減少動態效果」時，不得播放進場動畫，直接顯示最終畫面。</li>
       </ol>
-      <p class="dg-cap" style="margin-top:2rem">操作回饋</p>
+      <p class="dg-cap">操作回饋</p>
       <div class="tables one"><table id="feedback"></table></div>
     </section>
 
@@ -321,7 +321,7 @@ scripts: ["/design/design.js"]
       <div class="tables one"><table id="eggs"></table></div>
       <ol class="steps rules after">
         <li><b>文字層級</b>電波、光束、旋轉中的圓環必須顯示於文字下方，不得影響閱讀。</li>
-        <li><b>預留空間</b>標誌的尺寸必須以最大狀態計算（含四道訊號弧），任何狀態下均不得與信箱、說明文字重疊。計數器位於圓環中心。<span class="ex">手機的標誌左緣對齊內文，右側保留給電波。</span></li>
+        <li><b>預留空間</b>標誌的尺寸必須以最大狀態計算（含四道訊號弧），任何狀態下均不得與信箱、說明文字重疊。計數器位於圓環內、天線左側。<span class="ex">手機的標誌左緣對齊內文，右側保留給電波。</span></li>
         <li><b>發射方向</b>電波以天線的 5:2 方向發射，不得向四周擴散。</li>
         <li><b>外部連結與提示</b>不得自動開啟外部網頁，必須由訪客點選。鴿子的唯一提示是自我介紹中的「尤其是鴿子」，不得刪除。</li>
       </ol>

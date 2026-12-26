@@ -22,7 +22,7 @@
   let presses = 0, combo = 0, last = 0, spin = null;
 
   // 標誌幾何（viewBox 座標）
-  const VB = { x: 3.3, y: -49.2, w: 408.9 };
+  const VB = sig.viewBox.baseVal;
   const CENTER = [200, 190];                  // C 的圓心
   const TIP = [297.9, -12.9];                 // 楔形上端面的中點：電波從這裡出發
   const AXIS = [2 / Math.sqrt(29), -5 / Math.sqrt(29)];   // 軸線 5:2，往右上
@@ -43,26 +43,63 @@
   // viewBox 座標 → 視窗座標；k：1 個 viewBox 單位等於幾 px
   const toViewport = ([ux, uy]) => {
     const r = sig.getBoundingClientRect();
-    const k = r.width / VB.w;
+    const k = r.width / VB.width;
     return { x: r.left + (ux - VB.x) * k, y: r.top + (uy - VB.y) * k, k };
   };
 
   // 電波：全部畫在一張和視窗一樣大的 canvas 上，沒有電波時移除。長度單位是 viewBox 座標
   //   波前 { from, to 半徑, w 粗細, half 半張角（度）, color, t0 開始時間, dur }
   //   光束 { beam: true, color, t0, dur, w 起點的寬 }
+  const BEAM = 70;                            // 主光束起點的寬，FLARE 以它為準
   const FLARE = 0.12;                         // 光束每前進 1 單位，單邊變寬多少（天線兩條斜邊的張開程度）
   const out = (p) => 1 - (1 - p) ** 2.4;
   let waves = [], pad = null;
+
+  // 光束：先射到底，再往中線收細。p 是進度 0～1
+  const drawBeam = (c, v, p, k) => {
+    const far = Math.hypot(innerWidth, innerHeight) * out(Math.min(p / 0.4, 1));
+    const thin = p < 0.4 ? 1 : (1 - (p - 0.4) / 0.6) ** 2;
+    const start = -60 * k;                    // 起點藏在天線後面，接縫才看不出來
+    const flare = FLARE * thin * v.w / BEAM;
+    const near = v.w / 2 * k * thin + start * flare;
+    const wide = near + (far - start) * flare;
+    c.save();
+    c.rotate(HEAD);
+    c.fillStyle = v.color;
+    c.beginPath();
+    c.moveTo(start, -near);
+    c.lineTo(far, -wide);
+    c.lineTo(far, wide);
+    c.lineTo(start, near);
+    c.fill();
+    c.restore();
+  };
+
+  // 波前：一段圓弧。往外的不淡出，越遠越細直到消失；往內的從細變粗
+  const drawFront = (c, v, p, k) => {
+    const inward = v.to < v.from;
+    const radius = v.from + (v.to - v.from) * (inward ? p ** 1.8 : out(p));
+    const width = v.w * (inward ? Math.min(1, p * 3) : 1 - p ** 3);
+    const half = v.half * Math.PI / 180;
+    c.strokeStyle = v.color;
+    c.lineWidth = Math.max(0.01, width * k);
+    c.beginPath();
+    c.arc(0, 0, Math.max(0, radius * k), HEAD - half, HEAD + half);
+    c.stroke();
+  };
+
   const paint = () => {
     const now = performance.now();
     waves = waves.filter((v) => now < v.t0 + v.dur);
     if (!waves.length) { pad.remove(); pad = null; return; }
     requestAnimationFrame(paint);
     const c = pad.getContext('2d');
-    const W = innerWidth, H = innerHeight, ratio = Math.min(devicePixelRatio || 1, 2);
-    if (pad.width !== Math.round(W * ratio) || pad.height !== Math.round(H * ratio)) {
-      pad.width = Math.round(W * ratio); pad.height = Math.round(H * ratio);
-      Object.assign(pad.style, { width: `${W}px`, height: `${H}px` });
+    const ratio = Math.min(devicePixelRatio || 1, 2);
+    const W = Math.round(innerWidth * ratio), H = Math.round(innerHeight * ratio);
+    if (pad.width !== W || pad.height !== H) {   // 剛建立，或視窗大小變了
+      pad.width = W;
+      pad.height = H;
+      Object.assign(pad.style, { width: `${innerWidth}px`, height: `${innerHeight}px` });
     }
     const b = back.getBoundingClientRect();
     pad.style.transform = `translate(${-b.left}px, ${-b.top}px)`;
@@ -72,25 +109,7 @@
     c.setTransform(ratio, 0, 0, ratio, x * ratio, y * ratio);
     waves.forEach((v) => {
       const p = (now - v.t0) / v.dur;
-      if (p < 0) return;
-      if (v.beam) {                           // 先射到底，再往中線收細
-        const far = Math.hypot(W, H) * out(Math.min(p / 0.4, 1));
-        const thin = p < 0.4 ? 1 : (1 - (p - 0.4) / 0.6) ** 2;
-        const start = -60 * k, flare = FLARE * thin * v.w / 70;   // 起點藏在天線後面，接縫才看不出來
-        const near = v.w / 2 * k * thin + start * flare, wide = near + (far - start) * flare;
-        c.save(); c.rotate(HEAD); c.fillStyle = v.color;
-        c.beginPath(); c.moveTo(start, -near); c.lineTo(far, -wide); c.lineTo(far, wide); c.lineTo(start, near); c.fill();
-        c.restore();
-        return;
-      }
-      const inward = v.to < v.from;
-      const e = inward ? p ** 1.8 : out(p);
-      const half = v.half * Math.PI / 180;
-      c.strokeStyle = v.color;
-      c.lineWidth = Math.max(0.01, v.w * k * (inward ? Math.min(1, p * 3) : 1 - p ** 3));   // 不淡出，越遠越細直到消失
-      c.beginPath();
-      c.arc(0, 0, Math.max(0, (v.from + (v.to - v.from) * e) * k), HEAD - half, HEAD + half);
-      c.stroke();
+      if (p >= 0) (v.beam ? drawBeam : drawFront)(c, v, p, k);
     });
   };
   const wave = (...list) => {
@@ -103,9 +122,11 @@
   };
 
   // 發射：粗的玫瑰粉波前，每道後面跟一條細線。粗的只用玫瑰粉，黑字壓在上面才讀得到
+  // amount 幾道、reach 傳多遠、half 半張角、w 粗細
   const emit = (amount, reach, half, delay = 0, w = 20) => {
+    const dur = 900 + reach * 0.35;
     for (let i = 0; i < amount; i += 1) {
-      const dur = 900 + reach * 0.35, t = delay + i * 130, to = reach * (1 - i * 0.1);
+      const t = delay + i * 130, to = reach * (1 - i * 0.1);
       wave({ from: 14, to, w, half, color: pal[0], delay: t, dur },
         { from: 14, to: to * 0.86, w: 4, half: half * 0.8, color: pal[1], delay: t + 60, dur });
     }
@@ -113,7 +134,9 @@
 
   // 接收：波前從遠處收回天線頂端，回傳最後一道到達的時間（ms）
   const receive = (amount) => {
-    for (let i = 0; i < amount; i += 1) wave({ from: 620, to: 8, w: i % 2 ? 6 : 18, half: 46, color: pal[i % 2], delay: i * 120, dur: 800 });
+    for (let i = 0; i < amount; i += 1) {
+      wave({ from: 620, to: 8, w: i % 2 ? 6 : 18, half: 46, color: pal[i % 2], delay: i * 120, dur: 800 });
+    }
     return 800 + (amount - 1) * 120;
   };
 
@@ -163,8 +186,10 @@
 
   // 標誌一震：接住訊號
   const jolt = (delay, f = 1) => sig.animate([
-    { transform: 'translate(0, 0) scale(1)' }, { transform: `translate(${-4 * f}px, ${4 * f}px) scale(${1 + 0.04 * f})` },
-    { transform: `translate(${3 * f}px, ${-3 * f}px)` }, { transform: 'translate(0, 0) scale(1)' },
+    { transform: 'translate(0, 0) scale(1)' },
+    { transform: `translate(${-4 * f}px, ${4 * f}px) scale(${1 + 0.04 * f})` },
+    { transform: `translate(${3 * f}px, ${-3 * f}px)` },
+    { transform: 'translate(0, 0) scale(1)' },
   ], { duration: 320, delay, easing: 'ease-out' });
 
   // 充能：天線頂端外的 4 道同心訊號弧（像收訊格）。第一次充能時 4 道空槽一起出現
@@ -272,8 +297,9 @@
     const tone = getComputedStyle(count).color;
     const huge = parseFloat(getComputedStyle(count).fontSize) > 50;   // 計數器本身已經很大時（寬螢幕），放大的幅度收小
     const [pop, tap] = huge ? [1.35, 1.12] : [1.6, 1.25];
+    const popped = { transform: `scale(${pop})`, background: PINK, color: PAPER };
     count.animate(big
-      ? [{ transform: `scale(${pop})`, background: PINK, color: PAPER }, { transform: `scale(${pop})`, background: PINK, color: PAPER, offset: 0.3 }, { transform: 'scale(1)', background: 'transparent', color: tone }]
+      ? [popped, { ...popped, offset: 0.3 }, { transform: 'scale(1)', background: 'transparent', color: tone }]
       : [{ transform: `scale(${tap})` }, { transform: 'scale(1)' }],
       { duration: big ? 600 : 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
 
@@ -288,8 +314,8 @@
       { transform: 'translate(0, 0) scale(1)' },
     ], { duration: big ? 640 : 420, easing: 'cubic-bezier(.3,.7,.3,1)' });
 
-    if (waves.length > 80) return;
     if (!big) {                               // 天線彈起的那一刻射出。單按兩道，連按最多五道
+      if (waves.length > 80) return;          // 連按太快時少畫幾道，畫面才不會卡。每 10 次的光束不能省
       emit(Math.min(2 + Math.floor(combo / 3), 5), 300 + combo * 45, 38 + combo * 1.6, 110);
       return;
     }
@@ -297,13 +323,15 @@
     const FIRE = 240;
     [0, 70].forEach((delay) => wave({ from: 170, to: 10, w: 8, half: 60, color: pal[0], delay, dur: 200 }));
     const core = box.classList.contains('is-answered') ? INK : PAPER;   // 光束中心條和文字的顏色相反，字壓在上面才讀得到
-    wave({ beam: true, w: 70, color: pal[0], delay: FIRE, dur: 760 }, { beam: true, w: 16, color: core, delay: FIRE + 60, dur: 620 });
-    emit(4, Math.max(900, Math.hypot(innerWidth, innerHeight) * 0.9 / toViewport(TIP).k), 58, FIRE, 34);
+    wave({ beam: true, w: BEAM, color: pal[0], delay: FIRE, dur: 760 },
+      { beam: true, w: 16, color: core, delay: FIRE + 60, dur: 620 });
+    const diagonal = Math.hypot(innerWidth, innerHeight) / toViewport(TIP).k;   // 畫面的對角線，換成 viewBox 單位
+    emit(4, Math.max(900, diagonal * 0.9), 58, FIRE, 34);
     // 圓環轉過文字時，文字後面墊一塊底色，把圓環挖開（和標誌本身的留白同一個做法）
     box.classList.add('is-spinning');
-    spin = ring.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-360deg)' }],
+    const turn = ring.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-360deg)' }],
       { duration: 900, delay: FIRE, easing: 'cubic-bezier(.5,0,.2,1)' });
-    const mine = spin;
-    spin.onfinish = () => { if (mine === spin) box.classList.remove('is-spinning'); };
+    turn.onfinish = () => { if (turn === spin) box.classList.remove('is-spinning'); };   // 還沒轉完又滿 10 次時，由後一圈收尾
+    spin = turn;
   });
 }

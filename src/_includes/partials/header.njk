@@ -10,9 +10,11 @@
     <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav-menu">選單</button>
     <nav class="nav-menu" id="nav-menu" aria-label="{{ '本頁分區' if menu else '主選單 Main' }}">
       <ul>
-{%- if menu %}{% for item in menu %}
+{%- if menu %}
+{%- for item in menu %}
         <li><a href="#{{ item.id }}">{{ item.zh }}</a></li>
-{%- endfor %}{% else %}
+{%- endfor %}
+{%- else %}
 {%- for item in site.nav %}
         <li><a href="{{ base }}#{{ item.id }}">{{ item.zh }}</a></li>
 {%- endfor %}

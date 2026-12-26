@@ -3,10 +3,10 @@
   "ogImage": "/assets/images/og.jpg",
   "ogImageAlt": "柯青 Climus：遊戲程式／敘事設計",
   "nav": [
-    { "id": "games", "zh": "遊戲", "en": "Games" },
-    { "id": "novels", "zh": "小說", "en": "Novels" },
-    { "id": "about", "zh": "關於", "en": "About" },
-    { "id": "contact", "zh": "聯絡", "en": "Contact" }
+    { "id": "games", "zh": "遊戲" },
+    { "id": "novels", "zh": "小說" },
+    { "id": "about", "zh": "關於" },
+    { "id": "contact", "zh": "聯絡" }
   ],
   "links": [
     { "label": "Email", "href": "mailto:cyanlitmus@gmail.com" }

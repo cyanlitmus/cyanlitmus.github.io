@@ -1,27 +1,34 @@
-// 全站共用：目前段落標示、乾淨網址、箭頭方塊、頁尾年份。首頁專用的在 home.js、signal.js、pigeon.js
+// 全站共用：目前段落標示、乾淨網址、手機選單、箭頭方塊、頁尾年份。首頁專用的在 home.js、signal.js、pigeon.js
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');   // 訪客要求減少動態。其他腳本也用這一個
+const phone = matchMedia('(max-width: 719px)');                // 手機版面。和 CSS 的斷點相同
+const opensElsewhere = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;   // 按著這些鍵點連結是開新分頁或下載，這一頁不會動
 
 // ===== 目前段落（首頁、設計規範）：導覽列標出正在讀的那一段 =====
 // 點選單時以點的那項為準，直到訪客自己捲動：頁尾附近同時看得到好幾段，單看位置會標錯
 const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]')];
 const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
 if (navLinks.length) {
-  let picked = -1;
+  let picked = -1, marked = -1;   // 點選的、目前標出的是第幾項。-1：沒有
   const mark = () => {
-    const y = innerHeight * 0.4;
+    const line = innerHeight * 0.4;   // 段落的上緣高過這條線，就算正在讀
     let now = picked;
-    if (now < 0) navTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < y) now = i; });
-    navLinks.forEach((a, i) => (i === now ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+    if (now < 0) navTargets.forEach((t, i) => { if (t && t.getBoundingClientRect().top < line) now = i; });
+    if (now === marked) return;
+    navLinks[marked]?.removeAttribute('aria-current');
+    navLinks[now]?.setAttribute('aria-current', 'true');
+    marked = now;
   };
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a) return;
+    if (!a || opensElsewhere(e)) return;
     picked = navLinks.findIndex((n) => n.getAttribute('href') === a.getAttribute('href'));
     mark();
   });
-  ['wheel', 'touchmove', 'keydown'].forEach((t) => addEventListener(t, (e) => { if (e.key !== 'Enter') picked = -1; }, { passive: true }));
-  addEventListener('scroll', mark, { passive: true });
+  // pointerdown：拖捲軸時只有這個事件。Enter 是在點連結，不算捲動
+  const release = (e) => { if (e.key !== 'Enter') picked = -1; };
+  ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach((t) => addEventListener(t, release, { passive: true }));
+  ['scroll', 'resize'].forEach((t) => addEventListener(t, mark, { passive: true }));
   mark();
 }
 
@@ -31,7 +38,7 @@ if (navLinks.length) {
 // 直接貼上 …/#novels 依然有效：瀏覽器會先跳到該段，之後才清掉網址。
 document.addEventListener('click', (e) => {
   const a = e.target.closest('a[href^="#"]');
-  if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  if (!a || e.defaultPrevented || e.button !== 0 || opensElsewhere(e)) return;
   const id = a.getAttribute('href').slice(1);
   const target = id && document.getElementById(id);
   if (!target) return;
@@ -59,16 +66,21 @@ const navMenu = document.getElementById('nav-menu');
 if (navBtn && navMenu) {
   const nav = navBtn.closest('.nav');
   const list = navMenu.querySelector('ul');
-  const phone = matchMedia('(max-width: 719px)');
+  const isOpen = () => navBtn.getAttribute('aria-expanded') === 'true';
 
-  // 粉紅段的位置：對齊目前段落的文字
+  // 粉紅段的位置：對齊目前段落的文字。沒有目前段落時縮到最左邊
   const place = () => {
-    const a = navMenu.querySelector('[aria-current]');
-    const text = document.createRange();
-    if (a) text.selectNodeContents(a);
-    const t = text.getBoundingClientRect();
-    list.style.setProperty('--x', `${a ? t.left - list.getBoundingClientRect().left : 0}px`);
-    list.style.setProperty('--w', `${a ? t.width : 0}px`);
+    const current = navMenu.querySelector('[aria-current]');
+    let x = 0, width = 0;
+    if (current) {
+      const range = document.createRange();
+      range.selectNodeContents(current);
+      const text = range.getBoundingClientRect();
+      x = text.left - list.getBoundingClientRect().left;
+      width = text.width;
+    }
+    list.style.setProperty('--x', `${x}px`);
+    list.style.setProperty('--w', `${width}px`);
   };
   new MutationObserver(place).observe(list, { subtree: true, attributeFilter: ['aria-current'] });
   addEventListener('resize', place);
@@ -79,47 +91,76 @@ if (navBtn && navMenu) {
   const TOTAL = 560;
   let moves = [];
   const build = () => {
-    const b = navBtn.getBoundingClientRect();
-    const short = `inset(0 ${document.documentElement.clientWidth - b.right}px 0 ${b.left}px)`;
-    const drop = navMenu.offsetHeight - 2;
     const ease = 'cubic-bezier(.7, 0, .2, 1)', soft = 'cubic-bezier(.3, 0, .1, 1)';
+    const button = navBtn.getBoundingClientRect();
+    const full = 'inset(0 0px 0 0px)';
+    const short = `inset(0 ${document.documentElement.clientWidth - button.right}px 0 ${button.left}px)`;   // 和按鈕一樣長
+    const raised = `translateY(${2 - navMenu.offsetHeight}px)`;   // 軸線在選單的最下面，先抬回標頭的下緣（線粗 2px）
     const run = (el, frames, pseudoElement) => {
       const a = el.animate(frames, { duration: TOTAL, fill: 'both', ...(pseudoElement && { pseudoElement }) });
       a.pause();
       return a;
     };
-    const grow = [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: 0.74, easing: soft }, { clipPath: 'inset(0)' }];
     return [
-      run(navMenu, [{ clipPath: 'inset(0 0px 0 0px)', easing: ease }, { clipPath: short, offset: 0.2 }, { clipPath: short, offset: 0.28, easing: ease }, { clipPath: 'inset(0 0px 0 0px)', offset: 0.7 }, { clipPath: 'inset(0 0px 0 0px)' }]),
-      run(navMenu, [{ transform: `translateY(${-drop}px)` }, { transform: `translateY(${-drop}px)`, offset: 0.38, easing: ease }, { transform: 'none', offset: 0.84 }, { transform: 'none' }], '::after'),
-      run(list, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 100% 0)', offset: 0.38, easing: ease }, { clipPath: 'inset(0)', offset: 0.84 }, { clipPath: 'inset(0)' }]),
-      run(list, grow, '::before'),
+      // 線縮短，再擴散
+      run(navMenu, [
+        { clipPath: full, easing: ease },
+        { clipPath: short, offset: 0.2 },
+        { clipPath: short, offset: 0.28, easing: ease },
+        { clipPath: full, offset: 0.7 },
+        { clipPath: full },
+      ]),
+      // 線往下移，選單跟著露出來
+      run(navMenu, [
+        { transform: raised },
+        { transform: raised, offset: 0.38, easing: ease },
+        { transform: 'none', offset: 0.84 },
+        { transform: 'none' },
+      ], '::after'),
+      run(list, [
+        { clipPath: 'inset(0 0 100% 0)' },
+        { clipPath: 'inset(0 0 100% 0)', offset: 0.38, easing: ease },
+        { clipPath: 'inset(0)', offset: 0.84 },
+        { clipPath: 'inset(0)' },
+      ]),
+      // 粉紅段
+      run(list, [
+        { clipPath: 'inset(0 100% 0 0)' },
+        { clipPath: 'inset(0 100% 0 0)', offset: 0.74, easing: soft },
+        { clipPath: 'inset(0)' },
+      ], '::before'),
     ];
   };
-  const reset = () => { moves.forEach((a) => a.cancel()); moves = []; nav.classList.remove('is-axis'); };
+  const reset = () => {
+    moves.forEach((a) => a.cancel());
+    moves = [];
+    nav.classList.remove('is-axis');
+  };
   const toggle = (open) => {
-    if (open === (navBtn.getAttribute('aria-expanded') === 'true')) return;
+    if (open === isOpen()) return;
     navBtn.setAttribute('aria-expanded', String(open));
     navBtn.textContent = open ? '關閉' : '選單';
     if (open) nav.classList.add('is-axis');
-    if (!moves.length) moves = build();
+    if (!moves.length) {
+      moves = build();
+      moves[0].onfinish = () => { if (!isOpen()) reset(); };
+    }
     moves.forEach((a) => {
       a.playbackRate = open ? 1 : -1.25;
       a.play();
       if (calm.matches) a.finish();
     });
-    moves[0].onfinish = () => { if (navBtn.getAttribute('aria-expanded') !== 'true') reset(); };
   };
   let closing = 0;
-  navBtn.addEventListener('click', () => toggle(navBtn.getAttribute('aria-expanded') !== 'true'));
+  navBtn.addEventListener('click', () => toggle(!isOpen()));
   document.addEventListener('click', (e) => {
     clearTimeout(closing);
     if (navBtn.contains(e.target)) return;
     if (!navMenu.contains(e.target)) toggle(false);
-    else if (e.target.closest('a')) closing = setTimeout(toggle, 350, false);
+    else if (e.target.closest('a')) closing = setTimeout(() => toggle(false), 350);
   });
   addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || navBtn.getAttribute('aria-expanded') !== 'true') return;
+    if (e.key !== 'Escape' || !isOpen()) return;
     toggle(false);
     navBtn.focus({ preventScroll: true });
   });
@@ -127,17 +168,17 @@ if (navBtn && navMenu) {
 }
 
 // ===== 箭頭方塊 =====
-// 捲過半屏後出現在右下角，回到頁首。手機往下讀時收到畫面外，往上捲才出現，不擋內容
+// 捲過約六成的畫面高後出現在右下角，回到頁首。手機往下讀時收到畫面外，往上捲才出現，不擋內容
 const fly = document.querySelector('.fly');
 if (fly) {
-  const phone = matchMedia('(max-width: 719px)');
   let lastY = scrollY, hidden = false;
   const place = (instant) => {
     const y = scrollY;
     if (y !== lastY) hidden = phone.matches && y > lastY;
     lastY = y;
     const shown = !hidden && y > innerHeight * 0.6;
-    const size = parseFloat(getComputedStyle(fly).width), edge = phone.matches ? 12 : 0;
+    const size = parseFloat(getComputedStyle(fly).width);
+    const edge = phone.matches ? 12 : 0;   // 手機離畫面邊緣 12px，其他貼齊
     fly.classList.toggle('is-moving', !instant);
     fly.style.setProperty('--fx', `${Math.round(document.documentElement.clientWidth - size - edge)}px`);
     fly.style.setProperty('--fy', `${Math.round(shown ? innerHeight - size - edge : innerHeight + 8)}px`);
@@ -149,5 +190,5 @@ if (fly) {
   addEventListener('resize', () => place(true));
 }
 
-// ===== Footer year =====
+// ===== 頁尾年份 =====
 document.getElementById('year').textContent = new Date().getFullYear();

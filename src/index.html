@@ -17,6 +17,8 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
   ["巨大機器人擁護者", "那可是巨大機器人耶。真的有人不喜歡巨大機器人電影嗎？"],
   ["遊戲阿宅", "如果要分手遊和主機的話，毫無疑問是主機派。順便一提，單機遊戲就是該用手把對吧！"]
 ] -%}
+{#- 1×1 的透明圖：給沒顯示的那種封面用，瀏覽器才不會下載兩張主視覺 -#}
+{%- set blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" -%}
   <!-- 開場動畫：同一個分頁看過以後，從別頁回來改播快版。重新整理會播完整版 -->
   <script>
     try {
@@ -32,16 +34,34 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
         <div class="hero-field" aria-hidden="true"></div>
         <div class="hero-slash" aria-hidden="true"></div>
         <div class="hero-line" aria-hidden="true"></div>
-        <picture class="hero-art"><source media="not all and (min-width: 1280px) and (min-aspect-ratio: 29/20)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/images/eraTCL-hero-plum.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high"></picture>
+        <picture class="hero-art">
+          <source media="not all and (min-width: 1280px) and (min-aspect-ratio: 29/20)" srcset="{{ blank }}">
+          <img src="/assets/images/eraTCL-hero-plum.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high">
+        </picture>
         <h1 class="hero-name"><span class="zh">柯青</span> <span class="en" lang="en"><span>Climus</span></span></h1>
         <!-- 職稱：分在斜線兩側，各兩行 -->
-        <p class="role"><span class="role-a"><span>遊戲</span><span>程式</span></span><span class="sr-only">／</span><span class="role-b"><span>敘事</span><span>設計</span></span></p>
+        <p class="role">
+          <span class="role-a"><span>遊戲</span><span>程式</span></span><span class="sr-only">／</span>
+          <span class="role-b"><span>敘事</span><span>設計</span></span>
+        </p>
         <!-- eraTCL 資訊塊：整塊用一個變數縮放，任何尺寸形狀都一樣 -->
-        <a class="lock" href="#games"><span class="lock-top"><b lang="en">eraTCL</b><span class="lock-state">開發中</span></span><span class="lock-tag" lang="en">#And this, they called making love.</span></a>
+        <a class="lock" href="#games">
+          <span class="lock-top"><b lang="en">eraTCL</b><span class="lock-state">開發中</span></span>
+          <span class="lock-tag" lang="en">#And this, they called making love.</span>
+        </a>
         <nav class="entries" aria-label="作品與技能">
-          <a href="#games"><b>遊戲</b><small>開發中的<wbr>獨立遊戲</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-          <a href="#novels"><b>小說</b><small>戀愛、喜劇、實驗性小說</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-          <a href="/developer/"><b>開發技能</b><small>技能與技術棧、學歷與經歷</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+          <a href="#games">
+            <b>遊戲</b><small>開發中的<wbr>獨立遊戲</small>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+          </a>
+          <a href="#novels">
+            <b>小說</b><small>戀愛、喜劇、實驗性小說</small>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+          </a>
+          <a href="/developer/">
+            <b>開發技能</b><small>技能與技術棧、學歷與經歷</small>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+          </a>
         </nav>
       </div>
 
@@ -51,8 +71,16 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
         <div class="slim-info">
           <p class="slim-role"><span>遊戲程式</span><i aria-hidden="true">／</i><span>敘事設計</span></p>
           <nav class="slim-list" aria-label="作品">
-            <a href="#games"><span class="slim-lock"><span class="lock"><span class="lock-top"><b lang="en">eraTCL</b><span class="lock-state">開發中</span></span><span class="lock-tag" lang="en">#And this, they called making love.</span></span></span></a>
-            <a href="#novels"><small>小說</small><b>戀愛、喜劇、<br>實驗性小說</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></a>
+            <a href="#games">
+              <span class="slim-lock"><span class="lock">
+                <span class="lock-top"><b lang="en">eraTCL</b><span class="lock-state">開發中</span></span>
+                <span class="lock-tag" lang="en">#And this, they called making love.</span>
+              </span></span>
+            </a>
+            <a href="#novels">
+              <small>小說</small><b>戀愛、喜劇、<br>實驗性小說</b>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg>
+            </a>
           </nav>
           <nav class="slim-links" aria-label="聯絡與技能">
             <a href="#contact"><b>聯絡</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></a>
@@ -60,14 +88,20 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
           </nav>
         </div>
         <figure class="slim-art">
-          <picture><source media="(min-width: 1280px) and (min-aspect-ratio: 29/20)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high"></picture>
+          <picture>
+            <source media="(min-width: 1280px) and (min-aspect-ratio: 29/20)" srcset="{{ blank }}">
+            <img src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high">
+          </picture>
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9"/><path d="M20 0v40M0 20h40"/></svg>
           <figcaption aria-hidden="true">eraTCL 主視覺</figcaption>
         </figure>
       </div>
 
       <!-- 隱藏開關打開後才出現（home.js） -->
-      <nav class="keys" aria-label="標誌與設計規範" hidden><a href="/logo/">標誌<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a><a href="/design/">設計規範<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a></nav>
+      <nav class="keys" aria-label="標誌與設計規範" hidden>
+        <a href="/logo/">標誌<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a>
+        <a href="/design/">設計規範<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a>
+      </nav>
     </section>
 
     <!-- ===== 遊戲 =====
@@ -124,7 +158,11 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
       <img class="avatar" src="/assets/images/avatar-mark.png" width="220" height="220" alt="柯青的標誌：深梅紫底上的白色「青」字 ／ Climus's monogram" loading="lazy" decoding="async">
       <h3 class="level"><span>柯青，</span><b lang="en">Lv.23</b><span>的村人A。</span></h3>
       <div class="status">
-        <p class="bio">寫程式也寫小說，最近則在研究怎麼把小說寫進程式裡。<br>筆名的由來是喜歡的咖啡廳（倒了）。<br>和小動物相處良好，尤其是鴿子。</p>
+        <p class="bio">
+          寫程式也寫小說，最近則在研究怎麼把小說寫進程式裡。<br>
+          筆名的由來是喜歡的咖啡廳（倒了）。<br>
+          和小動物相處良好，尤其是鴿子。
+        </p>
         <dl>
           <div class="titles">
             <dt>稱號</dt>
@@ -151,7 +189,11 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
     <!-- ===== 聯絡 ===== -->
     <section class="contact" id="contact">
       <header class="plate"><h2>聯絡</h2><span lang="en">Contact</span></header>
-      <p class="contact-note">這裡收錄了我在閒暇時，以創作者身份經營的所有專案。<span>在作為作品集的同時也兼具了連結樹功能。</span><br>如果你對其中的某個作品、或這麼有趣的我有些想法都歡迎來信。<br>期待有趣的討論與可能的合作機會：）</p>
+      <p class="contact-note">
+        這裡收錄了我在閒暇時，以創作者身份經營的所有專案。<span>在作為作品集的同時也兼具了連結樹功能。</span><br>
+        如果你對其中的某個作品、或這麼有趣的我有些想法都歡迎來信。<br>
+        期待有趣的討論與可能的合作機會：）
+      </p>
       <a class="mail" href="mailto:cyanlitmus@gmail.com" lang="en">cyanlitmus@gmail.com</a>
       <div class="contact-acts">
         <button class="copy" type="button" aria-live="polite">複製信箱</button>
