@@ -195,14 +195,18 @@ main { container: main / inline-size; }
    封面撐滿一屏，多出來的高度上下分成 2:3，整組略高於正中央 */
 .first::before, .first::after { content: ""; flex: 2; }
 .first::after { flex: 3; }
-.first:has(.keys:not([hidden]))::after { min-height: 56px; }   /* 隱藏的入口打開時，留白夠就不移動 */
-.slim {
+.first:has(.keys:not([hidden]))::after { min-height: 9rem; }   /* 隱藏的按鈕打開時，下面至少留的高度。留白夠就不移動 */
+.slim, .keys {
   --ch: clamp(6rem, 17cqw, 14.3rem);
   --in: calc(var(--ch) * 1.08);         /* Climus 和地平線的起點 */
   --gap: clamp(1rem, 2cqw, 1.5rem);     /* 欄距 */
   --side: clamp(1.25rem, 4cqw, 3rem);   /* 左右留白 */
-  flex: none; display: grid; grid-template: var(--ch) var(--ch) / repeat(12, 1fr); column-gap: var(--gap);
-  width: min(100% - 2 * var(--side), 1200px); margin-inline: auto; padding: clamp(2.5rem, 6cqw, 5rem) 0 2.5rem;
+  --w: min(100cqw - 2 * var(--side), 1200px);   /* 版心寬 */
+  --below: 2.5rem;                      /* 最後一排入口到 .slim 底的距離 */
+}
+.slim {
+  flex: none; display: grid; grid-template: var(--ch) minmax(var(--ch), auto) / repeat(12, 1fr); column-gap: var(--gap);
+  width: var(--w); margin-inline: auto; padding: clamp(2.5rem, 6cqw, 5rem) 0 var(--below);
   font-size: 1rem; line-height: 1.75;
 }
 .slim a { text-decoration: none; }
@@ -233,11 +237,10 @@ main { container: main / inline-size; }
   font-style: normal; font-size: 4rem; line-height: 1;
 }
 .slim-list, .slim-links { display: contents; }
-.slim-list a, .slim-links a {
-  display: grid; grid-template-columns: 1fr auto; min-width: 0;
+.slim-list a {
+  display: grid; grid-template: auto 1fr auto / 1fr auto; min-width: 0;
   padding: .7rem .8rem .8rem; border-top: 2px solid var(--ink);
 }
-.slim-list a { grid-template-rows: auto 1fr auto; }
 .slim-list small {
   grid-area: 1 / 1; color: var(--steel);
   font-weight: 500; font-size: var(--fs-label); line-height: 1.25rem; letter-spacing: .2em;
@@ -253,16 +256,25 @@ main { container: main / inline-size; }
 .slim-lock .lock { display: block; --k: min(15px, 100cqi / 16.45); color: var(--ink); }
 .slim-lock .lock-state { background: var(--ink); color: var(--white); }
 .slim-list a:hover .lock-state { background: var(--marker); color: var(--ink); }
-/* 聯絡、開發技能：黑色方塊 */
-.slim-links a { grid-template-rows: 1fr auto; background: var(--ink); color: var(--paper); transition: background .2s; }
-.slim-links b { grid-column: 1 / -1; font-weight: 900; font-size: 1.75rem; line-height: 1; white-space: nowrap; }
-.slim-links svg {
+/* 黑底按鈕：聯絡、開發技能，和隱藏的標誌、設計規範（.keys）。四個同一套規格。
+   名稱在左上，箭頭在右下；860px 以下改成一行 */
+.slim-links a, .keys a {
+  display: grid; grid-template: 1fr auto / 1fr auto; min-width: 0; padding: .8rem;
+  background: var(--ink); color: var(--paper); text-decoration: none;
+  transition: background .2s;
+}
+.slim-links b, .keys b {
+  grid-column: 1 / -1; font-weight: 900; line-height: 1; white-space: nowrap;
+  font-size: min(1.75rem, 2.1cqw);   /* 排成四欄時欄寬較窄，四個字要放得下 */
+}
+.slim-links svg, .keys svg {
   grid-area: 2 / 2; width: 18px; height: 18px;
-  color: var(--marker); stroke-width: 1.8;
+  fill: none; stroke: currentColor; stroke-width: 1.8; color: var(--marker);
   transition: transform .2s, color .2s;
 }
-.slim-links a:hover { background: var(--marker); color: var(--ink); }
-.slim-links a:hover svg { color: var(--ink); }
+:is(.slim-links, .keys) a:hover { background: var(--marker); color: var(--ink); }
+:is(.slim-links, .keys) a:hover svg { color: var(--ink); }
+.keys a:hover svg { transform: translateX(2px); }
 .slim a[href^="#"]:hover svg { transform: translateY(2px); }
 .slim a[href^="/"]:hover svg { transform: translateX(2px); }
 /* 人物比梅紫柱子寬，從柱子的上緣和左緣走出來。柱子左緣退讓，左側的碎片落在紙白上才看得見 */
@@ -294,12 +306,11 @@ main { container: main / inline-size; }
   .slim-en { font-size: calc(var(--ch) * 1.05); }
   .slim-info { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .slim-list a, .slim-links a { min-height: 6rem; }
+  .slim-links b, .keys b { font-size: 1.75rem; }
 }
 @container main (max-width: 860px) {
-  .slim {
-    --ch: 24cqw;
-    grid-template: var(--ch) auto / minmax(0, 1fr) 44%; align-content: start; column-gap: .75rem; padding-bottom: 2rem;
-  }
+  .slim, .keys { --ch: 24cqw; --below: 2rem; }
+  .slim { grid-template: var(--ch) auto / minmax(0, 1fr) 44%; align-content: start; column-gap: .75rem; }
   .slim-zh { grid-area: 1 / 1 / 3 / -1; align-self: start; }
   .slim-en { grid-area: 1 / 1 / 2 / -1; font-size: calc((100cqw - 2 * var(--side) - var(--in)) / 2.35); }
   .slim-info { display: contents; }
@@ -310,8 +321,8 @@ main { container: main / inline-size; }
   .slim-role i { left: 5.5rem; top: calc(1.1rem - 4px); font-size: 3rem; }
   .slim-list, .slim-links { display: grid; grid-column: 1; }
   .slim-list { grid-row: 3; margin-top: 1.2rem; }
-  .slim-links { grid-row: 4; margin-top: .5rem; gap: .4rem; }
-  .slim-list a, .slim-links a { min-height: 0; }
+  .slim-links { grid-row: 4; margin-top: .5rem; gap: .5rem; }
+  .slim-list a { min-height: 0; }
   .slim-list a {
     grid-template: auto auto / 2rem minmax(0, 1fr) auto; column-gap: clamp(.25rem, 4cqw - 8px, 1rem);
     padding: clamp(.55rem, 6cqw - 12px, 1.25rem) 0; border-top-width: 1px;
@@ -320,9 +331,9 @@ main { container: main / inline-size; }
   .slim-list small { letter-spacing: .1em; white-space: nowrap; }   /* 欄寬 2rem，字距再大就放不下兩個字 */
   .slim-list a > b { grid-area: 1 / 2; align-self: start; font-size: .875rem; line-height: 1.25rem; }
   .slim-list svg { grid-area: 1 / 3 / 3; align-self: center; width: 16px; height: 16px; }
-  .slim-links a { grid-template: auto / 1fr auto; align-items: center; padding: clamp(.5rem, 3cqw - 2px, .9rem) .6rem; }
-  .slim-links b { grid-column: 1; font-size: 1.25rem; }
-  .slim-links svg { grid-area: 1 / 2; width: 16px; height: 16px; }
+  .slim-links a, .keys a { grid-template: auto / 1fr auto; align-items: center; min-height: 0; height: 48px; padding: 0 .75rem; }
+  .slim-links b, .keys b { grid-column: 1; font-size: 1.25rem; }
+  .slim-links svg, .keys svg { grid-area: 1 / 2; width: 16px; height: 16px; }
   .slim-art {
     --up: min(24cqw - 43px, 53cqw - 156px);   /* 人物高過入口頂端多少，停在職稱斜線下方 */
     --drop: calc(100px - 17cqw);              /* 柱頂和入口頂端的距離 */
@@ -335,24 +346,45 @@ main { container: main / inline-size; }
   .slim-art svg { right: .6rem; bottom: .6rem; width: 28px; height: 28px; }
 }
 
-/* 隱藏開關：人物連點五下，再連點「柯青」五下（home.js）。寬螢幕的入口在右下角 */
+/* 隱藏開關：人物連點五下，再連點「柯青」五下（home.js）。*/
 .hero-art img, .slim-art img, .hero-name .zh, .slim-zh {
   pointer-events: auto; touch-action: manipulation; -webkit-user-select: none; user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.keys { position: absolute; z-index: 5; left: 0; right: 0; bottom: 24px; display: flex; justify-content: center; gap: 6px; }
-.keys[hidden] { display: none; }
-.keys a {
-  display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 16px;
-  background: var(--ink); color: var(--white);
-  font-weight: 900; font-size: 18px; line-height: 1; text-decoration: none;
+/* 打開後接在最後一排入口下面，對齊同一組欄線。
+   高度用負的下邊距抵掉，打開時其他東西才不會移動。--kh 自己的高，--kg 和上一排的間距 */
+.keys {
+  /* 和上一排同高：一列扣掉地平線、職稱和間距，但不小於「小說」那格的內容 */
+  --kh: max(5.75rem + 20px, var(--ch) - 5.3rem - 2px);
+  --kg: .8rem;
+  position: relative; z-index: 5; flex: none;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap);
+  width: var(--w); height: var(--kh);
+  margin: calc(var(--kg) - var(--below)) auto calc(var(--below) - var(--kg) - var(--kh));
+  padding: 0 calc((var(--w) + var(--gap)) / 4) 0 var(--in);   /* 右邊空出人物的 3 欄 */
 }
-.keys svg { width: 16px; height: 16px; color: var(--marker); fill: none; stroke: currentColor; stroke-width: 1.8; }
-.keys a:hover { background: var(--marker); color: var(--ink); }
-.keys a:hover svg { color: var(--ink); }
+.keys a:first-child { grid-column-start: 3; }
+.keys[hidden] { display: none; }
+@container main (max-width: 1100px) {
+  .keys { --kh: 6rem; grid-template-columns: repeat(2, minmax(0, 1fr)); padding-right: calc((var(--w) + var(--gap)) / 3); }   /* 人物佔 4 欄 */
+  .keys a:first-child { grid-column-start: auto; }
+  .first:has(.keys:not([hidden]))::after { min-height: 5.8rem; }
+}
+@container main (max-width: 860px) {
+  .first:has(.keys:not([hidden]))::after { min-height: 3rem; }
+  .keys { --kh: 48px; --kg: .5rem; column-gap: .5rem; padding: 0; }
+}
+/* 寬版構圖：放在右下角，底部和左邊的入口對齊 */
 @media (min-width: 1280px) and (min-aspect-ratio: 29/20) {
   .slim, .first::before, .first::after { display: none; }
-  .keys { left: auto; right: 24px; }
+  .keys {
+    position: absolute; right: var(--pad); bottom: clamp(24px, 4.4svh, 64px);   /* 同 .hero 的 --edge */
+    grid-template-columns: repeat(2, 144px); column-gap: .5rem; width: auto; height: 48px; margin: 0; padding: 0;
+  }
+  .keys a:first-child { grid-column-start: auto; }
+  .keys a { grid-template: auto / 1fr auto; align-items: center; padding: 0 .75rem; }
+  .keys b { grid-column: 1; font-size: 1.25rem; }
+  .keys svg { grid-area: 1 / 2; width: 16px; height: 16px; }
 }
 
 /* 首屏入場：名字先落下，其他東西緊接著長出來，前後重疊。人物由上往下露出，頭先到。
