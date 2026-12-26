@@ -173,7 +173,7 @@ $("lead").innerHTML = LEAD.map(([lh, fs, n]) => `
 $("dd-break").innerHTML = pair(["四個字的區段標題", `<p class="x-h">遊戲<br>開發</p>`, "斷成兩行，字級不變", `<p class="x-h is-small">遊戲開發</p>`, "縮小字級塞進一行"]);
 
 // ---------- 09 線條 ----------
-$("dd-line").innerHTML = pair(["緊鄰的兩條線", `<div class="x-lines"><span>era-like 遊戲</span><i class="ln-struct"></i><span>引擎</span></div>`, "只留較粗的結構線", `<div class="x-lines"><span>era-like 遊戲</span><i class="ln-group"></i><i class="ln-struct"></i><span>引擎</span></div>`, "分組線和結構線疊成雙線"]);
+$("dd-line").innerHTML = pair(["緊鄰的兩條線", `<div class="x-lines"><span>eraTCL</span><i class="ln-struct"></i><span>引擎</span></div>`, "只留較粗的結構線", `<div class="x-lines"><span>eraTCL</span><i class="ln-group"></i><i class="ln-struct"></i><span>引擎</span></div>`, "分組線和結構線疊成雙線"]);
 
 // ---------- 11 斷點：首頁線框 ----------
 // 座標單位是 10px，四個畫面同一個比例。[樣式, x, y, 寬, 高]

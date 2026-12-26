@@ -536,7 +536,6 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
   .entry-cover::before { left: 14px; right: -14px; bottom: -14px; }
   .entry-text h3 { grid-column: 2; grid-row: 1; font-size: var(--s1); line-height: var(--lh-28); }
   .entry-genre { grid-column: 2; grid-row: 2; margin-top: .2rem; padding-bottom: .6rem; font-size: var(--s-h); line-height: var(--lh-20); }
-  .entry-text:has(.entry-spec) .entry-genre { padding-bottom: 0; border-bottom: 0; }   /* 下面緊接規格表的結構線，不再疊一條分組線 */
   .entry-spec { grid-column: 2; grid-row: 3; align-self: start; margin-top: .4rem; grid-template-columns: 1fr 1fr; }
   .entry-spec > div { padding: .5rem .4rem .6rem 0; }
   .entry-spec > div + div { padding-left: .6rem; }
