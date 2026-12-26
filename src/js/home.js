@@ -116,33 +116,67 @@ document.fonts.ready.then(fitTitles);
 addEventListener('resize', fitTitles);
 document.querySelector('.games .roster')?.addEventListener('click', () => setTimeout(fitTitles, 20));
 
-// ===== 遊戲、小說的進場：第一次捲到畫面中間才播，離開就暫停，捲回來接著播 =====
+// ===== 遊戲、小說、關於的進場：第一次捲到畫面中間才播，離開就暫停，捲回來接著播 =====
 // 樣式由這裡加上，程式沒有執行時內容照常顯示。訪客在這一段點按或把焦點移進來，立刻完成
-if (!calm.matches) document.querySelectorAll('.games, .novels').forEach((box) => {
+// 點頁內連結時，等捲到定位才開演：路過的段落不會先播掉，抵達的段落從頭播
+let jumping = false;
+const updates = [];
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('a[href^="#"]')) return;
+  jumping = true;
+  let timer = 0;
+  const y0 = scrollY;
+  const land = () => { clearTimeout(timer); removeEventListener('scrollend', land); jumping = false; updates.forEach((f) => f()); };
+  addEventListener('scrollend', land);
+  timer = setTimeout(() => (scrollY === y0 ? land() : timer = setTimeout(land, 900)), 300);   // 沒有移動，或瀏覽器不支援 scrollend
+});
+if (!calm.matches) document.querySelectorAll('.games, .novels, .about').forEach((box) => {
   const img = box.querySelector('.is-on .cover img');
   box.classList.add('is-entering', 'is-waiting');
   let ready = false, inView = false, watching = false;
+  // 關於：等級從 1 數到 23。寬度先固定，旁邊的字才不會跟著動
+  const level = box.querySelector('.level b');
+  const full = level && level.textContent;
+  const countUp = () => new Promise((finish) => {   // 慢、快、慢：開頭和最後幾級看得清楚，中間連跳
+    const max = parseInt(full.replace(/\D/g, ''), 10), span = 1700;
+    let spent = -300, last = performance.now();
+    level.style.minWidth = `${level.getBoundingClientRect().width}px`;
+    const step = (now) => {
+      if (!watching || !box.classList.contains('is-entering')) return;
+      if (!box.classList.contains('is-waiting')) spent += now - last;
+      last = now;
+      const p = Math.max(0, Math.min(spent / span, 1));   // 字先長出來，再開始數
+      const e = p < 0.5 ? 4 * p ** 3 : 1 - 4 * (1 - p) ** 3;
+      level.textContent = full.replace(/\d+/, Math.floor(1 + (max - 1) * e));   // 捨去小數：p 到 1 才升到最後一級
+      if (p < 1) requestAnimationFrame(step);
+      else finish();
+    };
+    requestAnimationFrame(step);
+  });
   const update = () => {
-    box.classList.toggle('is-waiting', !(ready && inView));
-    if (!ready || !inView || watching) return;
+    box.classList.toggle('is-waiting', !(ready && inView && !jumping));
+    if (!ready || !inView || jumping || watching) return;
     watching = true;
-    Promise.all(box.getAnimations({ subtree: true }).map((a) => a.finished)).then(done, () => {});
+    Promise.all([level && countUp(), ...box.getAnimations({ subtree: true }).map((a) => a.finished)]).then(() => done(), () => {});
   };
   const middle = new IntersectionObserver(([e]) => { inView = e.isIntersecting; update(); }, { rootMargin: '-25% 0px' });
   // 封面是延遲載入，而且一開始被裁切藏住，瀏覽器可能不會去抓。快捲到時主動載入，載好（或等滿 0.8 秒）才開演
   const near = new IntersectionObserver(([e]) => {
     if (!e.isIntersecting) return;
     near.disconnect();
-    img.loading = 'eager';
-    Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 800))]).then(() => { ready = true; update(); });
+    if (img) img.loading = 'eager';
+    Promise.race([img ? img.decode().catch(() => {}) : 0, new Promise((r) => setTimeout(r, 800))]).then(() => { ready = true; update(); });
   }, { rootMargin: '100% 0px' });
-  const done = () => {
+  const done = (e) => {
+    if (e && e.target === box) return;   // 點頁內連結時，焦點會移到段落本身，不算訪客在操作
+    if (level) { level.textContent = full; level.style.minWidth = ''; }
     box.classList.remove('is-entering', 'is-waiting');
     middle.disconnect();
     near.disconnect();
     ['click', 'focusin'].forEach((t) => box.removeEventListener(t, done));
     ready = false;
   };
+  updates.push(() => { if (box.classList.contains('is-entering')) update(); });
   middle.observe(box);
   near.observe(box);
   ['click', 'focusin'].forEach((t) => box.addEventListener(t, done));
@@ -154,14 +188,6 @@ chips.forEach((chip) => chip.addEventListener('click', () => chips.forEach((c) =
   c.setAttribute('aria-pressed', String(c === chip));
   document.getElementById(c.getAttribute('aria-controls')).classList.toggle('is-on', c === chip);
 })));
-
-// ===== 捲到才播的入場（手機的關於） =====
-const seen = new IntersectionObserver((entries) => entries.forEach((x) => {
-  if (!x.isIntersecting) return;
-  x.target.classList.add('is-seen');
-  seen.unobserve(x.target);
-}), { threshold: 0.25 });
-document.querySelectorAll('.about').forEach((s) => seen.observe(s));
 
 // ===== 聯絡區的高度：和開發技能色帶、頁尾合起來是一屏 =====
 const contact = document.querySelector('.contact');

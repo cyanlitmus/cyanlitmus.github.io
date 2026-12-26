@@ -216,7 +216,7 @@ main { container: main / inline-size; }
 @media (min-width: 1280px) and (min-aspect-ratio: 29/20) { :root { --t: 1.3s; } }
 .is-back { --t: .5s; }
 .is-in { --t: 0s; }
-.is-held .first :is(*, ::before, ::after) { animation-play-state: paused !important; }
+.is-held .first *, .is-held .first ::before, .is-held .first ::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-name .zh, .slim-zh { animation: wipe-down calc(0.5 * var(--t)) var(--ease) calc(0 * var(--t)) backwards; }   /* 播完不留裁切，筆畫才不會被切掉邊 */
   .hero-line { transform-origin: left; }
@@ -544,7 +544,7 @@ html:not(.js) .ground { display: none; }
      is-waiting 這一段不在畫面中間，暫停（home.js）。時間都乘上 --s，寬螢幕放慢成 1.3 倍 */
 :is(.is-entering, .is-swapping) { --s: 1s; }
 @media (min-width: 1280px) and (min-aspect-ratio: 29/20) { :is(.is-entering, .is-swapping) { --s: 1.3s; } }
-.is-waiting :is(*, ::before, ::after) { animation-play-state: paused !important; }
+.is-waiting *, .is-waiting ::before, .is-waiting ::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) {
   .is-entering .plate { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0 * var(--s)) both; }
   .games:is(.is-entering, .is-swapping) .is-on h3 { animation: rise calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
@@ -563,6 +563,23 @@ html:not(.js) .ground { display: none; }
   .novels:is(.is-entering, .is-swapping) .is-on .synopsis { animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.8 * var(--s)) both; }
   .is-entering .roster { animation: wipe-right calc(0.6 * var(--s)) var(--ease) calc(1 * var(--s)) both; }
 }
+/* 關於：柯青 → Lv. 從地平線長出、數字從 1 數到 23（home.js）→ 的村人A → 頭像 → 狀態欄往下展開 → 各欄依序掃開 */
+@media (prefers-reduced-motion: no-preference) {
+  .about.is-entering .level span:first-child { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
+  .about.is-entering .level b { animation: rise calc(0.5 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
+  .about.is-entering .level span:last-child { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(0.55 * var(--s)) both; }
+  .about.is-entering .avatar { animation: wipe-down calc(0.6 * var(--s)) var(--ease) calc(0.35 * var(--s)) both; }
+  .about.is-entering .status { animation: wipe-down calc(0.7 * var(--s)) var(--ease) calc(0.5 * var(--s)) both; }
+  .about.is-entering .bio { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(0.85 * var(--s)) both; }
+  .about.is-entering .titles { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(0.93 * var(--s)) both; }
+  .about.is-entering .gear dt { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(1.01 * var(--s)) both; }
+  .about.is-entering .skills { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(1.17 * var(--s)) both; }
+  .about.is-entering .loot { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(1.25 * var(--s)) both; }
+  .about.is-entering .gear dd > span { animation: rise calc(0.5 * var(--s)) var(--ease) calc(1.05 * var(--s)) both; }
+  .about.is-entering .gear dd > span:nth-child(2) { animation-delay: calc(1.15 * var(--s)); }
+  .about.is-entering .gear dd::after { animation: wipe-down calc(0.45 * var(--s)) var(--ease) calc(1.05 * var(--s)) both; }
+}
+@media (max-width: 719px) { .about.is-entering .bio { animation: none; } }   /* 手機的自介在白底上，跟著狀態欄一起展開 */
 @media (max-width: 719px) and (prefers-reduced-motion: no-preference) {   /* 手機的斜線和色面是用裁切做的，從斜線的形狀展開 */
   .games:is(.is-entering, .is-swapping) .is-on .cover::after { animation: none; }
   .games:is(.is-entering, .is-swapping) .is-on .cover::before { animation: cover-slash calc(0.6 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
@@ -602,7 +619,7 @@ html:not(.js) .ground { display: none; }
   .level span, .level b { display: block; }
   .level b { margin: 26px 0 0 -5px; font-size: calc((100cqw - 2 * var(--pad)) * .414); }
   .level b + span { margin-right: calc(var(--pad) * -1); padding-top: 12px; border-top: 2px solid var(--ink); }
-  .status { flex: 1; padding-bottom: 30px; }
+  .status { flex: 1; padding-bottom: 30px; background: linear-gradient(var(--paper) 9px, var(--signal) 9px); }   /* 上緣墊紙白：梅紫才不會從自介後面透出細線 */
   .bio { padding: 12px var(--pad) 40px; margin-bottom: 22px; background: var(--paper); color: var(--ink); }
   .status dt, .title-desc, .loot dd { padding: 0 var(--pad); }
   .status dl > div + div { margin-top: 22px; }
@@ -660,12 +677,15 @@ html:not(.js) .ground { display: none; }
 .contact { z-index: 0; overflow: clip visible; }
 .mail { display: block; width: max-content; font-weight: 800; font-variation-settings: "wdth" 62; white-space: nowrap; text-decoration: none; border-bottom: 6px solid var(--marker); }
 .mail:hover { color: var(--ink); background: var(--marker); }
-.contact-acts { display: flex; align-items: center; }
+/* 三個同樣大小的方塊，和封面的入口同一套：主要動作黑底，其餘黑框 */
+.contact-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.contact-acts > *, .contact .repos a { height: 52px; }
+.contact .repos li { display: grid; }
 .copy { background: var(--ink); color: var(--white); font-weight: 700; }
 .copy:hover, .copy.is-done { background: var(--marker); color: var(--ink); }
 .contact .repos { display: contents; }
-.contact .repos a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration: none; }
-.contact .repos a:hover { color: inherit; text-decoration: underline 3px var(--marker); text-underline-offset: 6px; }
+.contact .repos a { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; text-decoration: none; box-shadow: inset 0 0 0 2px currentColor; }
+.contact .repos a:hover { background: var(--marker); color: var(--ink); box-shadow: none; }
 .contact .repos svg { width: 24px; height: 24px; fill: currentColor; }
 
 .signal { position: absolute; width: calc(408.9 * var(--u)); height: calc(408.9 * var(--u)); max-width: none; overflow: visible; pointer-events: none; }
@@ -689,6 +709,13 @@ html:not(.js) .ground { display: none; }
 .signal-btn { position: absolute; width: calc(199.5 * var(--u)); color: var(--white); font-weight: 900; line-height: 1; white-space: nowrap; touch-action: manipulation; }
 .signal-btn:hover { color: var(--marker); }
 .signal-btn:active { transform: translateY(3px); }
+.signal { right: calc(-48.7 * var(--u)); bottom: calc(-37 * var(--u)); }
+.signal-btn { right: 0; height: max(52px, 34 * var(--u)); bottom: calc(70.7 * var(--u) - max(26px, 17 * var(--u))); font-size: clamp(14px, 18 * var(--u), 30px); }
+/* 座右銘的左緣跟著天線的斜邊走：字越大、佔得越高，就越往右讓 */
+.motto, .signal-reply { left: calc(229.6 * var(--u) + 2.32em); bottom: calc(103 * var(--u)); font-size: clamp(13px, 14.5 * var(--u), 30px); }
+.signal-reply { right: calc(12px - var(--pad)); }
+/* 計數器在 C 的圓心，像儀表的讀數，不會碰到標誌外面的字 */
+.signal-count { left: calc(130 * var(--u)); top: calc(241 * var(--u)); translate: -50% -50%; transform-origin: 50% 50%; font-size: calc(44 * var(--u)); line-height: 1; }
 /* 宇宙的回答（第 500 次）：聯絡區換成深梅紫底，之後不會變回去 */
 .contact-flood { position: absolute; inset: 0; z-index: -1; background: var(--signal); pointer-events: none; }
 .contact.is-answered { color: var(--white); transition: color .4s; }
@@ -701,39 +728,25 @@ html:not(.js) .ground { display: none; }
 
 @media (max-width: 719px) {
   .mail { margin: 34px var(--pad) 0; padding-bottom: 9px; font-size: calc((100cqw - 2 * var(--pad)) * .1296); line-height: 1; letter-spacing: -.012em; }
-  .contact-acts { justify-content: space-between; margin: 14px var(--pad) 0; }
-  .copy { height: 48px; min-width: 126px; padding: 0 18px; font-size: 16px; }
+  .contact-acts { margin: 14px var(--pad) 0; }
+  .copy { padding: 0; font-size: 16px; }
   .contact .repos a { gap: 6px; font-size: 15px; }
   .contact .repos svg { width: 20px; height: 20px; }
   .contact-note { order: 1; margin: 22px var(--pad) 0; }
-  .contact { --u: calc((100cqw - 2 * var(--pad)) / 250); }
-  .launcher { order: 2; position: relative; height: calc(387.4 * var(--u) + 32px); margin-top: auto; }
-  .signal { left: calc(100cqw - var(--pad) - 360.2 * var(--u)); top: 0; }
-  .contact-note { padding-bottom: calc(29 * var(--u) + 16px); }   /* 充能的訊號弧會長到這裡 */
-  .motto, .signal-reply { left: calc(100cqw - var(--pad) - 105 * var(--u)); bottom: calc(32px + 101.8 * var(--u) + 18px); font-size: clamp(16px, 5.1vw, 30px); }
-  .signal-reply { right: 8px; font-size: clamp(16px, 4vw, 24px); }
-  .signal-btn { right: var(--pad); top: calc(301.4 * var(--u) - 30px); height: 60px; font-size: clamp(16px, 5.1vw, 30px); letter-spacing: .02em; }
-  .signal-count { left: var(--pad); top: 16px; font-size: 84px; line-height: .8; }
+  /* 整個標誌放進畫面，再依螢幕高度收小。C 的左緣對齊內文，天線的上方和右邊留空間給電波 */
+  .contact { --u: min((100cqw - 2 * var(--pad)) / 360, max(.82px, 40svh / 372)); }
+  .launcher { order: 2; position: relative; width: calc(360.2 * var(--u)); height: calc(372 * var(--u)); margin: auto 0 32px calc(var(--pad) - 48.5 * var(--u)); }
+  .signal-reply { right: calc(var(--pad) + 311.7 * var(--u) + 12px - 100cqw); }   /* 回話可以用到畫面右緣前 12px */
+  .contact-note { padding-bottom: calc(29 * var(--u) + 40px); }   /* 充能的訊號弧會長到這裡 */
 }
-@media (max-width: 350px) {
-  .contact-acts { justify-content: flex-start; gap: 12px; }
-  .contact .repos a { justify-content: center; min-width: 44px; }
-  .contact .repos a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-}
+@media (max-width: 350px) { .motto, .signal-reply { font-size: 12px; } .copy { font-size: 15px; } .contact .repos a { gap: 4px; font-size: 14px; } .contact .repos svg { width: 18px; height: 18px; } }
 @media (min-width: 720px) {
   .contact { --S: calc(var(--one) - var(--tail, 272px)); --side: 0px; --lb: clamp(20px, 4vh, 44px); min-height: var(--S); }   /* --S：這一段的高度。--lb：標誌到底的距離 */
   .mail { margin-left: calc(var(--pad) - .03em); line-height: 1.08; letter-spacing: -.02em; border-width: clamp(6px, .5cqw, 10px); font-size: calc((100cqw - 2 * var(--pad) - var(--side)) * .1296); }
-  .contact-acts { gap: 28px; margin: 24px var(--pad) 0; }
-  .copy { height: 52px; min-width: 136px; padding: 0 22px; font-size: 17px; }
+  .contact-acts { grid-template-columns: repeat(3, 144px); margin: 24px var(--pad) 0; }
+  .copy { padding: 0; font-size: 17px; }
   .contact .repos a { font-size: 17px; }
   .launcher { position: absolute; right: var(--pad); bottom: var(--lb); width: calc(360.2 * var(--u)); height: calc(372 * var(--u)); }
-  .signal { right: calc(-48.7 * var(--u)); bottom: calc(-37 * var(--u)); }
-  .signal-btn { right: 0; height: max(52px, 34 * var(--u)); bottom: calc(70.7 * var(--u) - max(26px, 17 * var(--u))); font-size: clamp(14px, 18 * var(--u), 30px); }
-  /* 座右銘的左緣跟著天線的斜邊走：字越大、佔得越高，就越往右讓 */
-  .motto, .signal-reply { left: calc(229.6 * var(--u) + 2.32em); bottom: calc(103 * var(--u)); font-size: clamp(14px, 14.5 * var(--u), 30px); }
-  .signal-reply { right: calc(12px - var(--pad)); }
-  /* 計數器在 C 的圓心，像儀表的讀數，不會碰到標誌外面的字 */
-  .signal-count { left: calc(130 * var(--u)); top: calc(241 * var(--u)); translate: -50% -50%; transform-origin: 50% 50%; font-size: calc(44 * var(--u)); line-height: 1; }
 }
 @media (min-width: 720px) and (max-width: 1279px) {
   /* 高度夠：信箱撐滿一行，玩具在它下面，大小由剩下的高度決定 */
@@ -745,7 +758,7 @@ html:not(.js) .ground { display: none; }
 @media (min-width: 720px) and (max-width: 1279px) and (max-height: 880px), (min-width: 1000px) and (max-width: 1279px) and (max-height: 940px) {
   .contact { --u: min(.115cqw, (var(--S) - var(--lb) - 10px) / 401); --side: calc(360 * var(--u) + 40px); }
   .mail { margin-top: 24px; }
-  .contact-acts { gap: 16px; margin-top: 16px; }
+  .contact-acts { margin-top: 16px; }
   .contact-note { padding-top: 20px; }
 }
 @media (min-width: 1280px) {
@@ -777,12 +790,6 @@ html:not(.js) .ground { display: none; }
 
 @media (min-width: 1280px) and (max-height: 800px) { .contact-note { padding-top: 16px; } }
 @media (min-width: 1280px) and (max-height: 700px) { .contact-acts { margin: 16px var(--pad) 20px; } .dev-band { padding-block: 20px; } }
-
-/* 捲到才播的入場（手機） */
-@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
-  .about.is-seen .avatar { animation: wipe-down .4s var(--ease) .15s both; }
-  .about.is-seen .level b { animation: rise .45s var(--ease) both; }
-}
 
 /* ---------- 彩蛋：鴿子 ---------- */
 .pigeon { position: fixed; left: 0; bottom: 0; z-index: 60; width: 96px; transform: translateX(-130px); }

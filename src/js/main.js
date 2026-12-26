@@ -50,23 +50,79 @@ addEventListener('load', () => {
   }
 });
 
-// ===== 手機頁首的選單：預設收起 =====
-// 點連結、點選單外面或按 Esc 都會收起
+// ===== 手機頁首的選單：預設收起，點開後往下展開成軸 =====
+// 點選單外面或按 Esc 會收起。點連結時，等粉紅段在軸上滑到新的位置再收起。捲動不會收起，粉紅段跟著目前段落走
 const navBtn = document.querySelector('.nav-btn');
 const navMenu = document.getElementById('nav-menu');
 if (navBtn && navMenu) {
+  const nav = navBtn.closest('.nav');
+  const list = navMenu.querySelector('ul');
+  const phone = matchMedia('(max-width: 719px)');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  // 粉紅段的位置：對齊目前段落的文字
+  const place = () => {
+    const a = navMenu.querySelector('[aria-current]');
+    const text = document.createRange();
+    if (a) text.selectNodeContents(a);
+    const t = text.getBoundingClientRect();
+    list.style.setProperty('--x', `${a ? t.left - list.getBoundingClientRect().left : 0}px`);
+    list.style.setProperty('--w', `${a ? t.width : 0}px`);
+  };
+  new MutationObserver(place).observe(list, { subtree: true, attributeFilter: ['aria-current'] });
+  addEventListener('resize', place);
+  place();
+
+  // 展開：標頭的下緣線縮成按鈕那麼長 → 往兩側擴散 → 往下移，選單在線的上方露出來 → 粉紅段沿著軸長出來。
+  // 收起是同一組動畫倒著播，中途改變主意也能從當下的位置折返
+  const TOTAL = 560;
+  let moves = [];
+  const build = () => {
+    const b = navBtn.getBoundingClientRect();
+    const short = `inset(0 ${document.documentElement.clientWidth - b.right}px 0 ${b.left}px)`;
+    const drop = navMenu.offsetHeight - 2;
+    const ease = 'cubic-bezier(.7, 0, .2, 1)', soft = 'cubic-bezier(.3, 0, .1, 1)';
+    const run = (el, frames, pseudoElement) => {
+      const a = el.animate(frames, { duration: TOTAL, fill: 'both', ...(pseudoElement && { pseudoElement }) });
+      a.pause();
+      return a;
+    };
+    const grow = [{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 100% 0 0)', offset: 0.74, easing: soft }, { clipPath: 'inset(0)' }];
+    return [
+      run(navMenu, [{ clipPath: 'inset(0 0px 0 0px)', easing: ease }, { clipPath: short, offset: 0.2 }, { clipPath: short, offset: 0.28, easing: ease }, { clipPath: 'inset(0 0px 0 0px)', offset: 0.7 }, { clipPath: 'inset(0 0px 0 0px)' }]),
+      run(navMenu, [{ transform: `translateY(${-drop}px)` }, { transform: `translateY(${-drop}px)`, offset: 0.38, easing: ease }, { transform: 'none', offset: 0.84 }, { transform: 'none' }], '::after'),
+      run(list, [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 100% 0)', offset: 0.38, easing: ease }, { clipPath: 'inset(0)', offset: 0.84 }, { clipPath: 'inset(0)' }]),
+      run(list, grow, '::before'),
+    ];
+  };
+  const reset = () => { moves.forEach((a) => a.cancel()); moves = []; nav.classList.remove('is-axis'); };
   const toggle = (open) => {
+    if (open === (navBtn.getAttribute('aria-expanded') === 'true')) return;
     navBtn.setAttribute('aria-expanded', String(open));
     navBtn.textContent = open ? '關閉' : '選單';
-    navMenu.classList.toggle('is-open', open);
+    if (open) nav.classList.add('is-axis');
+    if (!moves.length) moves = build();
+    moves.forEach((a) => {
+      a.playbackRate = open ? 1 : -1.25;
+      a.play();
+      if (calm.matches) a.finish();
+    });
+    moves[0].onfinish = () => { if (navBtn.getAttribute('aria-expanded') !== 'true') reset(); };
   };
+  let closing = 0;
   navBtn.addEventListener('click', () => toggle(navBtn.getAttribute('aria-expanded') !== 'true'));
-  document.addEventListener('click', (e) => { if (!navBtn.contains(e.target) && (e.target.closest('a') || !navMenu.contains(e.target))) toggle(false); });
-  addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !navMenu.classList.contains('is-open')) return;
-    toggle(false);
-    navBtn.focus();
+  document.addEventListener('click', (e) => {
+    clearTimeout(closing);
+    if (navBtn.contains(e.target)) return;
+    if (!navMenu.contains(e.target)) toggle(false);
+    else if (e.target.closest('a')) closing = setTimeout(toggle, 350, false);
   });
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || navBtn.getAttribute('aria-expanded') !== 'true') return;
+    toggle(false);
+    navBtn.focus({ preventScroll: true });
+  });
+  phone.addEventListener('change', () => { toggle(false); reset(); });   // 轉成導軌時不留下任何動畫狀態
 }
 
 // ===== 箭頭方塊 =====
