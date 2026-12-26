@@ -3,6 +3,13 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
+// ===== 開場動畫：訪客一捲動、點按或按鍵就直接完成，不用等它播完 =====
+const enter = () => {
+  document.documentElement.classList.add('is-in');
+  ['scroll', 'pointerdown', 'keydown'].forEach((t) => removeEventListener(t, enter));
+};
+['scroll', 'pointerdown', 'keydown'].forEach((t) => addEventListener(t, enter, { passive: true }));
+
 // ===== 作品名冊（遊戲、小說共用；舞台一次放一部，預設第一部） =====
 // 沒有 JS 時，名冊是跳到各作品的目錄，作品依序列出
 document.querySelectorAll('[data-roster]').forEach((box) => {

@@ -49,7 +49,7 @@ scripts: ["/design/design.js"]
         <li><b>先用現有的顏色</b>依序考慮核心色、輔助色。真的需要新顏色，就在 <code>:root</code> 命名，並在 01 寫清楚用途。不在程式裡混色。<span class="ex">離開網站的檔案（favicon、標誌匯出）可以直接寫色碼。</span></li>
         <li><b>深色塊只有兩種</b>黑色給操作和頁面結構：欄名牌、名冊、箭頭方塊、按鈕、頁尾。梅紫給作品和氣氛：斜線右側的色面、遊戲區、狀態欄、宇宙的回答。</li>
         <li><b>玫瑰粉是唯一的粉</b>用在斜線、記號和互動。粉色底上的字用黑。</li>
-        <li><b>梅紫底上的玫瑰粉字只用在標語的字首</b>對比 3.01，只夠用在 24px 以上，或 19px 以上的粗體。小字用白和霧灰，要強調就加大或加粗，不換顏色。</li>
+        <li><b>梅紫底上的字只用白和霧灰</b>玫瑰粉比白色暗，和白字排在一起，字會看起來變小、變形，對比也只有 3.01。要強調就加大或加粗，不換顏色。</li>
         <li><b>細線灰不承載資訊</b>只做分隔和裝飾。少了它就看不懂的圖形（如程度量表的空格）用鋼灰。</li>
         <li><b>白板要有黑框</b>純白和紙白太接近，白底的卡片、表格要加 2px 黑框。<span class="ex">導軌只在右側加一條。</span></li>
       </ol>
@@ -130,11 +130,11 @@ scripts: ["/design/design.js"]
         <li><b>欄名牌</b>每一段的名稱都用同一塊黑色牌子：中文用區段級，後面接標籤級的英文，英文全大寫、字距 <code>.08em</code>。</li>
         <li><b>欄位</b>欄名在上、值在下。值才是主角，不加分隔線，靠間距分開。</li>
         <li><b>內文只寫中文</b>不附英文翻譯。英文只用在標籤、名稱、專業術語和標語。</li>
-        <li><b>eraTCL 的標語</b>寫成 <code>#And this, they called making love.</code>。在首屏是一行白字。遊戲區改用首字大寫，排成三行：開頭落在一條 5:2 斜線上，和主斜線平行；結尾落在另一條線上，每行往右多 <code>.2em</code>。T、C、L 用玫瑰粉，合起來是作品名。</li>
+        <li><b>eraTCL 的標語</b>寫成 <code>#And this, they called making love.</code>。在首屏是一行白字。遊戲區改用首字大寫，排成三行：開頭落在一條 5:2 斜線上，和主斜線平行；結尾落在另一條線上，每行往右多 <code>.2em</code>。三行都是白字。</li>
         <li><b>不把字變形</b>字寬、字距、大小三行都相同，不為了對齊而拉長或壓扁。只微調每行開頭的位置，讓筆畫貼在線上。對齊看字的墨跡，不看字框。</li>
       </ol>
       <p class="dg-cap">細線是示意，成品不畫出來</p>
-      <figure class="dg is-plum">{% for w in works.games %}{% if w.tagline %}<p class="tag-demo" lang="en">{% for line in w.tagline %}<span style="--n:{{ line[2] }}em">{{ line[0] }} <mark>{{ line[1] }}</mark></span> {% endfor %}<i style="--l:.411em;--a:-21.8deg"></i><i style="--l:6.182em;--a:9.6deg"></i></p>{% endif %}{% endfor %}</figure>
+      <figure class="dg is-plum">{% for w in works.games %}{% if w.tagline %}<p class="tag-demo" lang="en">{% for line in w.tagline %}<span style="--n:{{ line[1] }}em">{{ line[0] }}</span> {% endfor %}<i style="--l:.411em;--a:-21.8deg"></i><i style="--l:6.182em;--a:9.6deg"></i></p>{% endif %}{% endfor %}</figure>
     </section>
 
     <!-- ===== C 版面 ===== -->
@@ -178,6 +178,7 @@ scripts: ["/design/design.js"]
       <ol class="steps rules after">
         <li><b>整塊只隨 <code>--k</code> 縮放</b>寬 <code>16.4em</code>，內部一律用 <code>em</code>。不能只放大其中一個字，也不能換行。</li>
         <li><b>兩行等寬</b>名稱加狀態的總寬等於標語的寬。狀態格和名稱的大寫字母等高，左緣是 5:2 斜線。</li>
+        <li><b>跟著人物走</b>手機和直放的平板放在人物身下，手機上的寬度也和人物相近。其他畫面放在斜線和人物之間。</li>
         <li><b>它是裝飾</b>完整的遊戲資料在下一段。空間不夠時縮小整塊，不搶名字的位置。</li>
       </ol>
     </section>
@@ -212,12 +213,14 @@ scripts: ["/design/design.js"]
 
     <section>
       <div class="sec-title"><b lang="en">12</b><h2>動態<span lang="en">Motion</span></h2></div>
-      <p class="dg-cap">首屏入場的順序，單位是秒</p>
+      <p class="dg-cap">首屏入場的順序，單位是秒。長條是看得到動作的時間，不含前後的緩起緩停</p>
       <div class="dg"><div id="timeline"></div></div>
       <ol class="steps rules after">
         <li><b>動作只有劈下和擦除</b>斜線由上往下劈，其他東西沿著邊緣顯現。不用淡入、上浮或彈跳。</li>
-        <li><b>由斜線帶頭</b>斜線先到，色面、文字和圖跟著展開。切換作品時也是同樣的順序，0.5 秒內結束。</li>
-        <li><b>入口先出現</b>入口清單在半秒內就能點。箭頭示意三次後停下，不一直動。</li>
+        <li><b>由斜線帶頭，一次只動一個</b>斜線先到，前一個元素長完，下一個才開始。成對的東西一起動：地平線和入口清單、人物和圖說。</li>
+        <li><b>慢，但不讓人等</b>入口清單排在第二個，1.2 秒就能點。訪客一捲動、點按或按鍵，全部立刻完成。</li>
+        <li><b>第二次用快版</b>同一個分頁看過以後，從別頁回到首頁只播 1.5 秒，順序不變。重新整理會播完整版。</li>
+        <li><b>其他動態要短</b>切換作品 0.5 秒內結束。箭頭示意三次後停下，不一直動。</li>
         <li><b>尊重「減少動態」</b>系統開啟這個設定時，不播放任何位移動畫，直接顯示最後的樣子。</li>
       </ol>
     </section>

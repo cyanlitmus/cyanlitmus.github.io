@@ -164,7 +164,6 @@
 .x-plum { display: flex; justify-content: center; align-items: center; align-self: stretch; justify-self: stretch; margin: -1rem -.75rem; background: var(--signal); color: var(--white); font: 800 1.125rem/1.2 var(--en); letter-spacing: -.02em; gap: .3em; white-space: nowrap; }
 .x-plum em { color: var(--marker); font-style: normal; }
 .x-plum b { font-size: 2.25rem; line-height: 1.1; }
-.x-plum small { font: 500 var(--fs-label)/1.4 var(--zh); letter-spacing: 0; }
 .x-cuts { display: flex; justify-content: center; gap: 4px; width: 100%; }
 .x-cuts i { flex: 0 1 4.5rem; height: 2.5rem; background: var(--signal); clip-path: polygon(1rem 0, 100% 0, calc(100% - 1rem) 100%, 0 100%); }
 .x-cuts i:nth-child(2) { background: var(--marker); }
@@ -178,8 +177,6 @@
 .tag-demo > span { display: block; padding-left: calc(var(--dx, 0em) + var(--n)); word-spacing: .03em; }
 .tag-demo > span:nth-of-type(2) { --dx: var(--st); }
 .tag-demo > span:nth-of-type(1) { --dx: calc(var(--st) * 2); }
-.tag-demo mark { display: inline-block; background: none; color: inherit; }
-.tag-demo mark::first-letter { color: var(--marker); }
 .tag-demo i { position: absolute; top: -.35em; bottom: -.35em; left: var(--l); border-left: 1px solid var(--mist); transform: skewX(var(--a)); }
 .lock-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2rem 3rem; }
 .lock-demo { --size: 3.02; display: block; width: 16.4em; font: 700 var(--k)/1 var(--en); white-space: nowrap; }
@@ -286,7 +283,6 @@
 .tl-axis .tl-bar { background: none; }
 .tl-axis em { position: absolute; translate: -50% 0; font: 700 var(--fs-label)/1 var(--en); color: var(--steel); }
 .tl-axis em:first-child { translate: 0 0; }
-.tl-axis em:last-child { translate: -100% 0; }
 
 @media (max-width: 1000px) {
   .dds.is-3, .dds.is-2 { grid-template-columns: 1fr; }
