@@ -169,7 +169,7 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
             <dd>
               <ul class="chips">
 {%- for t in titles %}
-                <li><button class="chip" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="title-{{ loop.index }}">{{ t[0] }}</button></li>
+                <li style="--at: {{ (loop.index0 / loop.length) | round(2) }}"><button class="chip" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="title-{{ loop.index }}">{{ t[0] }}</button></li>
 {%- endfor %}
               </ul>
               <div class="title-desc" aria-live="polite">
