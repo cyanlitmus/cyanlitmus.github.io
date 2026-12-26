@@ -14,7 +14,7 @@ scripts: ["/design/design.js"]
   <header class="top">
     <div class="wrap">
       <h1>設計規範<span lang="en">CLIMUS — DESIGN SYSTEM</span></h1>
-      <p>色票、字級、行高、段落寬度、欄寬的正本都在 <code>src/css/style.css</code> 的 <code>:root</code>。CSS、JS、SVG 用到時只引用變數。</p>
+      <p>色票、字級、行高、段落寬度的正本都在 <code>src/css/style.css</code> 的 <code>:root</code>。CSS、JS、SVG 用到時只引用變數。首頁的構圖變數在 <code>src/css/home.css</code> 的 <code>.hero</code>。</p>
       <nav class="toc" aria-label="本頁分區">
         <a href="#colour"><b lang="en">A</b>配色<span lang="en">Colour</span></a>
         <a href="#type"><b lang="en">B</b>排版<span lang="en">Type</span></a>
@@ -37,7 +37,7 @@ scripts: ["/design/design.js"]
       <div class="tk-grid" id="core"></div>
       <p class="ladder-label">輔助色<span lang="en">Auxiliary</span></p>
       <div class="tk-grid" id="aux"></div>
-      <p class="ladder-label">特殊輔助色：各只有一種用途<span lang="en">Special</span></p>
+      <p class="ladder-label">特殊輔助色：各只有一種工作<span lang="en">Special</span></p>
       <div class="tables one"><table id="special"></table></div>
     </section>
 
@@ -47,18 +47,18 @@ scripts: ["/design/design.js"]
       <div class="dg" id="share"></div>
       <ol class="steps rules">
         <li><b>先用現有的顏色</b>依序考慮核心色、輔助色。真的需要新顏色，就在 <code>:root</code> 命名，並在 01 寫清楚用途。不在程式裡混色。<span class="ex">離開網站的檔案（favicon、標誌匯出）可以直接寫色碼。</span></li>
-        <li><b>深色塊只有兩種</b>黑色給操作和頁面結構：按鈕、狀態標籤、開發技能色帶、頁尾。梅紫給圖像和氣氛：主視覺、封面底、頭像、宇宙的回答。</li>
-        <li><b>玫瑰粉是唯一的粉</b>用來做記號、表示互動。粉色底上的字用黑。<span class="ex">18+ 標章用紙白。</span></li>
+        <li><b>深色塊只有兩種</b>黑色給操作和頁面結構：欄名牌、名冊、箭頭方塊、按鈕、頁尾。梅紫給作品和氣氛：斜線右側的色面、遊戲區、狀態欄、宇宙的回答。</li>
+        <li><b>玫瑰粉是唯一的粉</b>用在斜線、記號和互動。粉色底上的字用黑。</li>
+        <li><b>深底上的強調用字磚</b>在字的後面墊玫瑰粉斜切底，字用黑。粉色字在梅紫上只有 3.0，比旁邊的白字暗，反而會退到後面。</li>
         <li><b>細線灰不承載資訊</b>只做分隔和裝飾。少了它就看不懂的圖形（如程度量表的空格）用鋼灰。</li>
-        <li><b>白板要有黑框</b>純白和紙白太接近，白底的卡片、表格要加 2px 黑框。</li>
-        <li><b>構成圓跟著底色換</b>紙白上用細線灰，黑底用暗灰，梅紫底用暗梅紫。</li>
+        <li><b>白板要有黑框</b>純白和紙白太接近，白底的卡片、表格要加 2px 黑框。<span class="ex">導軌只在右側加一條。</span></li>
       </ol>
       <div class="dds is-3" id="dd-colour"></div>
     </section>
 
     <section>
       <div class="sec-title"><b lang="en">03</b><h2>對比<span lang="en">Contrast</span></h2></div>
-      <p class="note legend"><b class="pass">可用</b> 3.5 以上，可以當文字。<b class="large">大字</b> 3 到 3.5，只用在大字、圖形和 hover。<b class="fail">—</b> 3 以下，只當裝飾。粗框是網站使用的組合。</p>
+      <p class="note legend"><b class="pass">可用</b> 3.5 以上，可以當文字。<b class="large">大字</b> 3 到 3.5，只用在圖形和 hover。<b class="fail">—</b> 3 以下，只當裝飾。粗框是網站使用的組合。</p>
       <table class="matrix-c" id="matrix"></table>
       <p class="note">這是本站自訂的標準，比 WCAG AA 對一般文字要求的 4.5 寬。數值由本頁即時計算。</p>
     </section>
@@ -71,7 +71,7 @@ scripts: ["/design/design.js"]
     <!-- ===== B 排版 ===== -->
     <header class="part" id="type">
       <h2><b lang="en">B</b>排版<span lang="en">Type</span></h2>
-      <p>層級少，每一級之間<b>拉開差距</b>。不為了裝飾另外加字，而是把已有的標題與資訊放大：巨字配極小的標籤，數值排成數據塊。</p>
+      <p>層級少，每一級之間<b>拉開差距</b>。不為了裝飾另外加字，而是把已有的名字、標題和標語放大。</p>
     </header>
 
     <section>
@@ -80,44 +80,36 @@ scripts: ["/design/design.js"]
       <p class="dg-cap" style="margin-top:2rem">行高：左側一格 4px，一段底色是一行</p>
       <div class="dg"><div id="lead"></div></div>
       <ol class="steps rules after">
-        <li><b>只用表上的字級</b>不在兩級之間取中間值。<span class="ex">展示字依版心或構圖計算；標題裡的連接詞用 <code>.5em</code>。</span></li>
-        <li><b>閱讀文字只用前四級</b>標註、小字、內文、強調。24 以上給標題、數據字和短標籤。</li>
-        <li><b>行高是 4px 的倍數</b>跨欄的文字行才對得齊。小說節錄放寬到 <code>--lh-32</code>，手機用 <code>--lh-28</code>。<span class="ex">標題的行高見 06；單行的按鈕、標章可以用 1。</span></li>
-        <li><b>窄螢幕可以降級</b>元件可以往下換級，最低到標註 12。內文段落固定 16。</li>
+        <li><b>三種畫面各一組字級</b>手機 719px 以下，分頁視窗 720～1279px，全螢幕 1280px 以上。元件只引用變數，不在元件裡另外換級。<span class="ex">首頁在特別高或特別矮的視窗，內文會跟著高度調整，讓一段剛好收在一屏。</span></li>
+        <li><b>只用表上的字級</b>不在兩級之間取中間值。<span class="ex">展示字依版心或構圖計算，見 06。</span></li>
+        <li><b>最小 14px</b>任何畫面都不再往下縮。放不下就換行或改排法。<span class="ex">首頁的 eraTCL 資訊塊是裝飾，整塊等比縮放。</span></li>
+        <li><b>行高是 4px 的倍數</b>跨欄的文字行才對得齊。<span class="ex">標題的行高見 06；單行的按鈕、字磚可以用 1。</span></li>
       </ol>
     </section>
 
     <section>
       <div class="sec-title"><b lang="en">06</b><h2>標題<span lang="en">Headings</span></h2></div>
       <div class="roles" id="roles"></div>
-      <p class="dg-cap" style="margin-top:2rem">區段標題的組成</p>
-      <figure class="dg"><div class="ana">
-        <div><div class="ana-edge"><i></i></div><p class="ana-note"><b>結構線＋標記</b><span>標記壓在線的起點</span></p></div>
-        <div class="gap"></div>
-        <div><p class="ana-label" lang="en">Novels</p><p class="ana-note"><b>規格標籤</b><span>標註 12，全大寫</span></p></div>
-        <div class="gap"></div>
-        <div><p class="ana-h"><span>小說</span></p><p class="ana-note"><b>區段標題</b><span>白底是字框，高度等於字級</span></p></div>
-      </div></figure>
-      <p class="dg-cap">首頁名字的組成</p>
+      <p class="dg-cap" style="margin-top:2rem">首頁名字的組成</p>
       <figure class="dg"><div class="hero-ana">
         <span class="zh">柯青</span><span class="en" lang="en">Climus</span><i class="ground"></i>
         <i class="unit" style="top:0"><span>1 字高</span></i><i class="unit" style="top:calc(50% + 4px)"><span>1 字高</span></i>
-        <p class="ground-note">地平線在兩個字的正中間，和 Climus 同寬。職稱與按鈕放在線的下方。</p>
+        <p class="ground-note">地平線在兩個字的正中間。Climus 坐在線上，職稱、主視覺和入口在線的下方。</p>
       </div></figure>
       <ol class="steps rules after">
-        <li><b>長標題斷行，不縮字</b>區段標題一行最多兩字，例如「遊戲／開發」。連接詞自成一行、靠左、縮成 <code>.5em</code>，字重不變，例如「學歷／與／經歷」。<span class="ex">760px 以下取消斷行，連接詞接在同一行。</span></li>
-        <li><b>英文標籤放在標題上方</b>區段與頁面標題都有，畫面和讀屏器的順序一致。樣式見 08 的規格標籤。</li>
-        <li><b>標題行高不低於 1</b>中文字佔滿字框，再低兩行就會相碰。<span class="ex">單行的英文與數字可以更低，例如首頁的 Climus 用 .74，字底坐在地平線上。</span></li>
+        <li><b>展示字撐滿版心</b>字級由版心寬度反推，筆畫的左右緣對齊內容，不是字框。</li>
+        <li><b>長標題先斷行，再縮字</b>依語意斷行。書名在寬的版面最多兩行，手機可以三行。遊戲名一行撐滿欄寬，中文名太長時排成兩行。</li>
+        <li><b>標題行高不低於 1</b>中文字佔滿字框，再低兩行就會相碰。<span class="ex">單行的英文與數字用 .74，字底坐在地平線上。</span></li>
       </ol>
-      <div class="dds is-1" id="dd-break"></div>
     </section>
 
     <section>
       <div class="sec-title"><b lang="en">07</b><h2>字體與字重<span lang="en">Typefaces &amp; weights</span></h2></div>
       <div class="tables one"><table id="faces"></table></div>
       <ol class="steps rules after">
-        <li><b>粗體標出要一眼找到的東西</b>分組標題、每一列的主名、清單的值、最高程度。</li>
-        <li><b>斜體只給英文</b>術語標註、補充說明、作品標語。中文不用斜體。</li>
+        <li><b>只有兩套字</b>中文一律用黑體，包括小說節錄和座右銘。</li>
+        <li><b>粗體標出要一眼找到的東西</b>名稱、欄位的值、分組標題、最高程度。</li>
+        <li><b>斜體只給英文</b>用在技能表的術語標註和補充說明。中文不用斜體。</li>
       </ol>
     </section>
 
@@ -127,96 +119,102 @@ scripts: ["/design/design.js"]
         <p class="md-ruler" aria-hidden="true"></p>
         <p class="md-text">多行文字的寬度上限是 <code>--measure</code>（36em），也就是每行最多 36 個字。單位跟著字級走，小字段落會等比縮窄。這一段就是上限的寬度，尺標一格是一個字；窄螢幕放不下時，收成整數個字。</p>
       </div>
-      <p class="dg-cap" style="margin-top:2rem">數據塊的組成</p>
+      <p class="dg-cap" style="margin-top:2rem">欄名牌與欄位的組成</p>
       <figure class="dg"><div class="ana">
-        <div><div class="ana-edge"></div><p class="ana-note"><b>結構線</b><span>數據塊的上緣</span></p></div>
+        <div><p class="no-line"><span class="ana-plate"><b>小說</b><span lang="en">Novels</span></span></p><p class="ana-note"><b>欄名牌</b><span>黑底，貼齊區段的左上角</span></p></div>
         <div class="gap"></div>
-        <div><p class="ana-dt">引擎</p><p class="ana-note"><b>欄名</b><span>標註 12，鋼灰</span></p></div>
-        <div><p class="ana-fig" lang="en">EMUERA</p><p class="ana-note"><b>英文與數字的值</b><span>數據字 32</span></p></div>
-        <div class="gap"></div>
-        <div><p class="ana-dt no-lead">狀態</p><p></p></div>
-        <div><p class="ana-dd">開發中，Demo 尚未釋出</p><p class="ana-note"><b>中文的值</b><span>強調 20，粗體</span></p></div>
+        <div><p class="ana-dt">狀態</p><p class="ana-note"><b>欄名</b><span>標籤 14，淺底鋼灰、深底霧灰</span></p></div>
+        <div><p class="ana-dd">開發中</p><p class="ana-note"><b>值</b><span>區段級，900</span></p></div>
       </div></figure>
       <ol class="steps rules after">
-        <li><b>規格標籤</b>標題上方的英文：標註 12、粗體、全大寫、字距 <code>.28em</code>、黑色。</li>
-        <li><b>欄名</b>規格與角色資料的欄名：標註 12、字距 <code>.2em</code>、鋼灰。值才是主角。<span class="ex">技能表的表頭用黑色、不加字距。</span></li>
-        <li><b>數據塊</b>作品規格和角色資料的排法：欄名在上、值在下，格與格用分列線隔開。</li>
-        <li><b>內文只寫中文</b>不附英文翻譯。英文只用在標籤與副標、名稱、專業術語、標語和補充說明。</li>
+        <li><b>欄名牌</b>每一段的名稱都用同一塊黑色牌子：中文用區段級，後面接標籤級的英文，英文全大寫、字距 <code>.08em</code>。</li>
+        <li><b>欄位</b>欄名在上、值在下。值才是主角，不加分隔線，靠間距分開。</li>
+        <li><b>內文只寫中文</b>不附英文翻譯。英文只用在標籤、名稱、專業術語和標語。</li>
+        <li><b>eraTCL 的標語</b>寫成 <code>#And this, they called making love.</code>。在首屏是一行白字；在遊戲區分成三行，每行最後的 this、called、love 用字磚強調。</li>
       </ol>
+      <figure class="dg is-plum"><p class="tag-demo" lang="en"><span>#And <mark>this</mark>,</span><span>they <mark>called</mark></span><span>making <mark>love</mark>.</span></p></figure>
     </section>
 
     <!-- ===== C 版面 ===== -->
     <header class="part" id="layout">
       <h2><b lang="en">C</b>版面<span lang="en">Layout</span></h2>
-      <p>靠左對齊，右側不齊。用<b>粗線、色塊和大構成圓</b>組織畫面。</p>
+      <p>一條<b>玫瑰粉斜線</b>把畫面切成兩面，巨字站在黑色地平線上。每一段都是完整的一屏。</p>
     </header>
 
     <section>
-      <div class="sec-title"><b lang="en">09</b><h2>線條<span lang="en">Rules &amp; strokes</span></h2></div>
-      <div class="tables one">
-        <table class="lines">
-          <thead><tr><th>樣本</th><th>名稱</th><th>規格</th><th>用在哪</th></tr></thead>
-          <tbody>
-            <tr><td class="ln-cell"><i class="ln ln-struct"></i></td><th>結構線</th><td class="w1"><code>2px</code> 黑</td><td class="nt">頂欄、區段、表格與清單的上緣<br>首頁地平線、分頁籤與稱號的頂線<br>按鈕、頭像、跳轉卡、白板的框</td></tr>
-            <tr><td class="ln-cell"><i class="ln ln-group"></i></td><th>分組線</th><td class="w1"><code>1px</code> 黑</td><td class="nt">表頭下緣、技能分組、時間軸的每一項<br>作品類型下緣、手機首頁索引的列</td></tr>
-            <tr><td class="ln-cell"><i class="ln ln-row"></i></td><th>分列線</th><td class="w1"><code>1px</code> 細線灰</td><td class="nt">同一組裡的列與列、格與格</td></tr>
-            <tr><td class="ln-cell"><i class="ln ln-mark"></i></td><th>標記</th><td class="w1"><code>6px</code> 玫瑰粉，橫向</td><td class="nt">區段與色帶的起點、作品分頁與稱號的選中條</td></tr>
-            <tr><td class="ln-cell"><i class="ln ln-lead"></i></td><th>引線</th><td class="w1"><code>3px</code> 玫瑰粉，直向</td><td class="nt">座右銘、稱號說明的左側</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="dg-cap" style="margin-top:2rem">線條的層級</p>
-      <figure class="dg"><div class="ana is-lines">
-        <div><p class="cell r-struct">類別</p><p class="ana-note"><b>結構線</b><span>整張表的上緣</span></p></div>
-        <div><p class="cell r-group"><b>遊戲設計</b>　數值設計</p><p class="ana-note"><b>分組線</b><span>換一個類別</span></p></div>
-        <div><p class="cell r-row"><b style="visibility:hidden">遊戲設計</b>　對話系統</p><p class="ana-note"><b>分列線</b><span>同一類別的下一列</span></p></div>
-        <div><p class="cell r-group"><b>敘事寫作</b>　劇本編劇</p><p class="ana-note"><b>分組線</b><span>再換一個類別</span></p></div>
-      </div></figure>
+      <div class="sec-title"><b lang="en">09</b><h2>斜線與線條<span lang="en">Slash &amp; rules</span></h2></div>
+      <p class="dg-cap">斜率固定 5:2，和標誌的天線相同</p>
+      <figure class="dg"><div id="slope"></div></figure>
       <ol class="steps rules after">
-        <li><b>線條只有這五種</b>不用 1.5px、5px 這類中間值。<span class="ex">焦點框是 2px 玫瑰粉；圖示、標誌和構成圓的筆畫依圖形比例。</span></li>
-        <li><b>由外往內越來越細</b>外緣用結構線，分組用分組線，同組的列用分列線。兩條線緊鄰時，只留較粗的那條。</li>
+        <li><b>斜率只有一種</b>往右上，高 5、寬 2。水平位移＝高度 × <code>.4</code>，或用 <code>skewX(-21.8deg)</code>。名冊的格子、字磚、數值之間的分隔都用同一個角度。</li>
+        <li><b>一屏一條主斜線</b>它負責分開兩個面：一邊是名字或封面，另一邊是梅紫。其他斜邊都是小元件的切邊。</li>
+        <li><b>文字可以跟著斜線退階</b>大字分成多行時，每行往左退「行高 × <code>.4</code>」，右緣或左緣就和斜線平行。內文靠近斜線時，行寬沿著斜線收放。</li>
       </ol>
-      <div class="dds is-1" id="dd-line"></div>
+      <div class="tables one" style="margin-top:2rem"><table class="lines" id="lines"></table></div>
+      <ol class="steps rules after">
+        <li><b>線條只有這幾種</b>不用 1.5px、5px 這類中間值。<span class="ex">圖示、標誌和構成圓的筆畫依圖形比例。</span></li>
+        <li><b>兩條線緊鄰時，只留較粗的那條</b></li>
+        <li><b>構成圓只用在次頁</b>放在空白欄，用細線灰，不壓到內文。</li>
+      </ol>
+      <div class="dds is-2" id="dd-slash"></div>
     </section>
 
     <section>
-      <div class="sec-title"><b lang="en">10</b><h2>網格與對齊<span lang="en">Grid &amp; alignment</span></h2></div>
+      <div class="sec-title"><b lang="en">10</b><h2>首屏<span lang="en">Hero</span></h2></div>
+      <p class="dg-cap">四種畫面共用同一套構圖，比例相同</p>
+      <div class="dg"><div id="frames"></div></div>
+      <ol class="steps rules after">
+        <li><b>位置由變數推算</b>先決定名字大小和主視覺寬度，斜線、職稱、資訊塊再依序算出來。各尺寸只改變數，不另外排版。</li>
+        <li><b>主視覺用沒有臉的版本</b>靠右，頭可以超出地平線。手機露到腰部，只有職稱以下的高度不夠時才裁短。</li>
+        <li><b>箭頭</b>停在斜線腳下的黑色方塊。捲動後移到右下角，改成「回到頁首」。<span class="ex">手機的向下箭頭在正中央、沒有黑底；往下讀時收起，往上捲才出現。</span></li>
+        <li><b>入口清單</b>寬的版面放在左下，直式平板排成底部一列。手機不放，頁首已經有相同的五項。</li>
+      </ol>
+      <p class="dg-cap" style="margin-top:2.5rem">eraTCL 資訊塊：任何尺寸都是同一個形狀</p>
+      <figure class="dg is-plum"><div class="lock-row" id="locks"></div></figure>
+      <ol class="steps rules after">
+        <li><b>整塊只隨 <code>--k</code> 縮放</b>寬 <code>16.4em</code>，內部一律用 <code>em</code>。不能只放大其中一個字，也不能換行。</li>
+        <li><b>兩行等寬</b>名稱加狀態的總寬等於標語的寬。狀態格和名稱的大寫字母等高，左緣是 5:2 斜線。</li>
+        <li><b>它是裝飾</b>完整的遊戲資料在下一段。空間不夠時縮小整塊，不搶名字的位置。</li>
+      </ol>
+    </section>
+
+    <section>
+      <div class="sec-title"><b lang="en">11</b><h2>區段與名冊<span lang="en">Sections &amp; roster</span></h2></div>
+      <ol class="steps rules">
+        <li><b>每一段至少一屏</b>用 <code>--one</code>。點選單過去時，畫面底部看不到下一段。<span class="ex">聯絡、開發技能色帶和頁尾合起來是一屏。</span></li>
+        <li><b>清單要放得下十項以上</b>作品用「舞台＋名冊」：舞台一次一部，名冊列出全部。稱號用可以換行的字磚。新增項目只會讓名冊或字磚變多，不會改變版面。</li>
+        <li><b>切換時位置不動</b>寬的版面先保留最長那部的高度。手機的名冊緊接在封面下，內文放最後。</li>
+        <li><b>成人作品排最後</b>點選前，名冊只顯示「18+」。</li>
+      </ol>
+      <p class="dg-cap">名冊的欄數，依作品數量</p>
+      <div class="tables one"><table id="rosters"></table></div>
+      <p class="dg-cap" style="margin-top:2rem">版面在哪些寬度改變</p>
+      <div class="tables one"><table id="breaks"></table></div>
+      <p class="dg-cap" style="margin-top:2rem">12 欄網格：狀態欄與次頁</p>
       <figure class="gridmap" aria-label="12 欄網格上的元件位置">
         <div class="gm-row gm-cols" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <div class="gm-row gm-num" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div>
-        <p class="gm-lab">頁面</p>
+        <p class="gm-lab">狀態欄，全螢幕</p>
+        <div class="gm-row"><span style="grid-column:1/4">自我介紹</span><span style="grid-column:4/8" class="on">稱號</span><span style="grid-column:8/11">裝備</span><span style="grid-column:11/13">技能、掉落物</span></div>
+        <p class="gm-lab">狀態欄，分頁視窗</p>
+        <div class="gm-row"><span style="grid-column:1/7">自我介紹、裝備</span><span style="grid-column:7/13" class="on">稱號、技能、掉落物</span></div>
+        <p class="gm-lab">開發技能頁</p>
         <div class="gm-row"><span class="is-head" style="grid-column:1/4">區段標題</span><span style="grid-column:4/13" class="on">內容區</span></div>
-        <p class="gm-lab">作品、關於、語言、時間軸</p>
-        <div class="gm-row"><span style="grid-column:4/7">左欄</span><span style="grid-column:7/13" class="on">第二欄</span></div>
         <p class="gm-lab">技能表</p>
         <div class="gm-row"><span style="grid-column:4/6">類別</span><span style="grid-column:6/10" class="on">技術</span><span style="grid-column:10/13">程度</span></div>
-        <p class="gm-lab">首頁主視覺</p>
-        <div class="gm-row"><span class="is-head" style="grid-column:1/10">名字、職稱、按鈕</span><span style="grid-column:10/13" class="on">主視覺</span></div>
-        <p class="gm-lab">開發技能色帶</p>
-        <div class="gm-row"><span class="is-head" style="grid-column:1/6">標題</span><span style="grid-column:6/11" class="on">說明</span><span style="grid-column:11/13">箭頭</span></div>
       </figure>
+    </section>
+
+    <section>
+      <div class="sec-title"><b lang="en">12</b><h2>動態<span lang="en">Motion</span></h2></div>
+      <p class="dg-cap">首屏入場的順序，單位是秒</p>
+      <div class="dg"><div id="timeline"></div></div>
       <ol class="steps rules after">
-        <li><b>左緣落在欄的起點</b>各元件的位置照上圖。<span class="ex">作品分頁、跳轉卡、數據塊依自己的寬度分格；首頁主視覺在寬螢幕可以往右超出版心，最多 36px。</span></li>
-        <li><b>並排的文字對齊基線</b>字級不同時，以第一行的基線對齊，不對齊頂端。</li>
-        <li><b>不橫向捲動</b>放不下就改成直排。</li>
+        <li><b>動作只有劈下和擦除</b>斜線由上往下劈，其他東西沿著邊緣顯現。不用淡入、上浮或彈跳。</li>
+        <li><b>由斜線帶頭</b>斜線先到，色面、文字和圖跟著展開。切換作品時也是同樣的順序，0.5 秒內結束。</li>
+        <li><b>入口先出現</b>入口清單在半秒內就能點。箭頭示意三次後停下，不一直動。</li>
+        <li><b>尊重「減少動態」</b>系統開啟這個設定時，不播放任何位移動畫，直接顯示最後的樣子。</li>
       </ol>
-    </section>
-
-    <section>
-      <div class="sec-title"><b lang="en">11</b><h2>斷點<span lang="en">Breakpoints</span></h2></div>
-      <p class="dg-cap">首頁在四種寬度的樣子，比例相同</p>
-      <div class="dg"><div id="frames"></div></div>
-      <div class="tables one"><table id="breaks"></table></div>
-      <p class="note">先疊大結構，再保留元件裡的小並排，讓手機的第一屏有足夠的資訊。</p>
-    </section>
-
-    <section>
-      <div class="sec-title"><b lang="en">12</b><h2>構成元素<span lang="en">Construction elements</span></h2></div>
-      <ol class="steps rules">
-        <li><b>形要大、要粗</b>不用細弧線、細虛線、斜線網底和零星的小記號。<span class="ex">十字準星與粉色小方塊取自主視覺，只跟著主視覺出現；粉色小方塊也用在頭像和選單。</span></li>
-        <li><b>構成圓不干擾閱讀</b>放在空白欄，或用和底色接近的顏色。首頁主視覺後面不放。</li>
-      </ol>
-      <div class="dds is-2" id="dd-form"></div>
     </section>
 
   </main>
