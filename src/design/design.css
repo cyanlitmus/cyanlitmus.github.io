@@ -278,7 +278,7 @@
 #timeline > div { display: grid; grid-template-columns: 6em minmax(0, 1fr) 9em; gap: 1rem; align-items: center; }
 .tl-bar { position: relative; height: 1.1rem; background: var(--code-bg); }
 .tl-bar i { position: absolute; top: 0; bottom: 0; background: var(--signal); }
-#timeline > div:first-child .tl-bar i { background: var(--marker); }
+#timeline > div:is(:nth-child(3), :nth-child(10)) .tl-bar i { background: var(--marker); }
 #timeline > div > span:last-child { color: var(--steel); }
 .tl-axis .tl-bar { background: none; }
 .tl-axis em { position: absolute; translate: -50% 0; font: 700 var(--fs-label)/1 var(--en); color: var(--steel); }

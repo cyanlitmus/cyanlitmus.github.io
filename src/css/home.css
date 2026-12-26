@@ -207,39 +207,51 @@ main { container: main / inline-size; }
 .keys a:hover svg { color: var(--ink); }
 @media (min-width: 1280px) and (min-aspect-ratio: 29/20) { .slim, .first::before, .first::after { display: none; } .keys { left: auto; right: 24px; } }
 
-/* 首屏入場：一個元素長完，下一個才開始。
-   寬螢幕：斜線劈下 → 地平線畫出、入口 → 梅紫展開 → Climus 從線上長出 → 職稱從斜線兩側滑出 → 主視覺由上而下 → eraTCL
-   窄螢幕：地平線畫出 → 入口 → 梅紫柱子升起 → Climus → 職稱和細斜線 → 主視覺 → 記號
-   --ease 兩端很慢，看得到的動作只占中間六成，所以前後兩段的時間會重疊。時間都乘上 --t：
-   完整版 5.1 秒；is-back 從別頁回來，1.4 秒；is-in 訪客已經捲動、點按或按鍵，立刻完成（home.js） */
+/* 首屏入場：名字先落下，其他東西緊接著長出來，前後重疊。人物由上往下露出，頭先到。
+     寬螢幕：柯青 → 地平線、斜線 → Climus → 梅紫從切口展開 → 職稱 → 主視覺、入口 → eraTCL
+     窄螢幕：柯青 → 地平線 → 梅紫柱子升起 → Climus → 職稱 → 主視覺、入口逐一 → 記號
+   最後「開發中」亮一下玫瑰粉。時間都乘上 --t：窄螢幕 2.5 秒，寬螢幕畫面大，放慢成 1.3 倍（3.5 秒）；
+   is-back 從別頁回來，快版；is-in 訪客點按或按 Tab，立刻完成；is-held 封面不在畫面上，先暫停（home.js） */
 :root { --t: 1s; }
-.is-back { --t: .27s; }
+@media (min-width: 1280px) and (min-aspect-ratio: 29/20) { :root { --t: 1.3s; } }
+.is-back { --t: .5s; }
 .is-in { --t: 0s; }
+.is-held .first :is(*, ::before, ::after) { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) {
-  .hero-slash { animation: slash-down calc(.85 * var(--t)) var(--ease) both; }
-  .hero-line { transform-origin: left; animation: grow-x calc(.75 * var(--t)) var(--ease) calc(.61 * var(--t)) both; }
-  .entries a { animation: wipe-right calc(.75 * var(--t)) var(--ease) calc(.61 * var(--t)) both; }
-  .hero-field { animation: field-open var(--t) var(--ease) calc(1.1 * var(--t)) both; }
-  .hero-name .en > span { animation: rise calc(.9 * var(--t)) var(--ease) calc(1.8 * var(--t)) both; }
-  .role-a { animation: wipe-left calc(.85 * var(--t)) var(--ease) calc(2.43 * var(--t)) both; }
-  .role-b { animation: wipe-role calc(.85 * var(--t)) var(--ease) calc(2.43 * var(--t)) both; }
-  .hero-art img { animation: wipe-down calc(1.6 * var(--t)) cubic-bezier(.6, 0, .3, 1) calc(2.91 * var(--t)) both; }
-  .hero .lock { animation: wipe-right calc(.9 * var(--t)) var(--ease) calc(4.11 * var(--t)) both; }
-  .lock-state { animation: state-on calc(.3 * var(--t)) linear calc(4.79 * var(--t)) both; }
-  .slim-info, .slim-role { animation: wipe-right calc(.85 * var(--t)) var(--ease) both; }
-  .slim-list a, .slim-links a { animation: wipe-right calc(.75 * var(--t)) var(--ease) calc(.61 * var(--t)) both; }
-  .slim-lock .lock-state { animation-delay: calc(1.2 * var(--t)); }
-  .slim-art::before { animation: grow-y var(--t) var(--ease) calc(1.1 * var(--t)) both; }
-  .slim-en { animation: rise calc(.9 * var(--t)) var(--ease) calc(1.8 * var(--t)) both; }
-  .slim-role span { animation: wipe-right calc(.85 * var(--t)) var(--ease) calc(2.43 * var(--t)) both; }
-  .slim-role i { animation: wipe-down calc(.85 * var(--t)) var(--ease) calc(2.43 * var(--t)) both; }
-  .slim-art img { animation: wipe-down calc(1.6 * var(--t)) cubic-bezier(.6, 0, .3, 1) calc(2.91 * var(--t)) both; }
-  .slim-art::after, .slim-art svg, .slim-art figcaption { animation: wipe-down calc(.6 * var(--t)) var(--ease) calc(4.3 * var(--t)) both; }
+  .hero-name .zh, .slim-zh { animation: wipe-down calc(0.5 * var(--t)) var(--ease) calc(0 * var(--t)) backwards; }   /* 播完不留裁切，筆畫才不會被切掉邊 */
+  .hero-line { transform-origin: left; }
+  .hero-line { animation: grow-x calc(0.5 * var(--t)) var(--ease) calc(0.1 * var(--t)) both; }
+  .hero-slash { animation: slash-down calc(0.6 * var(--t)) var(--ease) calc(0.15 * var(--t)) both; }
+  .hero-name .en > span, .slim-en { animation: rise calc(0.5 * var(--t)) var(--ease) calc(0.4 * var(--t)) both; }
+  .hero-field { animation: field-open calc(0.7 * var(--t)) var(--ease) calc(0.62 * var(--t)) both; }
+  .role-a { animation: wipe-left calc(0.4 * var(--t)) var(--ease) calc(0.7 * var(--t)) both; }
+  .role-b { animation: wipe-role calc(0.4 * var(--t)) var(--ease) calc(0.8 * var(--t)) both; }
+  .hero-art img { animation: wipe-down calc(0.9 * var(--t)) cubic-bezier(.6, 0, .3, 1) calc(0.85 * var(--t)) both; }
+  .entries a:nth-child(1) { animation: wipe-right calc(0.4 * var(--t)) var(--ease) calc(0.95 * var(--t)) both; }
+  .entries a:nth-child(2) { animation: wipe-right calc(0.4 * var(--t)) var(--ease) calc(1.03 * var(--t)) both; }
+  .entries a:nth-child(3) { animation: wipe-right calc(0.4 * var(--t)) var(--ease) calc(1.11 * var(--t)) both; }
+  .hero .lock { animation: wipe-right calc(0.45 * var(--t)) var(--ease) calc(1.25 * var(--t)) both; }
+  .slim-info, .slim-role { animation: wipe-right calc(0.5 * var(--t)) var(--ease) calc(0.1 * var(--t)) both; }
+  .slim-art::before { animation: grow-y calc(0.7 * var(--t)) var(--ease) calc(0.3 * var(--t)) both; }
+  .slim-role span { animation: wipe-right calc(0.35 * var(--t)) var(--ease) calc(0.6 * var(--t)) both; }
+  .slim-role span:last-child { animation-delay: calc(.68 * var(--t)); }
+  .slim-role i { animation: wipe-up calc(0.3 * var(--t)) var(--ease) calc(0.9 * var(--t)) both; }
+  .slim-list a { animation: wipe-right calc(0.4 * var(--t)) var(--ease) calc(0.75 * var(--t)) both; }
+  .slim-list a + a { animation-delay: calc(.83 * var(--t)); }
+  .slim-links a { animation: wipe-right calc(0.4 * var(--t)) var(--ease) calc(0.91 * var(--t)) both; }
+  .slim-links a + a { animation-delay: calc(.99 * var(--t)); }
+  .slim-art img { animation: wipe-down calc(0.8 * var(--t)) cubic-bezier(.6, 0, .3, 1) calc(0.75 * var(--t)) both; }
+  .slim-art::after, .slim-art svg, .slim-art figcaption { animation: appear calc(0.4 * var(--t)) ease-out calc(1.5 * var(--t)) both; }
+  .lock-state { animation: state-on var(--t) linear calc(1.5 * var(--t)); }
+  .hero .lock-state { animation-duration: calc(.9 * var(--t)); animation-delay: calc(1.8 * var(--t)); }
   .keys a { animation: wipe-right .35s var(--ease) both; }
   .keys a + a { animation-delay: .1s; }
 }
 @keyframes slash-down { from { clip-path: polygon(calc(var(--x) + var(--dx) - var(--bw)) 0, calc(var(--x) + var(--dx)) 0, calc(var(--x) + var(--dx)) 0, calc(var(--x) + var(--dx) - var(--bw)) 0); } }
-@keyframes field-open { from { clip-path: polygon(calc(var(--x) + var(--dx)) 0, calc(var(--x) + var(--dx)) 0, var(--x) 100%, var(--x) 100%); opacity: 0; } .1% { opacity: 1; } }   /* 寬度為 0 時仍會透出一條細線，展開前先藏起來 */
+@keyframes field-open {   /* 切口和斜線平行。寬度為 0 時仍會透出一條細線，展開前先藏起來 */
+  from { clip-path: polygon(calc(var(--x) + var(--dx)) 0, calc(var(--x) + var(--dx)) 0, var(--x) 100%, var(--x) 100%); opacity: 0; } .1% { opacity: 1; }
+  to { clip-path: polygon(calc(var(--x) + var(--dx)) 0, calc(100% + var(--dx)) 0, 100% 100%, var(--x) 100%); }
+}
 @keyframes grow-x { from { transform: scaleX(0); } }
 /* 四周留 1em 餘裕：行高壓得很低、第二行左移，字形都會超出盒子，停在 inset(0) 會被裁掉 */
 @keyframes rise { from { clip-path: inset(100% -1em 0); } to { clip-path: inset(-1em -1em 0); } }
@@ -247,8 +259,10 @@ main { container: main / inline-size; }
 @keyframes wipe-left { from { clip-path: inset(-1em 0 -1em 100%); } to { clip-path: inset(-1em); } }
 @keyframes wipe-role { from { clip-path: inset(-1em calc(100% + 1em) -1em -1em); } to { clip-path: inset(-1em); } }
 @keyframes wipe-down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
-@keyframes state-on { 0%, 95% { background: var(--marker); } }   /* 不用 steps(1)：進度的小數誤差會讓它停在粉色 */
+@keyframes state-on { 0%, 95% { background: var(--marker); color: var(--ink); } }   /* 不用 steps(1)：進度的小數誤差會讓它停在粉色 */
 @keyframes grow-y { from { transform: scaleY(0); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes wipe-up { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 
 /* ---------- 各段共用 ----------
    每一段至少佔滿一屏（--one），下一段不會露出來。區段名是左上角的黑色欄名牌 */
@@ -525,16 +539,42 @@ html:not(.js) .ground { display: none; }
   .info dd, .novels .genre { font-size: clamp(24px, 2.1svh, 38px); }
 }
 
-/* 切換作品：斜線劈下，封面由上而下，文字由左掃開 */
+/* 作品進場，和首屏同一套邏輯：作品名先到，斜線劈下，封面由上往下露出，其他文字由左掃開，前後重疊。
+     is-entering 第一次捲到這一段（完整版，再加上欄名牌和名冊）；is-swapping 從名冊換作品（順序和速度都一樣）
+     is-waiting 這一段不在畫面中間，暫停（home.js）。時間都乘上 --s，寬螢幕放慢成 1.3 倍 */
+:is(.is-entering, .is-swapping) { --s: 1s; }
+@media (min-width: 1280px) and (min-aspect-ratio: 29/20) { :is(.is-entering, .is-swapping) { --s: 1.3s; } }
+.is-waiting :is(*, ::before, ::after) { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) {
-  .novels.is-swapping .stage-field { animation: plane-in .38s var(--ease); }
-  .novels.is-swapping .is-on .cover { animation: wipe-down .4s var(--ease) .08s both; }
-  .novels.is-swapping .is-on :is(.head, .synopsis) { animation: wipe-right .3s var(--ease) both; }
-  .games.is-swapping .is-on h3 { animation: rise .3s var(--ease) both; }
-  .games.is-swapping .is-on .cover { animation: wipe-down .4s var(--ease) .08s both; }
-  .games.is-swapping .is-on :is(.info, .tagline) { animation: wipe-right .3s var(--ease) both; }
+  .is-entering .plate { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0 * var(--s)) both; }
+  .games:is(.is-entering, .is-swapping) .is-on h3 { animation: rise calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
+  .games:is(.is-entering, .is-swapping) .is-on .ground { transform-origin: left; }
+  .games:is(.is-entering, .is-swapping) .is-on .ground { animation: grow-x calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
+  .games:is(.is-entering, .is-swapping) .is-on .cover::after { animation: wipe-down calc(0.6 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
+  .games:is(.is-entering, .is-swapping) .is-on .cover img { animation: wipe-down calc(0.8 * var(--s)) cubic-bezier(.6, 0, .3, 1) calc(0.5 * var(--s)) both; }
+  .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(1) { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.65 * var(--s)) both; }
+  .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(2) { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.73 * var(--s)) both; }
+  .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(3) { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.81 * var(--s)) both; }
+  .games:is(.is-entering, .is-swapping) .is-on .info { animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.9 * var(--s)) both; }
+  .novels:is(.is-entering, .is-swapping) .is-on h3 { animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
+  .novels:is(.is-entering, .is-swapping) .stage-field { animation: plane-open calc(0.8 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
+  .novels:is(.is-entering, .is-swapping) .is-on .genre { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.45 * var(--s)) both; }
+  .novels:is(.is-entering, .is-swapping) .is-on .cover { animation: wipe-down calc(0.8 * var(--s)) cubic-bezier(.6, 0, .3, 1) calc(0.7 * var(--s)) both; }
+  .novels:is(.is-entering, .is-swapping) .is-on .synopsis { animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.8 * var(--s)) both; }
+  .is-entering .roster { animation: wipe-right calc(0.6 * var(--s)) var(--ease) calc(1 * var(--s)) both; }
 }
-@keyframes plane-in { from { translate: 40cqw 0; } }
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {   /* 手機的斜線和色面是用裁切做的，從斜線的形狀展開 */
+  .games:is(.is-entering, .is-swapping) .is-on .cover::after { animation: none; }
+  .games:is(.is-entering, .is-swapping) .is-on .cover::before { animation: cover-slash calc(0.6 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
+  .novels:is(.is-entering, .is-swapping) .stage-field { animation-name: plane-open-s; }
+}
+/* 斜線先劈到底，梅紫再往右展開 */
+@keyframes plane-open { from { clip-path: inset(0 calc(100% - var(--bw)) 100% 0); } 45% { clip-path: inset(0 calc(100% - var(--bw)) 0 0); } to { clip-path: inset(0); } }
+@keyframes plane-open-s {
+  from { clip-path: polygon(calc(var(--x) + var(--d) - 16px) 0, calc(var(--x) + var(--d)) 0, calc(var(--x) + var(--d)) 0, calc(var(--x) + var(--d) - 16px) 0); }
+  45% { clip-path: polygon(calc(var(--x) + var(--d) - 16px) 0, calc(var(--x) + var(--d)) 0, var(--x) 100%, calc(var(--x) - 16px) 100%); }
+}
+@keyframes cover-slash { from { clip-path: polygon(calc(var(--x) + var(--d) - 16px) 0, calc(var(--x) + var(--d)) 0, calc(var(--x) + var(--d)) 0, calc(var(--x) + var(--d) - 16px) 0); } }
 
 /* ---------- 關於：狀態畫面 ----------
    整句「柯青，Lv.23的村人A。」站在地平線上，下面是深紫的狀態欄 */
@@ -617,7 +657,7 @@ html:not(.js) .ground { display: none; }
 
 /* ---------- 聯絡：發射台 ----------
    標誌放大，平台（L 的橫畫）就是電波按鈕，座右銘放在 C 的開口裡。--u：標誌座標的 1 單位 */
-.contact { z-index: 0; }
+.contact { z-index: 0; overflow: clip visible; }
 .mail { display: block; width: max-content; font-weight: 800; font-variation-settings: "wdth" 62; white-space: nowrap; text-decoration: none; border-bottom: 6px solid var(--marker); }
 .mail:hover { color: var(--ink); background: var(--marker); }
 .contact-acts { display: flex; align-items: center; }
@@ -639,6 +679,10 @@ html:not(.js) .ground { display: none; }
 .signal-reply span { display: inline-block; }   /* 署名不拆開 */
 .motto span { margin-left: -.5em; }
 .launcher:has(.signal-reply:not(:empty)) .motto { visibility: hidden; }   /* 宇宙回話時，暫時取代座右銘 */
+.is-spinning :is(.motto, .signal-reply:not(:empty))::before { content: ""; position: absolute; z-index: -1; inset: -.4em -.7em -.4em 0; background: var(--paper); }   /* 圓環轉過時，在文字後面挖開 */
+.is-answered.is-spinning :is(.motto, .signal-reply)::before { background: var(--signal); }
+.is-spinning :is(.motto, .signal-reply) { isolation: isolate; }
+.about :is(.level, .bio, dl > div) { position: relative; z-index: 1; }   /* 電波會飛到這一區，文字要在電波上面 */
 .signal-song { display: inline-block; color: inherit; text-decoration: underline 2px var(--marker); }
 .signal-count { position: absolute; font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: -.03em; font-variant-numeric: tabular-nums; transform-origin: 0 50%; }
 /* 透明的按鈕疊在平台上，比看得到的平台高，比較好按 */
@@ -651,9 +695,9 @@ html:not(.js) .ground { display: none; }
 .is-answered .signal-btn { color: var(--ink); }
 .is-answered .copy:not(.is-done, :hover) { background: var(--white); color: var(--ink); }
 .fx-layer { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
-.fx { position: absolute; pointer-events: none; z-index: 2; }
-.fx-beam { transform-origin: 50% 100%; }   /* 光束：從天線頂端往外長 */
-.fx-arc svg { width: 100%; height: 100%; overflow: visible; }   /* 電波：平頭粗圓弧 */
+.fx { position: absolute; pointer-events: none; }
+.wave-layer { position: absolute; z-index: -1; inset: -100vh 0 0; overflow: clip; pointer-events: none; }   /* 電波：在文字下面，往上可以飛出聯絡區 */
+.wave-layer canvas { position: absolute; left: 0; top: 0; }
 
 @media (max-width: 719px) {
   .mail { margin: 34px var(--pad) 0; padding-bottom: 9px; font-size: calc((100cqw - 2 * var(--pad)) * .1296); line-height: 1; letter-spacing: -.012em; }
@@ -707,6 +751,7 @@ html:not(.js) .ground { display: none; }
 @media (min-width: 1280px) {
   .contact { --u: min((var(--S) - var(--lb) - 10px) / 401, 2.4px, .094cqw); }   /* 401：標誌 372 加上充能的訊號弧 29 */
   .contact-note { max-width: var(--measure); margin: auto var(--pad) clamp(20px, 3.4vh, 36px); padding-top: 40px; }
+  .contact-note span { display: inline-block; }   /* 一行放不下時，整句換行 */
   .mail { font-size: calc((100cqw - 2 * var(--pad)) * .0735); }
   .contact-acts { margin-bottom: clamp(32px, 6vh, 64px); }
 }
@@ -730,12 +775,11 @@ html:not(.js) .ground { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .dev-band::after, .dev-band svg { transition: none; } }
 
-@media (min-width: 1280px) and (max-height: 700px) { .contact-note { padding-top: 16px; } .contact-acts { margin: 16px var(--pad) 20px; } .dev-band { padding-block: 20px; } }
+@media (min-width: 1280px) and (max-height: 800px) { .contact-note { padding-top: 16px; } }
+@media (min-width: 1280px) and (max-height: 700px) { .contact-acts { margin: 16px var(--pad) 20px; } .dev-band { padding-block: 20px; } }
 
 /* 捲到才播的入場（手機） */
 @media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
-  .games.is-seen h3 { animation: rise .4s var(--ease) both; }
-  .games.is-seen .tagline { animation: wipe-right .35s var(--ease) .2s both; }
   .about.is-seen .avatar { animation: wipe-down .4s var(--ease) .15s both; }
   .about.is-seen .level b { animation: rise .45s var(--ease) both; }
 }

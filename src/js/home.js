@@ -3,12 +3,23 @@
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const replay = (el, cls) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
 
-// ===== 開場動畫：訪客一捲動、點按或按鍵就直接完成，不用等它播完 =====
-const enter = () => {
-  document.documentElement.classList.add('is-in');
-  ['scroll', 'pointerdown', 'keydown'].forEach((t) => removeEventListener(t, enter));
-};
-['scroll', 'pointerdown', 'keydown'].forEach((t) => addEventListener(t, enter, { passive: true }));
+// ===== 開場動畫 =====
+// 捲動不會打斷。封面離開畫面（或一載入就在頁面下方）時先暫停，捲回來再接著播。
+// 點按或按 Tab 代表訪客要開始操作，直接完成
+{
+  const root = document.documentElement;
+  const cover = document.querySelector('.first');
+  const seen = new IntersectionObserver(([e]) => root.classList.toggle('is-held', e.intersectionRatio < 0.25), { threshold: 0.25 });
+  seen.observe(cover);
+  const enter = (e) => {
+    if (e.type === 'keydown' && e.key !== 'Tab') return;
+    root.classList.add('is-in');
+    root.classList.remove('is-held');
+    seen.disconnect();
+    ['click', 'keydown'].forEach((t) => removeEventListener(t, enter));
+  };
+  ['click', 'keydown'].forEach((t) => addEventListener(t, enter));
+}
 
 // ===== 隱藏開關 =====
 // 人物連點五下，再連點「柯青」五下：打開（或收起）標誌和設計規範的入口。停三秒或點到別處就重來。
@@ -73,7 +84,7 @@ document.querySelectorAll('[data-roster]').forEach((box) => {
     if (!instant) await Promise.race([load(covers[i]), new Promise((r) => setTimeout(r, 700))]);   // 圖最多等 0.7 秒
     if (mine !== ticket) return;   // 等待中又切到別部：以最後一次為準
     works.forEach((w, k) => { w.classList.toggle('is-on', k === i); });
-    if (!instant) replay(box, 'is-swapping');
+    if (!instant) { box.classList.remove('is-entering', 'is-waiting'); replay(box, 'is-swapping'); }
   };
   cells.forEach((c, i) => c.addEventListener('click', (e) => { e.preventDefault(); select(i); }));
   list.addEventListener('keydown', (e) => {
@@ -105,6 +116,38 @@ document.fonts.ready.then(fitTitles);
 addEventListener('resize', fitTitles);
 document.querySelector('.games .roster')?.addEventListener('click', () => setTimeout(fitTitles, 20));
 
+// ===== 遊戲、小說的進場：第一次捲到畫面中間才播，離開就暫停，捲回來接著播 =====
+// 樣式由這裡加上，程式沒有執行時內容照常顯示。訪客在這一段點按或把焦點移進來，立刻完成
+if (!calm.matches) document.querySelectorAll('.games, .novels').forEach((box) => {
+  const img = box.querySelector('.is-on .cover img');
+  box.classList.add('is-entering', 'is-waiting');
+  let ready = false, inView = false, watching = false;
+  const update = () => {
+    box.classList.toggle('is-waiting', !(ready && inView));
+    if (!ready || !inView || watching) return;
+    watching = true;
+    Promise.all(box.getAnimations({ subtree: true }).map((a) => a.finished)).then(done, () => {});
+  };
+  const middle = new IntersectionObserver(([e]) => { inView = e.isIntersecting; update(); }, { rootMargin: '-25% 0px' });
+  // 封面是延遲載入，而且一開始被裁切藏住，瀏覽器可能不會去抓。快捲到時主動載入，載好（或等滿 0.8 秒）才開演
+  const near = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    near.disconnect();
+    img.loading = 'eager';
+    Promise.race([img.decode().catch(() => {}), new Promise((r) => setTimeout(r, 800))]).then(() => { ready = true; update(); });
+  }, { rootMargin: '100% 0px' });
+  const done = () => {
+    box.classList.remove('is-entering', 'is-waiting');
+    middle.disconnect();
+    near.disconnect();
+    ['click', 'focusin'].forEach((t) => box.removeEventListener(t, done));
+    ready = false;
+  };
+  middle.observe(box);
+  near.observe(box);
+  ['click', 'focusin'].forEach((t) => box.addEventListener(t, done));
+});
+
 // ===== 關於：稱號，選一個看說明 =====
 const chips = [...document.querySelectorAll('.chip')];
 chips.forEach((chip) => chip.addEventListener('click', () => chips.forEach((c) => {
@@ -112,13 +155,13 @@ chips.forEach((chip) => chip.addEventListener('click', () => chips.forEach((c) =
   document.getElementById(c.getAttribute('aria-controls')).classList.toggle('is-on', c === chip);
 })));
 
-// ===== 捲到才播的入場（手機的遊戲、關於） =====
+// ===== 捲到才播的入場（手機的關於） =====
 const seen = new IntersectionObserver((entries) => entries.forEach((x) => {
   if (!x.isIntersecting) return;
   x.target.classList.add('is-seen');
   seen.unobserve(x.target);
 }), { threshold: 0.25 });
-document.querySelectorAll('.games, .about').forEach((s) => seen.observe(s));
+document.querySelectorAll('.about').forEach((s) => seen.observe(s));
 
 // ===== 聯絡區的高度：和開發技能色帶、頁尾合起來是一屏 =====
 const contact = document.querySelector('.contact');
@@ -144,9 +187,9 @@ copy.addEventListener('click', async () => {
 
 // ===== Contact: send a signal =====
 // 「平台上的天線」：圖形是 CL 標誌（座標規則見 /logo/），viewBox 3.3 -49.2 408.9 408.9。
-// 每按一次：粉色天線壓進平台蓄力再彈起，粗圓弧沿 5:2 軸線從 C 的開口射出去；連按圓弧越多、射得越遠。
-// 每 10 次：一道粗光束沿軸線貫穿畫面、C 轉一整圈、計數器反白。
-// 50～450 宇宙回話：圓弧反方向飛回來被 C 接住，標誌一震，台詞才出現。
+// 每按一次：粉色天線壓進平台蓄力再彈起，波前以天線頂端為圓心往外擴張，朝 5:2 軸線的方向散開；連按波數越多、張得越開、傳得越遠。
+// 每 10 次：電波先往天線收攏，再沿天線的兩條斜邊射出一道越來越寬的光束，大波前掃出畫面；C 轉一整圈、計數器反白。
+// 50～450 宇宙回話：波前反方向收回來被 C 接住，標誌一震，台詞才出現。
 // 每 100 次（充能）：接住訊號的瞬間，衝擊波從 C 掃過整個畫面，天線頂端多亮一道訊號弧（4 道滿格）。
 // 第 500 次宇宙給出回答：一首歌（Never Gonna Give You Up，訪客自己點開，新分頁）；
 //   同時聯絡區整塊由下往上換成深梅紫底、標誌反白，之後天線自己持續發送訊號——不會再變回去。
@@ -162,17 +205,21 @@ if (sigBtn) {
   const css = getComputedStyle(document.documentElement), tok = (n) => css.getPropertyValue(n).trim();   // 顏色讀 CSS 色票，不寫死
   const PINK = tok('--marker'), PLUM = tok('--signal'), INK = tok('--ink'), PAPER = tok('--paper');
   let pal = [PINK, PLUM, INK];          // 回答之後換成 [PINK, PAPER, INK]（深梅紫底上看得見）
-  let n = 0, combo = 0, last = 0;
+  let n = 0, combo = 0, last = 0, spin = null;
 
   // 標誌幾何（viewBox 座標）
   const VB = { x: 3.3, y: -49.2, w: 408.9 };
   const O = [200, 190];                       // C 的圓心
   const TIP = [297.9, -12.9];                 // 楔形上端面的中點：電波從這裡出發
   const AXIS = [2 / Math.sqrt(29), -5 / Math.sqrt(29)];   // 軸線 5:2，往右上
-  const TILT = 21.8;                          // 軸線和正上方的夾角（度）
 
-  // 特效層：固定在視窗上、自己裁切。圓弧飛出去不會撐大頁面——
-  // 之前碎片放在聯絡區裡，飛到頁面底部以下會讓頁面變長又縮回，手機上整頁就跟著上下跳
+  // 電波層：在聯絡區的底色之上、文字之下，電波掃過時字都看得見。
+  // 往上多延伸一個畫面，下緣貼齊聯絡區並裁切，所以不會撐大頁面
+  const back = document.createElement('div');
+  back.className = 'wave-layer';
+  back.setAttribute('aria-hidden', 'true');
+  box.prepend(back);
+  // 衝擊波層：固定在視窗上，蓋過整個畫面
   const layer = document.createElement('div');
   layer.className = 'fx-layer';
   layer.setAttribute('aria-hidden', 'true');
@@ -184,62 +231,76 @@ if (sigBtn) {
     const k = r.width / VB.w;
     return { x: r.left + (ux - VB.x) * k, y: r.top + (uy - VB.y) * k, k };
   };
-  const fx = (cls, x, y, w, h, html = '') => {
-    const el = document.createElement('span');
-    el.className = 'fx ' + cls;
-    Object.assign(el.style, { left: `${x - w / 2}px`, top: `${y - h / 2}px`, width: `${w}px`, height: `${h}px` });
-    el.innerHTML = html;
-    layer.appendChild(el);
-    return el;
-  };
-  const gone = (anim, el) => { anim.onfinish = () => el.remove(); };
 
-  // 一段平頭粗圓弧（±35°），圓心在元素中心、開口朝上；再轉 TILT 度對準軸線
-  const arc = (size, color) => {
-    const { x, y } = screen(TIP);
-    return fx('fx-arc', x, y, size, size,
-      `<svg viewBox="-50 -50 100 100"><path d="M-22.94 -32.77A40 40 0 0 1 22.94 -32.77" fill="none" stroke="${color}" stroke-width="16"/></svg>`);
-  };
-  const at = (d, s) => `rotate(${TILT}deg) translateY(${-d}px) scale(${s})`;
-
-  // 發射：count 段圓弧依序射出，dist 是飛行距離（px）
-  const emit = (count, dist, size, delay = 0, offset = 0, colors = pal) => {
-    for (let i = 0; i < count; i += 1) {
-      const el = arc(size, colors[(offset + i) % colors.length]);
-      gone(el.animate([
-        { transform: at(0, 0.3), opacity: 1 },
-        { transform: at(dist * 0.5, 0.7), opacity: 1, offset: 0.55 },
-        { transform: at(dist, 1), opacity: 0 },
-      ], { duration: 800, delay: delay + i * 100, easing: 'cubic-bezier(.3,.5,.4,1)', fill: 'backwards' }), el);
+  // 電波：全部畫在一張和視窗一樣大的 canvas 上，沒有電波時移除。長度單位是 viewBox 座標
+  //   波前 { from, to 半徑, w 粗細, half 半張角（度）, color, t0 開始時間, dur }
+  //   光束 { beam: true, color, t0, dur, w 起點的寬 }
+  const HEAD = Math.atan2(AXIS[1], AXIS[0]);
+  const FLARE = 0.12;                         // 光束每前進 1 單位，單邊變寬多少（天線兩條斜邊的張開程度）
+  const out = (p) => 1 - (1 - p) ** 2.4;
+  let waves = [], pad = null;
+  const paint = () => {
+    const now = performance.now();
+    waves = waves.filter((v) => now < v.t0 + v.dur);
+    if (!waves.length) { pad.remove(); pad = null; return; }
+    requestAnimationFrame(paint);
+    const c = pad.getContext('2d');
+    const W = innerWidth, H = innerHeight, ratio = Math.min(devicePixelRatio || 1, 2);
+    if (pad.width !== Math.round(W * ratio) || pad.height !== Math.round(H * ratio)) {
+      pad.width = Math.round(W * ratio); pad.height = Math.round(H * ratio);
+      Object.assign(pad.style, { width: `${W}px`, height: `${H}px` });
     }
-  };
-
-  // 接收：圓弧從遠處沿軸線飛回 C 的開口，回傳最後一段到達的時間（ms）
-  const receive = (count, dist, size) => {
-    for (let i = 0; i < count; i += 1) {
-      const el = arc(size, pal[i % 3]);
-      gone(el.animate([
-        { transform: at(dist, 1.1), opacity: 0 },
-        { transform: at(dist * 0.4, 0.6), opacity: 1, offset: 0.5 },
-        { transform: at(-dist * 0.08, 0.3), opacity: 0 },
-      ], { duration: 700, delay: i * 120, easing: 'cubic-bezier(.6,0,.8,.5)', fill: 'backwards' }), el);
-    }
-    return 700 + (count - 1) * 120;
-  };
-
-  // 光束（每 10 次）：楔形上端那麼寬的粗條，沿軸線一路射出畫面，再收細消失
-  const beam = () => {
+    const b = back.getBoundingClientRect();
+    pad.style.transform = `translate(${-b.left}px, ${-b.top}px)`;
     const { x, y, k } = screen(TIP);
-    const len = Math.hypot(innerWidth, innerHeight);
-    [[PINK, 70, 0], [pal[2], 26, 70]].forEach(([color, w, delay]) => {
-      const el = fx('fx-beam', x, y - len / 2, w * k, len);
-      el.style.background = color;
-      gone(el.animate([
-        { transform: `rotate(${TILT}deg) scale(1, 0)` },
-        { transform: `rotate(${TILT}deg) scale(1, 1)`, offset: 0.35 },
-        { transform: `rotate(${TILT}deg) scale(0, 1)` },
-      ], { duration: 650, delay, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'backwards' }), el);
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, pad.width, pad.height);
+    c.setTransform(ratio, 0, 0, ratio, x * ratio, y * ratio);
+    waves.forEach((v) => {
+      const p = (now - v.t0) / v.dur;
+      if (p < 0) return;
+      if (v.beam) {                           // 先射到底，再往中線收細
+        const far = Math.hypot(W, H) * out(Math.min(p / 0.4, 1));
+        const thin = p < 0.4 ? 1 : (1 - (p - 0.4) / 0.6) ** 2;
+        const start = -60 * k, flare = FLARE * thin * v.w / 70;   // 起點藏在天線後面，接縫才看不出來
+        const near = v.w / 2 * k * thin + start * flare, wide = near + (far - start) * flare;
+        c.save(); c.rotate(HEAD); c.fillStyle = v.color;
+        c.beginPath(); c.moveTo(start, -near); c.lineTo(far, -wide); c.lineTo(far, wide); c.lineTo(start, near); c.fill();
+        c.restore();
+        return;
+      }
+      const inward = v.to < v.from;
+      const e = inward ? p ** 1.8 : out(p);
+      const half = v.half * Math.PI / 180;
+      c.strokeStyle = v.color;
+      c.lineWidth = Math.max(0.01, v.w * k * (inward ? Math.min(1, p * 3) : 1 - p ** 3));   // 不淡出，越遠越細直到消失
+      c.beginPath();
+      c.arc(0, 0, Math.max(0, (v.from + (v.to - v.from) * e) * k), HEAD - half, HEAD + half);
+      c.stroke();
     });
+  };
+  const wave = (...list) => {
+    const now = performance.now();
+    waves.push(...list.map(({ delay = 0, ...v }) => ({ ...v, t0: now + delay })));
+    if (pad) return;
+    pad = document.createElement('canvas');
+    back.appendChild(pad);
+    requestAnimationFrame(paint);
+  };
+
+  // 發射：粗的玫瑰粉波前，每道後面跟一條細線。粗的只用玫瑰粉，黑字壓在上面才讀得到
+  const emit = (count, reach, half, delay = 0, w = 20) => {
+    for (let i = 0; i < count; i += 1) {
+      const dur = 900 + reach * 0.35, t = delay + i * 130, to = reach * (1 - i * 0.1);
+      wave({ from: 14, to, w, half, color: pal[0], delay: t, dur },
+        { from: 14, to: to * 0.86, w: 4, half: half * 0.8, color: pal[1], delay: t + 60, dur });
+    }
+  };
+
+  // 接收：波前從遠處收回天線頂端，回傳最後一道到達的時間（ms）
+  const receive = (count) => {
+    for (let i = 0; i < count; i += 1) wave({ from: 620, to: 8, w: i % 2 ? 6 : 18, half: 46, color: pal[i % 2], delay: i * 120, dur: 800 });
+    return 800 + (count - 1) * 120;
   };
 
   // 衝擊波（每 100 次）：三道粗圓環從 C 的圓心掃過整個畫面
@@ -339,7 +400,7 @@ if (sigBtn) {
     setTimeout(() => setInterval(() => {
       const r = sig.getBoundingClientRect();
       if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
-      emit(1, 140 * (r.width / VB.w), 210 * (r.width / VB.w), 0, 0, [PINK]);
+      emit(1, 320, 42);
     }, 2400), delay + 1600);
   };
 
@@ -361,8 +422,7 @@ if (sigBtn) {
       if (song) finale(0);
       return;
     }
-    const { k } = screen(TIP);
-    const arrive = receive(song ? 6 : 3, 200 * k, 230 * k);
+    const arrive = receive(song ? 6 : 3);
     let text = arrive;
     if (at100) {                      // 充能：接住的瞬間衝擊波＋新的一道訊號弧
       jolt(arrive - 120, 2);
@@ -404,29 +464,33 @@ if (sigBtn) {
       { duration: big ? 600 : 320, easing: 'cubic-bezier(.2,.7,.2,1)' });
 
     const power = 1 + combo * 0.12 + (big ? 0.6 : 0);
-    // 天線：壓進平台蓄力，再沿軸線彈出去（單位是 viewBox 座標）
+    // 天線：壓進平台蓄力，再沿軸線彈出去（單位是 viewBox 座標）。每 10 次蓄得更深、更久
     const [ax, ay] = AXIS;
-    const push = 10 * power;
+    const push = 10 * power, sink = big ? 14 : 6;
     wedge.animate([
       { transform: 'translate(0, 0) scale(1)' },
-      { transform: `translate(${-ax * 6}px, ${-ay * 6}px) scale(.84)`, offset: 0.25 },
-      { transform: `translate(${ax * push}px, ${ay * push}px) scale(1.06)`, offset: 0.5 },
+      { transform: `translate(${-ax * sink}px, ${-ay * sink}px) scale(${big ? 0.7 : 0.84})`, offset: big ? 0.4 : 0.25 },
+      { transform: `translate(${ax * push}px, ${ay * push}px) scale(1.06)`, offset: big ? 0.55 : 0.5 },
       { transform: 'translate(0, 0) scale(1)' },
-    ], { duration: 420, easing: 'cubic-bezier(.3,.7,.3,1)' });
+    ], { duration: big ? 640 : 420, easing: 'cubic-bezier(.3,.7,.3,1)' });
 
-    // 每 10 次：光束貫穿畫面、C 轉一整圈
-    if (big) {
-      beam();
-      ring.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-360deg)' }],
-        { duration: 800, easing: 'cubic-bezier(.5,0,.2,1)' });
+    if (waves.length > 80) return;
+    if (!big) {                               // 天線彈起的那一刻射出。單按兩道，連按最多五道
+      emit(Math.min(2 + Math.floor(combo / 3), 5), 300 + combo * 45, 38 + combo * 1.6, 110);
+      return;
     }
-
-    // 電波：在天線彈起的那一刻射出
-    if (layer.childElementCount > 120) return;
-    const { k } = screen(TIP);
-    const arcs = Math.min(2 + Math.floor(combo / 3), 5);   // 單按兩段，連按越疊越多
-    emit(arcs, 120 * k * power, 210 * k, 110, n);
-    if (big) [1, 2].forEach((w) => emit(3, 160 * k * power, (210 + w * 40) * k, 110 + w * 220, n + w));
+    // 光束中心條的顏色和當時的文字相反，字壓在上面才讀得到
+    // 每 10 次：收攏 → 光束和大波前射出畫面，C 轉一整圈
+    const FIRE = 240;
+    [0, 70].forEach((delay) => wave({ from: 170, to: 10, w: 8, half: 60, color: pal[0], delay, dur: 200 }));
+    wave({ beam: true, w: 70, color: pal[0], delay: FIRE, dur: 760 }, { beam: true, w: 16, color: pal[1] === PLUM ? PAPER : INK, delay: FIRE + 60, dur: 620 });
+    emit(4, Math.max(900, Math.hypot(innerWidth, innerHeight) * 0.9 / screen(TIP).k), 58, FIRE, 34);
+    // 圓環轉過文字時，文字後面墊一塊底色，把圓環挖開（和標誌本身的留白同一個做法）
+    box.classList.add('is-spinning');
+    spin = ring.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-360deg)' }],
+      { duration: 900, delay: FIRE, easing: 'cubic-bezier(.5,0,.2,1)' });
+    const mine = spin;
+    spin.onfinish = () => { if (mine === spin) box.classList.remove('is-spinning'); };
   });
 }
 
