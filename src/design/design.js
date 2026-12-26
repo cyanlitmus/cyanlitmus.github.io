@@ -160,8 +160,11 @@ for (const rule of siteCss ? siteCss.cssRules : []) {
 }
 // 某個變數在某種畫面的值：這一段沒寫，就沿用較窄的那一段
 const valueAt = (name, size) => {
-  while (size > 0 && !(name in ROOTS[size])) size -= 1;
-  return ROOTS[size][name] || "";
+  let from = size;
+  while (from > 0 && !(name in ROOTS[from])) from -= 1;
+  const value = ROOTS[from][name] || "";
+  const alias = value.match(/^var\((--[\w-]+)\)$/);   // 直接引用另一個變數，例如手機的「小字」等於內文
+  return alias ? valueAt(alias[1], size) : value;
 };
 // 換算成 px。clamp 只取上下限，例如 clamp(48px, 4.2vw, 104px) → 48～104
 const toPx = value => {
@@ -171,9 +174,9 @@ const toPx = value => {
 // [變數, 名稱, 行高變數, 用在哪]
 const SCALE = [
   ["fs-label", "標籤", "lh-label", "欄名、欄名牌的英文、圖說"],
-  ["fs-small", "小字", "lh-small", "說明文字、技能備註、手機的作品類型"],
+  ["fs-small", "小字", "lh-small", "說明文字、選單、技能備註、手機的作品類型"],
   ["fs-body", "內文", "lh-body", "段落、小說節錄、技能名稱"],
-  ["fs-lead", "強調", "lh-lead", "次頁導言、連結、技能類別"],
+  ["fs-lead", "強調", "lh-lead", "次頁導言、連結、技能類別、手機的欄位值"],
   ["fs-sub", "區段", "lh-sub", "欄名牌、欄位值、作品類型、404 頁標題"],
   ["fs-title", "大標題", "", "次頁區段標題、開發技能色帶、年份"],
 ];
@@ -186,6 +189,17 @@ $("scale").innerHTML = table(["變數", "名稱", ...SIZES, "適用範圍", "樣
   ${SIZES.map((_, size) => scaleCell(font, leading, size)).join("")}
   <td class="nt">${uses}</td>
   <td class="sample"><span style="font-size:var(--${font})">永<span class="latin"> Aa</span></span></td></tr>`));
+
+// 手機的五級：[名稱, 變數, 行高變數, 排列, 適用]。數值同樣讀自 style.css
+const PHONE_SCALE = [
+  ["標籤", "fs-label", "lh-label", "單行", "欄名、欄名牌的英文、圖說、頁尾"],
+  ["內文", "fs-body", "lh-body", "每行 26 字", "段落、小說內文、說明、技能名稱、作品類型、按鈕、選單、字磚"],
+  ["強調", "fs-lead", "lh-lead", "單行", "欄位值、裝備與技能、首屏入口、技能類別"],
+  ["區段", "fs-sub", "lh-sub", "單行", "欄名牌、首屏職稱、跳轉卡、404 頁標題"],
+  ["大標題", "fs-title", "", "單行", "次頁區段標題、開發技能色帶、年份、等級的前後文"],
+];
+$("phone-scale").innerHTML = table(["名稱", "字級／行高", "排列", "適用範圍"], PHONE_SCALE.map(([name, font, leading, lines, uses]) =>
+  `<tr><th>${name}</th>${scaleCell(font, leading, 0).replace(/ data-label="[^"]*"/, "")}<td class="w1">${lines}</td><td class="nt">${uses}</td></tr>`));
 
 // ---------- 05 標題 ----------
 // [名稱, 英文, 大小, 行高, 字距, 用在哪, 樣本, 樣本樣式]
@@ -302,9 +316,9 @@ const FRAMES = [
   ["820 × 1180", "窄版構圖，平板直向", { vw: 82, vh: 118, rail: 6.4, line: [29, 39.8, 50], zh: [9.4, 21.7, 18.1, 36.3], en: [29, 21.1, 46.2, 23.2],
     jobs: [29, 43.4, 37.8], art: [51.9, 44.2, 21, 44.9], field: [58.2, 55.2, 20.8, 33.9], lock: [9.4, 62.1, 24.6, 5.6],
     rows: [[9.4, 59.9, 37.8, 9.8], [9.4, 69.7, 37.8, 8.1, "小說"]], ent: [["聯絡", "down", 9.4, 78.6, 37.8, 4.8], ["開發技能", "right", 9.4, 84.2, 37.8, 4.8]] }],
-  ["390 × 780", "窄版構圖，手機", { vw: 39, vh: 78, bar: 5.8, line: [12.1, 27.2, 24.9], zh: [2, 17.9, 9.4, 18.7], en: [12.1, 17.9, 23, 11.5],
-    jobs: [12.1, 30.8, 20.9], art: [21.1, 31.5, 14.6, 31.2], field: [26.5, 39.9, 10.5, 22.8], lock: [2, 39.8, 18.3, 4.2],
-    rows: [[2, 38.5, 18.4, 6.7], [2, 45.1, 18.4, 6.4, "小說"]], ent: [["聯絡", "down", 2, 52.3, 18.4, 4.8], ["開發技能", "right", 2, 57.9, 18.4, 4.8]] }],
+  ["390 × 780", "窄版構圖，手機", { vw: 39, vh: 78, bar: 5.8, line: [12.1, 27.4, 24.9], zh: [2, 18, 9.4, 18.7], en: [12.1, 18.1, 23, 11.5],
+    jobs: [12.1, 30.9, 20.1], art: [21.2, 31.7, 14.4, 30.8], field: [26.5, 40.1, 10.5, 22.4], lock: [2, 40, 18.3, 4.2],
+    rows: [[2, 38.7, 18.4, 6.7], [2, 45.3, 18.4, 6, "小說"]], ent: [["聯絡", "down", 2, 52.1, 18.4, 4.8], ["開發技能", "right", 2, 57.7, 18.4, 4.8]] }],
 ];
 // 畫圖的零件。色塊與線條的 class（w-k、w-s…）見 design.css
 const word = (t, x, y, size, cls = "", more = "") => `<text class="w-t ${cls}" x="${x}" y="${y}" font-size="${size}" ${more}>${t}</text>`;
@@ -365,7 +379,7 @@ const drawFrame = f => {
   const ch = zhH / 2;   // 一個中文字的大小
   const role = wide
     ? f.role.map(([x, y, t], i) => word(t, x, y, 6.9, i > 1 ? "is-w" : "")).join("")
-    : drawJobs(f.jobs, f.bar || f.vh > 100 ? 2 : 2.4);
+    : drawJobs(f.jobs, f.bar ? 1.8 : f.vh > 100 ? 2 : 2.4);
   // 後面的蓋住前面的
   return [
     field, hline(f.line), slash,
@@ -375,7 +389,7 @@ const drawFrame = f => {
     role,
     ...(f.rows || []).map(drawRow),
     wide ? drawLock(f.lock, "w", "k") : drawLock(f.lock, "k", "w"),
-    ...f.ent.map((entry, i) => drawEntry(entry, wide ? 3.4 : 2.6, wide && i > 0)),   // 寬版只有第一塊是黑底
+    ...f.ent.map((entry, i) => drawEntry(entry, wide ? 3.4 : f.bar ? 2 : 2.6, wide && i > 0)),   // 寬版只有第一塊是黑底
     drawNav(f),
   ].join("");
 };
@@ -466,19 +480,19 @@ const gamesFull = [
 const gamesPhone = [
   rect("s", [0, 5.8, 39, 72.2]),
   `<g transform="translate(0 5.8)">`,
-  `<svg y="18.8" width="39" height="29.8" viewBox="0 18.8 39 29.8">`,
-  photo("games/1-eratcl-340", [8.7, 15.1, 44.7, 65.3], BRIGHTER),
-  `<path class="w-s" d="M0 18.8H28.2L16.3 48.6H0z"/><path class="w-m" d="M26.6 18.8h1.6L16.3 48.6h-1.6z"/></svg>`,
+  `<svg y="18.8" width="39" height="41.2" viewBox="0 18.8 39 41.2">`,
+  photo("games/1-eratcl-340", [.4, 13.7, 61.7, 90.2], BRIGHTER),
+  `<path class="w-s" d="M0 18.8H30.5L14 60H0z"/><path class="w-m" d="M28.9 18.8h1.6L14 60h-1.6z"/></svg>`,
   word("eraTCL", 1.6, 18.6, 10.2, "is-lock is-w", ERATCL),
   `<path d="M0 18.7H39" stroke="var(--white)" stroke-width=".2"/>`,
   word("#And This,", 4.2, 23.1, 2.5, "is-lock is-w"),
   word("They Called", 3.3, 26.1, 2.5, "is-lock is-w"),
   word("Making Love.", 2, 29.1, 2.5, "is-lock is-w"),
-  word("Emuera", 2, 55, 2, "is-w"),
-  word("開發中", 20.5, 55, 2, "is-w"),
-  word("尚未釋出", 2, 61.5, 2, "is-w"),
-  word("2026", 20.5, 61.5, 2, "is-w"),
-  textLines([2, 65.6, 32], 2, "mist"),
+  word("Emuera", 2, 65.5, 1.6, "is-w"),
+  word("開發中", 12.8, 65.5, 1.6, "is-w"),
+  word("尚未釋出", 22.1, 65.5, 1.6, "is-w"),
+  word("2026", 33.1, 65.5, 1.6, "is-w"),
+  textLines([2, 68.6, 30], 1, "mist"),
   phonePlate("遊戲", 14.5),
   `</g>`,
 ].join("");

@@ -26,20 +26,22 @@
   --en: "Archivo", "Noto Sans TC", system-ui, sans-serif;
 
   /* ---------- 字級：三種畫面各一組，元件只引用變數 ----------
-     手機（719px 以下）｜分頁視窗（720～1279px）｜全螢幕（1280px 以上） */
-  --fs-label: .875rem;  /* 14｜14｜14  標籤、欄名、圖說 */
-  --fs-small: .875rem;  /* 14｜15｜16  小字、說明、選單 */
-  --fs-body: 1rem;      /* 16｜17｜18  內文 */
-  --fs-lead: 1.125rem;  /* 18｜20｜22  強調、導言、資料的值 */
-  --fs-sub: 1.25rem;    /* 20｜24｜28  區段名、類型、分組標題 */
-  --fs-title: 2.25rem;  /* 36｜52｜72  作品名、大標題 */
+     手機（719px 以下）｜分頁視窗（720～1279px）｜全螢幕（1280px 以上）
+     手機自成一套：內文以「一行 26 個字」反推字級，按鈕、選單、說明和內文同級；
+     標籤只用在一行內排完的短字 */
+  --fs-label: .75rem;   /* 12｜14｜14  標籤、欄名、圖說 */
+  --fs-body: clamp(.8125rem, (100vw - 2 * var(--pad)) / 26.05, .9375rem);   /* 13～15｜17｜18  內文 */
+  --fs-small: var(--fs-body);   /* 同內文｜15｜16  小字、說明、選單 */
+  --fs-lead: 1rem;      /* 16｜20｜22  強調、導言、手機的欄位值 */
+  --fs-sub: 1.125rem;   /* 18｜24｜28  區段名、類型、分組標題 */
+  --fs-title: 1.75rem;  /* 28｜52｜72  作品名、大標題 */
 
   /* ---------- 行高：4px 網格 ---------- */
   --lh-label: 1.25rem;  /* 20｜20｜20 */
   --lh-small: 1.5rem;   /* 24｜24｜28 */
-  --lh-body: 1.75rem;   /* 28｜28｜32 */
-  --lh-lead: 1.75rem;   /* 28｜32｜32 */
-  --lh-sub: 1.75rem;    /* 28｜32｜36 */
+  --lh-body: 1.5rem;    /* 24｜28｜32 */
+  --lh-lead: 1.5rem;    /* 24｜32｜32 */
+  --lh-sub: 1.5rem;     /* 24｜32｜36 */
 
   /* ---------- 版面 ---------- */
   --measure: 36em;        /* 段落寬度：每行最多 36 個字 */
@@ -54,8 +56,8 @@
 }
 @media (min-width: 720px) {
   :root {
-    --fs-small: .9375rem; --fs-body: 1.0625rem; --fs-lead: 1.25rem; --fs-sub: 1.5rem; --fs-title: 3.25rem;
-    --lh-lead: 2rem; --lh-sub: 2rem;
+    --fs-label: .875rem; --fs-small: .9375rem; --fs-body: 1.0625rem; --fs-lead: 1.25rem; --fs-sub: 1.5rem; --fs-title: 3.25rem;
+    --lh-body: 1.75rem; --lh-lead: 2rem; --lh-sub: 2rem;
     --pad: 40px; --rail: 64px; --bar-h: 0px; --tile: 64px;
     --one: max(620px, 100svh);
   }
@@ -123,19 +125,19 @@ main:not(.wrap) { width: 100%; }
   }
   .nav-logo { flex: none; display: flex; align-items: center; min-width: 44px; height: 56px; }
   .nav-logo .cl { display: none; }
-  .nav-brand { display: block; font-weight: 900; font-size: 16px; line-height: 1; letter-spacing: .04em; white-space: nowrap; }
+  .nav-brand { display: block; font-weight: 900; font-size: var(--fs-lead); line-height: 1; letter-spacing: .04em; white-space: nowrap; }
   .nav-brand span { margin-left: .3em; font-weight: 500; font-variation-settings: "wdth" 75; letter-spacing: 0; }
   html:not(.js) .nav-brand span { display: none; }   /* 沒有 JS：五個連結攤開，先讓出位置 */
   .nav-menu { flex: 1; margin-left: clamp(8px, 4.6vw, 22px); }
   .nav-menu ul { display: flex; justify-content: space-between; }
-  .nav-menu a { height: 56px; padding: 0 6px; font-size: clamp(14px, 4.1vw, 16px); }
+  .nav-menu a { height: 56px; padding: 0 6px; font-size: var(--fs-small); }
   .nav-menu a::before { left: 6px; right: 6px; bottom: 0; height: 6px; transform: scaleX(0); transform-origin: left; }
   .nav-menu a[aria-current]::before { transform: none; }
   .nav-menu br, .nav .repos { display: none; }
   .js .nav { justify-content: space-between; padding-right: var(--pad); }
   .js .nav-btn {
     position: relative; display: block; width: 56px; height: 30px;
-    border: 1px solid var(--ink); font-weight: 700; font-size: 14px; line-height: 1;
+    border: 1px solid var(--ink); font-weight: 700; font-size: var(--fs-small); line-height: 1;
   }
   .js .nav-btn::after { content: ""; position: absolute; inset: -9px -13px; }   /* 看起來小，點按範圍仍有 80 × 46 */
   /* 軸：和標頭共用一條線。展開時標頭的下緣線縮成按鈕那麼長，再擴散下移，落在最下面當軸線（動畫在 main.js） */
@@ -149,7 +151,7 @@ main:not(.wrap) { width: 100%; }
   .js .nav-menu li:is(:first-child, :last-child) { flex-grow: 1; }
   .js .nav-menu a {
     justify-content: center; height: 46px; padding: 0 0 4px;
-    font-size: clamp(14px, 3.85vw, 16px); line-height: 1; color: var(--steel);
+    font-size: var(--fs-small); line-height: 1; color: var(--steel);
   }
   .js .nav-menu li:first-child a { justify-content: flex-start; padding-left: var(--pad); }
   .js .nav-menu li:last-child a { justify-content: flex-end; padding-right: var(--pad); }
@@ -388,9 +390,9 @@ html:not(.js) .fly { left: auto; top: auto; right: 0; bottom: 0; transform: none
 @media (max-width: 1000px) {
   .matrix, .matrix tbody { display: block; }
   .matrix thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  /* 程度欄固定寬、靠左：每一列都是獨立的網格，欄寬固定，方塊才會上下對齊（最長是「■■□ 規劃中」） */
+  /* 程度欄固定寬、靠左：每一列都是獨立的網格，欄寬固定，方塊才會上下對齊（最長是「■■□ 規劃中」：方塊 38px ＋ 三個字） */
   .matrix tr {
-    display: grid; grid-template-columns: 1fr 5rem; align-items: baseline; gap: .15rem 1rem;
+    display: grid; grid-template-columns: 1fr calc(38px + 3 * var(--fs-small)); align-items: baseline; gap: .15rem 1rem;
     padding: .85rem 0; border-top: 1px solid var(--rule);
   }
   .matrix td { line-height: var(--lh-small); }
@@ -435,6 +437,12 @@ html:not(.js) .fly { left: auto; top: auto; right: 0; bottom: 0; transform: none
   .matrix td > span[lang="en"], .matrix .tech-note { line-height: var(--lh-label); }
   .matrix tbody th { margin: .3rem 0 .45rem; }
   .lv-key { gap: .2rem 1.2rem; margin-bottom: .9rem; }
+}
+@media (max-width: 719px) {
+  .jump-desc { font-size: var(--fs-small); line-height: var(--lh-small); }
+  .lv-key { display: grid; grid-template-columns: max-content 1fr; column-gap: clamp(1rem, 6vw, 2rem); }   /* 四級排成兩欄，不會剩一個掉到下一行 */
+  /* 三行以內的短文只在標點或空格換行，不會把詞拆開；一句超過一行時才從中間斷 */
+  .page-head p, .jump-desc, .nf-body p { word-break: keep-all; overflow-wrap: anywhere; }
 }
 
 /* ---------- 回首頁：首頁以外每一頁的最尾端，頁尾正上方 ---------- */

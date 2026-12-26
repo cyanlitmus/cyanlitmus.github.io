@@ -298,9 +298,9 @@
 .is-closed .mn-top { border-bottom: 2px solid var(--ink); }
 .mn-brand { font-weight: 900; font-size: 16px; line-height: 1; letter-spacing: .04em; }
 .mn-brand span { margin-left: .3em; font-weight: 500; font-variation-settings: "wdth" 75; letter-spacing: 0; }
-.mn-btn { display: grid; place-items: center; width: 56px; height: 30px; border: 1px solid var(--ink); font-weight: 700; font-size: 14px; line-height: 1; }
+.mn-btn { display: grid; place-items: center; width: 56px; height: 30px; border: 1px solid var(--ink); font-weight: 700; font-size: 13px; line-height: 1; }
 .mn-short { position: absolute; right: 16px; top: 56px; width: 56px; height: 2px; background: var(--ink); }
-.mn-axis { display: flex; justify-content: space-between; padding: 0 16px; border-bottom: 2px solid var(--ink); color: var(--steel); font-weight: 700; font-size: 14px; line-height: 1; }
+.mn-axis { display: flex; justify-content: space-between; padding: 0 16px; border-bottom: 2px solid var(--ink); color: var(--steel); font-weight: 700; font-size: 13px; line-height: 1; }
 .mn-axis span { padding: 14px 0 10px; border-bottom: 4px solid transparent; }
 .mn-axis .is-now { border-color: var(--marker); color: var(--ink); font-weight: 900; }
 
@@ -401,4 +401,11 @@
   .ana { grid-template-columns: minmax(0, 1fr) auto; }
   .ana-note span { display: none; }   /* 窄螢幕只留名稱，數值見規則 */
   .hero-ana .ground-note { font-size: var(--fs-label); line-height: var(--lh-label); }
+}
+
+/* 手機：標籤字級（12px）只用在單行，會換行的說明改用內文字級 */
+@media (max-width: 719px) {
+  .tk p, #states .st-note { font-size: var(--fs-small); line-height: var(--lh-small); }
+  #scale td.w1 { flex: 1 0 calc(100% - 9rem); }   /* 變數和名稱一行，三種畫面的數值一行 */
+  .rules li, .ex { text-wrap: pretty; }
 }

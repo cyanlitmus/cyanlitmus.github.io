@@ -83,7 +83,7 @@ svg.logo-mark { color: var(--steel); }
 .steps li::before { content: counter(st); position: absolute; left: 0; top: 0; font: 800 var(--fs-body)/var(--lh-small) var(--en); font-variation-settings: "wdth" 62; color: var(--marker); }
 .steps li b { color: var(--ink); font-weight: 900; }
 .steps li > b:first-child { margin-right: .6em; }
-code { font: 600 .85em var(--en); font-variation-settings: "wdth" 88; color: var(--ink); background: var(--code-bg); padding: .05em .35em; white-space: nowrap; }
+code { font: 600 max(12px, .85em) var(--en); font-variation-settings: "wdth" 88; color: var(--ink); background: var(--code-bg); padding: .05em .35em; white-space: nowrap; }
 .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.5rem; margin-top: 2.5rem; align-items: start; overflow-x: auto; }   /* 座標表在手機放不下，在這一塊裡橫向捲動 */
 .tables thead ~ tbody td { white-space: nowrap; }
 .tables table { border-collapse: collapse; width: 100%; font-size: var(--fs-small); background: var(--white); border: 2px solid var(--ink); }
@@ -101,3 +101,6 @@ code { font: 600 .85em var(--en); font-variation-settings: "wdth" 88; color: var
 .sw { width: 7.5rem; border: 2px solid var(--ink); font: 600 var(--fs-label)/var(--lh-label) var(--en); font-variation-settings: "wdth" 88; }
 .sw i { display: block; height: 3.5rem; border-bottom: 2px solid var(--ink); }
 .sw span { display: block; padding: .35rem .5rem; }
+
+/* 手機：標籤字級（12px）只用在單行，會換行的說明改用內文字級 */
+@media (max-width: 719px) { .card figcaption p { font-size: var(--fs-small); line-height: var(--lh-small); } }
