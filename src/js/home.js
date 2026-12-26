@@ -274,10 +274,10 @@ if (sigBtn) {
   };
   const charge = (level, delay = 0) => {
     if (!slots.length) {
-      // 手機的標誌上方就是說明文字，訊號弧收緊一點才不會碰到
-      (innerWidth < 720 ? [20, 32, 44, 56] : [28, 46, 64, 82]).forEach((r, i) => {
+      // 最外圈比天線頂端高 29 個單位，home.css 的 --u 和說明文字的下緣都替它留了位置
+      [20, 32, 44, 56].forEach((r, i) => {
         const s = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        Object.entries({ d: arcPath(r), class: 'bar', fill: 'none', 'stroke-width': innerWidth < 720 ? 7 : 11 }).forEach(([key, v]) => s.setAttribute(key, v));
+        Object.entries({ d: arcPath(r), class: 'bar', fill: 'none', 'stroke-width': 7 }).forEach(([key, v]) => s.setAttribute(key, v));
         sig.appendChild(s);
         slots.push(s);
         if (!still.matches) s.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: delay + i * 60, fill: 'backwards' });
@@ -315,18 +315,18 @@ if (sigBtn) {
     }, 2400), delay + 1600);
   };
 
-  // 宇宙回應連載：到這些次數時，宇宙會回一句話
+  // 宇宙回應連載：到這些次數時，宇宙會回一句話。放不下一行時只從標點和 <wbr> 斷
   const REPLIES = {
     50: ['收到了。'],
     100: ['你還在？'],
-    200: ['宇宙開始覺得你有點可愛了。'],
-    300: ['宇宙在想要怎麼回應你的心意。'],
-    400: ['宇宙似乎準備好了。'],
-    450: ['宇宙有點害羞，所以它決定用唱的。'],
-    500: ['這是宇宙的回答。', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
+    200: ['宇宙開始覺得<wbr>你有點可愛了。'],
+    300: ['宇宙在想要怎麼<wbr>回應你的心意。'],
+    400: ['宇宙似乎<wbr>準備好了。'],
+    450: ['宇宙有點害羞，所以它決定<wbr>用唱的。'],
+    500: ['這是<wbr>宇宙的回答。', 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'],
   };
   const answer = (at100, [zh, song]) => {
-    reply.innerHTML = `${zh}──宇宙`
+    reply.innerHTML = `${zh}<span>──宇宙</span>`
       + (song ? ` <a class="signal-song" href="${song}" target="_blank" rel="noopener">▶ 收聽</a>` : '');
     if (still.matches) {
       if (at100) charge(at100);
@@ -369,7 +369,7 @@ if (sigBtn) {
 
     const tone = getComputedStyle(count).color;
     const huge = parseFloat(getComputedStyle(count).fontSize) > 50;   // 手機的計數器本來就很大，放大的幅度收小
-    const [pop, tap] = huge ? [1.35, 1.12] : [2.6, 1.5];
+    const [pop, tap] = huge ? [1.35, 1.12] : [1.6, 1.25];
     count.animate(big
       ? [{ transform: `scale(${pop})`, background: PINK, color: PAPER }, { transform: `scale(${pop})`, background: PINK, color: PAPER, offset: 0.3 }, { transform: 'scale(1)', background: 'transparent', color: tone }]
       : [{ transform: `scale(${tap})` }, { transform: 'scale(1)' }],

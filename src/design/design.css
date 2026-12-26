@@ -163,7 +163,8 @@
 .x-card.is-framed { border-color: var(--ink); }
 .x-plum { display: flex; justify-content: center; align-items: center; align-self: stretch; justify-self: stretch; margin: -1rem -.75rem; background: var(--signal); color: var(--white); font: 800 1.125rem/1.2 var(--en); letter-spacing: -.02em; gap: .3em; white-space: nowrap; }
 .x-plum em { color: var(--marker); font-style: normal; }
-.x-plum i { color: var(--mist); font-style: normal; }
+.x-plum b { font-size: 2.25rem; line-height: 1.1; }
+.x-plum small { font: 500 var(--fs-label)/1.4 var(--zh); letter-spacing: 0; }
 .x-cuts { display: flex; justify-content: center; gap: 4px; width: 100%; }
 .x-cuts i { flex: 0 1 4.5rem; height: 2.5rem; background: var(--signal); clip-path: polygon(1rem 0, 100% 0, calc(100% - 1rem) 100%, 0 100%); }
 .x-cuts i:nth-child(2) { background: var(--marker); }
@@ -171,16 +172,15 @@
 .x-cuts.is-bad i:nth-child(2) { clip-path: polygon(2.2rem 0, 100% 0, calc(100% - 2.2rem) 100%, 0 100%); }
 .x-cuts.is-bad i:nth-child(3) { clip-path: polygon(.3rem 0, 100% 0, calc(100% - .3rem) 100%, 0 100%); }
 .x-page { display: block; width: 100%; }
-/* 強調字磚、標語、資訊塊：樣式和 home.css 的 .tagline、.lock 相同，那邊改了這裡要跟著改 */
-:is(.x-plum, .tag-demo) mark { display: inline-block; line-height: 1.2em; padding: 0 .56em 0 .52em; background: var(--dim-signal); color: var(--white); clip-path: polygon(.48em 0, 100% 0, calc(100% - .48em) 100%, 0 100%); }
+/* 標語、資訊塊：樣式和 home.css 的 .tagline、.lock 相同，那邊改了這裡要跟著改 */
 .dg.is-plum { background: var(--signal); color: var(--white); }
-.tag-demo { display: grid; grid-template-columns: max-content max-content; gap: .06em .1em; font: 800 clamp(1.75rem, 6cqw, 4rem)/1.2 var(--en); letter-spacing: -.02em; white-space: nowrap; }
+.tag-demo { --row: 1.2em; --st: calc(var(--row) * .4); position: relative; display: grid; grid-template-columns: 3em 2.72em; column-gap: .26em; width: max-content; margin: .5em .3em; font: 800 clamp(1.75rem, 9cqw, 5rem)/var(--row) var(--en); letter-spacing: -.02em; white-space: nowrap; }
 .tag-demo > span { display: contents; }
-.tag-demo > span > * { position: relative; left: var(--dx, 0px); }
-.tag-demo > span:nth-child(1) > * { --dx: 1.008em; }
-.tag-demo > span:nth-child(2) > * { --dx: .504em; }
-.tag-demo > span > span { justify-self: end; color: var(--mist); }
-.tag-demo > span:last-child > mark { background: var(--white); color: var(--marker); }
+.tag-demo > span > * { position: relative; left: calc(var(--dx, 0px) + var(--n)); background: none; color: inherit; font-variation-settings: "wdth" var(--w); }
+.tag-demo > span:nth-of-type(2) > * { --dx: var(--st); }
+.tag-demo > span:nth-of-type(1) > * { --dx: calc(var(--st) * 2); }
+.tag-demo mark::first-letter { color: var(--marker); }
+.tag-demo i { position: absolute; top: -.35em; bottom: -.35em; left: var(--l); border-left: 1px solid var(--mist); transform: skewX(-21.8deg); }
 .lock-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2rem 3rem; }
 .lock-demo { --size: 3.02; display: block; width: 16.4em; font: 700 var(--k)/1 var(--en); white-space: nowrap; }
 .ld-top { display: flex; gap: .3em; height: calc(var(--size) * .7em); }
@@ -260,7 +260,7 @@
 .hero-ana .ground-note { position: absolute; left: calc(var(--u) * 1.08); top: calc(50% + .6rem); max-width: calc(var(--u) * 2.83); font-size: var(--fs-small); line-height: var(--lh-small); }
 
 /* 11 斷點線框：--w 是畫面寬度（10px 一單位），共用同一個比例 */
-#frames { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; --k: clamp(1.6px, .255cqw, 3px); }
+#frames { display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start; --k: clamp(1.6px, (100cqw - 156px) / 464, 3px); }
 #frames figure { width: calc(var(--w) * var(--k)); }
 #frames svg { display: block; width: 100%; outline: 2px solid var(--ink); background: var(--paper); }
 #frames figcaption { white-space: nowrap; margin-top: .6rem; font-size: var(--fs-label); line-height: var(--lh-label); color: var(--steel); }

@@ -49,7 +49,7 @@ scripts: ["/design/design.js"]
         <li><b>先用現有的顏色</b>依序考慮核心色、輔助色。真的需要新顏色，就在 <code>:root</code> 命名，並在 01 寫清楚用途。不在程式裡混色。<span class="ex">離開網站的檔案（favicon、標誌匯出）可以直接寫色碼。</span></li>
         <li><b>深色塊只有兩種</b>黑色給操作和頁面結構：欄名牌、名冊、箭頭方塊、按鈕、頁尾。梅紫給作品和氣氛：斜線右側的色面、遊戲區、狀態欄、宇宙的回答。</li>
         <li><b>玫瑰粉是唯一的粉</b>用在斜線、記號和互動。粉色底上的字用黑。</li>
-        <li><b>梅紫底上的強調用字磚</b>在字的後面墊暗梅紫斜切底，字用白，其他字退成霧灰。一組裡最重要的那一塊反白：純白底、玫瑰粉字，對比 3.98，只用在 19px 以上的粗體。玫瑰粉底留給「選中」和 hover，不拿來強調文字。</li>
+        <li><b>梅紫底上的玫瑰粉字只用在標語的字首</b>對比 3.01，只夠用在 24px 以上，或 19px 以上的粗體。小字用白和霧灰，要強調就加大或加粗，不換顏色。</li>
         <li><b>細線灰不承載資訊</b>只做分隔和裝飾。少了它就看不懂的圖形（如程度量表的空格）用鋼灰。</li>
         <li><b>白板要有黑框</b>純白和紙白太接近，白底的卡片、表格要加 2px 黑框。<span class="ex">導軌只在右側加一條。</span></li>
       </ol>
@@ -130,9 +130,11 @@ scripts: ["/design/design.js"]
         <li><b>欄名牌</b>每一段的名稱都用同一塊黑色牌子：中文用區段級，後面接標籤級的英文，英文全大寫、字距 <code>.08em</code>。</li>
         <li><b>欄位</b>欄名在上、值在下。值才是主角，不加分隔線，靠間距分開。</li>
         <li><b>內文只寫中文</b>不附英文翻譯。英文只用在標籤、名稱、專業術語和標語。</li>
-        <li><b>eraTCL 的標語</b>寫成 <code>#And this, they called making love.</code>。在首屏是一行白字。遊戲區改用首字大寫，分成三行，中間有一條看不見的斜軸：一般的字靠在軸左，This、Called、Love 靠在軸右，用字磚強調。右邊直著讀也是一句話。</li>
+        <li><b>eraTCL 的標語</b>寫成 <code>#And this, they called making love.</code>。在首屏是一行白字。遊戲區改用首字大寫、去掉句點，排成三行：三行的開頭、右邊那個字的字首、結尾，各自落在一條看不見的 5:2 斜線上。T、C、L 用玫瑰粉，沿著中間那條線讀就是作品名。</li>
+        <li><b>長短差用字寬補</b>每個字各有自己的字寬（Archivo 的 <code>wdth</code>）和左右微調，寫在作品資料裡，不拉字距。對齊看字的墨跡，不看字框。</li>
       </ol>
-      <figure class="dg is-plum"><p class="tag-demo" lang="en"><span><span>#And</span> <mark>This,</mark></span> <span><span>They</span> <mark>Called</mark></span> <span><span>Making</span> <mark>Love.</mark></span></p></figure>
+      <p class="dg-cap">細線是示意，成品不畫出來</p>
+      <figure class="dg is-plum">{% for w in works.games %}{% if w.tagline %}<p class="tag-demo" lang="en">{% for line in w.tagline %}<span><span style="--w:{{ line[0][1] }};--n:{{ line[0][2] }}em">{{ line[0][0] }}</span> <mark style="--w:{{ line[1][1] }};--n:{{ line[1][2] }}em">{{ line[1][0] }}</mark></span> {% endfor %}<i style="--l:.408em"></i><i style="--l:3.678em"></i><i style="--l:6.541em"></i></p>{% endif %}{% endfor %}</figure>
     </section>
 
     <!-- ===== C 版面 ===== -->
@@ -161,14 +163,14 @@ scripts: ["/design/design.js"]
 
     <section>
       <div class="sec-title"><b lang="en">10</b><h2>首屏<span lang="en">Hero</span></h2></div>
-      <p class="dg-cap">四種畫面共用同一套構圖，比例相同</p>
+      <p class="dg-cap">五種畫面共用同一套構圖，比例相同</p>
       <div class="dg"><div id="frames"></div></div>
       <ol class="steps rules after">
         <li><b>位置由變數推算</b>先決定名字大小和主視覺寬度，斜線、職稱、資訊塊再依序算出來。各尺寸只改變數，不另外排版。</li>
         <li><b>主視覺貼著文字，不貼著畫面</b>人物和名字、職稱、資訊塊的間距大約 10～40px。視窗很扁時，名字受高度限制會有剩餘的寬度：先放大人物，再讓人物離開右緣，把空白留在人物右邊。<span class="ex">21:9 以上整組置中。</span></li>
-        <li><b>主視覺用沒有臉的版本</b>靠右，頭可以超出地平線。手機露到腰部，只有職稱以下的高度不夠時才裁短。</li>
+        <li><b>主視覺用沒有臉的版本</b>靠右，頭可以超出地平線。任何尺寸都要看得到整顆頭和上半身，約是圖的七成以上。高度不夠時把人物縮小，不裁切。<span class="ex">手機露到腰部，只有職稱以下的高度不夠時才裁短。</span></li>
         <li><b>箭頭</b>停在斜線腳下的黑色方塊。捲動後移到右下角，改成「回到頁首」。<span class="ex">手機的向下箭頭在正中央、沒有黑底；往下讀時收起，往上捲才出現。</span></li>
-        <li><b>入口清單</b>寬的版面放在左下，直式平板排成底部一列。手機不放，頁首已經有相同的五項。</li>
+        <li><b>入口清單</b>寬的版面放在左下。接近正方形的視窗和直式平板，左下放不下，改排成底部一列。手機不放，頁首已經有相同的五項。</li>
       </ol>
       <p class="dg-cap" style="margin-top:2.5rem">eraTCL 資訊塊：任何尺寸都是同一個形狀</p>
       <figure class="dg is-plum"><div class="lock-row" id="locks"></div></figure>
@@ -186,6 +188,7 @@ scripts: ["/design/design.js"]
         <li><b>清單要放得下十項以上</b>作品用「舞台＋名冊」：舞台一次一部，名冊列出全部。稱號用可以換行的字磚。新增項目只會讓名冊或字磚變多，不會改變版面。</li>
         <li><b>切換時位置不動</b>寬的版面先保留最長那部的高度。手機的名冊緊接在封面下，內文放最後。</li>
         <li><b>成人作品排最後</b>點選前，名冊只顯示「18+」。</li>
+        <li><b>會變大的東西，先替最大的狀態留位置</b>聯絡的標誌會伸縮，充能後還會長出訊號弧。先扣掉這些空間，再決定標誌多大，才不會碰到信箱和說明。計數器放在圓環正中間，手機放在標誌左上方。</li>
       </ol>
       <p class="dg-cap">名冊的欄數，依作品數量</p>
       <div class="tables one"><table id="rosters"></table></div>
