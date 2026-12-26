@@ -60,6 +60,9 @@
 .page-design .tables td.nt { min-width: 13rem; }
 .page-design .tables tbody th { white-space: normal; min-width: 9rem; }
 
+/* 規範用語：上下兩張表的第一欄同寬 */
+:is(#levels, #terms) tbody th { width: 14rem; }
+
 /* 01 特殊輔助色表 */
 #special th code { display: block; font-size: var(--fs-label); background: none; padding: 0; color: var(--steel); font-weight: 600; }
 
