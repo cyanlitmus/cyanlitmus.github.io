@@ -1,20 +1,18 @@
-{#- 首頁的選單連結用 #games（才能捲動與標示目前段落），其他頁用 /#games 回首頁的段落 -#}
+{#- 全站共用的導覽：720px 以上是左側導軌，手機是頂端一列。
+    首頁的選單連結用 #games（才能捲動與標示目前段落），其他頁用 /#games 回首頁的段落 -#}
+{%- from "partials/mark.njk" import mark -%}
 {%- set isHome = page.url == "/" -%}
 {%- set base = "" if isHome else "/" -%}
-  <!-- ===== Bar ===== -->
-  <header class="bar">
-    <nav class="bar-inner wrap" aria-label="主選單 Main">
-      <a class="brand" href="{{ '#top' if isHome else '/' }}">柯青 <span lang="en">Climus</span></a>
-
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav-toggle-label">選單</span>
-      </button>
-
-      <ul class="nav-menu" id="nav-menu">
+  <!-- ===== 導覽 ===== -->
+  <header class="nav">
+    <a class="nav-logo" href="{{ '#top' if isHome else '/' }}" aria-label="柯青 Climus，{{ '回到頁首' if isHome else '回首頁' }}">{{ mark("nav") }}</a>
+    <nav class="nav-menu" aria-label="主選單 Main">
+      <ul>
 {%- for item in site.nav %}
-        <li><a href="{{ base }}#{{ item.id }}">{{ item.zh }} <span lang="en">{{ item.en }}</span></a></li>
+        <li><a href="{{ base }}#{{ item.id }}">{{ item.zh }}</a></li>
 {%- endfor %}
-        <li class="nav-dev"><a href="/developer/"{% if page.url == "/developer/" %} aria-current="page"{% endif %}>開發技能 <span lang="en">Dev Skills</span></a></li>
+        <li><a href="/developer/"{% if page.url == "/developer/" %} aria-current="page"{% endif %}>開發<br>技能</a></li>
       </ul>
     </nav>
+{% include "partials/repos.njk" %}
   </header>

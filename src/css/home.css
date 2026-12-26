@@ -1,0 +1,675 @@
+/* =========================================================
+   首頁
+   ---------------------------------------------------------
+   變數、導覽、箭頭方塊在 style.css。
+   寬度分三種：手機 719px 以下｜分頁視窗 720～1279px｜全螢幕 1280px 以上。
+   main 是容器：版面寬度一律用 cqw（扣掉導軌與捲軸後的內容寬），不用 vw。
+   主斜線的斜率是 5:2：高度 × .4 ＝ 水平位移
+   ========================================================= */
+main { container-type: inline-size; }
+
+/* ---------- 首屏 ----------
+   柯青直排，Climus 站在地平線（--ly）上；斜線從地平線切到底，左邊紙白、右邊梅紫。
+   全部位置由這些變數算出來，各尺寸只改變數：
+     --H 首屏高     --top 名字的上緣   --ch 一個中文字的大小    --ly 地平線
+     --x 斜線底端的右緣  --bw 斜線的寬  --fh 斜線的高  --dx 斜線上下端的水平位移  --foot 斜線底端到首屏底的距離
+     --rs 職稱字級  --ry 職稱上緣      --g 職稱到斜線的距離
+     --aw 主視覺寬  --al 主視覺左緣    --k eraTCL 資訊塊的大小 */
+.hero {
+  position: relative; height: var(--H); overflow: clip;
+  --in: calc(var(--ch) * 1.08);
+  --ly: calc(var(--top) + var(--ch));
+  --fh: calc(var(--H) - var(--ly) - var(--foot, 0px));
+  --dx: calc(var(--fh) * .4);
+}
+.hero > *, .hero-name > span, .role > span { position: absolute; }
+.hero-field, .hero-slash { inset: var(--ly) 0 auto; height: var(--fh); }
+.hero-field { background: var(--signal); clip-path: polygon(calc(var(--x) + var(--dx)) 0, 100% 0, 100% 100%, var(--x) 100%); }
+.hero-slash { background: var(--marker); clip-path: polygon(calc(var(--x) + var(--dx) - var(--bw)) 0, calc(var(--x) + var(--dx)) 0, var(--x) 100%, calc(var(--x) - var(--bw)) 100%); }
+.hero-line { left: calc(var(--pad) + var(--in)); right: 0; top: var(--ly); height: 2px; background: var(--ink); }
+.hero-art { inset: 0; overflow: clip; pointer-events: none; }
+.hero-art img { position: absolute; width: var(--aw); max-width: none; height: auto; }
+
+.hero-name { inset: 0; pointer-events: none; }
+.hero-name .zh { left: var(--pad); top: var(--top); writing-mode: vertical-rl; font-size: var(--ch); line-height: 1; white-space: nowrap; }
+/* Climus：放大到 1.3 倍字身，大寫高度和「柯」相同；行高壓到 .74，再用負下距補掉基線到盒底的空隙，字底才會坐在地平線上 */
+.hero-name .en { left: calc(var(--pad) + var(--in)); top: var(--top); height: var(--ch); display: flex; align-items: flex-end; }
+.hero-name .en > span { display: block; margin-bottom: -.037em; font-weight: 800; font-variation-settings: "wdth" 62; font-size: calc(var(--ch) * 1.3); line-height: .74; letter-spacing: -.03em; }
+
+/* 職稱：第二行跟著斜線退一階（行高 1.06 × .4） */
+.role { inset: 0; font-weight: 900; font-size: var(--rs); line-height: 1.06; white-space: nowrap; pointer-events: none; }
+.role > span { top: var(--ry); }
+.role > span > span { display: block; }
+.role > span > span + span { transform: translateX(-.424em); }
+.role-a { right: calc(100% - (var(--x) - var(--bw) + (var(--ly) + var(--fh) - var(--ry) - 1.1em) * .4) + var(--g)); }
+.role-b { left: calc(var(--x) + (var(--ly) + var(--fh) - var(--ry)) * .4 + var(--g)); color: var(--white); }
+
+/* 入口清單 */
+.entries a { display: flex; align-items: center; gap: 16px; min-height: 72px; padding: 8px 0; border-top: 2px solid var(--ink); text-decoration: none; color: var(--ink); }
+.entry-text { margin-right: auto; }
+.entries b { display: block; font-weight: 900; font-size: 20px; line-height: 1.3; }
+.entries small { display: block; color: var(--steel); font-weight: 500; font-size: var(--fs-label); line-height: 1.4; text-wrap: balance; }
+.entries svg { flex: none; width: 40px; height: 40px; padding: 10px; background: var(--ink); color: var(--white); fill: none; stroke: currentColor; stroke-width: 2.6; transition: background .2s, color .2s; }
+.entries a:first-child svg, .entries a:hover svg { background: var(--marker); color: var(--ink); }
+.hero-cap { right: 20px; top: clamp(24px, 4vh, 48px); writing-mode: vertical-rl; color: var(--steel); font-weight: 500; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .06em; }
+
+/* eraTCL 資訊塊：裝飾字。寬 16.4em，內部全用 em，整塊只隨 --k 縮放，任何尺寸形狀都一樣。
+   上下兩行等寬；「開發中」和 eraTCL 的大寫等高，左緣是主斜線的 5:2 */
+.lock { --size: 3.02; width: 16.4em; font: 700 var(--k)/1 var(--en); color: var(--white); text-decoration: none; white-space: nowrap; }
+.lock-top { display: flex; gap: .3em; height: calc(var(--size) * .7em); }
+.lock-top b { flex: none; font-weight: 800; font-size: calc(var(--size) * 1em); line-height: .7; letter-spacing: -.015em; }
+.lock-state { flex: 1; display: grid; place-items: center; padding-left: .5em; background: var(--white); color: var(--ink); font: 900 1.1em/1 var(--zh); letter-spacing: .02em; clip-path: polygon(.77em 0, 100% 0, 100% 100%, 0 100%); }
+.lock-tag { display: block; margin-top: .52em; line-height: 1.1; }
+.lock:hover { color: var(--white); }
+.lock:hover .lock-state { background: var(--marker); }
+
+/* 手機：和其他尺寸同一套構圖。斜線從職稱的位置反推，主視覺露到腰部，底部是 eraTCL 和箭頭 */
+@media (max-width: 719px) {
+  .hero {
+    --H: max(var(--one), 390px); --top: 16px; --base: 112px;   /* --base：第二條地平線到底部的高度 */
+    --ch: min((100cqw - 2 * var(--pad)) / 3.9, 19svh);
+    --bw: clamp(28px, 8.6cqw, 38px);
+    --rs: calc(var(--ch) * .385); --ry: calc(var(--ly) + 14px);
+    --ax: calc(var(--pad) + var(--in));
+    --g: calc((var(--ch) * 2.82 - var(--rs) * 4.88 - var(--bw)) / 2);
+    --x: calc(var(--ax) + var(--rs) * 2.44 + var(--g) + var(--bw) - (var(--H) - var(--ry) - var(--rs) * 1.1) * .4);
+    --rb: calc(var(--ry) + var(--rs) * 2.2);   /* 職稱的下緣 */
+    --aw: clamp(min(56cqw, 231px), (var(--H) - var(--base) - var(--rb)) / 1.86, 92cqw);
+    --lx: max(var(--ax), calc(var(--x) + 47px));
+    --k: clamp(10px, (100cqw - 12px - var(--lx)) / 16.4, 16px);
+  }
+  .hero-field::after { content: ""; position: absolute; inset: auto 0 calc(var(--base) - 2px); height: 2px; background: var(--ink); }
+  .hero-art { bottom: var(--base); }
+  .hero-art img { left: calc(100cqw - var(--aw) * .95); top: calc(var(--rb) - var(--aw) * .045); }
+  .entries, .hero-cap { display: none; }
+  .lock { left: calc(var(--lx) + 1px); top: calc(var(--H) - var(--base) + 14px); }
+}
+
+/* 分頁視窗：斜線固定在版面 38%，主視覺收在 eraTCL 上方 */
+@media (min-width: 720px) {
+  .hero {
+    --H: var(--one); --top: clamp(32px, 5vh, 56px);
+    --ch: min(21.9cqw, 22vh);
+    --bw: clamp(40px, 3.6vw, 76px);
+    --rs: calc(var(--ch) * .35); --ry: calc(var(--ly) + clamp(14px, 2.6vh, 28px)); --g: calc(var(--ch) * .13);
+    --x: 38cqw; --aw: 46cqw;
+    --k: min(22px, (56cqw - 52px) / 16.4);
+  }
+  .hero-art { bottom: calc(104px + var(--foot, 0px)); }
+  .hero-art img { right: -3%; top: calc(var(--ly) + 150px); }
+  .entries { left: var(--pad); bottom: clamp(40px, 6.5vh, 72px); width: 236px; }
+  .entries a { gap: 8px; }
+  .hero-cap { display: none; }
+  .lock { left: calc(44cqw + 32px); bottom: calc(var(--foot, 0px) + 92px - 3.73em); }
+}
+/* 直式平板：三個入口改成底部一列，斜線拉到那一列為止 */
+@media (min-width: 720px) and (max-width: 1279px) and (max-aspect-ratio: 5/6) {
+  .hero {
+    --foot: 96px;
+    --x: calc(74cqw - var(--fh) * .4);
+    --aw: min((var(--fh) - 104px - var(--ch) * 1.05) / 1.3, 68cqw);
+  }
+  .hero-art img { right: calc(var(--aw) * -.05); top: auto; bottom: calc(var(--aw) * -.836); }
+  .entries { inset: auto 0 0; width: auto; height: var(--foot); display: grid; grid-template-columns: repeat(3, 1fr); background: var(--paper); border-top: 2px solid var(--ink); }
+  .entries a { height: 100%; padding: 0 16px 0 24px; border-top: 0; }
+  .entries a:first-child { padding-left: var(--pad); }
+  .entries a + a { border-left: 2px solid var(--ink); }
+}
+/* 平板橫放、全螢幕：主視覺靠右、頭超出地平線；名字放大到主視覺旁邊 */
+@media (min-width: 900px) and (min-aspect-ratio: 5/4), (min-width: 1280px) {
+  .hero {
+    --li: 186px;   /* 入口清單的高度 */
+    --top: clamp(24px, 5svh, 48px); --bw: clamp(36px, 3.9vw, 50px);
+    --aw: calc(var(--H) * .43); --al: calc(100cqw - var(--aw) * .93);
+    --ch: clamp(96px, min((var(--al) + var(--aw) * .06 - var(--pad)) / 3.96, (var(--H) - var(--top) * 2 - var(--li) - 24px) / 2), 220px);
+    --rs: calc(var(--ch) * .33); --ry: calc(var(--ly) + clamp(14px, 2.6vh, 34px)); --g: calc(var(--ch) * .12);
+    --x: calc(var(--al) + var(--aw) * .04 - var(--rs) * 2 - var(--g) - (var(--H) - var(--ry)) * .4);
+    --lx: 56px;
+    --k: clamp(14px, min(var(--H) * .024, (var(--al) + var(--aw) * .04 - var(--x) - var(--lx)) / 16.4), 40px);
+    --edge: clamp(24px, 5svh, 48px);
+  }
+  .hero-line { z-index: 0; }
+  .hero-art { bottom: 0; }
+  .hero-art img { right: auto; left: var(--al); top: calc(var(--H) * 1.05 - var(--aw) / .4681); }
+  .entries { bottom: var(--edge); }
+  .entries a { min-height: 60px; padding: 3px 0; }
+  .lock { left: calc(var(--x) + var(--lx)); bottom: var(--edge); }
+}
+@media (min-width: 900px) and (max-width: 1279px) and (min-aspect-ratio: 5/4) { .hero { --H: max(560px, 100svh); } }
+@media (min-width: 900px) and (max-width: 1010px) and (min-aspect-ratio: 5/4), (min-width: 720px) and (max-width: 899px) and (min-aspect-ratio: 5/6) { .entries { bottom: 84px; } }   /* 讓開箭頭方塊 */
+@media (min-width: 720px) and (max-width: 899px) and (min-aspect-ratio: 5/6) { .entries { width: 220px; } }
+@media (min-width: 1280px) {
+  .hero {
+    --H: max(560px, 100svh);
+    --li: 216px; --lw: min(26vw, 440px);   /* 入口清單的高與寬 */
+    --top: clamp(40px, 6.5vh, 80px); --bw: clamp(40px, 3.6vw, 76px);
+    --aw: min(var(--H) * .47, 34cqw); --al: calc(100cqw - var(--aw) * .95);
+    --ch: clamp(120px, min((var(--al) + var(--aw) * .03 - var(--pad)) / 3.96, (var(--H) - var(--top) * 2 - var(--li) - 32px) / 2), 460px);
+    /* 斜線跟著名字右緣走，但箭頭方塊至少離入口清單 28px */
+    --x: max(min(var(--al) + var(--aw) * .02, var(--pad) + var(--ch) * 3.9) - var(--rs) * 2 - var(--g) - (var(--H) - var(--ry)) * .4, var(--pad) + var(--lw) + 47px + var(--bw) / 2);
+    --lx: clamp(72px, 5vw, 96px);
+    --edge: clamp(32px, 7vh, 80px);
+  }
+  .hero-cap { display: block; }
+  .entries { width: var(--lw); bottom: clamp(40px, 6.5vh, 72px); }
+  .entries a { gap: 16px; min-height: 72px; padding: 8px 0; }
+  .entries b { font-size: 22px; }
+  .entries small { font-size: 15px; }
+}
+@media (min-width: 1280px) and (max-height: 780px) { .hero { --li: 186px; } .entries a { min-height: 60px; padding: 3px 0; } }
+@media (min-width: 1280px) and (max-height: 620px) { .hero { --li: 174px; } .entries a { min-height: 56px; padding: 0; } }
+@media (min-width: 1280px) and (max-aspect-ratio: 4/3) { .hero { --lw: 0px; } .entries { width: 270px; bottom: 100px; } }
+
+/* 首屏入場：斜線劈下 → 地平線畫出、梅紫展開 → Climus 從線上長出、職稱從斜線兩側滑出 → 主視覺由上而下 → eraTCL、箭頭。1.4 秒內完成 */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slash { animation: slash-down .3s var(--ease) both; }
+  .hero-line { transform-origin: left; animation: grow-x .3s var(--ease) .05s both; }
+  .hero-field { animation: field-open .45s var(--ease) .2s both; }
+  .hero-name .en > span { animation: rise .35s var(--ease) .25s both; }
+  .role-a { animation: wipe-left .3s var(--ease) .35s both; }
+  .role-b { animation: wipe-role .3s var(--ease) .35s both; }
+  .hero-art img { animation: wipe-down .6s cubic-bezier(.6, 0, .3, 1) .35s both; }
+  .entries a { animation: wipe-right .3s var(--ease) .12s both; }
+  .lock { animation: wipe-right .35s var(--ease) .7s both; }
+  .lock-state { animation: state-on .3s steps(1) .95s both; }
+  .fly[data-down] { animation: wipe-down .3s var(--ease) 1.1s both; }
+  .fly.is-down svg { animation: drop 1.2s var(--ease) 1.5s 3; }
+  .fly.is-down:hover svg { animation: drop-again .9s var(--ease); }
+}
+@keyframes slash-down { from { clip-path: polygon(calc(var(--x) + var(--dx) - var(--bw)) 0, calc(var(--x) + var(--dx)) 0, calc(var(--x) + var(--dx)) 0, calc(var(--x) + var(--dx) - var(--bw)) 0); } }
+@keyframes field-open { from { clip-path: polygon(calc(var(--x) + var(--dx)) 0, calc(var(--x) + var(--dx)) 0, var(--x) 100%, var(--x) 100%); } }
+@keyframes grow-x { from { transform: scaleX(0); } }
+/* 四周留 1em 餘裕：行高壓得很低、第二行左移，字形都會超出盒子，停在 inset(0) 會被裁掉 */
+@keyframes rise { from { clip-path: inset(100% -1em 0); } to { clip-path: inset(-1em -1em 0); } }
+@keyframes wipe-right { from { clip-path: inset(-1em 100% -1em 0); } to { clip-path: inset(-1em -1em -1em 0); } }
+@keyframes wipe-left { from { clip-path: inset(-1em 0 -1em 100%); } to { clip-path: inset(-1em); } }
+@keyframes wipe-role { from { clip-path: inset(-1em calc(100% + 1em) -1em -1em); } to { clip-path: inset(-1em); } }
+@keyframes wipe-down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+@keyframes state-on { from { background: var(--marker); } }
+/* 箭頭穿過方塊。圖示本身轉了 180 度，所以位移方向是反的 */
+@keyframes drop { 45% { transform: translateY(-190%); } 45.1% { transform: translateY(190%); } 90%, 100% { transform: none; } }
+@keyframes drop-again { 45% { transform: translateY(-190%); } 45.1% { transform: translateY(190%); } 90%, 100% { transform: none; } }
+
+/* ---------- 各段共用 ----------
+   每一段至少佔滿一屏（--one），下一段不會露出來。區段名是左上角的黑色欄名牌 */
+.games, .novels, .about, .contact { position: relative; display: flex; flex-direction: column; min-height: var(--one); overflow: clip; }
+.plate { position: relative; z-index: 3; flex: none; width: max-content; display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 24px 0 var(--pad); background: var(--ink); color: var(--white); }
+.plate h2 { font-size: var(--fs-sub); line-height: 1.3; }
+.plate span { font-weight: 600; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
+@media (max-width: 719px) { .plate { height: 46px; padding-right: 16px; } }
+
+/* ---------- 作品：舞台＋名冊 ----------
+   舞台一次放一部，名冊列出全部；新增作品只會讓名冊變長 */
+.games, .novels { --bw: clamp(28px, 2.6cqw, 56px); --cols: var(--n); --rows: 1; --cell: 112px; --rows-h: calc((var(--cell) + 3px) * var(--rows)); }
+.stage { position: relative; }
+.cover img { filter: none; }
+/* 沒有 JS：作品依序列出 */
+html:not(.js) .work { padding: 32px var(--pad); }
+html:not(.js) .stage { margin-top: 0; }
+html:not(.js) .cover { width: 240px; margin: 20px 0; }
+html:not(.js) .cover img { width: 100%; height: auto; }
+html:not(.js) .games :is(h3, .info) { position: static; width: auto; height: auto; margin: 0; padding: 16px 0; }
+html:not(.js) .games h3 { font-size: 72px; white-space: normal; }
+html:not(.js) .ground { display: none; }
+
+/* 名冊：格子的左右緣是 5:2 斜線，相鄰兩格貼齊；每列頭尾的外側切直 */
+.roster { --sk: calc(var(--cell) * .4); position: relative; z-index: 3; flex: none; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); overflow: clip; }
+.cell { --l: var(--sk); --r: var(--sk); position: relative; height: var(--cell); color: var(--white); text-decoration: none; clip-path: polygon(var(--l) 0, 100% 0, calc(100% - var(--r)) 100%, 0 100%); }
+.cell-pic { overflow: hidden; }
+.cell-pic img { position: absolute; left: 50%; top: 50%; width: var(--zoom); max-width: none; height: auto; transform: translate(calc(var(--face-x) * -1), calc(var(--face-y) * -1)); }
+.cell-pic b { position: absolute; inset: 0; display: grid; place-content: center; color: var(--white); font: 800 24px/1 var(--en); }
+
+@media (max-width: 719px) {
+  .roster { background: var(--paper); }
+  .is-few { --cell: 104px; }
+  .is-mid { --cols: 5; --cell: 84px; }
+  .is-many { --cols: 6; --cell: 76px; }
+  .is-few .cell:first-child, .is-mid .cell:nth-child(5n + 1), .is-many .cell:nth-child(6n + 1) { --l: 0px; --pl: 0px; }
+  .is-few .cell:last-child, .is-mid .cell:nth-child(5n), .is-many .cell:nth-child(6n) { --r: 0px; --pr: 0px; }
+  .cell { width: calc(100% + var(--sk)); margin-left: calc(var(--sk) / -2); --p: 2px; }
+  .cell-pic { position: absolute; inset: 0; background: var(--ink); clip-path: polygon(calc(var(--l) + var(--pl, var(--p))) var(--p), calc(100% - var(--pr, var(--p))) var(--p), calc(100% - var(--r) - var(--pr, var(--p))) calc(100% - var(--p)), var(--pl, var(--p)) calc(100% - var(--p))); }
+  .cell-text { display: none; }
+  .cell img { filter: saturate(.55) brightness(.82); }
+  .cell[aria-selected="true"] { background: var(--marker); --p: 6px; }
+  .cell[aria-selected="true"] img { filter: none; }
+  .cell:focus-visible { outline: 0; background: var(--ink); --p: 6px; }
+}
+@media (min-width: 720px) {
+  .games, .novels { --cols: 4; --rows: var(--rows-4); --cell: clamp(68px, 7svh, 140px); }
+  .roster { row-gap: 3px; padding: 3px calc(clamp(48px, var(--pad), 64px) + 3px) 0 0; background: var(--paper); }
+  .roster::after { content: ""; position: absolute; right: 0; top: 3px; bottom: 0; width: clamp(48px, var(--pad), 64px); background: var(--ink); }   /* 留給箭頭方塊的位置 */
+  .cell { display: flex; align-items: center; gap: 14px; width: calc(100% + var(--sk) - 3px); margin-left: calc(var(--sk) / -2); background: var(--ink); }
+  .cell-pic { position: relative; flex: none; width: calc(var(--cell) * 1.42); height: 100%; background: var(--signal); clip-path: polygon(var(--l) 0, 100% 0, calc(100% - var(--sk)) 100%, 0 100%); }
+  .cell-pic b { background: var(--dim-signal); }
+  .cell-text { min-width: 0; padding-right: calc(var(--sk) - 2px); }
+  .cell-text b { display: block; font-weight: 900; font-size: clamp(17px, 1.7svh, 26px); line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance; }
+  .cell-text small { display: block; margin-top: 3px; color: var(--mist); font-weight: 500; font-size: 14px; line-height: 1.4; }
+  .cell img { filter: saturate(.6) brightness(.85); }
+  .cell:hover { background: var(--dim-signal); color: var(--white); }
+  .cell:hover img, .cell[aria-selected="true"] img { filter: none; }
+  .cell[aria-selected="true"] { background: var(--marker); color: var(--ink); }
+  .cell[aria-selected="true"] small { color: var(--ink); }
+  .cell:focus-visible { outline: 0; background: var(--white); color: var(--ink); }
+  .cell:focus-visible small { color: var(--ink); }
+  :is(.games, .novels):has(.is-mid, .is-many) { --cell: 64px; }
+  :is(.is-mid, .is-many) .cell { gap: 8px; }
+  :is(.is-mid, .is-many) .cell-text b { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: 15px; word-break: normal; }
+  :is(.is-mid, .is-many) .cell-text small { display: none; }
+}
+/* 欄數：四部以內兩欄（全螢幕和平板橫放一列），更多時三、四、六欄 */
+@media (min-width: 720px) and (max-width: 899px), (min-width: 900px) and (max-width: 1279px) and (min-height: 761px) {
+  :is(.games, .novels):has(.is-few) { --cols: 2; --rows: var(--rows-2); }
+  .is-few .cell:nth-child(2n + 1) { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
+  .is-few .cell:nth-child(2n) { --r: 0px; width: calc(100% + var(--sk) / 2); }
+}
+@media (min-width: 720px) and (max-width: 899px) {
+  :is(.games, .novels):has(.is-mid, .is-many) { --cols: 3; --rows: var(--rows-3); }
+  :is(.is-mid, .is-many) .cell:nth-child(3n + 1) { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
+  :is(.is-mid, .is-many) .cell:nth-child(3n) { --r: 0px; width: calc(100% + var(--sk) / 2); }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  :is(.is-mid, .is-many) .cell:nth-child(4n + 1) { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
+  :is(.is-mid, .is-many) .cell:nth-child(4n) { --r: 0px; width: calc(100% + var(--sk) / 2); }
+}
+@media (min-width: 1280px), (min-width: 900px) and (max-height: 760px) {
+  :is(.games, .novels):has(.is-few) { --cols: var(--n); --rows: 1; }
+  .is-few .cell:first-child { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
+  .is-few .cell:last-child { --r: 0px; width: calc(100% + var(--sk) / 2); }
+}
+@media (min-width: 900px) and (max-width: 1279px) and (max-height: 760px) {
+  .is-few .cell { gap: 8px; }
+  .is-few .cell-pic { width: var(--cell); }
+  .is-few .cell-text { padding-right: 16px; }
+  .is-few .cell-text b { font-size: 15px; word-break: normal; }
+  .is-few .cell-text small { display: none; }
+}
+@media (min-width: 1280px) {
+  .games, .novels { --cols: 6; --rows: var(--rows-6); --cell: 112px; }
+  :is(.games, .novels):has(.is-mid, .is-many) { --cell: 80px; }
+  :is(.is-mid, .is-many) .cell:nth-child(6n + 1) { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
+  :is(.is-mid, .is-many) .cell:nth-child(6n) { --r: 0px; width: calc(100% + var(--sk) / 2); }
+  .is-few .cell-text { padding-right: calc(var(--sk) + 6px); }
+  .is-few .cell-text b { font-size: clamp(17px, 1.15cqw, 22px); }
+}
+@media (min-width: 1280px) and (max-width: 1599px) { .is-few .cell-pic { width: calc(var(--cell) * 1.15); } }
+
+/* ---------- 遊戲 ---------- */
+.games { background: var(--signal); color: var(--white); }
+.games.is-live .work:not(.is-on) { display: none; }
+.games h3 { --tall: .74; font-weight: 800; font-size: min(var(--big), var(--max, 100vw)); line-height: .74; letter-spacing: -.035em; white-space: nowrap; }
+.games h3:not([lang="en"]) { --tall: 1.06; font-family: var(--zh); font-weight: 900; line-height: 1.06; letter-spacing: -.02em; }
+.games h3.is-two { --tall: 2.12; white-space: normal; word-break: normal; text-wrap: balance; }
+.ground { display: block; height: 2px; background: var(--white); }
+.games .cover img { filter: brightness(1.35) contrast(1.08); }   /* 原圖很暗，提亮後才看得到臉 */
+.info dl { display: grid; }
+.info dt { color: var(--mist); font-weight: 500; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .06em; }
+.info dd { font-weight: 900; font-size: var(--fs-sub); line-height: 1.4; }
+/* 標語：三行，每行行尾一個高亮的字。高亮是斜邊的玫瑰粉底＋黑字：粉色字在梅紫上比白字還暗，反而會退到後面 */
+.tagline { font: 800 var(--q)/1.2 var(--en); letter-spacing: -.02em; white-space: nowrap; }
+.tagline > span { display: block; }
+.tagline mark { display: inline-block; height: 1.1em; line-height: 1.04; padding: 0 .32em 0 .36em; margin: 0 -.28em 0 -.12em; background: var(--marker); color: var(--ink); clip-path: polygon(.44em 0, 100% 0, calc(100% - .44em) 100%, 0 100%); }
+
+@media (max-width: 719px) {
+  /* 手機：欄名牌、作品名、斜切封面（標語在左）、名冊、資料。封面吃掉剩下的高度 */
+  .games { --big: calc((100cqw - 2 * var(--pad)) * .292); --q: min(34px, 6.5cqw); }
+  .js .games { display: grid; grid-template: 46px 140px 2px minmax(176px, 1fr) auto auto / 100%; }
+  .js .games .stage, .js .games .work.is-on { display: contents; }
+  .games h3 { grid-area: 2 / 1; align-self: end; margin: 0 var(--pad) 0 calc(var(--pad) - 4px); }
+  .games h3:not([lang="en"]) { margin-bottom: 6px; }
+  .games .ground { grid-area: 3 / 1; }
+  .js .games .cover { grid-area: 4 / 1; position: relative; overflow: clip; container-type: size; --d: 40cqh; --x: calc(57% - 20cqh); }
+  .js .games .cover::before { content: ""; position: absolute; inset: 0; z-index: 1; background: var(--marker); clip-path: polygon(calc(var(--x) + var(--d) - 16px) 0, calc(var(--x) + var(--d)) 0, var(--x) 100%, calc(var(--x) - 16px) 100%); }
+  .js .games .cover::after { content: ""; position: absolute; inset: 0; background: var(--signal); clip-path: polygon(0 0, calc(var(--x) + var(--d)) 0, var(--x) 100%, 0 100%); }
+  .js .games .cover img { position: absolute; --iw: max(400px, 150cqh); width: var(--iw); max-width: none; height: auto; left: calc(78.5cqw - .49 * var(--iw)); top: calc(49cqh - .409 * var(--iw)); }
+  .js .games .tagline { grid-area: 4 / 1; z-index: 2; padding: 20px 0 0 var(--pad); }
+  .games .roster { grid-area: 5 / 1; background: var(--signal); }
+  .games .cell img { filter: saturate(.7) brightness(1.15); }
+  .games .cell[aria-selected="true"] img { filter: brightness(1.35) contrast(1.08); }
+  .games .cell:focus-visible { background: var(--white); }
+  .info { grid-area: 6 / 1; padding: 22px var(--pad) 24px; }
+  .info dl { grid-template-columns: 1fr 1fr; gap: 16px 20px; }
+  .info > p { margin-top: 20px; }
+}
+@media (min-width: 720px) {
+  .games .roster { background: var(--signal); }
+  .games .cell img { filter: saturate(.7) brightness(1.15); }
+  .games .cell:hover img, .games .cell[aria-selected="true"] img { filter: brightness(1.35) contrast(1.08); }
+  .games .stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: -64px; }
+  .js .games .cover { overflow: clip; }
+  .js .games .cover img { position: absolute; width: var(--iw); max-width: none; height: auto; }
+  /* 主斜線：右邊的梅紫蓋住封面 */
+  .js .games .cover::after { content: ""; position: absolute; top: 0; bottom: 0; background: var(--signal); transform: skewX(-21.8deg); }
+}
+@media (min-width: 720px) and (max-width: 1279px) {
+  /* 分頁視窗：標題在上，封面在斜線右邊、標語在左，資料在下 */
+  .games { --big: calc((100cqw - 2 * var(--pad)) * .292); --q: clamp(36px, 3.6svh, 72px); --pic: clamp(280px, calc(var(--one) - var(--rows-h) - 246px - 21.6cqw), 92cqw); }
+  .games:not(:has(.roster)) { --rows-h: 0px; }
+  .js .games .work { display: grid; grid-template: 1fr 2px var(--pic) auto / 100%; padding-top: 64px; }
+  .games h3 { align-self: end; margin: 36px var(--pad) 0 calc(var(--pad) - .03em); }
+  .games h3:not([lang="en"]) { margin-bottom: 10px; }
+  .js .games .cover { grid-area: 3 / 1; position: relative; --iw: max(88cqw, 1.3 * var(--pic)); }
+  .js .games .cover img { left: calc(70cqw - .49 * var(--iw)); top: calc(.46 * var(--pic) - .409 * var(--iw)); }
+  .js .games .cover::after { right: 66cqw; width: 120cqw; border-right: var(--bw) solid var(--marker); transform-origin: 100% 100%; }
+  .js .games .tagline { grid-area: 3 / 1; z-index: 1; padding: 28px var(--pad); }
+  .info { padding: 22px var(--pad) 36px; }
+  .info dl { grid-template-columns: repeat(4, 1fr); }
+  .info > p { margin-top: 16px; }
+}
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 760px) {
+  /* 平板橫放：標題縮小一級，整段才收得進一屏 */
+  .games { --big: min((100cqw - 2 * var(--pad)) * .292, 25svh); --pic: clamp(220px, calc(var(--one) - var(--rows-h) - 262px - var(--big) * .74), 92cqw); }
+  .games h3 { margin-top: 20px; }
+  .info { padding: 16px var(--pad) 20px; }
+  .info > p { margin-top: 8px; }
+}
+@media (min-width: 1280px) {
+  /* 全螢幕：封面在左、斜線、作品名站在白色地平線上 */
+  .games { --X: 33cqw; --yb: 212px; --L: calc(var(--X) + var(--bw) + var(--yb) * .4 + 11cqw); --tw: calc(100cqw - var(--pad) - var(--L)); --big: calc(var(--tw) * .292); --q: clamp(40px, 3.7cqw, 92px); --qt: clamp(40px, 7vh, 84px); }
+  .games:not(:has(.roster)) { --rows-h: 0px; }
+  .games .stage { --S: calc(var(--one) - var(--rows-h)); min-height: var(--S); }
+  .js .games .cover { position: absolute; inset: 0 auto 0 0; width: calc(var(--X) + 42cqw); --iw: max(70cqw, 118svh); }
+  .js .games .cover img { left: calc(var(--iw) * -.057); top: calc(var(--iw) * -.1); }
+  .js .games .cover::after { left: var(--X); right: -100cqw; border-left: var(--bw) solid var(--marker); transform-origin: 0 100%; }
+  .js .games :is(h3, .ground, .tagline, .info) { z-index: 1; }   /* 蓋在封面的梅紫斜面之上 */
+  .games h3 { position: absolute; left: var(--L); width: var(--tw); bottom: var(--yb); margin: 0 0 -1px -.03em;
+    font-size: min(var(--big), var(--max, 100vw), (var(--S) - var(--yb) - var(--qt) - var(--q) * 3.6 - 24px) / var(--tall)); }   /* 視窗矮、名冊多列時，不撞到上面的標語 */
+  .games .ground { position: absolute; left: calc(var(--X) + var(--bw) + var(--yb) * .4); right: 0; bottom: calc(var(--yb) - 2px); }
+  /* 標語沿著斜線往左退：起點由高度算出，每行退行高 × .4 */
+  .js .games .tagline { position: absolute; top: var(--qt); left: calc(var(--X) + var(--bw) + (var(--S) - var(--qt) - var(--q) * 1.2) * .4 + 28px); }
+  .tagline > span:nth-child(2) { margin-left: -.48em; }
+  .tagline > span:nth-child(3) { margin-left: -.96em; }
+  .info { position: absolute; left: var(--L); right: var(--pad); bottom: 0; height: var(--yb); padding-top: 24px; }
+  .info dl { grid-template-columns: repeat(4, auto); justify-content: space-between; }
+  .info > p { margin-top: 16px; }
+}
+
+/* ---------- 小說 ---------- */
+.novels .genre { font-weight: 700; font-size: var(--fs-sub); line-height: 1.4; }
+.synopsis { text-wrap: pretty; }
+.synopsis p + p { margin-top: .8em; }
+@media (max-width: 719px) {
+  /* 手機：書名在左、完整封面在斜線右邊；名冊緊接在下，換作品時位置不動；內文在最後 */
+  .js .novels { display: grid; grid-template: 46px 264px auto 1fr / 100%; }
+  .js .novels .stage, .js .novels .work.is-on { display: contents; }
+  .js .novels .work:not(.is-on) { display: none; }
+  .js .novels .stage-field { grid-area: 2 / 1; --x: 30%; --d: 105.6px; position: relative; background: linear-gradient(var(--marker) 0 0); clip-path: polygon(calc(var(--x) + var(--d) - 16px) 0, 100% 0, 100% 100%, calc(var(--x) - 16px) 100%); }
+  .js .novels .stage-field::after { content: ""; position: absolute; inset: 0; background: var(--signal); clip-path: polygon(calc(var(--x) + var(--d)) 0, 100% 0, 100% 100%, var(--x) 100%); }
+  .js .novels .cover { grid-area: 2 / 1; justify-self: end; z-index: 1; height: 264px; }
+  .js .novels .cover img { width: auto; height: 100%; }
+  .js .novels .head { grid-area: 2 / 1; z-index: 2; width: 176px; padding-top: 20px; margin-left: var(--pad); }
+  .novels h3 { font-size: clamp(22px, 6.7vw, 26px); line-height: 1.22; word-break: normal; text-wrap: balance; }
+  .novels h3.is-long { font-size: 21px; }
+  .novels .genre { width: min(29cqw, 116px); margin-top: 6px; color: var(--steel); font-weight: 500; font-size: var(--fs-small); line-height: 1.5; word-break: keep-all; }
+  .novels .roster { grid-area: 3 / 1; }
+  .synopsis { grid-area: 4 / 1; padding: 20px var(--pad) 36px; }
+}
+@media (min-width: 720px) {
+  .stage-field { display: none; }
+  .js .stage-field { display: block; position: absolute; left: var(--X); right: -60%; top: 0; bottom: 0; background: var(--signal); border-left: var(--bw) solid var(--marker); transform: skewX(-21.8deg); transform-origin: 0 100%; }
+  .js .novels .stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: -64px; padding-top: 64px; overflow: clip; }
+  /* 全部疊在同一格，高度由最長的那部決定，切換時名冊不會跳動 */
+  .js .novels .work { grid-area: 1 / 1; margin-left: var(--pad); }
+  .js .novels .work:not(.is-on) { visibility: hidden; }
+  .js .novels .cover { position: absolute; right: 0; }
+  .js .novels .cover img { width: auto; max-width: none; height: 100%; }
+  .novels h3 { line-height: 1.1; letter-spacing: -.02em; }
+  .js .novels h3 { white-space: nowrap; }
+  .novels h3.is-long { white-space: normal; text-wrap: balance; }
+}
+@media (min-width: 720px) and (max-width: 1279px) {
+  .novels { --S: clamp(260px, calc(var(--one) - var(--rows-h) - 376px), 69cqw); --X: min(48cqw, 100cqw - 1.0264 * var(--S) - var(--bw) - 6px); }
+  .js .stage-field, .js .novels .cover { top: 0; bottom: auto; height: var(--S); }
+  .js .novels .work { margin-right: var(--pad); padding-bottom: 28px; }
+  .js .novels .head { height: calc(var(--S) - 64px); padding-top: 36px; }
+  .novels h3 { font-size: clamp(40px, 7cqw, 76px); max-width: calc(var(--X) - var(--pad) + (var(--S) - 210px) * .4); }
+  .novels .genre { max-width: 34cqw; margin-top: 12px; }
+  .synopsis { max-width: var(--measure); padding-top: 28px; }
+}
+@media (min-width: 1280px) {
+  .novels { --S: calc(var(--one) - var(--rows-h)); --hc: min(var(--S), 55.9cqw); --X: min(48cqw, 100cqw - 1.0264 * var(--hc) - var(--bw) - 6px); }
+  .js .novels .cover { bottom: 0; height: min(100%, 55.9cqw); }
+  .js .novels .work { padding: clamp(28px, 4.6vh, 56px) 0 24px; }
+  .novels h3 { font-size: clamp(60px, 5.3cqw, 120px); }
+  .novels .genre { margin: 14px 0 18px; }
+  .synopsis { max-width: var(--measure); }
+  /* 行寬跟著主斜線走：一個看不見的浮動元素佔住斜線以右，越上面的行越寬。高度從底部算起，內文再長也對得上 */
+  .js .novels .work::before { content: ""; float: right; width: 100%; height: 100%; --e: calc(var(--X) - var(--pad) - 32px);
+    shape-outside: polygon(calc(var(--e) + var(--S) * .4) calc(100% - var(--S)), 100% calc(100% - var(--S)), 100% 100%, var(--e) 100%); }
+}
+@media (min-width: 1280px) and (max-height: 800px) {
+  .js .novels .work { padding: 24px 0 20px; }
+  .novels h3 { font-size: clamp(44px, 4cqw, 64px); }
+  .novels .genre { margin: 8px 0 10px; font-size: 22px; }
+  .synopsis { font-size: 16px; line-height: 1.65; }
+}
+@media (min-width: 1280px) and (max-height: 780px) { :is(.games, .novels):has(.is-mid, .is-many) { --cell: 64px; } }
+@media (min-width: 1280px) and (max-height: 700px) { .games, .novels { --cell: 88px; } .js .novels .work { padding-bottom: 14px; } }
+@media (min-width: 1280px) and (max-height: 620px) { .games, .novels { --cell: 80px; } .js .novels .work { padding: 14px 0 10px; } .synopsis { line-height: 1.5; } }
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 760px) {
+  .js .novels .head { padding-top: 24px; }
+  .novels h3 { font-size: min(52px, 5.6cqw); }
+  .js .novels .work { padding-bottom: 20px; }
+  .synopsis { max-width: 40em; padding-top: 20px; font-size: 16px; line-height: 1.6; }
+}
+
+/* 全螢幕和較矮的視窗：書名最多兩行，只留最後一個換行 */
+@media (min-width: 1280px), (min-width: 720px) and (max-height: 760px) { .novels h3 br:not(:last-of-type) { display: none; } }
+
+/* 高的視窗（直式平板、直放的螢幕）：內文跟著高度放大一點 */
+@media (min-width: 720px) and (max-width: 1279px) and (max-aspect-ratio: 5/6) {
+  .synopsis, .status, .contact-note { font-size: clamp(17px, 1.5svh, 28px); line-height: 1.7; }
+  .info dt, .status dt { font-size: clamp(14px, 1.2svh, 21px); }
+  .info dd, .novels .genre { font-size: clamp(24px, 2.1svh, 38px); }
+}
+
+/* 切換作品：斜線劈下，封面由上而下，文字由左掃開 */
+@media (prefers-reduced-motion: no-preference) {
+  .novels.is-swapping .stage-field { animation: plane-in .38s var(--ease); }
+  .novels.is-swapping .is-on .cover { animation: wipe-down .4s var(--ease) .08s both; }
+  .novels.is-swapping .is-on :is(.head, .synopsis) { animation: wipe-right .3s var(--ease) both; }
+  .games.is-swapping .is-on h3 { animation: rise .3s var(--ease) both; }
+  .games.is-swapping .is-on .cover { animation: wipe-down .4s var(--ease) .08s both; }
+  .games.is-swapping .is-on :is(.info, .tagline) { animation: wipe-right .3s var(--ease) both; }
+}
+@keyframes plane-in { from { translate: 40cqw 0; } }
+
+/* ---------- 關於：狀態畫面 ----------
+   整句「柯青，Lv.23的村人A。」站在地平線上，下面是深紫的狀態欄 */
+.avatar { display: block; }
+.level b { font-family: var(--en); font-weight: 800; line-height: .74; letter-spacing: -.045em; }
+.status { background: var(--signal); color: var(--white); }
+.status dt { color: var(--mist); font-weight: 500; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .06em; }
+.gear dd { position: relative; display: grid; grid-template-columns: 1fr 1fr; font-weight: 900; }
+.gear b { display: block; font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: -.03em; }
+.gear dd::after { content: ""; position: absolute; background: var(--marker); transform: skewX(-21.8deg); }
+.skills dd, .loot dd { font-weight: 900; }
+/* 稱號：斜切字磚，一次選一個。說明疊在同一格，先保留最長那則的高度 */
+.chips { display: flex; flex-wrap: wrap; gap: 6px 0; }
+.chip { height: 2.6em; padding: 0 1.35em; margin-right: -.6em; font-weight: 900; font-size: 17px; line-height: 1; white-space: nowrap; background: var(--dim-signal); color: var(--white); clip-path: polygon(1.04em 0, 100% 0, calc(100% - 1.04em) 100%, 0 100%); }
+.chip:hover, .chip:focus-visible { outline: 0; background: var(--white); color: var(--ink); }
+.chip[aria-pressed="true"] { background: var(--marker); color: var(--ink); }
+.title-desc { display: grid; margin-top: 14px; }
+.js .title-desc p { grid-area: 1 / 1; visibility: hidden; }
+.js .title-desc p.is-on { visibility: visible; }
+@media (prefers-reduced-motion: no-preference) { .title-desc p.is-on { animation: wipe-right .25s var(--ease) both; } }
+
+@media (max-width: 719px) {
+  .avatar { position: absolute; right: 0; top: 0; width: 116px; height: auto; }
+  .level { margin: 28px var(--pad) 0; font-size: 30px; line-height: 1.2; white-space: nowrap; }
+  .level span, .level b { display: block; }
+  .level b { margin: 26px 0 0 -5px; font-size: calc((100cqw - 2 * var(--pad)) * .414); }
+  .level b + span { margin-right: calc(var(--pad) * -1); padding-top: 12px; border-top: 2px solid var(--ink); }
+  .status { flex: 1; padding-bottom: 30px; }
+  .bio { padding: 12px var(--pad) 40px; margin-bottom: 22px; background: var(--paper); color: var(--ink); }
+  .status dt, .title-desc, .loot dd { padding: 0 var(--pad); }
+  .status dl > div + div { margin-top: 22px; }
+  .chips { margin-top: 8px; padding: 0 var(--pad) 0 8px; }
+  .gear dd { margin-top: 4px; }
+  .gear dd > span { padding-left: var(--pad); font-size: 19px; line-height: 1.3; }
+  .gear dd > span:nth-child(2n) { padding-left: 34px; }
+  .gear b { margin-bottom: 8px; font-size: 92px; line-height: .86; }
+  .gear dd::after { left: 50%; top: 4px; bottom: 0; width: 8px; }
+  .skills dd { display: flex; flex-wrap: wrap; gap: 6px; padding: 4px calc(var(--pad) - 10px); font-size: 24px; line-height: 1.35; white-space: nowrap; }
+  .loot dd { margin-top: 4px; font-size: 20px; line-height: 1.4; }
+}
+@media (min-width: 720px) {
+  .avatar { position: absolute; right: 0; top: 0; width: clamp(116px, min(24cqw, 20svh), 240px); height: auto; }
+  .level { --l: calc((100cqw - 2 * var(--pad)) * .2335); display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; padding: 0 var(--pad); font-size: calc(var(--l) * .225); line-height: 1; white-space: nowrap; border-bottom: 2px solid var(--ink); }
+  .level span { padding-bottom: .14em; }
+  .level span:first-child { margin-right: -.42em; }
+  .level span:last-child { margin-right: -.5em; }
+  .level b { margin-bottom: -.028em; font-size: var(--l); }
+  .status { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; gap: 28px clamp(24px, 2vw, 40px); padding: clamp(32px, 5svh, 72px) var(--pad); min-height: 56svh; }
+  .status dl { display: contents; }
+  .bio { grid-area: 1 / 1 / 2 / 7; }
+  .titles { grid-area: 1 / 7 / 2 / -1; }
+  .gear { grid-area: 2 / 1 / 4 / 7; }
+  .skills { grid-area: 2 / 7 / 3 / -1; }
+  .loot { grid-area: 3 / 7 / 4 / -1; }
+  .chips { margin: 10px 0 0 -4px; }
+  .gear b { margin: 6px 0 6px -.04em; font-size: clamp(72px, min(13cqw, 13svh), 170px); line-height: .9; }
+  .gear dd::after { left: calc(50% - 40px); top: 10px; bottom: 36px; width: 5px; }
+  .skills dd, .loot dd { font-size: 1.2em; line-height: 1.5; }
+  .skills dd { margin-left: -.5em; }
+  .skills span { display: block; }
+}
+@media (min-width: 1280px) {
+  .avatar { width: clamp(116px, min(14cqw, 23svh), 340px); }
+  .status { grid-template-rows: auto 1fr; padding: clamp(36px, 6.4svh, 96px) var(--pad); min-height: 36svh; row-gap: 20px; }
+  .bio { grid-area: 1 / 1 / 3 / 4; }
+  .titles { grid-area: 1 / 4 / 3 / 8; }
+  .gear { grid-area: 1 / 8 / 3 / 11; }
+  .skills { grid-area: 1 / 11 / 2 / -1; }
+  .loot { grid-area: 2 / 11 / 3 / -1; }
+  .loot dd { font-size: 1.1em; word-break: keep-all; }
+  .gear b { font-size: clamp(72px, min(8cqw, 17svh), 220px); }
+  .gear dd::after { left: calc(50% - 26px); width: 6px; }
+}
+/* 超過四件裝備時改成一般字級的清單 */
+.gear dd:has(span:nth-child(5)) { gap: 4px 16px; }
+.gear dd:has(span:nth-child(5))::after { display: none; }
+.gear dd:has(span:nth-child(5)) > span { display: flex; align-items: baseline; gap: 8px; padding-left: var(--g0, 0px); font-size: 16px; }
+.gear dd:has(span:nth-child(5)) b { margin: 0; font-size: 32px; line-height: 1.2; }
+@media (max-width: 719px) { .gear dd { --g0: var(--pad); } .skills dd:has(span:nth-child(5)) { gap: 2px 4px; font-size: 18px; } }
+
+/* ---------- 聯絡：發射台 ----------
+   標誌放大，平台（L 的橫畫）就是電波按鈕，座右銘放在 C 的開口裡。--u：標誌座標的 1 單位 */
+.contact { z-index: 0; }
+.mail { display: block; width: max-content; font-weight: 800; font-variation-settings: "wdth" 62; white-space: nowrap; text-decoration: none; border-bottom: 6px solid var(--marker); }
+.mail:hover { color: var(--ink); background: var(--marker); }
+.contact-acts { display: flex; align-items: center; }
+.copy { background: var(--ink); color: var(--white); font-weight: 700; }
+.copy:hover, .copy.is-done { background: var(--marker); color: var(--ink); }
+.contact .repos { display: contents; }
+.contact .repos a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration: none; }
+.contact .repos a:hover { color: inherit; text-decoration: underline 3px var(--marker); text-underline-offset: 6px; }
+.contact .repos svg { width: 24px; height: 24px; fill: currentColor; }
+
+.signal { position: absolute; width: calc(408.9 * var(--u)); height: calc(408.9 * var(--u)); max-width: none; overflow: visible; pointer-events: none; }
+.signal .wedge { transform-box: fill-box; transform-origin: 8% 100%; }   /* 天線從平台上的根部伸縮 */
+.signal .ring { transform-box: view-box; transform-origin: 200px 190px; }   /* 繞 C 的圓心轉 */
+.signal .bar { stroke: var(--rule); transform-box: view-box; transform-origin: 300px -18.5px; }   /* 充能訊號弧：空槽是細線色 */
+.signal .bar.on { stroke: currentColor; }
+.motto, .signal-reply { position: absolute; font-weight: 900; line-height: 1.45; }
+.motto { white-space: nowrap; }
+.motto span { margin-left: -.5em; }
+.launcher:has(.signal-reply:not(:empty)) .motto { visibility: hidden; }   /* 宇宙回話時，暫時取代座右銘 */
+.signal-song { display: inline-block; color: inherit; text-decoration: underline 2px var(--marker); }
+.signal-count { position: absolute; font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: -.03em; font-variant-numeric: tabular-nums; transform-origin: 0 50%; }
+/* 透明的按鈕疊在平台上，比看得到的平台高，比較好按 */
+.signal-btn { position: absolute; width: calc(199.5 * var(--u)); color: var(--white); font-weight: 900; line-height: 1; white-space: nowrap; touch-action: manipulation; }
+.signal-btn:hover { color: var(--marker); }
+.signal-btn:active { transform: translateY(3px); }
+/* 宇宙的回答（第 500 次）：聯絡區換成深梅紫底，之後不會變回去 */
+.contact-flood { position: absolute; inset: 0; z-index: -1; background: var(--signal); pointer-events: none; }
+.contact.is-answered { color: var(--white); transition: color .4s; }
+.is-answered .signal-btn { color: var(--ink); }
+.is-answered .copy:not(.is-done, :hover) { background: var(--white); color: var(--ink); }
+.fx-layer { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
+.fx { position: absolute; pointer-events: none; z-index: 2; }
+.fx-beam { transform-origin: 50% 100%; }   /* 光束：從天線頂端往外長 */
+.fx-arc svg { width: 100%; height: 100%; overflow: visible; }   /* 電波：平頭粗圓弧 */
+
+@media (max-width: 719px) {
+  .mail { margin: 34px var(--pad) 0; padding-bottom: 9px; font-size: calc((100cqw - 2 * var(--pad)) * .1296); line-height: 1; letter-spacing: -.012em; }
+  .contact-acts { justify-content: space-between; margin: 14px var(--pad) 0; }
+  .copy { height: 48px; min-width: 126px; padding: 0 18px; font-size: 16px; }
+  .contact .repos a { gap: 6px; font-size: 15px; }
+  .contact .repos svg { width: 20px; height: 20px; }
+  .contact-note { order: 1; margin: 22px var(--pad) 0; }
+  .launcher { order: 2; --u: calc((100cqw - 2 * var(--pad)) / 250); position: relative; height: calc(387.4 * var(--u) + 32px); margin-top: auto; }
+  .signal { left: calc(100cqw - var(--pad) - 360.2 * var(--u)); top: 0; }
+  .contact-note { padding-bottom: 40px; }
+  .motto, .signal-reply { left: calc(100cqw - var(--pad) - 105 * var(--u)); bottom: calc(32px + 101.8 * var(--u) + 18px); font-size: clamp(16px, 5.1vw, 21px); }
+  .signal-reply { right: 8px; font-size: 16px; }
+  .signal-btn { right: var(--pad); top: calc(301.4 * var(--u) - 30px); height: 60px; font-size: clamp(16px, 5.1vw, 21px); letter-spacing: .02em; }
+  .signal-count { left: var(--pad); top: 16px; font-size: 84px; line-height: .8; }
+}
+@media (max-width: 350px) {
+  .contact-acts { justify-content: flex-start; gap: 12px; }
+  .contact .repos a { justify-content: center; min-width: 44px; }
+  .contact .repos a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+@media (min-width: 720px) {
+  .contact { min-height: calc(var(--one) - var(--tail, 272px)); --u: min(1.12px, .128cqw); }
+  .mail { margin-left: calc(var(--pad) - .03em); line-height: 1.08; letter-spacing: -.02em; border-width: clamp(6px, .5cqw, 10px); font-size: calc((100cqw - 2 * var(--pad)) * .1296); }
+  .contact-acts { gap: 28px; margin: 24px var(--pad) 0; }
+  .copy { height: 52px; min-width: 136px; padding: 0 22px; font-size: 17px; }
+  .contact .repos a { font-size: 17px; }
+  .launcher { position: absolute; right: var(--pad); bottom: clamp(20px, 4vh, 44px); width: calc(360.2 * var(--u)); height: calc(372 * var(--u)); }
+  .signal { right: calc(-48.7 * var(--u)); bottom: calc(-37 * var(--u)); }
+  .signal-btn { right: 0; height: max(52px, 34 * var(--u)); bottom: calc(70.7 * var(--u) - max(26px, 17 * var(--u))); font-size: 20px; }
+  .motto, .signal-reply { left: calc(262 * var(--u)); bottom: calc(103 * var(--u)); font-size: 17px; }
+  .signal-reply { width: 9em; }
+  .signal-count { left: calc(40 * var(--u)); top: calc(20 * var(--u)); font-size: 28px; line-height: 1; }
+}
+@media (min-width: 720px) and (max-width: 1279px) {
+  .mail { margin-top: 32px; }
+  .contact-note { order: 1; width: calc(100% - 2 * var(--pad) - 350 * var(--u)); margin: auto var(--pad) clamp(20px, 4vh, 44px); padding-top: 32px; }
+}
+@media (min-width: 1280px) {
+  .contact { --u: min((100svh - 412px) / 372, 2.4px, .094cqw); }
+  .contact-note { max-width: var(--measure); margin: auto var(--pad) clamp(20px, 3.4vh, 36px); padding-top: 40px; }
+  .mail { font-size: calc((100cqw - 2 * var(--pad)) * .0735); }
+  .contact-acts { margin-bottom: clamp(32px, 6vh, 64px); }
+  .signal-btn { font-size: clamp(15px, 15 * var(--u), 30px); }
+  .motto, .signal-reply { left: calc(255 * var(--u)); font-size: clamp(15px, 14.5 * var(--u), 30px); }
+  .signal-count { font-size: clamp(28px, 34 * var(--u), 72px); }
+}
+
+/* ---------- 開發技能頁入口：玫瑰粉色帶，右邊的黑塊用主斜線切開 ---------- */
+.dev-band { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 8px 24px; padding: clamp(28px, 3vw, 56px) var(--pad); overflow: clip; background: var(--marker); color: var(--ink); text-decoration: none; }
+.dev-band::after { content: ""; position: absolute; top: 0; bottom: 0; right: -10%; width: 34%; background: var(--ink); transform: skewX(-21.8deg); transition: width .5s var(--ease); }
+.dev-band svg { position: absolute; z-index: 1; right: max(7%, var(--tile) + 20px); top: 50%; width: clamp(52px, 5.6vw, 104px); overflow: visible; translate: 0 -50%; fill: none; stroke: var(--white); stroke-width: 3; transition: transform .5s var(--ease); }
+.dev-band h2 { font-size: var(--fs-title); line-height: 1.15; }
+.dev-band > span { font-weight: 600; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
+.dev-band p { grid-column: 1 / -1; }
+.dev-band:hover { color: var(--ink); }
+.dev-band:is(:hover, :focus-visible)::after { width: 42%; }
+.dev-band:is(:hover, :focus-visible) svg { transform: translateX(12px); }
+.dev-band:focus-visible { outline-offset: -6px; outline-color: var(--ink); }
+@media (max-width: 719px) {
+  .dev-band { grid-template-columns: 1fr; }
+  .dev-band::after { right: -14%; width: 42%; }
+  .dev-band svg { right: 24px; width: 48px; }
+  .dev-band p { max-width: 56vw; }
+}
+@media (prefers-reduced-motion: reduce) { .dev-band::after, .dev-band svg { transition: none; } }
+
+@media (min-width: 1280px) and (max-height: 700px) { .contact-note { padding-top: 16px; } .contact-acts { margin: 16px var(--pad) 20px; } .dev-band { padding-block: 20px; } }
+
+/* 捲到才播的入場（手機） */
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+  .games.is-seen h3 { animation: rise .4s var(--ease) both; }
+  .games.is-seen .tagline { animation: wipe-right .35s var(--ease) .2s both; }
+  .about.is-seen .avatar { animation: wipe-down .4s var(--ease) .15s both; }
+  .about.is-seen .level b { animation: rise .45s var(--ease) both; }
+}
+
+/* ---------- 彩蛋：鴿子 ---------- */
+.pigeon { position: fixed; left: 0; bottom: 0; z-index: 60; width: 96px; transform: translateX(-130px); }
+.pigeon svg { width: 100%; height: auto; overflow: visible; }
+.pigeon .p-head, .pigeon .p-leg, .pigeon .p-wing { transform-box: fill-box; }
+.pigeon .p-head { transform-origin: 0% 100%; }
+.pigeon .p-leg, .pigeon .p-wing { transform-origin: 50% 0; }
+.pigeon-coo { position: fixed; z-index: 61; pointer-events: none; color: var(--marker); font-weight: 900; white-space: nowrap; }
