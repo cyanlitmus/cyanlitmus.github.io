@@ -88,7 +88,7 @@ svg.logo-mark { color: var(--steel); }
 .steps li b { color: var(--ink); font-weight: 900; }
 .steps li > b:first-child { margin-right: .6em; }
 code { font: 600 .85em var(--en); font-variation-settings: "wdth" 88; color: var(--ink); background: var(--code-bg); padding: .05em .35em; white-space: nowrap; }
-.tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.5rem; margin-top: 2.5rem; align-items: start; }
+.tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 1.5rem; margin-top: 2.5rem; align-items: start; overflow-x: auto; }   /* 座標表在手機放不下，在這一塊裡橫向捲動 */
 .tables thead ~ tbody td { white-space: nowrap; }
 .tables table { border-collapse: collapse; width: 100%; font-size: var(--s-h); background: var(--white); border: 2px solid var(--ink); }
 .tables caption { text-align: left; font-weight: 900; font-size: var(--s-h); padding-bottom: .4rem; }
