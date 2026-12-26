@@ -174,13 +174,13 @@
 .x-page { display: block; width: 100%; }
 /* 標語、資訊塊：樣式和 home.css 的 .tagline、.lock 相同，那邊改了這裡要跟著改 */
 .dg.is-plum { background: var(--signal); color: var(--white); }
-.tag-demo { --row: 1.2em; --st: calc(var(--row) * .4); position: relative; display: grid; grid-template-columns: 3em 2.72em; column-gap: .26em; width: max-content; margin: .5em .3em; font: 800 clamp(1.75rem, 9cqw, 5rem)/var(--row) var(--en); letter-spacing: -.02em; white-space: nowrap; }
-.tag-demo > span { display: contents; }
-.tag-demo > span > * { position: relative; left: calc(var(--dx, 0px) + var(--n)); background: none; color: inherit; font-variation-settings: "wdth" var(--w); }
-.tag-demo > span:nth-of-type(2) > * { --dx: var(--st); }
-.tag-demo > span:nth-of-type(1) > * { --dx: calc(var(--st) * 2); }
+.tag-demo { --row: 1.2em; --st: calc(var(--row) * .4); position: relative; width: max-content; margin: .5em .3em; font: 800 clamp(1.75rem, 9cqw, 5rem)/var(--row) var(--en); letter-spacing: -.02em; white-space: nowrap; }
+.tag-demo > span { display: block; padding-left: calc(var(--dx, 0em) + var(--n)); word-spacing: .03em; }
+.tag-demo > span:nth-of-type(2) { --dx: var(--st); }
+.tag-demo > span:nth-of-type(1) { --dx: calc(var(--st) * 2); }
+.tag-demo mark { display: inline-block; background: none; color: inherit; }
 .tag-demo mark::first-letter { color: var(--marker); }
-.tag-demo i { position: absolute; top: -.35em; bottom: -.35em; left: var(--l); border-left: 1px solid var(--mist); transform: skewX(-21.8deg); }
+.tag-demo i { position: absolute; top: -.35em; bottom: -.35em; left: var(--l); border-left: 1px solid var(--mist); transform: skewX(var(--a)); }
 .lock-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2rem 3rem; }
 .lock-demo { --size: 3.02; display: block; width: 16.4em; font: 700 var(--k)/1 var(--en); white-space: nowrap; }
 .ld-top { display: flex; gap: .3em; height: calc(var(--size) * .7em); }

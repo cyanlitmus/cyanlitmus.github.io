@@ -130,11 +130,11 @@ scripts: ["/design/design.js"]
         <li><b>欄名牌</b>每一段的名稱都用同一塊黑色牌子：中文用區段級，後面接標籤級的英文，英文全大寫、字距 <code>.08em</code>。</li>
         <li><b>欄位</b>欄名在上、值在下。值才是主角，不加分隔線，靠間距分開。</li>
         <li><b>內文只寫中文</b>不附英文翻譯。英文只用在標籤、名稱、專業術語和標語。</li>
-        <li><b>eraTCL 的標語</b>寫成 <code>#And this, they called making love.</code>。在首屏是一行白字。遊戲區改用首字大寫、去掉句點，排成三行：三行的開頭、右邊那個字的字首、結尾，各自落在一條看不見的 5:2 斜線上。T、C、L 用玫瑰粉，沿著中間那條線讀就是作品名。</li>
-        <li><b>長短差用字寬補</b>每個字各有自己的字寬（Archivo 的 <code>wdth</code>）和左右微調，寫在作品資料裡，不拉字距。對齊看字的墨跡，不看字框。</li>
+        <li><b>eraTCL 的標語</b>寫成 <code>#And this, they called making love.</code>。在首屏是一行白字。遊戲區改用首字大寫，排成三行：開頭落在一條 5:2 斜線上，和主斜線平行；結尾落在另一條線上，每行往右多 <code>.2em</code>。T、C、L 用玫瑰粉，合起來是作品名。</li>
+        <li><b>不把字變形</b>字寬、字距、大小三行都相同，不為了對齊而拉長或壓扁。只微調每行開頭的位置，讓筆畫貼在線上。對齊看字的墨跡，不看字框。</li>
       </ol>
       <p class="dg-cap">細線是示意，成品不畫出來</p>
-      <figure class="dg is-plum">{% for w in works.games %}{% if w.tagline %}<p class="tag-demo" lang="en">{% for line in w.tagline %}<span><span style="--w:{{ line[0][1] }};--n:{{ line[0][2] }}em">{{ line[0][0] }}</span> <mark style="--w:{{ line[1][1] }};--n:{{ line[1][2] }}em">{{ line[1][0] }}</mark></span> {% endfor %}<i style="--l:.408em"></i><i style="--l:3.678em"></i><i style="--l:6.541em"></i></p>{% endif %}{% endfor %}</figure>
+      <figure class="dg is-plum">{% for w in works.games %}{% if w.tagline %}<p class="tag-demo" lang="en">{% for line in w.tagline %}<span style="--n:{{ line[2] }}em">{{ line[0] }} <mark>{{ line[1] }}</mark></span> {% endfor %}<i style="--l:.411em;--a:-21.8deg"></i><i style="--l:6.182em;--a:9.6deg"></i></p>{% endif %}{% endfor %}</figure>
     </section>
 
     <!-- ===== C 版面 ===== -->
@@ -168,7 +168,8 @@ scripts: ["/design/design.js"]
       <ol class="steps rules after">
         <li><b>位置由變數推算</b>先決定名字大小和主視覺寬度，斜線、職稱、資訊塊再依序算出來。各尺寸只改變數，不另外排版。</li>
         <li><b>主視覺貼著文字，不貼著畫面</b>人物和名字、職稱、資訊塊的間距大約 10～40px。視窗很扁時，名字受高度限制會有剩餘的寬度：先放大人物，再讓人物離開右緣，把空白留在人物右邊。<span class="ex">21:9 以上整組置中。</span></li>
-        <li><b>主視覺用沒有臉的版本</b>靠右，頭可以超出地平線。任何尺寸都要看得到整顆頭和上半身，約是圖的七成以上。高度不夠時把人物縮小，不裁切。<span class="ex">手機露到腰部，只有職稱以下的高度不夠時才裁短。</span></li>
+        <li><b>主視覺用沒有臉的版本</b>靠右，頭可以超出地平線。任何尺寸都要看得到整顆頭和上半身，約是圖的七成以上。高度不夠時把人物縮小，不裁切。</li>
+        <li><b>人物放在哪裡看高度</b>直式的平板和手機高度夠，名字撐滿版寬，人物放在職稱下面。高度不夠時，人物移到右側、頭超出地平線，名字縮到人物左邊。</li>
         <li><b>箭頭</b>停在斜線腳下的黑色方塊。捲動後移到右下角，改成「回到頁首」。<span class="ex">手機的向下箭頭在正中央、沒有黑底；往下讀時收起，往上捲才出現。</span></li>
         <li><b>入口清單</b>寬的版面放在左下。接近正方形的視窗和直式平板，左下放不下，改排成底部一列。手機不放，頁首已經有相同的五項。</li>
       </ol>

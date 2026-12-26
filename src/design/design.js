@@ -117,7 +117,7 @@ const EN = "font-family:var(--en);font-weight:800";
 const ROLES = [
   ["展示字", "Display", "由版心寬度反推，一行撐滿", "中文 1，英文與數字 .74", "-.05～-.02em", "首頁名字、遊戲名、等級、次頁大標、404", "eraTCL", `${EN};font-size:clamp(4rem, 11vw, 9rem);line-height:.74;letter-spacing:-.035em`],
   ["作品名", "Title", "全螢幕 60～120，分頁視窗 40～76，手機 22～26", "1.1～1.22", "-.02～0em", "小說的書名", "群青封鎖", "font-size:clamp(2.5rem, 5.3vw, 5rem);line-height:1.1;letter-spacing:-.02em"],
-  ["標語", "Tagline", "全螢幕 44～104，分頁視窗 40～84，手機 20～40", "1.2", "-.02em", "遊戲區的標語", "Making Love", `${EN};font-size:clamp(2.1rem, 4.2vw, 4.5rem);line-height:1.2;letter-spacing:-.02em`],
+  ["標語", "Tagline", "全螢幕 44～104，分頁視窗 40～84，手機 19～40", "1.2", "-.02em", "遊戲區的標語", "Making Love.", `${EN};font-size:clamp(2.1rem, 4.2vw, 4.5rem);line-height:1.2;letter-spacing:-.02em`],
   ["數據字", "Figure", "依欄寬計算，72～220", ".74～.9", "-.03em", "裝備的數值、年份、連擊數、信箱", "+5", `${EN};font-variation-settings:'wdth' 62;font-size:clamp(5rem, 9vw, 8rem);line-height:.86;letter-spacing:-.03em`],
 ];
 $("roles").innerHTML = ROLES.map(([name, en, size, lh, ls, uses, sample, css]) => `
@@ -243,6 +243,7 @@ const BREAKS = [
   ["1279px 以下，而且比 5:6 更窄", "平板直放。名字撐滿版寬，人物移到名字下面，內文跟著高度放大"],
   ["720～1279px，而且高 880px 以下", "聯絡改成左右兩欄：信箱在左，標誌在右。寬 1000px 以上時，高 940px 以下就改"],
   ["719px 以下", "手機。導軌換成頂端的頁首，名冊只留圖"],
+  ["719px 以下，而且視窗偏矮", "首屏的人物移到右側。479px 以下看比例（比 13:20 寬），480px 以上看高度（740px 以下），600px 以上是 800px 以下"],
   ["1000px 以下", "開發技能頁的技能表改成直排清單"],
   ["860px 以下", "開發技能頁的標題疊到內容上方"],
 ];

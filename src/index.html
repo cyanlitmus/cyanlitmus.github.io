@@ -52,7 +52,7 @@ scripts: ["/js/home.js"]
           <i class="ground" aria-hidden="true"></i>
           <div class="cover">{{ cover(w, "games", "(min-width: 1280px) 75vw, (min-width: 720px) 95vw, 420px") }}</div>
 {%- if w.tagline %}
-          <p class="tagline" lang="en">{% for line in w.tagline %}<span><span style="--w:{{ line[0][1] }};--n:{{ line[0][2] }}em">{{ line[0][0] }}</span> <mark style="--w:{{ line[1][1] }};--n:{{ line[1][2] }}em">{{ line[1][0] }}</mark></span> {% endfor %}</p>
+          <p class="tagline" lang="en">{% for line in w.tagline %}<span style="--n:{{ line[2] }}em">{{ line[0] }} <mark>{{ line[1] }}</mark></span> {% endfor %}</p>
 {%- endif %}
           <div class="info">
             <dl>{% for row in w.spec %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
