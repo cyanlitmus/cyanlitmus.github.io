@@ -51,8 +51,10 @@ git checkout develop && git merge master && git push origin develop
 | 項目 | 位置 |
 | --- | --- |
 | 導覽選單、頁尾連結、社群分享預覽圖 | `src/_data/site.json` |
+| 遊戲與小說的作品資料 | `src/_data/works.js` |
 | 共用模板：`<head>`、頁首、頁尾、導覽按鈕 | `src/_includes/` |
 | 全站樣式與腳本 | `src/css/style.css`、`src/js/main.js` |
+| 首頁樣式與腳本 | `src/css/home.css`、`src/js/home.js` |
 | 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/logo/logo.css` |
 | 圖片資源 | `src/assets/images/` |
 | 設計變數（色彩、字級、行高） | `src/css/style.css` 的 `:root` |
@@ -95,7 +97,7 @@ description: "頁面描述（供搜尋引擎使用）"
 
 - [ ] eraTCL：補上遊戲截圖與 GitGud 儲存庫連結
 - [ ] eraTCL Demo 釋出後：補上下載連結與授權資訊
-- [ ] 小說：補上四部作品的 ESJ Zone 公開頁面連結（`src/index.html` 已預留註解，格式為 `esjzone.cc/detail/{id}.html`）
+- [ ] 小說：補上四部作品的 ESJ Zone 公開頁面連結（格式為 `esjzone.cc/detail/{id}.html`；網址加在 `src/_data/works.js`，並於 `src/_includes/partials/works.njk` 輸出連結）
 - [ ] 新增其他作品
 
 ## 授權
