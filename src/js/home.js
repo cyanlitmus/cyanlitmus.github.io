@@ -10,6 +10,27 @@ const enter = () => {
 };
 ['scroll', 'pointerdown', 'keydown'].forEach((t) => addEventListener(t, enter, { passive: true }));
 
+// ===== 隱藏開關 =====
+// 人物連點五下，再連點「柯青」五下：打開（或收起）標誌和設計規範的入口。停三秒或點到別處就重來。
+// 人物和名字上面可能疊著其他圖層，所以用點擊的座標找
+{
+  const keys = document.querySelector('.keys');
+  let art = 0, name = 0, last = 0;
+  document.addEventListener('click', (e) => {
+    const hit = !e.target.closest('a, button') && document.elementsFromPoint(e.clientX, e.clientY).find((n) => n.matches('.hero-art img, .slim-art img, .hero-name .zh, .slim-zh'));
+    if (!hit || e.timeStamp - last > 3000) art = name = 0;
+    last = e.timeStamp;
+    if (!hit) return;
+    if (hit.matches('img')) { art += 1; name = 0; return; }
+    if (art < 5) { art = 0; return; }
+    name += 1;
+    if (name < 5) return;
+    art = name = 0;
+    keys.hidden = !keys.hidden;
+    if (!keys.hidden) keys.scrollIntoView({ block: 'nearest' });
+  });
+}
+
 // ===== 作品名冊（遊戲、小說共用；舞台一次放一部，預設第一部） =====
 // 沒有 JS 時，名冊是跳到各作品的目錄，作品依序列出
 document.querySelectorAll('[data-roster]').forEach((box) => {

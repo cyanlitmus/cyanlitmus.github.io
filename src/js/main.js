@@ -50,57 +50,46 @@ addEventListener('load', () => {
   }
 });
 
+// ===== 手機頁首的選單：預設收起 =====
+// 點連結、點選單外面或按 Esc 都會收起
+const navBtn = document.querySelector('.nav-btn');
+const navMenu = document.getElementById('nav-menu');
+if (navBtn && navMenu) {
+  const toggle = (open) => {
+    navBtn.setAttribute('aria-expanded', String(open));
+    navBtn.textContent = open ? '關閉' : '選單';
+    navMenu.classList.toggle('is-open', open);
+  };
+  navBtn.addEventListener('click', () => toggle(navBtn.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('click', (e) => { if (!navBtn.contains(e.target) && (e.target.closest('a') || !navMenu.contains(e.target))) toggle(false); });
+  addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape' || !navMenu.classList.contains('is-open')) return;
+    toggle(false);
+    navBtn.focus();
+  });
+}
+
 // ===== 箭頭方塊 =====
-// 首頁在首屏時：向下，停在斜線腳下（手機在正中央）。捲動後：移到右下角，向上「回到頁首」。
-// 手機往下讀時收到畫面外，往上捲才出現，不擋內容
+// 捲過半屏後出現在右下角，回到頁首。手機往下讀時收到畫面外，往上捲才出現，不擋內容
 const fly = document.querySelector('.fly');
 if (fly) {
-  const down = fly.dataset.down;             // 只有首頁有：首屏箭頭要去的段落
-  const hero = down && document.querySelector('.hero');
-  const label = fly.getAttribute('aria-label');
   const phone = matchMedia('(max-width: 719px)');
   let lastY = scrollY, hidden = false;
-
-  // 斜線底端的中心與底部的距離：都是 CSS 算出來的，用一個看不見的元素量實際寬度
-  const measure = (value) => {
-    const probe = document.createElement('i');
-    probe.style.cssText = `position:absolute;visibility:hidden;width:${value}`;
-    hero.append(probe);
-    const w = probe.getBoundingClientRect().width;
-    probe.remove();
-    return w;
-  };
-  let foot = { x: 0, y: 0 };
-  const layout = () => {
-    if (!hero) return;
-    const r = hero.getBoundingClientRect(), size = parseFloat(getComputedStyle(fly).width);
-    foot = phone.matches
-      ? { x: (document.documentElement.clientWidth - size) / 2, y: r.height + r.top + scrollY - 37 }
-      : { x: r.left + measure('calc(var(--x) - var(--bw) / 2)') - size / 2 + size * 0.2, y: r.height - size - measure('var(--foot, 0px)') };
-  };
-
   const place = (still) => {
-    const y = scrollY, atTop = y <= 40;
-    if (y !== lastY) hidden = !atTop && phone.matches && (y > lastY ? y > innerHeight * 0.5 || hidden : false);
+    const y = scrollY;
+    if (y !== lastY) hidden = phone.matches && y > lastY;
     lastY = y;
-    const isDown = !!hero && atTop;
-    const shown = isDown || (hero ? !hidden : !hidden && y > innerHeight * 0.6);
-    fly.classList.toggle('is-moving', !still);
-    fly.classList.toggle('is-down', isDown);
+    const shown = !hidden && y > innerHeight * 0.6;
     const size = parseFloat(getComputedStyle(fly).width), edge = phone.matches ? 12 : 0;
-    const x = isDown ? foot.x : document.documentElement.clientWidth - size - edge;
-    const top = isDown ? foot.y : shown ? innerHeight - size - edge : innerHeight + 8;
-    fly.style.setProperty('--fx', `${Math.round(x)}px`);
-    fly.style.setProperty('--fy', `${Math.round(top)}px`);
-    fly.href = isDown ? down : '#top';
-    fly.setAttribute('aria-label', isDown ? '往下看作品' : label);
+    fly.classList.toggle('is-moving', !still);
+    fly.style.setProperty('--fx', `${Math.round(document.documentElement.clientWidth - size - edge)}px`);
+    fly.style.setProperty('--fy', `${Math.round(shown ? innerHeight - size - edge : innerHeight + 8)}px`);
     fly.inert = !shown;
     fly.classList.add('is-placed');
   };
-  layout();
   place(true);
   addEventListener('scroll', () => place(), { passive: true });
-  addEventListener('resize', () => { layout(); place(true); });
+  addEventListener('resize', () => place(true));
 }
 
 // ===== Footer year =====

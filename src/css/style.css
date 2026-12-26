@@ -111,22 +111,35 @@ main:not(.wrap) { width: 100%; }
 .cl .wedge { fill: var(--marker); }
 
 /* ---------- 導覽 ----------
-   720px 以上：固定在左側的導軌；手機：黏在頂端的一列，五項直接攤開。
-   目前位置用玫瑰粉記號標示（導軌在左緣、手機在底線），選中時沿著邊長出來 */
+   720px 以上：固定在左側的導軌；手機：黏在頂端的一列，左邊是名字，選單預設收起。
+   目前位置用玫瑰粉記號標示（導軌和手機選單都在左緣），選中時沿著邊長出來 */
 .nav { z-index: 50; }
 .nav a { text-decoration: none; }
+.nav-btn, .nav-brand { display: none; }
 .nav-menu a { position: relative; display: flex; align-items: center; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .nav-menu a::before { content: ""; position: absolute; background: var(--marker); transition: transform .3s var(--ease); }
 @media (max-width: 719px) {
   .nav { position: sticky; top: 0; display: flex; align-items: center; height: var(--bar-h); padding: 0 14px 0 var(--pad); background: var(--paper); border-bottom: 2px solid var(--ink); }
   .nav-logo { flex: none; display: flex; align-items: center; min-width: 44px; height: 56px; }
-  .nav-logo .cl { width: 38px; margin-left: -3px; }
+  .nav-logo .cl { display: none; }
+  .nav-brand { display: block; font-weight: 900; font-size: 16px; line-height: 1; letter-spacing: .04em; white-space: nowrap; }
+  .nav-brand span { margin-left: .3em; font-weight: 500; font-variation-settings: "wdth" 75; letter-spacing: 0; }
+  html:not(.js) .nav-brand span { display: none; }   /* 沒有 JS：五個連結攤開，先讓出位置 */
   .nav-menu { flex: 1; margin-left: clamp(8px, 4.6vw, 22px); }
   .nav-menu ul { display: flex; justify-content: space-between; }
   .nav-menu a { height: 56px; padding: 0 6px; font-size: clamp(14px, 4.1vw, 16px); }
   .nav-menu a::before { left: 6px; right: 6px; bottom: 0; height: 6px; transform: scaleX(0); transform-origin: left; }
   .nav-menu a[aria-current]::before { transform: none; }
   .nav-menu br, .nav .repos { display: none; }
+  .js .nav { justify-content: space-between; padding-right: var(--pad); }
+  .js .nav-btn { display: block; min-width: 72px; height: 44px; padding: 0 14px; border: 2px solid var(--ink); font-weight: 700; font-size: 16px; line-height: 1; }
+  .js .nav-btn[aria-expanded="true"] { background: var(--ink); color: var(--white); }
+  .js .nav-menu { display: none; position: absolute; left: 0; right: 0; top: 100%; margin: 2px 0 0; padding: 0 var(--pad); background: var(--paper); border-bottom: 2px solid var(--ink); }
+  .js .nav-menu.is-open { display: block; }
+  .js .nav-menu ul { display: block; }
+  .js .nav-menu li + li { border-top: 1px solid var(--rule); }
+  .js .nav-menu a { padding: 0; font-size: 20px; }
+  .js .nav-menu a::before { left: calc(var(--pad) * -1); right: auto; top: 0; bottom: 0; width: 10px; height: auto; }
 }
 @media (min-width: 720px) {
   .nav { position: fixed; left: 0; top: 0; bottom: 0; width: var(--rail); display: flex; flex-direction: column; align-items: center; padding: 12px 0; background: var(--white); border-right: 2px solid var(--ink); }
@@ -149,7 +162,7 @@ main:not(.wrap) { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .nav-menu a::before { transition: none; } }
 
 /* ---------- 箭頭方塊 ----------
-   預設停在右下角「回到頁首」。首頁在首屏時加上 .is-down：轉成向下，停在斜線腳下（--fx、--fy 由 main.js 算） */
+   停在右下角「回到頁首」，捲動後才出現（位置 --fx、--fy 由 main.js 算） */
 .fly {
   position: fixed; left: 0; top: 0; z-index: 40; display: grid; place-items: center; width: var(--tile); height: var(--tile);
   background: var(--ink); color: var(--white); overflow: hidden;
@@ -158,18 +171,9 @@ main:not(.wrap) { width: 100%; }
 html:not(.js) .fly { left: auto; top: auto; right: 0; bottom: 0; transform: none; }
 .js .fly:not(.is-placed) { visibility: hidden; }
 .fly svg { width: 46%; fill: none; stroke: currentColor; stroke-width: 3; }
-.fly.is-down svg { rotate: 180deg; }
 .fly:hover { background: var(--marker); color: var(--ink); }
 @media (prefers-reduced-motion: no-preference) {
   .fly.is-moving { transition: transform .5s var(--ease), background .2s; }
-  .fly.is-moving svg { transition: rotate .5s var(--ease); }
-}
-@media (max-width: 719px) {
-  /* 手機首屏：不放黑底，箭頭在標語下方正中央 */
-  .fly.is-down { height: 37px; background: none; }
-  .fly.is-down svg { width: 26px; }
-  .fly.is-down::after { content: ""; position: absolute; inset: -9px -12px 0; }   /* 圖示只有 37px 高，點擊範圍補到 46px */
-  .fly.is-down:active { color: var(--marker); }
 }
 
 /* ---------- 頁尾 ---------- */

@@ -26,26 +26,48 @@ scripts: ["/js/home.js"]
   </script>
   <main id="main">
     <!-- ===== 首屏 ===== -->
-    <section class="hero" id="top">
-      <div class="hero-field" aria-hidden="true"></div>
-      <div class="hero-slash" aria-hidden="true"></div>
-      <div class="hero-line" aria-hidden="true"></div>
-      <div class="hero-art"><img src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high"></div>
+    <section class="first" id="top">
+      <!-- 寬螢幕的封面。兩種封面同時只顯示一種（條件見 home.css），圖片也只下載顯示的那一張 -->
+      <div class="hero">
+        <div class="hero-field" aria-hidden="true"></div>
+        <div class="hero-slash" aria-hidden="true"></div>
+        <div class="hero-line" aria-hidden="true"></div>
+        <picture class="hero-art"><source media="not all and (min-width: 1280px) and (min-aspect-ratio: 29/20)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/images/eraTCL-hero-plum.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high"></picture>
+        <h1 class="hero-name"><span class="zh">柯青</span> <span class="en" lang="en"><span>Climus</span></span></h1>
+        <!-- 職稱：分在斜線兩側，各兩行 -->
+        <p class="role"><span class="role-a"><span>遊戲</span><span>程式</span></span><span class="sr-only">／</span><span class="role-b"><span>敘事</span><span>設計</span></span></p>
+        <!-- eraTCL 資訊塊：整塊用一個變數縮放，任何尺寸形狀都一樣 -->
+        <a class="lock" href="#games"><span class="lock-top"><b lang="en">eraTCL</b><span class="lock-state">開發中</span></span><span class="lock-tag" lang="en">#And this, they called making love.</span></a>
+        <nav class="entries" aria-label="作品與技能">
+          <a href="#games"><b>遊戲</b><small>開發中的<wbr>獨立遊戲</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          <a href="#novels"><b>小說</b><small>戀愛、喜劇、實驗性小說</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
+          <a href="/developer/"><b>開發技能</b><small>技能與技術棧、學歷與經歷</small><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
+        </nav>
+      </div>
 
-      <h1 class="hero-name"><span class="zh">柯青</span> <span class="en" lang="en"><span>Climus</span></span></h1>
-      <!-- 職稱：分在斜線兩側，各兩行 -->
-      <p class="role"><span class="role-a"><span>遊戲</span><span>程式</span></span><span class="sr-only">／</span><span class="role-b"><span>敘事</span><span>設計</span></span></p>
+      <!-- 窄螢幕的封面：手機、平板、接近正方形的視窗 -->
+      <div class="slim">
+        <h1 class="slim-name"><span class="slim-zh">柯青</span> <span class="slim-en" lang="en">Climus</span></h1>
+        <div class="slim-info">
+          <p class="slim-role"><span>遊戲程式</span><i aria-hidden="true">／</i><span>敘事設計</span></p>
+          <nav class="slim-list" aria-label="作品">
+            <a href="#games"><span class="slim-lock"><span class="lock"><span class="lock-top"><b lang="en">eraTCL</b><span class="lock-state">開發中</span></span><span class="lock-tag" lang="en">#And this, they called making love.</span></span></span></a>
+            <a href="#novels"><small>小說</small><b>戀愛、喜劇、<br>實驗性小說</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></a>
+          </nav>
+          <nav class="slim-links" aria-label="聯絡與技能">
+            <a href="#contact"><b>聯絡</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></a>
+            <a href="/developer/"><b>開發技能</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a>
+          </nav>
+        </div>
+        <figure class="slim-art">
+          <picture><source media="(min-width: 1280px) and (min-aspect-ratio: 29/20)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><img src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high"></picture>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9"/><path d="M20 0v40M0 20h40"/></svg>
+          <figcaption aria-hidden="true">eraTCL 主視覺</figcaption>
+        </figure>
+      </div>
 
-      <!-- 入口：手機不顯示，頁首已經有同樣的連結 -->
-      <nav class="entries" aria-label="作品與技能">
-        <a href="#games"><span class="entry-text"><b>遊戲</b><small>eraTCL，開發中的獨立遊戲</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-        <a href="#novels"><span class="entry-text"><b>小說</b><small>戀愛、喜劇、實驗性小說</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg></a>
-        <a href="/developer/"><span class="entry-text"><b>開發技能</b><small>技能與技術棧、學歷與經歷</small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg></a>
-      </nav>
-      <p class="hero-cap" aria-hidden="true">eraTCL 主視覺</p>
-
-      <!-- eraTCL 資訊塊：整塊用一個變數縮放，任何尺寸形狀都一樣 -->
-      <a class="lock" href="#games"><span class="lock-top"><b lang="en">eraTCL</b><span class="lock-state">開發中</span></span><span class="lock-tag" lang="en">#And this, they called making love.</span></a>
+      <!-- 隱藏開關打開後才出現（home.js） -->
+      <nav class="keys" aria-label="標誌與設計規範" hidden><a href="/logo/">標誌<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a><a href="/design/">設計規範<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a></nav>
     </section>
 
     <!-- ===== 遊戲 =====

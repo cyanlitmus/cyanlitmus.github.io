@@ -1,6 +1,4 @@
-  <!-- ===== 箭頭方塊 =====
-       首頁：在首屏時停在斜線腳下、往下指（位置由 main.js 算），捲動後移到右下角變成「回到頁首」。
-       其他頁：捲動後才出現 -->
-  <a class="fly" href="#top" aria-label="回到頁首 Back to top"{% if page.url == "/" %} data-down="#games"{% endif %}>
+  <!-- ===== 箭頭方塊：捲動後出現在右下角，回到頁首 ===== -->
+  <a class="fly" href="#top" aria-label="回到頁首 Back to top">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22V3M4 11l8-8 8 8"/></svg>
   </a>
