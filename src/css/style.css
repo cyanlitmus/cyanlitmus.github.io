@@ -630,10 +630,17 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 
 /* ---------- Page head（次頁頂部） ---------- */
 .page-head { padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem); }
-/* 次頁大標撐滿版心：字級＝版心寬 ÷ 字數（字距 -.04em，每字佔 .96em）。--n 是字數，預設 4 */
+/* 次頁大標撐滿版心，而且是筆畫貼齊左右緣，不是字框：中文字框左右各有留白，字越大差越多。
+   --ink-w 是整行筆畫的寬度、--ink-x 是第一個字左側的留白（都以 em 計，字距 -.04em）。換標題時要重量 */
 .page-head { container-type: inline-size; }
-.page-head h1 { font-weight: 900; font-size: calc(100cqw / (var(--n, 4) * .96)); line-height: 1; letter-spacing: -.04em; }
-.page-head p { margin-top: 1.4rem; font-size: var(--s1); line-height: var(--lh-28); }
+.page-head h1 {
+  --ink-w: 3.789; --ink-x: .0736;   /* 「開發技能」 */
+  --fs: calc(100cqw / var(--ink-w));
+  margin-left: calc(var(--fs) * var(--ink-x) * -1);
+  font-weight: 900; font-size: var(--fs); line-height: 1; letter-spacing: -.04em;
+}
+.page-head h1 span[lang="en"] { margin-left: calc(var(--fs) * var(--ink-x)); }   /* 英文標籤留在版心左緣 */
+.page-head p { margin-top: clamp(1.4rem, 3.4vw, 3rem); font-size: var(--s1); line-height: var(--lh-28); }
 
 /* ---------- 開發者頁面入口（首頁） ---------- */
 .dev-entry { margin-bottom: clamp(4rem, 9vw, 7rem); }
@@ -687,8 +694,8 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 }
 /* 技術項目的英文術語是保留的專業名詞，用「小字」而不是標註，才讀得清楚 */
 .matrix td > span[lang="en"] { font-size: var(--s-h); line-height: var(--lh-24); }
-/* 類別是分組標題：粗體 */
-.matrix tbody th { font-weight: 700; font-size: var(--s-h); line-height: var(--lh-24); }
+/* 類別是分組標題：比項目大一級 */
+.matrix tbody th { font-weight: 900; font-size: var(--s1); line-height: var(--lh-28); }
 /* 線一律畫在列的上緣。合併邊框時，同寬的上下兩條線由上面那格勝出：畫在下緣的話，分列線會蓋掉下一組的分組線 */
 .matrix tbody tr > * { border-top: 1px solid var(--rule); }
 .matrix tbody tr.group-start > * { border-top-color: var(--ink); }
@@ -727,8 +734,8 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
   .matrix tr.group-start { border-top-color: var(--ink); }
   .matrix tbody tr:first-child { border-top: 0; }   /* 上面緊鄰整張表的結構線，只留較粗的那條 */
   .matrix tbody tr:last-child { border-bottom: 1px solid var(--rule); }
-  /* 類別升成分組標題：比項目大一級，組與組之間拉開 */
-  .matrix tbody th { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .6rem; margin: .6rem 0 .8rem; font-weight: 900; font-size: var(--s1); line-height: var(--lh-28); }
+  /* 類別獨立一行，組與組之間拉開 */
+  .matrix tbody th { grid-column: 1 / -1; display: flex; align-items: baseline; gap: .6rem; margin: .6rem 0 .8rem; }
   .matrix tr.group-start:first-child th { margin-top: 0; }
   .matrix tbody th span { font-size: var(--s-h); line-height: var(--lh-24); }
   .matrix tbody th span { display: inline; }
@@ -747,7 +754,7 @@ h3 .badge-18 { margin-left: .5rem; position: relative; top: -.2em; }
 /* 開發技能頁窄螢幕：提高資訊量。頁首與連結收緊、跳轉卡維持並排、區段標題不斷行、技能列高收緊 */
 @media (max-width: 760px) {
   .page-head { padding: 2rem 0; }
-  .page-head p { margin-top: 1rem; font-size: var(--s0); line-height: var(--lh-28); }
+  .page-head p { font-size: var(--s0); line-height: var(--lh-28); }
   /* 三個連結排成兩欄：GitHub｜GitGud，Email 滿寬 */
   .code-links { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem 1rem; margin-top: 1.4rem; }
   .code-links > div:last-child { grid-column: 1 / -1; }
