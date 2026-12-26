@@ -161,8 +161,9 @@
 .x-dots i.on { background: var(--ink); border-color: var(--ink); }
 .x-card { padding: 1rem 1.6rem; border: 2px solid transparent; background: var(--white); font-weight: 700; }
 .x-card.is-framed { border-color: var(--ink); }
-.x-plum { display: flex; justify-content: center; align-items: center; align-self: stretch; justify-self: stretch; margin: -1rem -.75rem; background: var(--signal); color: var(--white); font: 800 1.5rem/1.2 var(--en); letter-spacing: -.02em; gap: .3em; white-space: nowrap; }
+.x-plum { display: flex; justify-content: center; align-items: center; align-self: stretch; justify-self: stretch; margin: -1rem -.75rem; background: var(--signal); color: var(--white); font: 800 1.125rem/1.2 var(--en); letter-spacing: -.02em; gap: .3em; white-space: nowrap; }
 .x-plum em { color: var(--marker); font-style: normal; }
+.x-plum i { color: var(--mist); font-style: normal; }
 .x-cuts { display: flex; justify-content: center; gap: 4px; width: 100%; }
 .x-cuts i { flex: 0 1 4.5rem; height: 2.5rem; background: var(--signal); clip-path: polygon(1rem 0, 100% 0, calc(100% - 1rem) 100%, 0 100%); }
 .x-cuts i:nth-child(2) { background: var(--marker); }
@@ -171,12 +172,15 @@
 .x-cuts.is-bad i:nth-child(3) { clip-path: polygon(.3rem 0, 100% 0, calc(100% - .3rem) 100%, 0 100%); }
 .x-page { display: block; width: 100%; }
 /* 強調字磚、標語、資訊塊：樣式和 home.css 的 .tagline、.lock 相同，那邊改了這裡要跟著改 */
-:is(.x-plum, .tag-demo) mark { display: inline-block; height: 1.1em; line-height: 1.04; padding: 0 .32em 0 .36em; margin: 0 -.28em 0 -.12em; background: var(--marker); color: var(--ink); clip-path: polygon(.44em 0, 100% 0, calc(100% - .44em) 100%, 0 100%); }
+:is(.x-plum, .tag-demo) mark { display: inline-block; line-height: 1.2em; padding: 0 .56em 0 .52em; background: var(--dim-signal); color: var(--white); clip-path: polygon(.48em 0, 100% 0, calc(100% - .48em) 100%, 0 100%); }
 .dg.is-plum { background: var(--signal); color: var(--white); }
-.tag-demo { font: 800 clamp(2rem, 6cqw, 4rem)/1.2 var(--en); letter-spacing: -.02em; white-space: nowrap; }
-.tag-demo > span { display: block; }
-.tag-demo > span:nth-child(1) { margin-left: .96em; }
-.tag-demo > span:nth-child(2) { margin-left: .48em; }
+.tag-demo { display: grid; grid-template-columns: max-content max-content; gap: .06em .1em; font: 800 clamp(1.75rem, 6cqw, 4rem)/1.2 var(--en); letter-spacing: -.02em; white-space: nowrap; }
+.tag-demo > span { display: contents; }
+.tag-demo > span > * { position: relative; left: var(--dx, 0px); }
+.tag-demo > span:nth-child(1) > * { --dx: 1.008em; }
+.tag-demo > span:nth-child(2) > * { --dx: .504em; }
+.tag-demo > span > span { justify-self: end; color: var(--mist); }
+.tag-demo > span:last-child > mark { background: var(--white); color: var(--marker); }
 .lock-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 2rem 3rem; }
 .lock-demo { --size: 3.02; display: block; width: 16.4em; font: 700 var(--k)/1 var(--en); white-space: nowrap; }
 .ld-top { display: flex; gap: .3em; height: calc(var(--size) * .7em); }

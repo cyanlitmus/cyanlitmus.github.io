@@ -14,9 +14,11 @@ main { container-type: inline-size; }
      --H 首屏高     --top 名字的上緣   --ch 一個中文字的大小    --ly 地平線
      --x 斜線底端的右緣  --bw 斜線的寬  --fh 斜線的高  --dx 斜線上下端的水平位移  --foot 斜線底端到首屏底的距離
      --rs 職稱字級  --ry 職稱上緣      --g 職稱到斜線的距離
-     --aw 主視覺寬  --al 主視覺左緣    --k eraTCL 資訊塊的大小 */
+     --aw 主視覺寬  --al 主視覺左緣    --k eraTCL 資訊塊的大小
+     --pl 首屏的左緣（＝ --pad，超寬螢幕再往內移 --sh） */
 .hero {
   position: relative; height: var(--H); overflow: clip;
+  --pl: calc(var(--pad) + var(--sh, 0px));
   --in: calc(var(--ch) * 1.08);
   --ly: calc(var(--top) + var(--ch));
   --fh: calc(var(--H) - var(--ly) - var(--foot, 0px));
@@ -26,14 +28,14 @@ main { container-type: inline-size; }
 .hero-field, .hero-slash { inset: var(--ly) 0 auto; height: var(--fh); }
 .hero-field { background: var(--signal); clip-path: polygon(calc(var(--x) + var(--dx)) 0, 100% 0, 100% 100%, var(--x) 100%); }
 .hero-slash { background: var(--marker); clip-path: polygon(calc(var(--x) + var(--dx) - var(--bw)) 0, calc(var(--x) + var(--dx)) 0, var(--x) 100%, calc(var(--x) - var(--bw)) 100%); }
-.hero-line { left: calc(var(--pad) + var(--in)); right: 0; top: var(--ly); height: 2px; background: var(--ink); }
+.hero-line { left: calc(var(--pl) + var(--in)); right: 0; top: var(--ly); height: 2px; background: var(--ink); }
 .hero-art { inset: 0; overflow: clip; pointer-events: none; }
 .hero-art img { position: absolute; width: var(--aw); max-width: none; height: auto; }
 
 .hero-name { inset: 0; pointer-events: none; }
-.hero-name .zh { left: var(--pad); top: var(--top); writing-mode: vertical-rl; font-size: var(--ch); line-height: 1; white-space: nowrap; }
+.hero-name .zh { left: var(--pl); top: var(--top); writing-mode: vertical-rl; font-size: var(--ch); line-height: 1; white-space: nowrap; }
 /* Climus：放大到 1.3 倍字身，大寫高度和「柯」相同；行高壓到 .74，再用負下距補掉基線到盒底的空隙，字底才會坐在地平線上 */
-.hero-name .en { left: calc(var(--pad) + var(--in)); top: var(--top); height: var(--ch); display: flex; align-items: flex-end; }
+.hero-name .en { left: calc(var(--pl) + var(--in)); top: var(--top); height: var(--ch); display: flex; align-items: flex-end; }
 .hero-name .en > span { display: block; margin-bottom: -.037em; font-weight: 800; font-variation-settings: "wdth" 62; font-size: calc(var(--ch) * 1.3); line-height: .74; letter-spacing: -.03em; }
 
 /* 職稱：第二行跟著斜線退一階（行高 1.06 × .4） */
@@ -97,7 +99,7 @@ main { container-type: inline-size; }
   }
   .hero-art { bottom: calc(104px + var(--foot, 0px)); }
   .hero-art img { right: -3%; top: calc(var(--ly) + 150px); }
-  .entries { left: var(--pad); bottom: clamp(40px, 6.5vh, 72px); width: 236px; }
+  .entries { left: var(--pl); bottom: clamp(40px, 6.5vh, 72px); width: 236px; }
   .entries a { gap: 8px; }
   .hero-cap { display: none; }
   .lock { left: calc(44cqw + 32px); bottom: calc(var(--foot, 0px) + 92px - 3.73em); }
@@ -115,49 +117,58 @@ main { container-type: inline-size; }
   .entries a:first-child { padding-left: var(--pad); }
   .entries a + a { border-left: 2px solid var(--ink); }
 }
-/* 平板橫放、全螢幕：主視覺靠右、頭超出地平線；名字放大到主視覺旁邊 */
+/* 平板橫放、全螢幕：主視覺在右、頭超出地平線；名字放大到主視覺旁邊。
+   視窗越扁，名字越受高度限制，寬度會有剩。剩下的依序給：主視覺放大（--aw）→ 主視覺離開右緣、貼著名字（--al）
+   還有剩就留在人物右邊；超過 14%（21:9 以上）改成左右平分，整組置中（--sh）
+     --cv 名字受高度限制時的大小  --ar 主視覺貼右緣時的左緣  --an 主視覺貼著名字時的左緣 */
 @media (min-width: 900px) and (min-aspect-ratio: 5/4), (min-width: 1280px) {
   .hero {
     --li: 186px;   /* 入口清單的高度 */
     --top: clamp(24px, 5svh, 48px); --bw: clamp(36px, 3.9vw, 50px);
-    --aw: calc(var(--H) * .43); --al: calc(100cqw - var(--aw) * .93);
-    --ch: clamp(96px, min((var(--al) + var(--aw) * .06 - var(--pad)) / 3.96, (var(--H) - var(--top) * 2 - var(--li) - 24px) / 2), 220px);
+    --cv: min((var(--H) - var(--top) * 2 - var(--li) - 24px) / 2, 220px);
+    --aw: clamp(var(--H) * .43, (100cqw - var(--pad) - var(--cv) * 3.96) / .87, var(--H) * .54); --ar: calc(100cqw - var(--aw) * .93);
+    --ch: max(96px, min((var(--ar) + var(--aw) * .06 - var(--pad)) / 3.96, var(--cv)));
+    --an: calc(var(--pad) + var(--ch) * 3.96 - var(--aw) * .06);
+    --sh: max(0px, min((var(--ar) - var(--an) - 14cqw) * 2, (var(--ar) - var(--an)) / 2)); --al: min(var(--ar), var(--an) + var(--sh));
     --rs: calc(var(--ch) * .33); --ry: calc(var(--ly) + clamp(14px, 2.6vh, 34px)); --g: calc(var(--ch) * .12);
-    --x: calc(var(--al) + var(--aw) * .04 - var(--rs) * 2 - var(--g) - (var(--H) - var(--ry)) * .4);
+    --x: calc(var(--al) + var(--aw) * .02 - var(--rs) * 2 - var(--g) - (var(--H) - var(--ry)) * .4);
     --lx: 56px;
-    --k: clamp(14px, min(var(--H) * .024, (var(--al) + var(--aw) * .04 - var(--x) - var(--lx)) / 16.4), 40px);
+    --k: clamp(13px, min(var(--H) * .027, (var(--al) - 8px - var(--x) - var(--lx)) / 16.4), 40px);
     --edge: clamp(24px, 5svh, 48px);
   }
   .hero-line { z-index: 0; }
   .hero-art { bottom: 0; }
-  .hero-art img { right: auto; left: var(--al); top: calc(var(--H) * 1.05 - var(--aw) / .4681); }
+  .hero-art img { right: auto; left: var(--al); top: max(var(--H) * 1.05 - var(--aw) / .4681, var(--H) * .045); }
   .entries { bottom: var(--edge); }
   .entries a { min-height: 60px; padding: 3px 0; }
   .lock { left: calc(var(--x) + var(--lx)); bottom: var(--edge); }
 }
 @media (min-width: 900px) and (max-width: 1279px) and (min-aspect-ratio: 5/4) { .hero { --H: max(560px, 100svh); } }
+@media (min-width: 900px) and (max-width: 1279px) and (max-height: 620px) { .hero { --lx: 46px; } }
 @media (min-width: 900px) and (max-width: 1010px) and (min-aspect-ratio: 5/4), (min-width: 720px) and (max-width: 899px) and (min-aspect-ratio: 5/6) { .entries { bottom: 84px; } }   /* 讓開箭頭方塊 */
 @media (min-width: 720px) and (max-width: 899px) and (min-aspect-ratio: 5/6) { .entries { width: 220px; } }
 @media (min-width: 1280px) {
   .hero {
     --H: max(560px, 100svh);
-    --li: 216px; --lw: min(26vw, 440px);   /* 入口清單的高與寬 */
+    --li: 216px; --lw: min(26vw, 48svh, 440px);   /* 入口清單的高與寬 */
     --top: clamp(40px, 6.5vh, 80px); --bw: clamp(40px, 3.6vw, 76px);
-    --aw: min(var(--H) * .47, 34cqw); --al: calc(100cqw - var(--aw) * .95);
-    --ch: clamp(120px, min((var(--al) + var(--aw) * .03 - var(--pad)) / 3.96, (var(--H) - var(--top) * 2 - var(--li) - 32px) / 2), 460px);
+    --cv: min((var(--H) - var(--top) * 2 - var(--li) - 32px) / 2, 460px);
+    --aw: clamp(min(var(--H) * .47, 34cqw), (100cqw - var(--pad) - var(--cv) * 3.96) / .92, var(--H) * .56); --ar: calc(100cqw - var(--aw) * .95);
+    --ch: max(120px, min((var(--ar) + var(--aw) * .03 - var(--pad)) / 3.96, var(--cv)));
+    --an: calc(var(--pad) + var(--ch) * 3.96 - var(--aw) * .03); --al: min(var(--ar), var(--an) + var(--sh));
     /* 斜線跟著名字右緣走，但箭頭方塊至少離入口清單 28px */
-    --x: max(min(var(--al) + var(--aw) * .02, var(--pad) + var(--ch) * 3.9) - var(--rs) * 2 - var(--g) - (var(--H) - var(--ry)) * .4, var(--pad) + var(--lw) + 47px + var(--bw) / 2);
+    --x: max(min(var(--al) + var(--aw) * .02, var(--pl) + var(--ch) * 3.9) - var(--rs) * 2 - var(--g) - (var(--H) - var(--ry)) * .4, var(--pl) + var(--lw) + 47px + var(--bw) / 2);
     --lx: clamp(72px, 5vw, 96px);
     --edge: clamp(32px, 7vh, 80px);
   }
-  .hero-cap { display: block; }
+  .hero-cap { display: block; right: max(20px, 100cqw - var(--al) - var(--aw) - 44px); }   /* 跟著人物走 */
   .entries { width: var(--lw); bottom: clamp(40px, 6.5vh, 72px); }
   .entries a { gap: 16px; min-height: 72px; padding: 8px 0; }
   .entries b { font-size: 22px; }
   .entries small { font-size: 15px; }
 }
-@media (min-width: 1280px) and (max-height: 780px) { .hero { --li: 186px; } .entries a { min-height: 60px; padding: 3px 0; } }
-@media (min-width: 1280px) and (max-height: 620px) { .hero { --li: 174px; } .entries a { min-height: 56px; padding: 0; } }
+@media (min-width: 1280px) and (max-height: 780px), (min-width: 1280px) and (min-aspect-ratio: 19/10) { .hero { --li: 186px; --top: clamp(28px, 5vh, 64px); } .entries a { min-height: 60px; padding: 3px 0; } }
+@media (min-width: 1280px) and (max-height: 620px) { .hero { --li: 174px; --lx: 62px; } .entries a { min-height: 56px; padding: 0; } }
 @media (min-width: 1280px) and (max-aspect-ratio: 4/3) { .hero { --lw: 0px; } .entries { width: 270px; bottom: 100px; } }
 
 /* 首屏入場：斜線劈下 → 地平線畫出、梅紫展開 → Climus 從線上長出、職稱從斜線兩側滑出 → 主視覺由上而下 → eraTCL、箭頭。1.4 秒內完成 */
@@ -304,17 +315,25 @@ html:not(.js) .ground { display: none; }
 .info dl { display: grid; }
 .info dt { color: var(--mist); font-weight: 500; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .06em; }
 .info dd { font-weight: 900; font-size: var(--fs-sub); line-height: 1.4; }
-/* 標語：三行，每行行尾一個高亮的字。高亮是斜邊的玫瑰粉底＋黑字：粉色字在梅紫上比白字還暗，反而會退到後面 */
-.tagline { font: 800 var(--q)/1.2 var(--en); letter-spacing: -.02em; white-space: nowrap; }
-.tagline > span { display: block; }
-.tagline mark { display: inline-block; height: 1.1em; line-height: 1.04; padding: 0 .32em 0 .36em; margin: 0 -.28em 0 -.12em; background: var(--marker); color: var(--ink); clip-path: polygon(.44em 0, 100% 0, calc(100% - .44em) 100%, 0 100%); }
+/* 標語：中間有一條看不見的斜軸，一般的字靠在軸左、高亮的字靠在軸右，和首屏的職稱同一招。
+   三塊等寬的底沿著 5:2 往下退，和名冊的格子一樣留一條細縫；整組寬 8.8 × --q */
+.tagline { --row: 1.2em; --gap: .06em; --st: calc((var(--row) + var(--gap)) * .4);
+  display: grid; grid-template-columns: max-content max-content; align-content: start; gap: var(--gap) .1em; width: max-content;
+  font: 800 var(--q)/var(--row) var(--en); letter-spacing: -.02em; white-space: nowrap; }
+.tagline > span { display: contents; }
+.tagline > span > * { position: relative; left: var(--dx, 0px); }
+.tagline > span:nth-last-child(2) > * { --dx: var(--st); }
+.tagline > span:nth-last-child(3) > * { --dx: calc(var(--st) * 2); }
+.tagline mark { padding: 0 .56em 0 .52em; background: var(--dim-signal); color: var(--white); clip-path: polygon(calc(var(--row) * .4) 0, 100% 0, calc(100% - var(--row) * .4) 100%, 0 100%); }
+.tagline > span > span { justify-self: end; color: var(--mist); }
+.tagline > span:last-child > mark { background: var(--white); color: var(--marker); }   /* 只有最後一塊反白，重點只有一個 */
 
 @media (max-width: 719px) {
   /* 手機：欄名牌、作品名、斜切封面（標語在左）、名冊、資料。封面吃掉剩下的高度 */
-  .games { --big: calc((100cqw - 2 * var(--pad)) * .292); --q: min(34px, 6.5cqw); }
+  .games { --big: calc((100cqw - 2 * var(--pad)) * .292); --q: clamp(19px, 5.8cqw, 34px); }
   .js .games { display: grid; grid-template: 46px 140px 2px minmax(176px, 1fr) auto auto / 100%; }
   .js .games .stage, .js .games .work.is-on { display: contents; }
-  .games h3 { grid-area: 2 / 1; align-self: end; margin: 0 var(--pad) 0 calc(var(--pad) - 4px); }
+  .games h3 { grid-area: 2 / 1; align-self: end; margin: 0 var(--pad) 0 calc(var(--pad) - 4px); font-size: min(var(--big), var(--max, 100vw), 126px / var(--tall)); }   /* 兩行也收在 140px 的標題列裡 */
   .games h3:not([lang="en"]) { margin-bottom: 6px; }
   .games .ground { grid-area: 3 / 1; }
   .js .games .cover { grid-area: 4 / 1; position: relative; overflow: clip; container-type: size; --d: 40cqh; --x: calc(57% - 20cqh); }
@@ -342,7 +361,8 @@ html:not(.js) .ground { display: none; }
 }
 @media (min-width: 720px) and (max-width: 1279px) {
   /* 分頁視窗：標題在上，封面在斜線右邊、標語在左，資料在下 */
-  .games { --big: calc((100cqw - 2 * var(--pad)) * .292); --q: clamp(36px, 3.6svh, 72px); --pic: clamp(280px, calc(var(--one) - var(--rows-h) - 246px - 21.6cqw), 92cqw); }
+  .games { --big: calc((100cqw - 2 * var(--pad)) * .292); --pic: clamp(280px, calc(var(--one) - var(--rows-h) - 246px - 21.6cqw), 92cqw);
+    --q: min(clamp(36px, 3.9svh, 72px), (34cqw - var(--bw) - var(--pad) + var(--pic) * .4 - 20px) / 8.9); }   /* 標語不碰到右邊的斜線 */
   .games:not(:has(.roster)) { --rows-h: 0px; }
   .js .games .work { display: grid; grid-template: 1fr 2px var(--pic) auto / 100%; padding-top: 64px; }
   .games h3 { align-self: end; margin: 36px var(--pad) 0 calc(var(--pad) - .03em); }
@@ -364,7 +384,8 @@ html:not(.js) .ground { display: none; }
 }
 @media (min-width: 1280px) {
   /* 全螢幕：封面在左、斜線、作品名站在白色地平線上 */
-  .games { --X: 33cqw; --yb: 212px; --L: calc(var(--X) + var(--bw) + var(--yb) * .4 + 11cqw); --tw: calc(100cqw - var(--pad) - var(--L)); --big: calc(var(--tw) * .292); --q: clamp(40px, 3.7cqw, 92px); --qt: clamp(40px, 7vh, 84px); }
+  .games { --X: 33cqw; --yb: 212px; --L: calc(var(--X) + var(--bw) + var(--yb) * .4 + 11cqw); --tw: calc(100cqw - var(--pad) - var(--L)); --big: calc(var(--tw) * .292); --qt: clamp(40px, 7vh, 84px);
+    --q: min(clamp(40px, 3.7cqw, 92px), (var(--one) - var(--rows-h) - var(--yb) - var(--qt) - 24px) * .175); }   /* 視窗矮、名冊多列時先縮標語，留高度給作品名 */
   .games:not(:has(.roster)) { --rows-h: 0px; }
   .games .stage { --S: calc(var(--one) - var(--rows-h)); min-height: var(--S); }
   .js .games .cover { position: absolute; inset: 0 auto 0 0; width: calc(var(--X) + 42cqw); --iw: max(70cqw, 118svh); }
@@ -372,12 +393,11 @@ html:not(.js) .ground { display: none; }
   .js .games .cover::after { left: var(--X); right: -100cqw; border-left: var(--bw) solid var(--marker); transform-origin: 0 100%; }
   .js .games :is(h3, .ground, .tagline, .info) { z-index: 1; }   /* 蓋在封面的梅紫斜面之上 */
   .games h3 { position: absolute; left: var(--L); width: var(--tw); bottom: var(--yb); margin: 0 0 -1px -.03em;
-    font-size: min(var(--big), var(--max, 100vw), (var(--S) - var(--yb) - var(--qt) - var(--q) * 3.6 - 24px) / var(--tall)); }   /* 視窗矮、名冊多列時，不撞到上面的標語 */
+    font-size: min(var(--big), var(--max, 100vw), (var(--S) - var(--yb) - var(--qt) - var(--q) * 3.72 - 24px) / var(--tall)); }   /* 視窗矮、名冊多列時，不撞到上面的標語 */
+  .games h3:not([lang="en"]) { margin-bottom: 8px; }   /* 中文的筆畫比英文低 */
   .games .ground { position: absolute; left: calc(var(--X) + var(--bw) + var(--yb) * .4); right: 0; bottom: calc(var(--yb) - 2px); }
-  /* 標語沿著斜線往左退：起點由高度算出，每行退行高 × .4 */
-  .js .games .tagline { position: absolute; top: var(--qt); left: calc(var(--X) + var(--bw) + (var(--S) - var(--qt) - var(--q) * 1.2) * .4 + 28px); }
-  .tagline > span:nth-child(2) { margin-left: -.48em; }
-  .tagline > span:nth-child(3) { margin-left: -.96em; }
+  /* 標語和主斜線平行：以最後一列的下緣算起點 */
+  .js .games .tagline { position: absolute; top: var(--qt); left: calc(var(--X) + var(--bw) + (var(--S) - var(--qt) - var(--q) * 3.72) * .4 + var(--q) * .66); }
   .info { position: absolute; left: var(--L); right: var(--pad); bottom: 0; height: var(--yb); padding-top: 24px; }
   .info dl { grid-template-columns: repeat(4, auto); justify-content: space-between; }
   .info > p { margin-top: 16px; }

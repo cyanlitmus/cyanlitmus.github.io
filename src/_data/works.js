@@ -14,8 +14,8 @@ export default {
       width: 560, height: 818, large: 832,
       alt: "eraTCL 封面：站在昏暗門口、抬頭望向鏡頭的短髮女孩",
       face: { zoom: "150%", x: "49%", y: "34%" },
-      // 標語：一行一個字串，<mark> 是高亮的字
-      tagline: ["#And <mark>this</mark>,", "they <mark>called</mark>", "making <mark>love</mark>."],
+      // 標語：一行一組 [斜軸左邊的字, 斜軸右邊的高亮字]。右邊直著讀也要成句
+      tagline: [["#And", "This,"], ["They", "Called"], ["Making", "Love."]],
       synopsis: ["以基於 C# 的遊戲引擎 Emuera 開發中的獨立遊戲。"],
       spec: [["引擎", "Emuera"], ["狀態", "開發中"], ["Demo", "尚未釋出"], ["開始", "2026"]],
     },
