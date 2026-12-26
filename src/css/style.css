@@ -116,7 +116,7 @@ main:not(.wrap) { width: 100%; }
    目前位置用玫瑰粉標示：導軌是左緣的記號，手機是軸線上的一段 */
 .nav { z-index: 50; }
 .nav a { text-decoration: none; }
-.nav-btn, .nav-brand, .nav-home { display: none; }   /* 首頁：導軌有標誌，只有手機的軸需要 */
+.nav-btn, .nav-brand { display: none; }
 .nav-menu a { position: relative; display: flex; align-items: center; font-weight: 700; color: var(--ink); white-space: nowrap; }
 .nav-menu a::before { content: ""; position: absolute; background: var(--marker); transition: transform .3s var(--ease); }
 @media (max-width: 719px) {
@@ -144,7 +144,6 @@ main:not(.wrap) { width: 100%; }
   /* 每一段的寬度＝文字＋同樣的間距；頭尾兩段延伸到畫面邊緣，文字對齊內文 */
   .js .nav-menu li { position: relative; flex: 2 0 auto; }
   .js .nav-menu li:is(:first-child, :last-child) { flex-grow: 1; }
-  .js .nav-home { display: block; }
   .js .nav-menu a { justify-content: center; height: 46px; padding: 0 0 4px; font-size: clamp(14px, 3.85vw, 16px); line-height: 1; color: var(--steel); }
   .js .nav-menu li:first-child a { justify-content: flex-start; padding-left: var(--pad); }
   .js .nav-menu li:last-child a { justify-content: flex-end; padding-right: var(--pad); }

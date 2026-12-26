@@ -7,7 +7,7 @@ ogDescription: "遊戲程式／敘事設計 ｜ Game programming / Narrative des
 ogType: website
 toTop: true
 styles: ["/css/home.css"]
-scripts: ["/js/home.js"]
+scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
 ---
 {% from "partials/mark.njk" import mark %}
 {% from "partials/works.njk" import count, cover, roster %}
@@ -159,7 +159,7 @@ scripts: ["/js/home.js"]
       </div>
 
       <!-- 發射台：CL 標誌放大，平台就是電波按鈕。
-           連按累積連擊、每 10 次大爆發、50～450 宇宙回話、每 100 次充能、第 500 次宇宙的回答（見 home.js） -->
+           連按累積連擊、每 10 次大爆發、50～450 宇宙回話、每 100 次充能、第 500 次宇宙的回答（見 signal.js） -->
       <div class="launcher">
         <span class="signal-count" lang="en" aria-hidden="true"></span>
         {{ mark("signal", "signal") }}

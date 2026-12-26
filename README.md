@@ -54,7 +54,7 @@ git checkout develop && git merge master && git push origin develop
 | 遊戲與小說的作品資料 | `src/_data/works.js` |
 | 共用模板：`<head>`、頁首、頁尾、導覽按鈕 | `src/_includes/` |
 | 全站樣式與腳本 | `src/css/style.css`、`src/js/main.js` |
-| 首頁樣式與腳本 | `src/css/home.css`、`src/js/home.js` |
+| 首頁樣式與腳本 | `src/css/home.css`、`src/js/home.js`（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
 | 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/logo/logo.css` |
 | 圖片資源 | `src/assets/images/` |
 | 設計變數（色彩、字級、行高） | `src/css/style.css` 的 `:root` |
@@ -83,6 +83,7 @@ description: "頁面描述（供搜尋引擎使用）"
 | `ogType` | Open Graph 類型，預設為 `website` |
 | `styles`、`scripts` | 頁面專屬的 CSS、JS 路徑陣列，例如 `["/logo/logo.css"]` |
 | `toTop` | 設為 `true` 時顯示「回到頁首」按鈕 |
+| `menu` | 頁面自己的分區選單，格式為 `{ id, zh }` 陣列；`id` 對應頁內區段。未設定時使用全站選單 |
 | `robots` | 搜尋引擎索引設定，例如 `noindex` |
 | `bodyId`、`bodyClass` | `<body>` 元素的 `id` 與 `class` |
 

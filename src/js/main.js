@@ -1,6 +1,8 @@
-// 全站共用：目前段落標示、乾淨網址、箭頭方塊、頁尾年份。首頁專用的在 home.js
+// 全站共用：目前段落標示、乾淨網址、箭頭方塊、頁尾年份。首頁專用的在 home.js、signal.js、pigeon.js
 
-// ===== 目前段落（首頁）：導覽列標出正在讀的那一段 =====
+const calm = matchMedia('(prefers-reduced-motion: reduce)');   // 訪客要求減少動態。其他腳本也用這一個
+
+// ===== 目前段落（首頁、設計規範）：導覽列標出正在讀的那一段 =====
 // 點選單時以點的那項為準，直到訪客自己捲動：頁尾附近同時看得到好幾段，單看位置會標錯
 const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]')];
 const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute('href')));
@@ -34,7 +36,7 @@ document.addEventListener('click', (e) => {
   const target = id && document.getElementById(id);
   if (!target) return;
   e.preventDefault();
-  const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+  const behavior = calm.matches ? 'instant' : 'smooth';
   if (id === 'top') scrollTo({ top: 0, behavior });
   else target.scrollIntoView({ behavior, block: 'start' });
   // 焦點跟著移過去，鍵盤與螢幕閱讀器使用者才不會留在原地
@@ -58,7 +60,6 @@ if (navBtn && navMenu) {
   const nav = navBtn.closest('.nav');
   const list = navMenu.querySelector('ul');
   const phone = matchMedia('(max-width: 719px)');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
   // 粉紅段的位置：對齊目前段落的文字
   const place = () => {
@@ -131,13 +132,13 @@ const fly = document.querySelector('.fly');
 if (fly) {
   const phone = matchMedia('(max-width: 719px)');
   let lastY = scrollY, hidden = false;
-  const place = (still) => {
+  const place = (instant) => {
     const y = scrollY;
     if (y !== lastY) hidden = phone.matches && y > lastY;
     lastY = y;
     const shown = !hidden && y > innerHeight * 0.6;
     const size = parseFloat(getComputedStyle(fly).width), edge = phone.matches ? 12 : 0;
-    fly.classList.toggle('is-moving', !still);
+    fly.classList.toggle('is-moving', !instant);
     fly.style.setProperty('--fx', `${Math.round(document.documentElement.clientWidth - size - edge)}px`);
     fly.style.setProperty('--fy', `${Math.round(shown ? innerHeight - size - edge : innerHeight + 8)}px`);
     fly.inert = !shown;

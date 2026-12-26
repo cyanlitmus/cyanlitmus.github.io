@@ -139,7 +139,7 @@ main { container: main / inline-size; }
 .slim-list, .slim-links { display: contents; }
 .slim-list a, .slim-links a { display: grid; grid-template-columns: 1fr auto; min-width: 0; padding: .7rem .8rem .8rem; border-top: 2px solid var(--ink); }
 .slim-list a { grid-template-rows: auto 1fr auto; }
-.slim-list small { grid-area: 1 / 1; color: var(--steel); font-weight: 500; font-size: .75rem; line-height: 1.25rem; letter-spacing: .2em; }
+.slim-list small { grid-area: 1 / 1; color: var(--steel); font-weight: 500; font-size: var(--fs-label); line-height: 1.25rem; letter-spacing: .2em; }
 .slim-list a > b { grid-area: 2 / 1 / 3 / -1; align-self: center; font-weight: 700; font-size: 1rem; line-height: 1.5rem; }
 .slim-list svg { grid-area: 3 / 2; align-self: end; width: 18px; height: 18px; color: var(--steel); stroke-width: 1.6; transition: transform .2s, color .2s; }
 .slim-list a:hover > :is(b, svg) { color: var(--marker); }
@@ -183,7 +183,7 @@ main { container: main / inline-size; }
   .slim-list a, .slim-links a { min-height: 0; }
   .slim-list a { grid-template: auto auto / 2rem minmax(0, 1fr) auto; column-gap: clamp(.25rem, 4cqw - 8px, 1rem); padding: clamp(.55rem, 6cqw - 12px, 1.25rem) 0; border-top-width: 1px; }
   .slim-list a:first-child { border-top-width: 2px; }
-  .slim-list small { padding-top: .2rem; }
+  .slim-list small { letter-spacing: .1em; white-space: nowrap; }   /* 欄寬 2rem，字距再大就放不下兩個字 */
   .slim-list a > b { grid-area: 1 / 2; align-self: start; font-size: .875rem; line-height: 1.25rem; }
   .slim-list svg { grid-area: 1 / 3 / 3; align-self: center; width: 16px; height: 16px; }
   .slim-links a { grid-template: auto / 1fr auto; align-items: center; padding: clamp(.5rem, 3cqw - 2px, .9rem) .6rem; }
@@ -219,8 +219,7 @@ main { container: main / inline-size; }
 .is-held .first *, .is-held .first ::before, .is-held .first ::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-name .zh, .slim-zh { animation: wipe-down calc(0.5 * var(--t)) var(--ease) calc(0 * var(--t)) backwards; }   /* 播完不留裁切，筆畫才不會被切掉邊 */
-  .hero-line { transform-origin: left; }
-  .hero-line { animation: grow-x calc(0.5 * var(--t)) var(--ease) calc(0.1 * var(--t)) both; }
+  .hero-line { transform-origin: left; animation: grow-x calc(0.5 * var(--t)) var(--ease) calc(0.1 * var(--t)) both; }
   .hero-slash { animation: slash-down calc(0.6 * var(--t)) var(--ease) calc(0.15 * var(--t)) both; }
   .hero-name .en > span, .slim-en { animation: rise calc(0.5 * var(--t)) var(--ease) calc(0.4 * var(--t)) both; }
   .hero-field { animation: field-open calc(0.7 * var(--t)) var(--ease) calc(0.62 * var(--t)) both; }
@@ -548,8 +547,7 @@ html:not(.js) .ground { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .is-entering .plate { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0 * var(--s)) both; }
   .games:is(.is-entering, .is-swapping) .is-on h3 { animation: rise calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
-  .games:is(.is-entering, .is-swapping) .is-on .ground { transform-origin: left; }
-  .games:is(.is-entering, .is-swapping) .is-on .ground { animation: grow-x calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
+  .games:is(.is-entering, .is-swapping) .is-on .ground { transform-origin: left; animation: grow-x calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
   .games:is(.is-entering, .is-swapping) .is-on .cover::after { animation: wipe-down calc(0.6 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
   .games:is(.is-entering, .is-swapping) .is-on .cover img { animation: wipe-down calc(0.8 * var(--s)) cubic-bezier(.6, 0, .3, 1) calc(0.5 * var(--s)) both; }
   .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(1) { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.65 * var(--s)) both; }
@@ -704,7 +702,7 @@ html:not(.js) .ground { display: none; }
 .is-spinning :is(.motto, .signal-reply) { isolation: isolate; }
 .about :is(.level, .bio, dl > div) { position: relative; z-index: 1; }   /* 電波會飛到這一區，文字要在電波上面 */
 .signal-song { display: inline-block; color: inherit; text-decoration: underline 2px var(--marker); }
-.signal-count { position: absolute; font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: -.03em; font-variant-numeric: tabular-nums; transform-origin: 0 50%; }
+.signal-count { position: absolute; font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
 /* 透明的按鈕疊在平台上，比看得到的平台高，比較好按 */
 .signal-btn { position: absolute; width: calc(199.5 * var(--u)); color: var(--white); font-weight: 900; line-height: 1; white-space: nowrap; touch-action: manipulation; }
 .signal-btn:hover { color: var(--marker); }
@@ -715,7 +713,7 @@ html:not(.js) .ground { display: none; }
 .motto, .signal-reply { left: calc(229.6 * var(--u) + 2.32em); bottom: calc(103 * var(--u)); font-size: clamp(13px, 14.5 * var(--u), 30px); }
 .signal-reply { right: calc(12px - var(--pad)); }
 /* 計數器在 C 的圓心，像儀表的讀數，不會碰到標誌外面的字 */
-.signal-count { left: calc(130 * var(--u)); top: calc(241 * var(--u)); translate: -50% -50%; transform-origin: 50% 50%; font-size: calc(44 * var(--u)); line-height: 1; }
+.signal-count { left: calc(130 * var(--u)); top: calc(241 * var(--u)); translate: -50% -50%; font-size: calc(44 * var(--u)); line-height: 1; }
 /* 宇宙的回答（第 500 次）：聯絡區換成深梅紫底，之後不會變回去 */
 .contact-flood { position: absolute; inset: 0; z-index: -1; background: var(--signal); pointer-events: none; }
 .contact.is-answered { color: var(--white); transition: color .4s; }
@@ -729,7 +727,7 @@ html:not(.js) .ground { display: none; }
 @media (max-width: 719px) {
   .mail { margin: 34px var(--pad) 0; padding-bottom: 9px; font-size: calc((100cqw - 2 * var(--pad)) * .1296); line-height: 1; letter-spacing: -.012em; }
   .contact-acts { margin: 14px var(--pad) 0; }
-  .copy { padding: 0; font-size: 16px; }
+  .copy { font-size: 16px; }
   .contact .repos a { gap: 6px; font-size: 15px; }
   .contact .repos svg { width: 20px; height: 20px; }
   .contact-note { order: 1; margin: 22px var(--pad) 0; }
@@ -744,8 +742,7 @@ html:not(.js) .ground { display: none; }
   .contact { --S: calc(var(--one) - var(--tail, 272px)); --side: 0px; --lb: clamp(20px, 4vh, 44px); min-height: var(--S); }   /* --S：這一段的高度。--lb：標誌到底的距離 */
   .mail { margin-left: calc(var(--pad) - .03em); line-height: 1.08; letter-spacing: -.02em; border-width: clamp(6px, .5cqw, 10px); font-size: calc((100cqw - 2 * var(--pad) - var(--side)) * .1296); }
   .contact-acts { grid-template-columns: repeat(3, 144px); margin: 24px var(--pad) 0; }
-  .copy { padding: 0; font-size: 17px; }
-  .contact .repos a { font-size: 17px; }
+  .copy, .contact .repos a { font-size: 17px; }
   .launcher { position: absolute; right: var(--pad); bottom: var(--lb); width: calc(360.2 * var(--u)); height: calc(372 * var(--u)); }
 }
 @media (min-width: 720px) and (max-width: 1279px) {
