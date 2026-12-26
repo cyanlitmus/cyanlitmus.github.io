@@ -1046,7 +1046,7 @@ html:not(.js) .ground { display: none; }
 .contact .repos svg { width: 24px; height: 24px; fill: currentColor; }
 
 /* 發射台：左緣是標誌畫布的左緣，右緣是平台的右緣 */
-.launcher { width: calc(360.2 * var(--u)); height: calc(372 * var(--u)); }
+.launcher { position: relative; width: calc(360.2 * var(--u)); height: calc(372 * var(--u)); }
 .signal {
   position: absolute; right: calc(-48.7 * var(--u)); bottom: calc(-37 * var(--u));
   width: calc(408.9 * var(--u)); height: calc(408.9 * var(--u)); max-width: none;
@@ -1119,7 +1119,7 @@ html:not(.js) .ground { display: none; }
   }
   /* 整個標誌放進畫面，再依螢幕高度收小。C 的左緣對齊內文，天線的上方和右邊留空間給電波 */
   .contact { --u: min((100cqw - 2 * var(--pad)) / 360, max(.82px, 40svh / 372)); }
-  .launcher { order: 2; position: relative; margin: auto 0 32px calc(var(--pad) - 48.5 * var(--u)); }
+  .launcher { order: 2; margin: auto 0 32px calc(var(--pad) - 48.5 * var(--u)); }
   .signal-reply { right: calc(var(--pad) + 311.7 * var(--u) + 12px - 100cqw); }   /* 回話可以用到畫面右緣前 12px */
 }
 @media (max-width: 350px) {
@@ -1128,46 +1128,69 @@ html:not(.js) .ground { display: none; }
   .contact .repos a { gap: 4px; font-size: 14px; }
   .contact .repos svg { width: 18px; height: 18px; }
 }
+/* 平板和桌機：用格線排，玩具自己佔一格，任何尺寸都不會和文字、按鈕重疊。高度不夠時，這一段會變高 */
 @media (min-width: 720px) {
   .contact {
-    --S: calc(var(--one) - var(--tail, 272px));   /* 這一段的高度。--tail 是下面的色帶加頁尾，由 home.js 量 */
-    --side: 0px;                                  /* 分成兩欄時，右欄佔掉的寬度 */
+    --S: calc(var(--one) - var(--tail, 272px));   /* 這一段的最小高度。--tail 是下面的色帶加頁尾，由 home.js 量 */
     --lb: clamp(20px, 4vh, 44px);                 /* 標誌到底的距離 */
-    min-height: var(--S);
+    --arc-gap: 10px;                              /* 訊號弧上方至少留的距離 */
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: var(--S);
   }
+  .contact .plate { grid-area: plate; }
   .mail {
-    margin-left: calc(var(--pad) - .03em); border-bottom-width: clamp(6px, .5cqw, 10px);
-    font-size: calc((100cqw - 2 * var(--pad) - var(--side)) * .1296); line-height: 1.08; letter-spacing: -.02em;
+    grid-area: mail; margin-left: calc(var(--pad) - .03em); border-bottom-width: clamp(6px, .5cqw, 10px);
+    line-height: 1.08; letter-spacing: -.02em;
   }
-  .contact-acts { grid-template-columns: repeat(3, 144px); margin: 24px var(--pad) 0; }
+  /* 右邊的 24px 是和玩具的最小距離。左欄放不下三個 144px 時，三個一起變窄 */
+  .contact-acts { grid-area: acts; grid-template-columns: repeat(3, minmax(0, 144px)); margin: 24px 24px 0 var(--pad); }
   .copy, .contact .repos a { font-size: 17px; }
-  .launcher { position: absolute; right: var(--pad); bottom: var(--lb); }
-}
-@media (min-width: 720px) and (max-width: 1279px) {
-  /* 高度夠：信箱撐滿一行，玩具在它下面，大小由剩下的高度決定 */
-  .contact { --u: min(1.12px, .128cqw, (var(--S) - (100cqw - 2 * var(--pad)) * .14 - 262px) / 372); }
-  .mail { margin-top: 32px; }
-  .contact-note {
-    order: 1; width: calc(100% - 2 * var(--pad) - 360 * var(--u) - 24px);
-    margin: auto var(--pad) var(--lb); padding-top: 32px;
+  .contact-note { grid-area: note; margin: auto 24px var(--lb) var(--pad); }
+  .launcher {
+    grid-area: toy; align-self: end;
+    margin: calc(29 * var(--u) + var(--arc-gap)) var(--pad) var(--lb) 0;   /* 29：充能的訊號弧比標誌高出的部分 */
   }
 }
-/* 高度不夠上下排：分成兩欄，信箱縮到左欄，玩具用掉右欄的整個高度 */
-@media (min-width: 720px) and (max-width: 1279px) and (max-height: 880px), (min-width: 1000px) and (max-width: 1279px) and (max-height: 940px) {
-  .contact { --u: min(.115cqw, (var(--S) - var(--lb) - 10px) / 401); --side: calc(360 * var(--u) + 40px); }
-  .mail { margin-top: 24px; }
+/* 上下排：信箱撐滿一行，玩具在按鈕下面，大小由剩下的高度決定。
+   401：標誌 372 加訊號弧 29。.14：信箱的高和寬的比例。178px：欄名牌、按鈕、底線和間距。
+   .78px：和最小的手機一樣大，不再縮小，改成讓這一段變高 */
+@media (min-width: 720px) and (max-width: 1279px) {
+  .contact {
+    --arc-gap: 16px;   /* 上面是按鈕 */
+    --u: clamp(.78px,
+      (var(--S) - var(--lb) - var(--arc-gap) - (100cqw - 2 * var(--pad)) * .14 - 178px) / 401,
+      min(1.12px, .128cqw));
+    grid-template-areas: "plate plate" "mail mail" "acts acts" "note toy";
+    grid-template-rows: auto auto auto 1fr;
+  }
+  .mail { margin-top: 32px; font-size: calc((100cqw - 2 * var(--pad)) * .1296); }
+  .contact-note { padding-top: 32px; }
+}
+/* 高度不夠上下排：分成兩欄，信箱縮到左欄，玩具用右欄的整個高度。
+   寬度不到 800px 時，左欄放不下三個按鈕，維持上下排 */
+@media (min-width: 800px) and (max-width: 1279px) and (max-height: 880px), (min-width: 1000px) and (max-width: 1279px) and (max-height: 940px) {
+  .contact {
+    --arc-gap: 10px;   /* 上面沒有東西 */
+    --u: min(.115cqw, (var(--S) - var(--lb) - var(--arc-gap)) / 401);
+    grid-template-areas: "plate toy" "mail toy" "acts toy" "note toy";
+  }
+  .mail { margin-top: 24px; font-size: calc((100cqw - 2 * var(--pad) - 360 * var(--u) - 40px) * .1296); }
   .contact-acts { margin-top: 16px; }
   .contact-note { padding-top: 20px; }
 }
+/* 桌機：文字靠底，玩具用右欄的整個高度 */
 @media (min-width: 1280px) {
-  .contact { --u: min((var(--S) - var(--lb) - 10px) / 401, 2.4px, .094cqw); }   /* 401：標誌 372 加上充能的訊號弧 29 */
-  .contact-note { max-width: var(--measure); margin: auto var(--pad) clamp(20px, 3.4vh, 36px); padding-top: 40px; }
+  .contact {
+    --u: min((var(--S) - var(--lb) - var(--arc-gap)) / 401, 2.4px, .094cqw);
+    grid-template-areas: "plate toy" "note toy" "mail toy" "acts toy";
+    grid-template-rows: auto 1fr auto auto;
+  }
+  .contact-note { max-width: var(--measure); margin-bottom: clamp(20px, 3.4vh, 36px); padding-top: 40px; }
   .contact-note span { display: inline-block; }   /* 一行放不下時，整句換行 */
   .mail { font-size: calc((100cqw - 2 * var(--pad)) * .0735); }
   .contact-acts { margin-bottom: clamp(32px, 6vh, 64px); }
 }
 @media (min-width: 1280px) and (max-height: 800px) { .contact-note { padding-top: 16px; } }
-@media (min-width: 1280px) and (max-height: 700px) { .contact-acts { margin: 16px var(--pad) 20px; } }
+@media (min-width: 1280px) and (max-height: 700px) { .contact-acts { margin-block: 16px 20px; } }
 
 /* ---------- 開發技能頁入口：玫瑰粉色帶，右邊的黑塊用主斜線切開 ---------- */
 .dev-band {
