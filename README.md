@@ -2,105 +2,105 @@
 
 柯青（遊戲程式／敘事設計）的個人網站與作品集：<https://cyanlitmus.github.io>
 
-用 [Eleventy](https://www.11ty.dev/) 建置，GitHub Actions 發布到 GitHub Pages。HTML／CSS／JS，不用前端框架。
+本站為靜態網站，以 [Eleventy](https://www.11ty.dev/) 建置，透過 GitHub Actions 部署至 GitHub Pages。
 
 ## 快速開始
 
 ```bash
-npm install     # 第一次
-npm start       # 本機預覽 http://localhost:8080（改檔自動重新整理）
-npm run build   # 建置到 _site/
+npm install     # 安裝相依套件
+npm start       # 啟動開發伺服器：http://localhost:8080（支援即時重新載入）
+npm run build   # 建置並輸出至 _site/
 ```
 
-推上 `develop` 就會自動發布（`.github/workflows/pages.yml`）。
-GitHub repo 的 Settings → Pages → Source 必須是 **GitHub Actions**。
+`src/` 內的 HTML 為模板原始檔，不含共用的頁首與頁尾，請透過開發伺服器預覽。
 
-### 分支
+## 分支與部署
 
-- `develop`：開發分支，也是發布分支：推上去就會部署。還沒準備好的東西先放在其他分支。
-- `master`：預設分支，整理過的版本紀錄。一個 commit 代表一個版本，只從 `develop` squash merge 進來，不會觸發部署。
+| 分支 | 用途 |
+| --- | --- |
+| `develop` | 開發與部署分支。**推送後自動部署至正式環境**，未完成的功能請於其他分支開發 |
+| `master` | 預設分支，保存版本紀錄，每個 commit 對應一個版本。不觸發部署 |
 
-```sh
+發布新版本時，以 squash merge 將 `develop` 合併至 `master`：
+
+```bash
 git checkout master && git merge --squash develop
-git commit                        # 寫這次發布的重點
+git commit                        # 撰寫版本摘要
 git push origin master
 git checkout develop && git merge master && git push origin develop
 ```
 
-最後一行把 `master` 併回 `develop`，讓兩邊保有共同祖先；少了這步，下次 squash merge 會出現假衝突。
+最後一行將 `master` 合併回 `develop`，使兩個分支保有共同祖先，避免下次合併時產生不必要的衝突。
+
+> 部署前置條件：儲存庫的 Settings → Pages → Source 須設為 **GitHub Actions**。
 
 ## 頁面
 
-| 網址 | 原始檔 | 內容 |
+| 路徑 | 原始檔 | 內容 |
 | --- | --- | --- |
-| `/` | `src/index.html` | 作品集（給讀者、玩家）：Hero、遊戲、小說、關於、開發技能入口、聯絡 |
-| `/developer/` | `src/developer/index.html` | 開發技能（給開發者同行）：技能矩陣、語言、學歷與經歷 |
-| `/logo/` | `src/logo/` | Logo 設計稿（含「08 舊圖標」，原檔在 `src/logo/legacy/`）。隱藏頁：`noindex`，主站不連過去 |
-| `/design/` | `src/design/` | 設計規範：配色（色卡、分工、使用規則、對比表、元件樣本、各段配色）與排版（字級、行高、標題角色、段落寬度、使用規則）。隱藏頁，版面沿用 `/logo/` 的樣式 |
-| 任何不存在的網址 | `src/404.html` | 找不到頁面 |
+| `/` | `src/index.html` | 首頁：遊戲、小說、關於、聯絡 |
+| `/developer/` | `src/developer/` | 開發技能、語言、學歷與經歷 |
+| `/design/` | `src/design/` | 設計規範（未公開連結） |
+| `/logo/` | `src/logo/` | 標誌設計稿（未公開連結） |
+| 404 | `src/404.html` | 錯誤頁面 |
 
-## 目錄
+標示「未公開連結」的頁面已設定 `noindex`，主站亦不提供公開連結。
 
-```
-src/
-├── *.html、*/index.html   頁面：front matter＋內容
-├── _includes/
-│   ├── layouts/base.njk   整頁骨架
-│   └── partials/          head、header、footer、home-link（回首頁）、to-top（回到頁首）
-├── _data/site.json        網址、選單項目、頁尾連結、分享預覽圖
-├── css/style.css          全站共用
-├── js/main.js             全站共用
-├── assets/images/         網頁用圖片
-└── favicon.ico／.svg       網站圖示（CL 標誌的「圓角方塊」版）
-eleventy.config.js         複製靜態檔、快取版本號
-```
+## 專案結構
 
-`_site/`、`node_modules/` 是產生的，不進 git。`resourse/`（原始素材）只留本機，不進 git；但它以前被 commit 過，舊的歷史裡還找得到。
-
-## 開發規則
-
-- **共用部分只改一處**：`<head>`、頁首、頁尾、回首頁按鈕、回到頁首按鈕都在 `src/_includes/`。選單項目和頁尾連結改 `src/_data/site.json`。
-- **頁面只寫內容**：front matter＋`<main id="main">…</main>`。
-
-  ```html
-  ---
-  layout: layouts/base.njk
-  permalink: /about/
-  title: "標題 ｜ 柯青 Climus"
-  description: "搜尋引擎描述"
-  ogDescription: "社群分享描述（有寫才輸出 Open Graph）"
-  bodyId: top
-  toTop: true
-  ---
-  ```
-
-  其他欄位：`ogType`（預設 `website`）、`bodyClass`、`robots`（如 `noindex`）、`styles`／`scripts`（這頁額外的 CSS／JS，如 `["/logo/logo.css"]`）。
-- **CSS／JS 的位置**：全站共用放 `src/css/`、`src/js/`；單頁專用放在那頁的資料夾（如 `src/logo/logo.css`）。`src/` 的資料夾結構就是網址結構。
-- **連結一律用 `/` 開頭的絕對路徑**，因為 404 頁會出現在任何深度的網址下。
-- **回首頁按鈕**由模板自動加在首頁以外每一頁的最尾端，頁面裡不要再放。
-- **快取版本號（`?v=`）**由 `v` filter 依檔案內容自動產生，不要手寫。
-- **不要直接開 `src/` 的 HTML**，那是還沒套頁首、頁尾的原始檔。要看結果用 `npm start`。
-
-## 設計
-
-| 項目 | 規則 |
+| 項目 | 位置 |
 | --- | --- |
-| 風格 | 工業機能風、構成主義、Swiss design；視覺語彙取自 eraTCL 主視覺 |
-| 色彩 | 紙白 `#f4f3f6`（底）、黑 `#000`（文字、粗線）、深梅紫 `#3d3249`（色塊）、玫瑰粉 `#d4517e`（互動與標記）、鋼灰 `#66646f`（次要文字；標誌主案的圓環與平台）、細線灰 `#d3d1da`（細線；低可視度標誌）。另有輔助色霧灰 `#b8b6c4`（深底上的次要文字）、純白 `#fff`（白板：卡片、表格、展示框），以及只用在一個地方的特殊輔助色（暗灰、暗梅紫、鴿灰、淡紫灰）。全部寫在 `style.css` 的 `:root`，用途與規則見 `/design/`；不在程式裡現場混色，CSS／JS／SVG 不寫死色碼。對比門檻：3.5 以上文字可用，3 以上大字與圖形 |
-| 字型 | 中文 Noto Sans TC；英文 Archivo（用 `wdth` 軸做窄體標題）；明體 Noto Serif TC 只用在小說節錄與座右銘 |
-| 字級 | 整數像素階梯 12／14／16／20／24／32／48／64／96／128，寫成 `:root` 的 `--s-1`～`--s7`；行高落在 4px 網格（`--lh-20`～`--lh-32`）；段落寬度 `--measure`＝每行 36 字。標題分展示字、區段標題、項目標題、數據字四個角色。CSS 不寫沒有名字的字級。規則見 `/design/` |
-| 版面 | 12 欄網格、靠左對齊；區塊標題在左欄 |
-| 標題裝飾 | 不另外加字或圖形，用現有的標題與資訊做裝飾：區段標題巨字（一行最多兩字）配上方的英文規格標籤、次頁大標撐滿版心、作品規格排成數據塊。參考 Control 與 Arknights: Endfield 的字體美術。規則見 `/design/` |
-| 構成元素 | 用大構成圓、粗線、色塊。不用細弧線、細虛線、斜線網底、小套準記號；Hero 主視覺後方不放構成圓 |
-| 動態 | 一律支援 `prefers-reduced-motion` |
+| 導覽選單、頁尾連結、社群分享預覽圖 | `src/_data/site.json` |
+| 遊戲與小說的作品資料 | `src/_data/works.js` |
+| 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊 | `src/_includes/` |
+| 全站樣式與腳本 | `src/css/style.css`、`src/js/main.js` |
+| 首頁樣式與腳本 | `src/css/home.css`、`src/js/home.js`（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
+| 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/logo/logo.css` |
+| 圖片資源 | `src/assets/images/` |
+| 設計變數（色彩、字級、行高） | `src/css/style.css` 的 `:root` |
 
-## 待補
+## 開發指南
 
-- [ ] eraTCL 遊戲截圖、gitgud repo 完整連結
-- [ ] eraTCL Demo 釋出後：Demo 連結、授權方式
-- [ ] 四部小說的 ESJ Zone 公開作品頁連結（`src/index.html` 每部小說裡註解掉的「在 ESJ Zone 閱讀」連結，填 `esjzone.cc/detail/數字.html`；不要用需登入的 /my/profile）
-- [ ] 其他作品
+### 新增頁面
+
+於 `src/` 建立對應目錄與 `index.html`，內容僅需 front matter 與 `<main>`，其餘由模板產生。以 `src/about/index.html` 為例：
+
+```html
+---
+layout: layouts/base.njk
+permalink: /about/
+title: "頁面標題 ｜ 柯青 Climus"
+description: "頁面描述（供搜尋引擎使用）"
+---
+<main id="main">…</main>
+```
+
+選填欄位：
+
+| 欄位 | 說明 |
+| --- | --- |
+| `ogDescription` | 社群分享描述。設定後才會輸出 Open Graph 標籤 |
+| `ogType` | Open Graph 類型，預設為 `website` |
+| `styles`、`scripts` | 頁面專屬的 CSS、JS 路徑陣列，例如 `["/logo/logo.css"]` |
+| `toTop` | 設為 `true` 時顯示「回到頁首」按鈕，須同時設定 `bodyId: top` |
+| `menu` | 頁面自己的分區選單，格式為 `{ id, zh }` 陣列；`id` 對應頁內區段。未設定時使用全站選單 |
+| `robots` | 搜尋引擎索引設定，例如 `noindex` |
+| `bodyId`、`bodyClass` | `<body>` 元素的 `id` 與 `class` |
+
+### 開發規範
+
+- **路徑**：站內連結一律使用以 `/` 開頭的根目錄相對路徑，確保 404 頁面在任何層級的網址下皆能正確載入資源。
+- **快取**：靜態資源的版本參數（`?v=`）於建置時依檔案內容自動產生，請勿手動設定。
+- **設計**：樣式須遵循 `/design/` 的設計規範；該頁面會自動讀取設計變數的數值，但名稱、用途與規則變更時須手動更新。
+- **無障礙**：所有動態效果須支援 `prefers-reduced-motion`。
+
+## 待辦事項
+
+- [ ] eraTCL：補上遊戲截圖與 GitGud 儲存庫連結
+- [ ] eraTCL Demo 釋出後：補上下載連結與授權資訊
+- [ ] 小說：補上四部作品的 ESJ Zone 公開頁面連結（格式為 `esjzone.cc/detail/{id}.html`；網址加在 `src/_data/works.js`，並於 `src/index.html` 的小說區輸出連結）
+- [ ] 新增其他作品
 
 ## 授權
 
-程式碼：MIT License。內容與圖片：© 柯青 Climus，保留所有權利。
+程式碼採用 MIT License。文字內容與圖片之著作權為柯青 Climus 所有，保留一切權利。

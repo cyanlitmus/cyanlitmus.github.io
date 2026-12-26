@@ -1,15 +1,11 @@
   <!-- ===== Footer ===== -->
   <footer class="foot">
-    <svg class="foot-circle" viewBox="0 0 400 400" aria-hidden="true">
-      <circle cx="200" cy="200" r="190" fill="none" stroke="currentColor" stroke-width="2"/>
-      <path d="M200 0v400" stroke="currentColor" stroke-width="2"/>
-    </svg>
-    <div class="wrap foot-inner">
-      <p lang="en"><span id="year">2026</span> CyanLitmus ©</p>
-      <ul class="foot-links">
+    <p lang="en"><span id="year">2026</span> CyanLitmus ©</p>
+{%- if page.url != "/" %}
+    <ul>
 {%- for link in site.links %}
-        <li><a href="{{ link.href }}"{% if link.external %} target="_blank" rel="noopener"{% endif %} lang="en">{{ link.label }}</a></li>
+      <li><a href="{{ link.href }}" lang="en">{{ link.label }}</a></li>
 {%- endfor %}
-      </ul>
-    </div>
+    </ul>
+{%- endif %}
   </footer>

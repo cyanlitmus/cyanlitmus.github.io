@@ -1,0 +1,37 @@
+{#- 首頁作品區共用的片段。資料在 src/_data/works.js -#}
+
+{#- 作品數，和排成 2、3、4、6 欄時各有幾列。樣式依畫面寬度取用（home.css） -#}
+{%- macro count(list) -%}
+{%- set n = list | length -%}
+--count: {{ n }}
+{%- for cols in [2, 3, 4, 6] %}; --rows-{{ cols }}: {{ (n / cols) | round(0, "ceil") }}{% endfor %}
+{%- endmacro -%}
+
+{%- macro cover(w, folder, sizes) -%}
+{%- set base = "/assets/images/" + folder + "/" + w.file -%}
+<img src="{{ base }}-{{ w.width }}.webp"
+            srcset="{{ base }}-340.webp 340w, {{ base }}-{{ w.width }}.webp {{ w.width }}w, {{ base }}-{{ w.large }}.webp {{ w.large }}w"
+            sizes="{{ sizes }}" width="{{ w.width }}" height="{{ w.height }}" alt="{{ w.alt }}" loading="lazy" decoding="async">
+{%- endmacro -%}
+
+{#- 名冊：沒有 JS 時是跳到各作品的目錄；有 JS 時變成切換面板。只有一項時不輸出。
+    數量級距（4 以下、5～10、11 以上）決定欄數與列高 -#}
+{%- macro roster(list, folder, prefix, label) -%}
+{%- set n = list | length -%}
+{%- if n > 1 %}
+      <nav class="roster {{ 'is-few' if n <= 4 else ('is-mid' if n <= 10 else 'is-many') }}" aria-label="{{ label }}">
+{%- for w in list %}
+        <a class="cell" href="#{{ prefix }}-{{ w.file }}" aria-label="{{ w.title }}{% if w.adult %}（成人向 18+）{% endif %}">
+{%- if w.adult %}
+          <span class="cell-pic"><b lang="en">18+</b></span>
+{%- else %}
+          <span class="cell-pic"{% if w.face %} style="--zoom: {{ w.face.zoom }}; --face-x: {{ w.face.x }}; --face-y: {{ w.face.y }}"{% endif %}>
+            <img src="/assets/images/{{ folder }}/{{ w.file }}-{{ w.width }}.webp" width="{{ w.width }}" height="{{ w.height }}" alt="" loading="lazy" decoding="async">
+          </span>
+{%- endif %}
+          <span class="cell-text"><b>{{ w.lines | join("<wbr>") | safe }}</b><small>{{ w.genre }}</small></span>
+        </a>
+{%- endfor %}
+      </nav>
+{%- endif %}
+{%- endmacro -%}

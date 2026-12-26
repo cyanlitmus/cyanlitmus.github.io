@@ -3,6 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "clean": "node -e \"fs.rmSync('_site', { recursive: true, force: true })\"",
+    "prestart": "npm run clean",
+    "prebuild": "npm run clean",
     "start": "eleventy --serve",
     "build": "eleventy"
   },
