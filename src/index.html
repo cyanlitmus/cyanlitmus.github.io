@@ -136,14 +136,14 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
         <span class="stage-field" aria-hidden="true"></span>
 {%- for w in works.novels %}
         <article class="work" id="novel-{{ w.file }}">
-          <div class="cover">{{ cover(w, "novels", "(min-width: 1280px) 45vw, (min-width: 720px) 60vw, 170px") }}</div>
+          <div class="cover">{{ cover(w, "novels", "(min-width: 1280px) 45vw, 47vw") }}</div>
           <div class="head">
             <h3{% if w.lines | length == 1 and w.title | length > 6 %} class="is-long"{% endif %}>{{ w.lines | join("<br>") | safe }}</h3>
             <p class="genre">{{ w.genre }}</p>
           </div>
           <div class="synopsis">
 {%- for p in w.synopsis %}
-            <p>{{ p | safe }}</p>
+            <p>{% for line in p.split("<br>") %}<span>{{ line | safe }}</span>{% endfor %}</p>
 {%- endfor %}
           </div>
         </article>
