@@ -1,11 +1,11 @@
-// 彩蛋：鴿子。calm 由 site.js 提供
+// 彩蛋：鴿子。reducedMotionQuery 由 site.js 提供
 //
 // 連點頭像 3 次，一隻幾何鴿子從畫面底部點著頭走過去，中途停下來啄兩下。
 // 點牠會「咕咕！」一聲飛走。（自介：和小動物相處良好，尤其是鴿子）
 {
-  const avatar = document.querySelector(".about .about-image");
+  const aboutImage = document.querySelector(".about .about-image");
 
-  const PIGEON = `
+  const PIGEON_SVG = `
     <svg viewBox="0 0 120 96" aria-hidden="true">
       <polygon points="4,50 36,44 36,62" style="fill:var(--palette-black)"/>
       <g class="pigeon-leg"><rect x="55" y="72" width="3" height="16" style="fill:var(--palette-rose-50)"/><rect x="51" y="86" width="10" height="3" style="fill:var(--palette-rose-50)"/></g>
@@ -25,73 +25,78 @@
         </g>
       </g>
     </svg>`;
-  let taps = 0;
+  let tapCount = 0;
   let tapTimer = 0;
-  let pigeon = null;
+  let activePigeon = null;
 
-  const coo = (el) => {
-    const r = el.getBoundingClientRect();
-    const t = document.createElement("span");
-    t.className = "pigeon-speech";
-    t.textContent = "咕咕！";
-    Object.assign(t.style, { left: `${r.left + r.width * 0.6}px`, top: `${r.top - 18}px` });
-    document.body.appendChild(t);
-    t.animate(
+  const showSpeech = (pigeon) => {
+    const rect = pigeon.getBoundingClientRect();
+    const speech = document.createElement("span");
+    speech.className = "pigeon-speech";
+    speech.textContent = "咕咕！";
+    Object.assign(speech.style, {
+      left: `${rect.left + rect.width * 0.6}px`,
+      top: `${rect.top - 18}px`,
+    });
+    document.body.appendChild(speech);
+    speech.animate(
       [
         { transform: "translateY(6px) scale(.6)", opacity: 0 },
         { transform: "translateY(-4px) scale(1)", opacity: 1, offset: 0.3 },
         { transform: "translateY(-18px)", opacity: 0 },
       ],
       { duration: 900, easing: "ease-out" },
-    ).onfinish = () => t.remove();
+    ).onfinish = () => speech.remove();
   };
 
-  const release = async () => {
-    const p = document.createElement("button");
-    p.type = "button";
-    p.className = "pigeon";
-    p.setAttribute("aria-label", "鴿子（點牠會飛走） Pigeon");
-    p.innerHTML = PIGEON;
-    document.body.appendChild(p);
-    pigeon = p;
+  const releasePigeon = async () => {
+    const pigeon = document.createElement("button");
+    pigeon.type = "button";
+    pigeon.className = "pigeon";
+    pigeon.setAttribute("aria-label", "鴿子（點牠會飛走） Pigeon");
+    pigeon.innerHTML = PIGEON_SVG;
+    document.body.appendChild(pigeon);
+    activePigeon = pigeon;
 
-    const leave = () => {
-      p.remove();
-      pigeon = null;
+    const removePigeon = () => {
+      pigeon.remove();
+      activePigeon = null;
     };
 
-    const W = innerWidth;
-    let flying = false;
-    const anims = []; // 被點到時全部取消
+    const viewportWidth = innerWidth;
+    let isFlying = false;
+    const animations = []; // 被點到時全部取消
 
-    p.addEventListener("click", () => {
-      if (flying) {
+    pigeon.addEventListener("click", () => {
+      if (isFlying) {
         return;
       }
-      flying = true;
-      coo(p);
-      const x = p.getBoundingClientRect().left;
-      anims.forEach((a) => a.cancel());
-      p.querySelector(".pigeon-wing").animate(
-        [{ transform: "scaleY(1)" }, { transform: "scaleY(-1.3)" }, { transform: "scaleY(1)" }],
-        { duration: 160, iterations: Infinity },
-      );
+      isFlying = true;
+      showSpeech(pigeon);
+      const x = pigeon.getBoundingClientRect().left;
+      animations.forEach((animation) => animation.cancel());
+      pigeon
+        .querySelector(".pigeon-wing")
+        .animate(
+          [{ transform: "scaleY(1)" }, { transform: "scaleY(-1.3)" }, { transform: "scaleY(1)" }],
+          { duration: 160, iterations: Infinity },
+        );
 
-      p.animate(
+      pigeon.animate(
         [
           { transform: `translateX(${x}px)` },
           { transform: `translate(${x + 260}px, -${innerHeight}px) rotate(-12deg)` },
         ],
         { duration: 1100, easing: "cubic-bezier(.5,0,.8,.6)", fill: "forwards" },
-      ).onfinish = leave;
+      ).onfinish = removePigeon;
     });
 
-    if (calm.matches) {
+    if (reducedMotionQuery.matches) {
       // 減少動態：只是出現在角落，過一會兒離開
-      p.style.transform = "translateX(16px)";
+      pigeon.style.transform = "translateX(16px)";
       setTimeout(() => {
-        if (!flying) {
-          leave();
+        if (!isFlying) {
+          removePigeon();
         }
       }, 5000);
 
@@ -99,11 +104,11 @@
     }
 
     // 走路的動作：點頭、兩隻腳、身體起伏，一直重複
-    const loop = (sel, frames, duration) =>
-      p.querySelector(sel).animate(frames, { duration, iterations: Infinity });
+    const animateLoop = (selector, keyframes, duration) =>
+      pigeon.querySelector(selector).animate(keyframes, { duration, iterations: Infinity });
 
-    const gait = [
-      loop(
+    const walkCycle = [
+      animateLoop(
         ".pigeon-head",
         [
           { transform: "translateX(-3px)" },
@@ -113,7 +118,7 @@
         ],
         520,
       ),
-      loop(
+      animateLoop(
         ".pigeon-leg",
         [
           { transform: "rotate(-14deg)" },
@@ -122,7 +127,7 @@
         ],
         520,
       ),
-      loop(
+      animateLoop(
         ".pigeon-leg-back",
         [
           { transform: "rotate(14deg)" },
@@ -131,7 +136,7 @@
         ],
         520,
       ),
-      loop(
+      animateLoop(
         ".pigeon-body",
         [
           { transform: "translateY(0)" },
@@ -142,24 +147,24 @@
       ),
     ];
 
-    anims.push(...gait);
+    animations.push(...walkCycle);
 
     const walk = (from, to) => {
-      const a = p.animate(
+      const animation = pigeon.animate(
         [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
         { duration: Math.abs(to - from) / 0.09, fill: "forwards" },
       ); // 約 90px/s
 
-      anims.push(a);
-      return a.finished;
+      animations.push(animation);
+      return animation.finished;
     };
 
-    const mid = Math.round(W * (0.35 + Math.random() * 0.3));
+    const stopX = Math.round(viewportWidth * (0.35 + Math.random() * 0.3));
     try {
-      await walk(-130, mid);
-      gait.forEach((a) => a.pause()); // 停下來啄地
+      await walk(-130, stopX);
+      walkCycle.forEach((animation) => animation.pause()); // 停下來啄地
 
-      const peck = p
+      const peckAnimation = pigeon
         .querySelector(".pigeon-head")
         .animate(
           [
@@ -170,26 +175,26 @@
           { duration: 450, iterations: 2, delay: 250 },
         );
 
-      anims.push(peck);
-      await peck.finished;
-      gait.forEach((a) => a.play());
-      await walk(mid, W + 20);
-      leave();
+      animations.push(peckAnimation);
+      await peckAnimation.finished;
+      walkCycle.forEach((animation) => animation.play());
+      await walk(stopX, viewportWidth + 20);
+      removePigeon();
     } catch {
       /* 被點了飛走：動畫取消 */
     }
   };
 
-  avatar.addEventListener("click", () => {
-    taps += 1;
+  aboutImage.addEventListener("click", () => {
+    tapCount += 1;
     clearTimeout(tapTimer);
     tapTimer = setTimeout(() => {
-      taps = 0;
+      tapCount = 0;
     }, 900);
 
-    if (taps >= 3 && !pigeon) {
-      taps = 0;
-      release();
+    if (tapCount >= 3 && !activePigeon) {
+      tapCount = 0;
+      releasePigeon();
     }
   });
 }

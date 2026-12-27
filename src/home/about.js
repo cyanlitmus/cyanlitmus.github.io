@@ -2,14 +2,16 @@
 
 // ===== 關於：稱號，選一個看說明 =====
 {
-  const chips = [...document.querySelectorAll(".badge")];
+  const badges = [...document.querySelectorAll(".badge")];
 
-  const choose = (picked) =>
-    chips.forEach((chip) => {
-      const on = chip === picked;
-      chip.setAttribute("aria-pressed", String(on));
-      document.getElementById(chip.getAttribute("aria-controls")).classList.toggle("is-active", on);
+  const selectBadge = (selectedBadge) =>
+    badges.forEach((badge) => {
+      const isSelected = badge === selectedBadge;
+      badge.setAttribute("aria-pressed", String(isSelected));
+      document
+        .getElementById(badge.getAttribute("aria-controls"))
+        .classList.toggle("is-active", isSelected);
     });
 
-  chips.forEach((chip) => chip.addEventListener("click", () => choose(chip)));
+  badges.forEach((badge) => badge.addEventListener("click", () => selectBadge(badge)));
 }
