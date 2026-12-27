@@ -52,10 +52,18 @@ const openPage = async (path, [width, height], { script = true } = {}) => {
   await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
   await page.evaluateOnNewDocument(() => {
     window.layoutShift = 0;
+    window.shiftedElements = [];
     new PerformanceObserver((list) => {
       for (const entry of list.getEntries()) {
         if (!entry.hadRecentInput) {
           window.layoutShift += entry.value;
+          entry.sources.forEach(({ node, previousRect, currentRect }) => {
+            const element = node?.nodeType === Node.TEXT_NODE ? node.parentElement : node;
+            window.shiftedElements.push(
+              `${entry.value.toFixed(3)} ${element?.getAttribute("class") || element?.tagName}` +
+                ` ${[previousRect, currentRect].map(({ x, y, width, height }) => [x, y, width, height].map(Math.round)).join("→")}`,
+            );
+          });
         }
       }
     }).observe({ type: "layout-shift", buffered: true });
@@ -199,7 +207,10 @@ const measure = () => {
     add("LAY-1", "需要橫向捲動");
   }
   if (window.layoutShift > 0.1) {
-    add("ENG-1", `版面位移 ${window.layoutShift.toFixed(2)}，超過 0.1`);
+    add(
+      "ENG-1",
+      `版面位移 ${window.layoutShift.toFixed(2)}，超過 0.1：${window.shiftedElements.sort().reverse().slice(0, 6).join("、")}`,
+    );
   }
 
   // 裝飾用的資訊塊和設計規範的圖例都等比縮放，視同圖片，不在字級的範圍內

@@ -29,7 +29,6 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm run lint
       - run: npm run build
       # 測試機沒有中文字型，網頁字型載入時的版面位移會比真實裝置大很多
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk

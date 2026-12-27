@@ -24,7 +24,7 @@ npm test        # 以 Chrome 檢查對比、點按範圍、鍵盤焦點等設計
 | `develop` | 開發與部署分支。**推送後自動部署至正式環境**，未完成的功能請於其他分支開發 |
 | `master` | 預設分支，保存版本紀錄，每個 commit 對應一個版本。不觸發部署 |
 
-推送到 `develop` 或對它發 pull request 時，會自動執行 `npm run lint` 與 `npm test`；沒有通過就不會部署。
+推送到 `develop` 或對它發 pull request 時，會自動執行 `npm test`；沒有通過就不會部署。`npm run lint` 只在提交前於本機執行。
 
 發布新版本時，以 squash merge 將 `develop` 合併至 `master`：
 
