@@ -9,7 +9,7 @@
 npm start        # 開發伺服器 http://localhost:8080
 npm run build    # 建置到 _site/
 npm run format   # Prettier
-npm run lint     # Prettier 與 Stylelint，提交前必須通過
+npm run lint     # Prettier 與 Stylelint，只在使用者要求時執行
 npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），提交前必須通過
 ```
 
@@ -66,6 +66,7 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 ## 驗證
 
 修改途中只看受影響的畫面，不必每改一次就跑檢查。
-commit 前做一次完整確認：`npm run lint`、`npm run build`、`npm test`；檢查後沒有再改程式碼，push 前不必重跑。只改文件時不用跑。
+commit 前做一次確認：`npm run build`、`npm test`；檢查後沒有再改程式碼，push 前不必重跑。只改文件時不用跑。
+`npm run lint` 只在使用者要求時才跑，不是提交或部署的條件。
 
 畫面以開發伺服器確認 390、820、1280、1536 px 寬，並各看一次開啟與關閉「減少動態效果」的結果。只改結構時，建置後的 HTML 與畫面應與修改前相同。

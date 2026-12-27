@@ -26,6 +26,24 @@ html {
   }
 }
 
+/* 網頁字型下載完成前的替代字型：上下留白調成和正式字型相同，換字型時版面才不會跳動 */
+@font-face {
+  font-family: "Noto Sans TC Fallback";
+  src:
+    local("Noto Sans CJK TC"), local("Microsoft JhengHei"), local("PingFang TC"), local("Arial");
+  ascent-override: 116%;
+  descent-override: 28.8%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Archivo Fallback";
+  src: local("Arial"), local("Liberation Sans");
+  ascent-override: 87.8%;
+  descent-override: 21%;
+  line-gap-override: 0%;
+}
+
 body {
   display: flex;
   flex-direction: column;

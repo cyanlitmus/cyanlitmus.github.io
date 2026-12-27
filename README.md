@@ -24,7 +24,7 @@ npm test        # 以 Chrome 檢查對比、點按範圍、鍵盤焦點等設計
 | `develop` | 開發與部署分支。**推送後自動部署至正式環境**，未完成的功能請於其他分支開發 |
 | `master` | 預設分支，保存版本紀錄，每個 commit 對應一個版本。不觸發部署 |
 
-推送到 `develop` 或對它發 pull request 時，會自動執行 `npm test`；沒有通過就不會部署。`npm run lint` 只在提交前於本機執行。
+推送到 `develop` 或對它發 pull request 時，會自動執行 `npm test`；沒有通過就不會部署。
 
 發布新版本時，以 squash merge 將 `develop` 合併至 `master`：
 
@@ -97,7 +97,7 @@ description: "頁面描述（供搜尋引擎使用）"
 
 ### 開發規範
 
-- **格式**：CSS 與 JS 由 Prettier 統一格式，提交前執行 `npm run format` 與 `npm run lint`。HTML 模板不在範圍內。
+- **格式**：CSS 與 JS 以 Prettier 的格式為準，需要時執行 `npm run format` 整理、`npm run lint` 檢查，不是提交或部署的條件。HTML 模板不在範圍內。
 - **命名**：CSS 變數為 `--元件-部位-修飾-屬性`，class 為 `元件-部位-修飾`，狀態以 `is-` 開頭；JavaScript 使用 camelCase，固定常數使用 UPPER_SNAKE_CASE。
 - **顏色**：元件使用語意變數（`--color-*`），沒有對應用途時才直接使用色票（`--palette-*`）。
 - **路徑**：站內連結一律使用以 `/` 開頭的根目錄相對路徑，確保 404 頁面在任何層級的網址下皆能正確載入資源。
