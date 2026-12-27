@@ -10,6 +10,7 @@ npm start        # 開發伺服器 http://localhost:8080
 npm run build    # 建置到 _site/
 npm run format   # Prettier
 npm run lint     # Prettier 與 Stylelint，提交前必須通過
+npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），提交前必須通過
 ```
 
 推送到 `develop` 會直接部署到正式環境。
@@ -19,7 +20,7 @@ npm run lint     # Prettier 與 Stylelint，提交前必須通過
 | 要改什麼 | 檔案 |
 | --- | --- |
 | 作品、稱號、技能、導覽與聯絡連結 | `src/_data/`（欄位說明在各檔開頭） |
-| 顏色、字級、版面尺寸 | `src/css/tokens.css` |
+| 顏色、字級、間距、動畫時間、版面尺寸 | `src/css/tokens.css` |
 | 導覽、頁尾、回到頁首、404 | `src/css/site.css`、`src/js/site.js` |
 | 程度方塊 | `src/css/components.css` |
 | 首頁的 HTML | `src/index.html`、`src/_includes/partials/` |
@@ -38,6 +39,8 @@ npm run lint     # Prettier 與 Stylelint，提交前必須通過
 - CSS 變數：`--元件-部位-修飾-屬性`，例如 `--tabs-item-left-skew-offset`。class：`元件-部位-修飾`，狀態用 `is-`。
 - 沿用現有的部位與屬性用詞，不要替同一件事另創說法。`-ratio` 是倍率，`-offset` 是位移的長度。
 - 顏色優先使用 `--color-*`；沒有對應用途時才用 `--palette-*`。不寫死色碼。
+- 間距用 `--space-*`，圖層用 `--z-index-*`，動畫時間與曲線用 `--duration-*`、`--easing-*`。
+  例外寫 `stylelint-disable-next-line 規則 -- 例外 編號：原因`。
 - JavaScript：camelCase；固定常數 UPPER_SNAKE_CASE，單位寫在結尾（`HOLD_MIN_MS`）；`matchMedia` 的結果以 `Query` 結尾。
 - 註解用繁體中文，寫在程式碼上一行，說明原因而不是重複程式碼。
 - 動畫時間表（`/* prettier-ignore */` 的 `@media`）一個元件一行，欄位對齊。
@@ -56,5 +59,5 @@ npm run lint     # Prettier 與 Stylelint，提交前必須通過
 
 ## 驗證
 
-修改後執行 `npm run build` 與 `npm run lint`，再以開發伺服器確認 390、820、1280、1536 px 寬的畫面，
+修改後執行 `npm run build`、`npm run lint` 與 `npm test`，再以開發伺服器確認 390、820、1280、1536 px 寬的畫面，
 並各看一次開啟與關閉「減少動態效果」的結果。只改結構時，建置後的 HTML 與畫面應與修改前相同。

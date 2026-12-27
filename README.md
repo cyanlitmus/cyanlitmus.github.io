@@ -12,6 +12,7 @@ npm start       # 啟動開發伺服器：http://localhost:8080（支援即時�
 npm run build   # 建置並輸出至 _site/
 npm run format  # 以 Prettier 整理 CSS 與 JS 的格式
 npm run lint    # 檢查格式（Prettier）與 CSS 寫法（Stylelint）
+npm test        # 以 Chrome 檢查對比、點按範圍、鍵盤焦點等設計規範，須先建置
 ```
 
 `src/` 內的 HTML 為模板原始檔，不含共用的頁首與頁尾，請透過開發伺服器預覽。
@@ -62,7 +63,7 @@ git checkout develop && git merge master && git push origin develop
 | 首頁其他段落 | `src/home/`：`home` 共用與進場、`works` 遊戲與小說、`about` 關於、`contact` 聯絡（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
 | 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/developer/developer.css`、`src/logo/logo.css` |
 | 圖片資源 | `src/assets/images/` |
-| 設計變數（色彩、字級、行高、版面尺寸） | `src/css/tokens.css` |
+| 設計變數（色彩、字級、行高、間距、圖層、動態、版面尺寸） | `src/css/tokens.css` |
 
 ## 開發指南
 
