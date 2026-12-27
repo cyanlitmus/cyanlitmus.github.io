@@ -114,7 +114,9 @@ a:hover {
   outline: none;
 }
 
-.visually-hidden {
+/* 只給讀屏器：畫面上看不到。側欄的程式碼託管連結只顯示圖示，文字也用它 */
+.visually-hidden,
+.nav .repository-links span {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -487,14 +489,6 @@ main:not(.container) {
     width: 24px;
     height: 24px;
     fill: currentColor;
-  }
-
-  .nav .repository-links span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
   }
 }
 

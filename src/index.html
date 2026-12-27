@@ -18,7 +18,7 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
   ["巨大機器人擁護者", "那可是巨大機器人耶。真的有人不喜歡巨大機器人電影嗎？"],
   ["遊戲阿宅", "如果要分手遊和主機的話，毫無疑問是主機派。順便一提，單機遊戲就是該用手把對吧！"]
 ] -%}
-{#- 用寬螢幕封面的條件：和 hero.css 的「切換」相同，改的時候兩邊要一起改 -#}
+{#- 用寬螢幕封面的條件：共四處，要一起改，位置列在 hero.css 的「切換」 -#}
 {%- set wide = "(min-width: 1280px) and (min-aspect-ratio: 29/20)" -%}
 {#- 1×1 的透明圖：給沒顯示的那種封面用，瀏覽器才不會下載兩張主視覺 -#}
 {%- set blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" -%}

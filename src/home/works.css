@@ -226,9 +226,15 @@ html:not(.js) .game-horizon {
     background: var(--color-background-inverse);
   }
 
+  /* 每一格往兩側伸進鄰格各半個位移，右邊留 --tabs-item-gap 的間隔。
+     每列頭尾的那一格（下面依欄數指定）把外側的位移設成 0，寬度和位置就會跟著切直 */
   .tabs-item {
-    width: calc(100% + var(--tabs-item-skew-offset) - 3px);
-    margin-left: calc(var(--tabs-item-skew-offset) / -2);
+    --tabs-item-gap: 3px;
+    width: calc(
+      100% + (var(--tabs-item-left-skew-offset) + var(--tabs-item-right-skew-offset)) / 2 -
+        var(--tabs-item-gap)
+    );
+    margin-left: calc(var(--tabs-item-left-skew-offset) / -2);
     background: var(--color-background-inverse);
     display: flex;
     align-items: center;
@@ -342,13 +348,11 @@ html:not(.js) .game-horizon {
 
   .is-few .tabs-item:nth-child(2n + 1) {
     --tabs-item-left-skew-offset: 0px;
-    margin-left: 0;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2 - 3px);
   }
 
   .is-few .tabs-item:nth-child(2n) {
     --tabs-item-right-skew-offset: 0px;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2);
+    --tabs-item-gap: 0px;
   }
 }
 
@@ -360,26 +364,22 @@ html:not(.js) .game-horizon {
 
   :is(.is-mid, .is-many) .tabs-item:nth-child(3n + 1) {
     --tabs-item-left-skew-offset: 0px;
-    margin-left: 0;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2 - 3px);
   }
 
   :is(.is-mid, .is-many) .tabs-item:nth-child(3n) {
     --tabs-item-right-skew-offset: 0px;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2);
+    --tabs-item-gap: 0px;
   }
 }
 
 @media (min-width: 900px) and (max-width: 1279px) {
   :is(.is-mid, .is-many) .tabs-item:nth-child(4n + 1) {
     --tabs-item-left-skew-offset: 0px;
-    margin-left: 0;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2 - 3px);
   }
 
   :is(.is-mid, .is-many) .tabs-item:nth-child(4n) {
     --tabs-item-right-skew-offset: 0px;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2);
+    --tabs-item-gap: 0px;
   }
 }
 
@@ -391,13 +391,11 @@ html:not(.js) .game-horizon {
 
   .is-few .tabs-item:first-child {
     --tabs-item-left-skew-offset: 0px;
-    margin-left: 0;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2 - 3px);
   }
 
   .is-few .tabs-item:last-child {
     --tabs-item-right-skew-offset: 0px;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2);
+    --tabs-item-gap: 0px;
   }
 }
 
@@ -438,13 +436,11 @@ html:not(.js) .game-horizon {
 
   :is(.is-mid, .is-many) .tabs-item:nth-child(6n + 1) {
     --tabs-item-left-skew-offset: 0px;
-    margin-left: 0;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2 - 3px);
   }
 
   :is(.is-mid, .is-many) .tabs-item:nth-child(6n) {
     --tabs-item-right-skew-offset: 0px;
-    width: calc(100% + var(--tabs-item-skew-offset) / 2);
+    --tabs-item-gap: 0px;
   }
 
   .is-few .tabs-text {
@@ -1318,89 +1314,29 @@ html:not(.js) .game-horizon {
 }
 
 /* ---------- 進場與切換作品 ---------- */
+/* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
-  .game:is(.is-entering, .is-swapping) .is-active h3 {
-    animation: rise calc(0.5 * var(--animation-duration)) var(--easing-standard)
-      calc(0.1 * var(--animation-duration)) both;
-  }
-
-  .game:is(.is-entering, .is-swapping) .is-active .game-horizon {
-    transform-origin: left;
-    animation: grow-x calc(0.5 * var(--animation-duration)) var(--easing-standard)
-      calc(0.1 * var(--animation-duration)) both;
-  }
-
-  .game:is(.is-entering, .is-swapping) .is-active .work-image::after {
-    animation: wipe-down calc(0.6 * var(--animation-duration)) var(--easing-standard)
-      calc(0.2 * var(--animation-duration)) both;
-  }
-
-  .game:is(.is-entering, .is-swapping) .is-active .work-image img {
-    animation: wipe-down calc(0.8 * var(--animation-duration)) cubic-bezier(0.6, 0, 0.3, 1)
-      calc(0.5 * var(--animation-duration)) both;
-  }
-
-  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(1) {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
-      calc(0.65 * var(--animation-duration)) both;
-  }
-
-  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(2) {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
-      calc(0.73 * var(--animation-duration)) both;
-  }
-
-  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(3) {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
-      calc(0.81 * var(--animation-duration)) both;
-  }
-
-  .game:is(.is-entering, .is-swapping) .is-active .game-content {
-    animation: wipe-right calc(0.5 * var(--animation-duration)) var(--easing-standard)
-      calc(0.9 * var(--animation-duration)) both;
-  }
-
-  .novel:is(.is-entering, .is-swapping) .is-active h3 {
-    animation: wipe-right calc(0.5 * var(--animation-duration)) var(--easing-standard)
-      calc(0.1 * var(--animation-duration)) both;
-  }
-
-  .novel:is(.is-entering, .is-swapping) .work-panel {
-    animation: plane-open calc(0.8 * var(--animation-duration)) var(--easing-standard)
-      calc(0.2 * var(--animation-duration)) both;
-  }
-
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-genre {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
-      calc(0.45 * var(--animation-duration)) both;
-  }
-
-  .novel:is(.is-entering, .is-swapping) .is-active .work-image {
-    animation: wipe-down calc(0.8 * var(--animation-duration)) cubic-bezier(0.6, 0, 0.3, 1)
-      calc(0.7 * var(--animation-duration)) both;
-  }
-
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-description {
-    animation: wipe-right calc(0.5 * var(--animation-duration)) var(--easing-standard)
-      calc(0.8 * var(--animation-duration)) both;
-  }
-
-  .is-entering .tabs {
-    animation: wipe-right calc(0.6 * var(--animation-duration)) var(--easing-standard)
-      calc(1 * var(--animation-duration)) both;
-  }
+  .game:is(.is-entering, .is-swapping) .is-active h3                                { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: rise; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-horizon                     { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: grow-x; transform-origin: left; }
+  .game:is(.is-entering, .is-swapping) .is-active .work-image::after                { --animation-delay-ratio: .2;  --animation-duration-ratio: .6; animation-name: wipe-down; }
+  .game:is(.is-entering, .is-swapping) .is-active .work-image img                   { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(1) { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(2) { --animation-delay-ratio: .73; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(3) { --animation-delay-ratio: .81; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-content                     { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .novel:is(.is-entering, .is-swapping) .is-active h3                               { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .novel:is(.is-entering, .is-swapping) .work-panel                                 { --animation-delay-ratio: .2;  --animation-duration-ratio: .8; animation-name: plane-open; }
+  .novel:is(.is-entering, .is-swapping) .is-active .novel-genre                     { --animation-delay-ratio: .45; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .novel:is(.is-entering, .is-swapping) .is-active .work-image                      { --animation-delay-ratio: .7;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+  .novel:is(.is-entering, .is-swapping) .is-active .novel-description               { --animation-delay-ratio: .8;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .is-entering .tabs                                                                { --animation-delay-ratio: 1;   --animation-duration-ratio: .6; animation-name: wipe-right; }
 }
 
+/* prettier-ignore */
 @media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
   /* 手機的斜線和色面是用裁切做的，從斜線的形狀展開 */
-  .game:is(.is-entering, .is-swapping) .is-active .work-image::after {
-    animation: none;
-  }
-
-  .game:is(.is-entering, .is-swapping) .is-active .work-image::before {
-    animation: cover-slash calc(0.6 * var(--animation-duration)) var(--easing-standard)
-      calc(0.2 * var(--animation-duration)) both;
-  }
+  .game:is(.is-entering, .is-swapping) .is-active .work-image::after  {                                                              animation-name: none; }
+  .game:is(.is-entering, .is-swapping) .is-active .work-image::before { --animation-delay-ratio: .2; --animation-duration-ratio: .6; animation-name: cover-slash; }
 }
 
 /* 斜線先劈到底，梅紫再往右展開 */

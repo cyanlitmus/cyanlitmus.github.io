@@ -255,55 +255,18 @@
   }
 }
 
+/* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
-  .contact.is-entering .contact-email {
-    animation: wipe-right calc(0.5 * var(--animation-duration)) var(--easing-standard)
-      calc(0.1 * var(--animation-duration)) both;
-  }
-
-  .contact.is-entering .logo-base {
-    animation: wipe-right calc(0.45 * var(--animation-duration)) var(--easing-standard)
-      calc(0.3 * var(--animation-duration)) both;
-  }
-
-  .contact.is-entering .logo-ring {
-    animation: ring-draw calc(0.8 * var(--animation-duration)) var(--easing-standard)
-      calc(0.4 * var(--animation-duration)) both;
-  }
-
-  .contact.is-entering .logo-wedge {
-    animation: wipe-up calc(0.5 * var(--animation-duration)) var(--easing-standard)
-      calc(0.75 * var(--animation-duration)) both;
-  }
-
-  .contact.is-entering .signal-button {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
-      calc(0.7 * var(--animation-duration)) both;
-  }
-
-  .contact.is-entering .signal-tagline {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
-      calc(1 * var(--animation-duration)) both;
-  }
-
-  .contact.is-entering .contact-copy-button {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
-      calc(0.55 * var(--animation-duration)) both;
-  }
-
-  .contact.is-entering .repository-links li {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
-      calc(0.63 * var(--animation-duration)) both;
-  }
-
-  .contact.is-entering .repository-links li + li {
-    animation-delay: calc(0.71 * var(--animation-duration));
-  }
-
-  .contact.is-entering .contact-description {
-    animation: wipe-right calc(0.5 * var(--animation-duration)) var(--easing-standard)
-      calc(0.85 * var(--animation-duration)) both;
-  }
+  .contact.is-entering .contact-email            { --animation-delay-ratio: .1;  --animation-duration-ratio: .5;  animation-name: wipe-right; }
+  .contact.is-entering .logo-base                { --animation-delay-ratio: .3;  --animation-duration-ratio: .45; animation-name: wipe-right; }
+  .contact.is-entering .logo-ring                { --animation-delay-ratio: .4;  --animation-duration-ratio: .8;  animation-name: ring-draw; }
+  .contact.is-entering .logo-wedge               { --animation-delay-ratio: .75; --animation-duration-ratio: .5;  animation-name: wipe-up; }
+  .contact.is-entering .signal-button            { --animation-delay-ratio: .7;  --animation-duration-ratio: .4;  animation-name: wipe-right; }
+  .contact.is-entering .signal-tagline           { --animation-delay-ratio: 1;   --animation-duration-ratio: .4;  animation-name: wipe-right; }
+  .contact.is-entering .contact-copy-button      { --animation-delay-ratio: .55; --animation-duration-ratio: .4;  animation-name: wipe-right; }
+  .contact.is-entering .repository-links li      { --animation-delay-ratio: .63; --animation-duration-ratio: .4;  animation-name: wipe-right; }
+  .contact.is-entering .repository-links li + li { --animation-delay-ratio: .71; }
+  .contact.is-entering .contact-description      { --animation-delay-ratio: .85; --animation-duration-ratio: .5;  animation-name: wipe-right; }
 }
 
 /* 衝擊波：蓋過整個畫面 */

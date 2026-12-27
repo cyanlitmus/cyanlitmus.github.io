@@ -1055,7 +1055,9 @@
 }
 
 /* ---------- 切換 ----------
-   預設是窄螢幕的封面，符合條件才換成寬螢幕的 */
+   預設是窄螢幕的封面，符合條件才換成寬螢幕的。
+   條件 (min-width: 1280px) and (min-aspect-ratio: 29/20) 共四處，要一起改（CSS 的媒體查詢不能用變數）：
+     這裡、下方「入場動畫」的 --animation-duration、home.css 的 --animation-duration、index.html 的 wide */
 @media (min-width: 1280px) and (min-aspect-ratio: 29/20) {
   .hero-wide {
     display: block;
@@ -1152,35 +1154,35 @@
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
   /* 寬螢幕：柯青 → 地平線、斜線 → Climus → 梅紫從切口展開 → 職稱 → 主視覺、入口 → eraTCL */
-  .hero-title-cjk                  { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
-  .hero-horizon                { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: grow-x; transform-origin: left; }
-  .hero-slash               { --animation-delay-ratio: .15;  --animation-duration-ratio: .6;  animation-name: slash-down; }
-  .hero-title-latin > span           { --animation-delay-ratio: .4;   --animation-duration-ratio: .5;  animation-name: rise; }
-  .hero-panel               { --animation-delay-ratio: .62;  --animation-duration-ratio: .7;  animation-name: field-open; }
-  .hero-subtitle-left                   { --animation-delay-ratio: .7;   --animation-duration-ratio: .4;  animation-name: wipe-left; }
-  .hero-subtitle-right                   { --animation-delay-ratio: .8;   --animation-duration-ratio: .4;  animation-name: wipe-role; }
-  .hero-image img             { --animation-delay-ratio: .85;  --animation-duration-ratio: .9;  animation-name: wipe-down; }
-  .hero-links a                { --animation-delay-ratio: .95;  --animation-duration-ratio: .4;  animation-name: wipe-right; }
-  .hero-links a:nth-child(2)   { --animation-delay-ratio: 1.03; }
-  .hero-links a:nth-child(3)   { --animation-delay-ratio: 1.11; }
-  .hero-wide .hero-card               { --animation-delay-ratio: 1.25; --animation-duration-ratio: .45; animation-name: wipe-right; }
-  .hero-wide .hero-card-badge         { --animation-delay-ratio: 1.8;  --animation-duration-ratio: .9;  animation-name: state-on; }
+  .hero-title-cjk                                                      { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
+  .hero-horizon                                                        { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: grow-x; transform-origin: left; }
+  .hero-slash                                                          { --animation-delay-ratio: .15;  --animation-duration-ratio: .6;  animation-name: slash-down; }
+  .hero-title-latin > span                                             { --animation-delay-ratio: .4;   --animation-duration-ratio: .5;  animation-name: rise; }
+  .hero-panel                                                          { --animation-delay-ratio: .62;  --animation-duration-ratio: .7;  animation-name: field-open; }
+  .hero-subtitle-left                                                  { --animation-delay-ratio: .7;   --animation-duration-ratio: .4;  animation-name: wipe-left; }
+  .hero-subtitle-right                                                 { --animation-delay-ratio: .8;   --animation-duration-ratio: .4;  animation-name: wipe-role; }
+  .hero-image img                                                      { --animation-delay-ratio: .85;  --animation-duration-ratio: .9;  animation-name: wipe-down; }
+  .hero-links a                                                        { --animation-delay-ratio: .95;  --animation-duration-ratio: .4;  animation-name: wipe-right; }
+  .hero-links a:nth-child(2)                                           { --animation-delay-ratio: 1.03; }
+  .hero-links a:nth-child(3)                                           { --animation-delay-ratio: 1.11; }
+  .hero-wide .hero-card                                                { --animation-delay-ratio: 1.25; --animation-duration-ratio: .45; animation-name: wipe-right; }
+  .hero-wide .hero-card-badge                                          { --animation-delay-ratio: 1.8;  --animation-duration-ratio: .9;  animation-name: state-on; }
 
   /* 窄螢幕：柯青 → 地平線 → 梅紫柱子升起 → Climus → 職稱 → 主視覺、入口逐一 → 記號 */
-  .hero-compact-title-cjk                  { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
-  .hero-compact-content, .hero-compact-subtitle    { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: wipe-right; }   /* 地平線。手機頁首的黑線和它同時畫出（hero.js） */
-  .hero-compact-image::before         { --animation-delay-ratio: .3;   --animation-duration-ratio: .7;  animation-name: grow-y; transform-origin: bottom; }
-  .hero-compact-title-latin                  { --animation-delay-ratio: .4;   --animation-duration-ratio: .5;  animation-name: rise; }
-  .hero-compact-subtitle span           { --animation-delay-ratio: .6;   --animation-duration-ratio: .35; animation-name: wipe-right; }
-  .hero-compact-subtitle span:last-child { --animation-delay-ratio: .68; }
-  .hero-compact-subtitle i              { --animation-delay-ratio: .9;   --animation-duration-ratio: .3;  animation-name: wipe-up; }
-  .hero-compact-links a              { --animation-delay-ratio: .9;   --animation-duration-ratio: .4;  animation-name: wipe-right; }   /* 四個入口和人物一起收尾，臉先露出來 */
-  .hero-compact-links a + a          { --animation-delay-ratio: .98; }
-  .hero-compact-secondary-links a             { --animation-delay-ratio: 1.06; --animation-duration-ratio: .4;  animation-name: wipe-right; }
-  .hero-compact-secondary-links a + a         { --animation-delay-ratio: 1.14; }
-  .hero-compact-image img             { --animation-delay-ratio: .75;  --animation-duration-ratio: .8;  animation-name: wipe-down; }
-  .hero-compact-image :is(svg, figcaption), .hero-compact-image::after { --animation-delay-ratio: 1.5; --animation-duration-ratio: .4; animation-name: appear; animation-timing-function: ease-out; }
-  .hero-compact .hero-card-badge         { --animation-delay-ratio: 1.5;  --animation-duration-ratio: .6;  animation-name: state-on; }   /* 手機的按鈕引導接在它後面，太長訪客就先滑走了（hero.js） */
+  .hero-compact-title-cjk                                              { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
+  .hero-compact-content, .hero-compact-subtitle                        { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: wipe-right; }   /* 地平線。手機頁首的黑線和它同時畫出（hero.js） */
+  .hero-compact-image::before                                          { --animation-delay-ratio: .3;   --animation-duration-ratio: .7;  animation-name: grow-y; transform-origin: bottom; }
+  .hero-compact-title-latin                                            { --animation-delay-ratio: .4;   --animation-duration-ratio: .5;  animation-name: rise; }
+  .hero-compact-subtitle span                                          { --animation-delay-ratio: .6;   --animation-duration-ratio: .35; animation-name: wipe-right; }
+  .hero-compact-subtitle span:last-child                               { --animation-delay-ratio: .68; }
+  .hero-compact-subtitle i                                             { --animation-delay-ratio: .9;   --animation-duration-ratio: .3;  animation-name: wipe-up; }
+  .hero-compact-links a                                                { --animation-delay-ratio: .9;   --animation-duration-ratio: .4;  animation-name: wipe-right; }   /* 四個入口和人物一起收尾，臉先露出來 */
+  .hero-compact-links a + a                                            { --animation-delay-ratio: .98; }
+  .hero-compact-secondary-links a                                      { --animation-delay-ratio: 1.06; --animation-duration-ratio: .4;  animation-name: wipe-right; }
+  .hero-compact-secondary-links a + a                                  { --animation-delay-ratio: 1.14; }
+  .hero-compact-image img                                              { --animation-delay-ratio: .75;  --animation-duration-ratio: .8;  animation-name: wipe-down; }
+  .hero-compact-image :is(svg, figcaption), .hero-compact-image::after { --animation-delay-ratio: 1.5;  --animation-duration-ratio: .4;  animation-name: appear; animation-timing-function: ease-out; }
+  .hero-compact .hero-card-badge                                       { --animation-delay-ratio: 1.5;  --animation-duration-ratio: .6;  animation-name: state-on; }   /* 手機的按鈕引導接在它後面，太長訪客就先滑走了（hero.js） */
 }
 
 @media (prefers-reduced-motion: no-preference) {

@@ -151,8 +151,21 @@ main {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* 時間表的寫法和首屏相同：每個元件寫 動畫名稱、--animation-delay-ratio 開始、--animation-duration-ratio 長度，
+     兩個比例都乘上 --animation-duration。其餘設定由這一條統一給。各段的時間表在 works.css、about.css、contact.css */
+  :is(.is-entering, .is-swapping) *,
+  :is(.is-entering, .is-swapping) ::before,
+  :is(.is-entering, .is-swapping) ::after {
+    animation-delay: calc(var(--animation-delay-ratio) * var(--animation-duration));
+    animation-duration: calc(var(--animation-duration-ratio) * var(--animation-duration));
+    animation-timing-function: var(--easing-standard);
+    animation-fill-mode: both;
+  }
+
   .is-entering .section-heading {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard) both;
+    --animation-delay-ratio: 0;
+    --animation-duration-ratio: 0.4;
+    animation-name: wipe-right;
   }
 }
 
