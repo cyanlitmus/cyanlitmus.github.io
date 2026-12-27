@@ -6,7 +6,7 @@
 
 /* 程度量表：三格 8px 的方塊，間隔 3px。第一格是 ::before 本身，第二、三格是往右偏移 11px、22px 的陰影。
    每格＝外層的框線色＋內縮 1.5px 的底色：實心格兩層都是黑；空格是鋼灰外框、紙白內裡 */
-.lv {
+.rating {
   --rating-item-1-border-color: var(--color-border-strong);
   --rating-item-2-border-color: var(--color-border-strong);
   --rating-item-3-border-color: var(--color-border-strong);
@@ -20,7 +20,7 @@
   white-space: nowrap;
 }
 
-.lv::before {
+.rating::before {
   content: "";
   flex: none;
   align-self: center;
@@ -37,23 +37,23 @@
 }
 
 /* 最高程度的文字加粗，掃一眼就找得到強項 */
-.lv-3 {
+.rating-3 {
   font-weight: 700;
 }
 
-.lv-2 {
+.rating-2 {
   --rating-item-3-border-color: var(--color-border-default);
   --rating-item-3-background-color: var(--color-background);
 }
 
-.lv-1 {
+.rating-1 {
   --rating-item-2-border-color: var(--color-border-default);
   --rating-item-3-border-color: var(--color-border-default);
   --rating-item-2-background-color: var(--color-background);
   --rating-item-3-background-color: var(--color-background);
 }
 
-.lv-0 {
+.rating-0 {
   --rating-item-1-border-color: var(--color-border-default);
   --rating-item-2-border-color: var(--color-border-default);
   --rating-item-3-border-color: var(--color-border-default);
@@ -63,7 +63,7 @@
 }
 
 /* 程度圖例：放在第一張表上方，先看懂方塊再讀表 */
-.lv-key {
+.rating-legend {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem 1.6rem;
@@ -71,7 +71,7 @@
 }
 
 @media (max-width: 760px) {
-  .lv-key {
+  .rating-legend {
     gap: 0.2rem 1.2rem;
     margin-bottom: 0.9rem;
   }
@@ -79,7 +79,7 @@
 
 @media (max-width: 719px) {
   /* 四級排成兩欄，不會剩一個掉到下一行 */
-  .lv-key {
+  .rating-legend {
     display: grid;
     grid-template-columns: max-content 1fr;
     column-gap: clamp(1rem, 6vw, 2rem);

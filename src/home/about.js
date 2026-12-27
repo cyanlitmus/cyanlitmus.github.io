@@ -2,13 +2,13 @@
 
 // ===== 關於：稱號，選一個看說明 =====
 {
-  const chips = [...document.querySelectorAll(".chip")];
+  const chips = [...document.querySelectorAll(".badge")];
 
   const choose = (picked) =>
     chips.forEach((chip) => {
       const on = chip === picked;
       chip.setAttribute("aria-pressed", String(on));
-      document.getElementById(chip.getAttribute("aria-controls")).classList.toggle("is-on", on);
+      document.getElementById(chip.getAttribute("aria-controls")).classList.toggle("is-active", on);
     });
 
   chips.forEach((chip) => chip.addEventListener("click", () => choose(chip)));

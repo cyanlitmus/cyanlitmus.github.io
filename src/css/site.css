@@ -114,7 +114,7 @@ a:hover {
   outline: none;
 }
 
-.sr-only {
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -137,7 +137,7 @@ a:hover {
   top: 0.5rem;
 }
 
-.wrap {
+.container {
   width: min(100% - 2 * var(--page-padding-inline), 1200px);
   margin-inline: auto;
 }
@@ -147,11 +147,11 @@ main {
   flex: 1 0 auto;
 }
 
-main:not(.wrap) {
+main:not(.container) {
   width: 100%;
 }
 
-.cl .wedge {
+.logo .logo-wedge {
   fill: var(--palette-rose-50);
 }
 
@@ -167,8 +167,8 @@ main:not(.wrap) {
   text-decoration: none;
 }
 
-.nav-btn,
-.nav-brand {
+.nav-button,
+.nav-title {
   display: none;
 }
 
@@ -208,11 +208,11 @@ main:not(.wrap) {
     height: 56px;
   }
 
-  .nav-logo .cl {
+  .nav-logo .logo {
     display: none;
   }
 
-  .nav-brand {
+  .nav-title {
     display: block;
     font-weight: 900;
     font-size: var(--font-size-body-large);
@@ -221,7 +221,7 @@ main:not(.wrap) {
     white-space: nowrap;
   }
 
-  .nav-brand span {
+  .nav-title span {
     margin-left: 0.3em;
     font-weight: 500;
     font-variation-settings: "wdth" 75;
@@ -229,7 +229,7 @@ main:not(.wrap) {
   }
 
   /* 沒有 JS：五個連結攤開，先讓出位置 */
-  html:not(.js) .nav-brand span {
+  html:not(.js) .nav-title span {
     display: none;
   }
 
@@ -263,7 +263,7 @@ main:not(.wrap) {
   }
 
   .nav-menu br,
-  .nav .repos {
+  .nav .repository-links {
     display: none;
   }
 
@@ -272,7 +272,7 @@ main:not(.wrap) {
     padding-right: var(--page-padding-inline);
   }
 
-  .js .nav-btn {
+  .js .nav-button {
     position: relative;
     display: block;
     width: 20px;
@@ -280,14 +280,14 @@ main:not(.wrap) {
   }
 
   /* 看起來小，點按範圍有 56 × 44 */
-  .js .nav-btn::after {
+  .js .nav-button::after {
     content: "";
     position: absolute;
     inset: -16px -18px;
   }
 
   /* 三條線，打開時變成叉 */
-  .nav-btn svg {
+  .nav-button svg {
     width: 100%;
     fill: none;
     stroke: currentColor;
@@ -296,7 +296,7 @@ main:not(.wrap) {
   }
 
   /* 分兩步：先併到中間，再轉開（關上時相反）。同時進行的話，途中會歪成箭頭 */
-  .nav-btn path {
+  .nav-button path {
     transform-box: fill-box;
     transform-origin: center;
     transition:
@@ -305,29 +305,29 @@ main:not(.wrap) {
       opacity 0s 0.13s;
   }
 
-  .nav-btn[aria-expanded="true"] path {
+  .nav-button[aria-expanded="true"] path {
     transition:
       translate 0.12s ease-in,
       rotate 0.15s ease-out 0.12s,
       opacity 0s 0.12s;
   }
 
-  .nav-btn[aria-expanded="true"] path:nth-child(1) {
+  .nav-button[aria-expanded="true"] path:nth-child(1) {
     translate: 0 5.125px;
     rotate: 45deg;
   }
 
-  .nav-btn[aria-expanded="true"] path:nth-child(2) {
+  .nav-button[aria-expanded="true"] path:nth-child(2) {
     opacity: 0;
   }
 
-  .nav-btn[aria-expanded="true"] path:nth-child(3) {
+  .nav-button[aria-expanded="true"] path:nth-child(3) {
     translate: 0 -5.125px;
     rotate: -45deg;
   }
 
   /* 軸：和標頭共用一條線。展開時標頭的下緣線縮成按鈕那麼長，再擴散下移，落在最下面當軸線（動畫在 site.js） */
-  .js .nav.is-axis {
+  .js .nav.is-open {
     border-color: transparent;
   }
 
@@ -342,7 +342,7 @@ main:not(.wrap) {
     visibility: hidden;
   }
 
-  .js .is-axis .nav-menu {
+  .js .is-open .nav-menu {
     visibility: visible;
   }
 
@@ -442,7 +442,7 @@ main:not(.wrap) {
     height: 56px;
   }
 
-  .nav-logo .cl {
+  .nav-logo .logo {
     width: calc(var(--nav-width) - 34px);
   }
 
@@ -476,20 +476,20 @@ main:not(.wrap) {
     transform: none;
   }
 
-  .nav .repos a {
+  .nav .repository-links a {
     display: grid;
     place-items: center;
     width: var(--nav-width);
     height: 44px;
   }
 
-  .nav .repos svg {
+  .nav .repository-links svg {
     width: 24px;
     height: 24px;
     fill: currentColor;
   }
 
-  .nav .repos span {
+  .nav .repository-links span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -508,7 +508,7 @@ main:not(.wrap) {
     min-height: 44px;
   }
 
-  .nav .repos {
+  .nav .repository-links {
     display: none;
   }
 }
@@ -525,7 +525,7 @@ main:not(.wrap) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nav-btn path,
+  .nav-button path,
   .nav-menu a::before,
   .js .nav-menu ul::before {
     transition: none;
@@ -534,7 +534,7 @@ main:not(.wrap) {
 
 /* ---------- 箭頭方塊 ----------
    停在右下角「回到頁首」，捲動後才出現（位置 --back-to-top-position-x、--back-to-top-position-y 由 site.js 算） */
-.fly {
+.back-to-top {
   position: fixed;
   left: 0;
   top: 0;
@@ -549,29 +549,29 @@ main:not(.wrap) {
   transform: translate(var(--back-to-top-position-x), var(--back-to-top-position-y));
 }
 
-html:not(.js) .fly {
+html:not(.js) .back-to-top {
   inset: auto 0 0 auto;
   transform: none;
 }
 
-.js .fly:not(.is-placed) {
+.js .back-to-top:not(.is-placed) {
   visibility: hidden;
 }
 
-.fly svg {
+.back-to-top svg {
   width: 46%;
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
 }
 
-.fly:hover {
+.back-to-top:hover {
   background: var(--color-background-accent);
   color: var(--color-text-primary);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .fly.is-moving {
+  .back-to-top.is-moving {
     transition:
       transform 0.35s var(--easing-standard),
       background 0.2s;
@@ -579,7 +579,7 @@ html:not(.js) .fly {
 }
 
 /* ---------- 頁尾 ---------- */
-.foot {
+.footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -591,19 +591,19 @@ html:not(.js) .fly {
   line-height: var(--line-height-body-small);
 }
 
-.foot a {
+.footer a {
   display: block;
   padding: 10px 0;
   margin: -10px 0;
   color: var(--color-text-inverse);
 }
 
-.foot a:hover {
+.footer a:hover {
   color: var(--color-text-accent);
 }
 
 /* ---------- 回首頁：首頁以外每一頁的最尾端，頁尾正上方 ---------- */
-.page-end {
+.page-footer {
   border-top: 2px solid var(--color-border-strong);
   padding: 1.4rem 0 clamp(3rem, 6vw, 4.5rem);
 }
@@ -625,7 +625,7 @@ html:not(.js) .fly {
     border-color 0.2s;
 }
 
-.home-link .go {
+.home-link .home-link-icon {
   width: 14px;
   height: 14px;
   flex: none;
@@ -641,13 +641,13 @@ html:not(.js) .fly {
   color: var(--color-text-primary);
 }
 
-.home-link:hover .go {
+.home-link:hover .home-link-icon {
   color: var(--color-text-primary);
   transform: translateX(-2px);
 }
 
 /* ---------- 404 ---------- */
-.nf {
+.not-found {
   position: relative;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
@@ -657,7 +657,7 @@ html:not(.js) .fly {
   padding: clamp(3rem, 6vw, 6rem) 0;
 }
 
-.nf-circle {
+.not-found-decoration {
   position: absolute;
   z-index: -1;
   right: -3rem;
@@ -668,7 +668,7 @@ html:not(.js) .fly {
   pointer-events: none;
 }
 
-.nf-code {
+.not-found-code {
   grid-column: 1 / 7;
   color: var(--color-text-brand);
   font-weight: 800;
@@ -677,42 +677,42 @@ html:not(.js) .fly {
   line-height: 0.8;
 }
 
-.nf-body {
+.not-found-content {
   grid-column: 7 / 13;
   border-top: 2px solid var(--color-border-strong);
   padding-top: 1.2rem;
 }
 
-.nf-body h1 {
+.not-found-content h1 {
   font-size: var(--font-size-heading-small);
   line-height: 1.25;
   letter-spacing: 0.02em;
 }
 
-.nf-body p {
+.not-found-content p {
   margin-top: 1rem;
 }
 
 @media (max-width: 760px) {
-  .nf {
+  .not-found {
     grid-template-columns: 1fr;
     align-items: start;
     min-height: 0;
   }
 
-  .nf-code,
-  .nf-body {
+  .not-found-code,
+  .not-found-content {
     grid-column: 1;
   }
 
-  .nf-body {
+  .not-found-content {
     margin-top: 1.5rem;
   }
 }
 
 @media (max-width: 719px) {
   /* 三行以內的短文只在標點或空格換行，不會把詞拆開；一句超過一行時才從中間斷 */
-  .nf-body p {
+  .not-found-content p {
     word-break: keep-all;
     overflow-wrap: anywhere;
   }

@@ -2,16 +2,16 @@
    首頁的封面（首屏）
    ---------------------------------------------------------
    變數在 tokens.css，導覽在 site.css；main 容器和共用的 @keyframes 在 home.css；行為在 hero.js。
-   兩種封面同時只顯示一種，都在 .first 裡：
-     .hero  寬螢幕：寬 1280px 以上，而且寬高比 29:20 以上。斜線把畫面切成兩面
-     .slim  其他所有畫面：名字在上，左邊是入口、右邊是人物，留白包在外圍
+   兩種封面同時只顯示一種，都在 .hero 裡：
+     .hero-wide  寬螢幕：寬 1280px 以上，而且寬高比 29:20 以上。斜線把畫面切成兩面
+     .hero-compact  其他所有畫面：名字在上，左邊是入口、右邊是人物，留白包在外圍
    這個條件寫在本檔的「切換」和 index.html 的 wide，改的時候兩邊要一起改。
 
    目錄：共用 → 寬螢幕 → 資訊塊 → 窄螢幕 → 黑底按鈕 → 隱藏的入口 → 切換 → 入場動畫
    ========================================================= */
 
 /* ---------- 共用 ---------- */
-.first {
+.hero {
   --hero-padding-bottom: clamp(24px, 4.4svh, 64px); /* 寬螢幕的底部留白 */
   position: relative;
   display: flex;
@@ -21,16 +21,16 @@
 
 /* 名字。--hero-title-font-size：一個中文字的大小，兩種封面各自計算。
    Climus 放大到 1.3 倍字身，大寫高度和「柯」相同；行高壓到 .74，再用負下距補掉基線到盒底的空隙，字底才會坐在地平線上 */
-.hero-zh,
-.slim-zh {
+.hero-title-cjk,
+.hero-compact-title-cjk {
   writing-mode: vertical-rl;
   font-size: var(--hero-title-font-size);
   line-height: 1;
   white-space: nowrap;
 }
 
-.hero-en > span,
-.slim-en {
+.hero-title-latin > span,
+.hero-compact-title-latin {
   margin-bottom: -0.037em;
   font-weight: 800;
   font-variation-settings: "wdth" 62;
@@ -40,7 +40,7 @@
 }
 
 /* 可以連點的人物和「柯青」（隱藏開關，hero.js） */
-[data-knock] {
+[data-click-target] {
   pointer-events: auto;
   touch-action: manipulation;
   -webkit-user-select: none;
@@ -51,7 +51,7 @@
 /* ---------- 寬螢幕 ----------
    柯青直排，Climus 站在地平線上；斜線從地平線切到底，左邊紙白、右邊梅紫。
    所有位置都由下面的變數算出來。x 從畫面左邊量，y 從首屏上緣量 */
-.hero {
+.hero-wide {
   position: relative;
   display: none;
   height: var(--hero-height);
@@ -166,7 +166,7 @@
 /* 比較方的筆電視窗：斜線較長，左下變窄，三塊改成上下疊 */
 @media (min-width: 1280px) and (max-width: 1799px) and (max-aspect-ratio: 15/8),
   (min-width: 1280px) and (max-aspect-ratio: 17/10) {
-  .hero {
+  .hero-wide {
     --hero-links-reserved-height: clamp(222px, 31svh, 340px);
     --hero-links-height: min(var(--hero-links-max-height), clamp(228px, 36svh, 420px));
     --hero-links-width: min(var(--hero-links-max-width), 33cqw);
@@ -176,7 +176,7 @@
 
 /* 很寬又矮：名字撐滿高度，方塊排在「青」的右邊、職稱下面 */
 @media (min-width: 1600px) and (min-height: 640px) and (min-aspect-ratio: 47/20) {
-  .hero {
+  .hero-wide {
     --hero-image-width: min(var(--hero-height) * 0.6, 40cqw);
     --hero-title-fit-height-font-size: calc(
       (var(--hero-height) - var(--hero-padding-block) * 2) / var(--hero-title-height-ratio)
@@ -197,27 +197,27 @@
 }
 
 @media (min-width: 1280px) and (max-height: 620px) {
-  .hero {
+  .hero-wide {
     --hero-link-padding-inline: 9px;
     --hero-link-title-font-size: 20px;
     --hero-link-icon-width: 17px;
   }
 }
 
-.hero > *,
-.hero-name > span,
-.role > span {
+.hero-wide > *,
+.hero-title > span,
+.hero-subtitle > span {
   position: absolute;
 }
 
 /* 斜線和梅紫：裁切的四個點依序是左上、右上、右下、左下（入場的 slash-down、field-open 要用同樣的順序） */
-.hero-field,
+.hero-panel,
 .hero-slash {
   inset: var(--hero-horizon-top) 0 auto;
   height: var(--hero-slash-height);
 }
 
-.hero-field {
+.hero-panel {
   background: var(--color-background-brand);
   clip-path: polygon(
     var(--hero-slash-top-position-x) 0,
@@ -237,7 +237,7 @@
   );
 }
 
-.hero-line {
+.hero-horizon {
   left: calc(var(--hero-content-left) + var(--hero-title-text-indent));
   right: 0;
   top: var(--hero-horizon-top);
@@ -245,14 +245,14 @@
   background: var(--color-border-strong);
 }
 
-.hero-art {
+.hero-image {
   inset: 0;
   z-index: 2;
   overflow: clip;
   pointer-events: none;
 }
 
-.hero-art img {
+.hero-image img {
   position: absolute;
   left: var(--hero-image-left);
   top: calc(var(--hero-height) * 0.016);
@@ -261,18 +261,18 @@
   height: auto;
 }
 
-.hero-name {
+.hero-title {
   z-index: 1;
   inset: 0;
   pointer-events: none;
 }
 
-.hero-zh {
+.hero-title-cjk {
   left: var(--hero-content-left);
   top: var(--hero-title-top);
 }
 
-.hero-en {
+.hero-title-latin {
   left: calc(var(--hero-content-left) + var(--hero-title-text-indent));
   top: var(--hero-title-top);
   height: var(--hero-title-font-size);
@@ -280,12 +280,12 @@
   align-items: flex-end;
 }
 
-.hero-en > span {
+.hero-title-latin > span {
   display: block;
 }
 
 /* 職稱：第二行跟著斜線退一階（行高 1.06 × .4） */
-.role {
+.hero-subtitle {
   inset: 0;
   font-weight: 900;
   font-size: var(--hero-subtitle-font-size);
@@ -294,19 +294,19 @@
   pointer-events: none;
 }
 
-.role > span {
+.hero-subtitle > span {
   top: var(--hero-subtitle-top);
 }
 
-.role > span > span {
+.hero-subtitle > span > span {
   display: block;
 }
 
-.role > span > span + span {
+.hero-subtitle > span > span + span {
   transform: translateX(-0.424em);
 }
 
-.role-a {
+.hero-subtitle-left {
   right: calc(
     100% -
       (
@@ -317,7 +317,7 @@
   );
 }
 
-.role-b {
+.hero-subtitle-right {
   left: calc(
     var(--hero-slash-bottom-position-x) + var(--hero-subtitle-skew-offset) +
       var(--hero-subtitle-gap)
@@ -326,7 +326,7 @@
 }
 
 /* 入口：方塊按鈕。名稱在左上、說明在下、箭頭在右下角。第一塊黑底，其餘黑框 */
-.entries {
+.hero-links {
   z-index: 3;
   left: var(--hero-links-left);
   bottom: var(--hero-padding-bottom);
@@ -337,7 +337,7 @@
   gap: var(--hero-link-gap);
 }
 
-.entries a {
+.hero-links a {
   position: relative;
   height: 100%;
   min-width: 0;
@@ -347,14 +347,14 @@
   text-decoration: none;
 }
 
-.entries b {
+.hero-links b {
   display: block;
   font-weight: 900;
   font-size: var(--hero-link-title-font-size);
   line-height: 1.2;
 }
 
-.entries small {
+.hero-links small {
   display: block;
   margin-top: 0.3em;
   color: var(--color-text-inverse-secondary);
@@ -365,7 +365,7 @@
   word-break: keep-all;
 }
 
-.entries svg {
+.hero-links svg {
   position: absolute;
   right: var(--hero-link-padding-inline);
   bottom: var(--hero-link-padding-inline);
@@ -377,49 +377,49 @@
   stroke-width: 3;
 }
 
-.entries a + a {
+.hero-links a + a {
   background: var(--color-background);
   color: var(--color-text-primary);
   box-shadow: inset 0 0 0 2px var(--color-border-strong);
 }
 
-.entries a + a small {
+.hero-links a + a small {
   color: var(--color-text-secondary);
 }
 
-.entries a + a svg {
+.hero-links a + a svg {
   color: var(--color-text-primary);
 }
 
-.entries a:hover {
+.hero-links a:hover {
   background: var(--color-background-accent);
   color: var(--color-text-primary);
 }
 
-.entries a:hover :is(small, svg) {
+.hero-links a:hover :is(small, svg) {
   color: var(--color-text-primary);
 }
 
 @media (min-width: 1280px) and (max-width: 1799px) and (max-aspect-ratio: 15/8),
   (min-width: 1280px) and (max-aspect-ratio: 17/10) {
-  .entries {
+  .hero-links {
     grid-template: repeat(3, 1fr) / 1fr;
     gap: 8px;
   }
 
-  .entries a {
+  .hero-links a {
     display: grid;
     align-content: center;
   }
 
-  .entries svg {
+  .hero-links svg {
     bottom: auto;
     top: var(--hero-link-padding-inline);
   }
 }
 
 @media (min-width: 1280px) and (max-height: 620px) {
-  .entries small {
+  .hero-links small {
     line-height: 1.3;
     margin-top: 0.1em;
   }
@@ -428,7 +428,7 @@
 /* ---------- eraTCL 資訊塊 ----------
    裝飾字，兩種封面共用。寬 16.4em，內部全用 em，整塊只隨 --hero-card-font-size 縮放，任何尺寸形狀都一樣。
    上下兩行等寬；「開發中」和 eraTCL 的大寫等高，左緣是主斜線的 5:2。--hero-card-title-font-size-ratio：eraTCL 的字級（em） */
-.lock {
+.hero-card {
   --hero-card-title-font-size-ratio: 3.02;
   width: 16.4em;
   color: var(--color-text-inverse);
@@ -437,13 +437,13 @@
   white-space: nowrap;
 }
 
-.lock-top {
+.hero-card-header {
   display: flex;
   gap: 0.3em;
   height: calc(var(--hero-card-title-font-size-ratio) * 0.7em);
 }
 
-.lock-top b {
+.hero-card-header b {
   flex: none;
   font-weight: 800;
   font-size: calc(var(--hero-card-title-font-size-ratio) * 1em);
@@ -451,7 +451,7 @@
   letter-spacing: -0.015em;
 }
 
-.lock-state {
+.hero-card-badge {
   flex: 1;
   display: grid;
   place-items: center;
@@ -463,21 +463,21 @@
   letter-spacing: 0.02em;
 }
 
-.lock-tag {
+.hero-card-tagline {
   display: block;
   margin-top: 0.52em;
   line-height: 1.1;
 }
 
-.lock:hover {
+.hero-card:hover {
   color: var(--color-text-inverse);
 }
 
-.lock:hover .lock-state {
+.hero-card:hover .hero-card-badge {
   background: var(--color-background-accent);
 }
 
-.hero .lock {
+.hero-wide .hero-card {
   z-index: 4;
   left: calc(var(--hero-slash-bottom-position-x) + var(--hero-card-gap));
   bottom: var(--hero-padding-bottom);
@@ -488,18 +488,18 @@
    860px 以下：左欄入口、右欄人物，兩個看不見的方塊並排，人物越過第一條線往上長
    861px 以上：入口排在名字下面的面板裡，人物在右側窄柱
    封面撐滿一屏，多出來的高度上下分成 2:3，整組略高於正中央 */
-.first::before,
-.first::after {
+.hero::before,
+.hero::after {
   content: "";
   flex: 2;
 }
 
-.first::after {
+.hero::after {
   flex: 3;
 }
 
-.slim,
-.keys {
+.hero-compact,
+.hero-hidden-links {
   --hero-title-font-size: clamp(6rem, 17cqw, 14.3rem);
   --hero-title-text-indent: calc(
     var(--hero-title-font-size) * 1.08
@@ -507,10 +507,10 @@
   --hero-compact-column-gap: clamp(1rem, 2cqw, 1.5rem); /* 欄距 */
   --hero-compact-padding-inline: clamp(1.25rem, 4cqw, 3rem); /* 左右留白 */
   --hero-compact-width: min(100cqw - 2 * var(--hero-compact-padding-inline), 1200px); /* 版心寬 */
-  --hero-compact-padding-bottom: 2.5rem; /* 最後一排入口到 .slim 底的距離 */
+  --hero-compact-padding-bottom: 2.5rem; /* 最後一排入口到 .hero-compact 底的距離 */
 }
 
-.slim {
+.hero-compact {
   flex: none;
   display: grid;
   grid-template: var(--hero-title-font-size) minmax(var(--hero-title-font-size), auto) / repeat(
@@ -525,31 +525,31 @@
   line-height: 1.75;
 }
 
-.slim a {
+.hero-compact a {
   text-decoration: none;
 }
 
-.slim svg {
+.hero-compact svg {
   fill: none;
   stroke: currentColor;
 }
 
-.slim-name {
+.hero-compact-title {
   display: contents;
 }
 
-.slim-zh {
+.hero-compact-title-cjk {
   grid-area: 1 / 1 / 3 / 4;
   justify-self: start;
 }
 
-.slim-en {
+.hero-compact-title-latin {
   grid-area: 1 / 1 / 2 / 10;
   align-self: end;
   margin-left: var(--hero-title-text-indent);
 }
 
-.slim-info {
+.hero-compact-content {
   grid-area: 2 / 1 / 3 / 10;
   margin-left: var(--hero-title-text-indent);
   padding-top: 1rem;
@@ -560,7 +560,7 @@
 }
 
 /* 職稱：兩行，右邊一條玫瑰粉細斜線 */
-.slim-role {
+.hero-compact-subtitle {
   position: relative;
   grid-column: 1 / -1;
   font-weight: 900;
@@ -569,13 +569,13 @@
   letter-spacing: -0.02em;
 }
 
-.slim-role span {
+.hero-compact-subtitle span {
   display: block;
   position: relative;
   z-index: 1;
 }
 
-.slim-role i {
+.hero-compact-subtitle i {
   position: absolute;
   left: 6.6rem;
   top: -0.12em;
@@ -586,12 +586,12 @@
 }
 
 /* 作品的入口 */
-.slim-list,
-.slim-links {
+.hero-compact-links,
+.hero-compact-secondary-links {
   display: contents;
 }
 
-.slim-list a {
+.hero-compact-links a {
   display: grid;
   grid-template: auto 1fr auto / 1fr auto;
   min-width: 0;
@@ -599,7 +599,7 @@
   border-top: 2px solid var(--color-border-strong);
 }
 
-.slim-list small {
+.hero-compact-links small {
   grid-area: 1 / 1;
   color: var(--color-text-secondary);
   font-weight: 500;
@@ -608,7 +608,7 @@
   letter-spacing: 0.2em;
 }
 
-.slim-list a > b {
+.hero-compact-links a > b {
   grid-area: 2 / 1 / 3 / -1;
   align-self: center;
   font-weight: 700;
@@ -616,7 +616,7 @@
   line-height: 1.5rem;
 }
 
-.slim-list svg {
+.hero-compact-links svg {
   grid-area: 3 / 2;
   align-self: end;
   width: 18px;
@@ -628,34 +628,34 @@
     color 0.2s;
 }
 
-.slim-list a:hover > :is(b, svg) {
+.hero-compact-links a:hover > :is(b, svg) {
   color: var(--color-text-accent);
 }
 
-.slim-lock {
+.hero-compact-card {
   grid-area: 1 / 1 / 4 / -1;
   align-self: center;
   container-type: inline-size;
 }
 
-.slim-lock .lock {
+.hero-compact-card .hero-card {
   --hero-card-font-size: min(15px, 100cqi / 16.45);
   display: block;
   color: var(--color-text-primary);
 }
 
-.slim-lock .lock-state {
+.hero-compact-card .hero-card-badge {
   background: var(--color-background-inverse);
   color: var(--color-text-inverse);
 }
 
-.slim-list a:hover .lock-state {
+.hero-compact-links a:hover .hero-card-badge {
   background: var(--color-background-accent);
   color: var(--color-text-primary);
 }
 
 /* 人物比梅紫柱子寬，從柱子的上緣和左緣走出來。柱子左緣退讓，左側的碎片落在紙白上才看得見 */
-.slim-art {
+.hero-compact-image {
   --hero-compact-image-top-offset: clamp(4rem, 8cqw, 6.5rem); /* 人物超出柱頂的高度 */
   position: relative;
   left: clamp(0px, (100cqw - 1340px) * 0.6, 36px);
@@ -663,14 +663,14 @@
   margin-top: clamp(4rem, 9cqw, 7rem);
 }
 
-.slim-art::before {
+.hero-compact-image::before {
   content: "";
   position: absolute;
   inset: 0 0 0 32%;
   background: var(--color-background-brand);
 }
 
-.slim-art::after {
+.hero-compact-image::after {
   content: "";
   position: absolute;
   top: 1.5rem;
@@ -680,7 +680,7 @@
   background: var(--color-background-accent);
 }
 
-.slim-art img {
+.hero-compact-image img {
   position: absolute;
   bottom: 0;
   left: 50%;
@@ -690,7 +690,7 @@
   transform: translateX(-62%);
 }
 
-.slim-art svg {
+.hero-compact-image svg {
   position: absolute;
   right: 1.25rem;
   bottom: 1.25rem;
@@ -700,7 +700,7 @@
   stroke-width: 1.2;
 }
 
-.slim-art figcaption {
+.hero-compact-image figcaption {
   position: absolute;
   right: -2rem;
   bottom: 0;
@@ -712,59 +712,59 @@
 }
 
 @container main (max-width: 1100px) {
-  .slim {
+  .hero-compact {
     grid-template-rows: var(--hero-title-font-size) auto;
   }
 
-  .slim-en,
-  .slim-info {
+  .hero-compact-title-latin,
+  .hero-compact-content {
     grid-column: 1 / 9;
   }
 
-  .slim-en {
+  .hero-compact-title-latin {
     font-size: calc(var(--hero-title-font-size) * 1.05);
   }
 
-  .slim-info {
+  .hero-compact-content {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .slim-list a,
-  .slim-links a {
+  .hero-compact-links a,
+  .hero-compact-secondary-links a {
     min-height: 6rem;
   }
 }
 
 @container main (max-width: 860px) {
-  .slim,
-  .keys {
+  .hero-compact,
+  .hero-hidden-links {
     --hero-title-font-size: 24cqw;
     --hero-compact-padding-bottom: 2rem;
   }
 
-  .slim {
+  .hero-compact {
     grid-template: var(--hero-title-font-size) auto / minmax(0, 1fr) 44%;
     align-content: start;
     column-gap: 0.75rem;
   }
 
-  .slim-zh {
+  .hero-compact-title-cjk {
     grid-area: 1 / 1 / 3 / -1;
     align-self: start;
   }
 
-  .slim-en {
+  .hero-compact-title-latin {
     grid-area: 1 / 1 / 2 / -1;
     font-size: calc(
       (100cqw - 2 * var(--hero-compact-padding-inline) - var(--hero-title-text-indent)) / 2.35
     );
   }
 
-  .slim-info {
+  .hero-compact-content {
     display: contents;
   }
 
-  .slim-role {
+  .hero-compact-subtitle {
     grid-area: 2 / 1 / 3 / -1;
     margin-left: var(--hero-title-text-indent);
     padding-top: 0.8rem;
@@ -772,30 +772,30 @@
     border-top: 2px solid var(--color-border-strong); /* 這裡的地平線畫在職稱頂端 */
   }
 
-  .slim-role i {
+  .hero-compact-subtitle i {
     left: 5.5rem;
     top: calc(1.1rem - 4px);
     font-size: 3rem;
   }
 
-  .slim-list,
-  .slim-links {
+  .hero-compact-links,
+  .hero-compact-secondary-links {
     display: grid;
     grid-column: 1;
   }
 
-  .slim-list {
+  .hero-compact-links {
     grid-row: 3;
     margin-top: 1.2rem;
   }
 
-  .slim-links {
+  .hero-compact-secondary-links {
     grid-row: 4;
     margin-top: 0.5rem;
     gap: 0.5rem;
   }
 
-  .slim-list a {
+  .hero-compact-links a {
     grid-template: auto auto / 2rem minmax(0, 1fr) auto;
     column-gap: clamp(0.25rem, 4cqw - 8px, 1rem);
     min-height: 0;
@@ -803,31 +803,31 @@
     border-top-width: 1px;
   }
 
-  .slim-list a:first-child {
+  .hero-compact-links a:first-child {
     border-top-width: 2px;
   }
 
   /* 欄寬 2rem，字距再大就放不下兩個字 */
-  .slim-list small {
+  .hero-compact-links small {
     letter-spacing: 0.1em;
     white-space: nowrap;
   }
 
-  .slim-list a > b {
+  .hero-compact-links a > b {
     grid-area: 1 / 2;
     align-self: start;
     font-size: 0.875rem;
     line-height: 1.25rem;
   }
 
-  .slim-list svg {
+  .hero-compact-links svg {
     grid-area: 1 / 3 / 3;
     align-self: center;
     width: 16px;
     height: 16px;
   }
 
-  .slim-art {
+  .hero-compact-image {
     --hero-compact-image-overlap-offset: min(
       24cqw - 43px,
       53cqw - 156px
@@ -840,21 +840,21 @@
     margin-top: var(--hero-compact-image-margin-top);
   }
 
-  .slim-art img {
+  .hero-compact-image img {
     transform: translateX(-56%);
   }
 
-  .slim-art figcaption {
+  .hero-compact-image figcaption {
     display: none;
   }
 
-  .slim-art::after {
+  .hero-compact-image::after {
     right: -5px;
     width: 10px;
     height: 10px;
   }
 
-  .slim-art svg {
+  .hero-compact-image svg {
     right: 0.6rem;
     bottom: 0.6rem;
     width: 28px;
@@ -863,34 +863,34 @@
 }
 
 @media (max-width: 719px) {
-  .slim-role {
+  .hero-compact-subtitle {
     font-size: var(--font-size-heading-small);
   }
 
-  .slim-role i {
+  .hero-compact-subtitle i {
     left: 5rem;
   }
 
   /* 「小說」：欄名在上、值在下，十一個字排成一行。放不下時在頓號換行 */
-  .slim-list a {
+  .hero-compact-links a {
     grid-template: auto auto / minmax(0, 1fr) auto;
   }
 
-  .slim-list small {
+  .hero-compact-links small {
     line-height: 1rem;
   }
 
-  .slim-list a > b {
+  .hero-compact-links a > b {
     grid-area: 2 / 1;
     font-size: var(--font-size-body);
     word-break: keep-all;
   }
 
-  .slim-list a > b br {
+  .hero-compact-links a > b br {
     display: none;
   }
 
-  .slim-list svg {
+  .hero-compact-links svg {
     grid-area: 1 / 2 / 3;
   }
 }
@@ -898,7 +898,7 @@
 /* ---------- 黑底按鈕 ----------
    聯絡、開發技能，和隱藏的標誌、設計規範，四個同一套規格。
    名稱在左上，箭頭在右下；860px 以下改成一行 */
-.black-links a {
+.links-inverse a {
   display: grid;
   grid-template: 1fr auto / 1fr auto;
   min-width: 0;
@@ -909,7 +909,7 @@
   transition: background 0.2s;
 }
 
-.black-links b {
+.links-inverse b {
   grid-column: 1 / -1;
   font-weight: 900;
   line-height: 1;
@@ -917,7 +917,7 @@
   font-size: min(1.75rem, 2.1cqw); /* 排成四欄時欄寬較窄，四個字要放得下 */
 }
 
-.black-links svg {
+.links-inverse svg {
   grid-area: 2 / 2;
   width: 18px;
   height: 18px;
@@ -930,32 +930,32 @@
     color 0.2s;
 }
 
-.black-links a:hover {
+.links-inverse a:hover {
   background: var(--color-background-accent);
   color: var(--color-text-primary);
 }
 
-.black-links a:hover svg {
+.links-inverse a:hover svg {
   color: var(--color-text-primary);
 }
 
 /* 箭頭往它指的方向動一下（作品的入口也是） */
-.slim a[href^="#"]:hover svg {
+.hero-compact a[href^="#"]:hover svg {
   transform: translateY(2px);
 }
 
-:is(.slim, .keys) a[href^="/"]:hover svg {
+:is(.hero-compact, .hero-hidden-links) a[href^="/"]:hover svg {
   transform: translateX(2px);
 }
 
 @container main (max-width: 1100px) {
-  .black-links b {
+  .links-inverse b {
     font-size: 1.75rem;
   }
 }
 
 @container main (max-width: 860px) {
-  .black-links a {
+  .links-inverse a {
     grid-template: auto / 1fr auto;
     align-items: center;
     min-height: 0;
@@ -963,12 +963,12 @@
     padding: 0 0.75rem;
   }
 
-  .black-links b {
+  .links-inverse b {
     grid-column: 1;
     font-size: 1.25rem;
   }
 
-  .black-links svg {
+  .links-inverse svg {
     grid-area: 1 / 2;
     width: 16px;
     height: 16px;
@@ -976,7 +976,7 @@
 }
 
 @media (max-width: 719px) {
-  .black-links b {
+  .links-inverse b {
     font-size: var(--font-size-body-large);
   }
 }
@@ -984,7 +984,7 @@
 /* ---------- 隱藏的入口 ----------
    標誌、設計規範。打開後接在最後一排入口下面，對齊同一組欄線。
    高度用負的下邊距抵掉，打開時其他東西才不會移動 */
-.keys {
+.hero-hidden-links {
   --hero-hidden-links-height: max(
     5.75rem + 20px,
     var(--hero-title-font-size) - 5.3rem - 2px
@@ -1012,44 +1012,44 @@
     0 var(--hero-title-text-indent);
 }
 
-.keys a:first-child {
+.hero-hidden-links a:first-child {
   grid-column-start: 3;
 }
 
-.keys[hidden] {
+.hero-hidden-links[hidden] {
   display: none;
 }
 
 /* 打開時下面至少留的高度。留白夠就不移動 */
-.first:has(.keys:not([hidden]))::after {
+.hero:has(.hero-hidden-links:not([hidden]))::after {
   min-height: 9rem;
 }
 
 @container main (max-width: 1100px) {
-  .keys {
+  .hero-hidden-links {
     --hero-hidden-links-height: 6rem;
     --hero-compact-image-column-count: 3;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .keys a:first-child {
+  .hero-hidden-links a:first-child {
     grid-column-start: auto;
   }
 
-  .first:has(.keys:not([hidden]))::after {
+  .hero:has(.hero-hidden-links:not([hidden]))::after {
     min-height: 5.8rem;
   }
 }
 
 @container main (max-width: 860px) {
-  .keys {
+  .hero-hidden-links {
     --hero-hidden-links-height: 48px;
     --hero-hidden-links-gap: 0.5rem;
     column-gap: 0.5rem;
     padding: 0;
   }
 
-  .first:has(.keys:not([hidden]))::after {
+  .hero:has(.hero-hidden-links:not([hidden]))::after {
     min-height: 3rem;
   }
 }
@@ -1057,18 +1057,18 @@
 /* ---------- 切換 ----------
    預設是窄螢幕的封面，符合條件才換成寬螢幕的 */
 @media (min-width: 1280px) and (min-aspect-ratio: 29/20) {
-  .hero {
+  .hero-wide {
     display: block;
   }
 
-  .slim,
-  .first::before,
-  .first::after {
+  .hero-compact,
+  .hero::before,
+  .hero::after {
     display: none;
   }
 
   /* 隱藏的入口放在右下角，底部和左邊的入口對齊 */
-  .keys {
+  .hero-hidden-links {
     position: absolute;
     right: var(--page-padding-inline);
     bottom: var(--hero-padding-bottom);
@@ -1080,22 +1080,22 @@
     padding: 0;
   }
 
-  .keys a {
+  .hero-hidden-links a {
     grid-template: auto / 1fr auto;
     align-items: center;
     padding: 0 0.75rem;
   }
 
-  .keys a:first-child {
+  .hero-hidden-links a:first-child {
     grid-column-start: auto;
   }
 
-  .keys b {
+  .hero-hidden-links b {
     grid-column: 1;
     font-size: 1.25rem;
   }
 
-  .keys svg {
+  .hero-hidden-links svg {
     grid-area: 1 / 2;
     width: 16px;
     height: 16px;
@@ -1113,35 +1113,35 @@
      is-held     封面不在畫面上，先暫停
      is-unlined  手機的完整開場，頁首還沒有黑線 */
 /* stylelint-disable-next-line no-duplicate-selectors -- 動畫的設定集中放在這一節 */
-.first {
+.hero {
   --animation-duration: 1s;
 }
 
 @media (min-width: 1280px) and (min-aspect-ratio: 29/20) {
-  .first {
+  .hero {
     --animation-duration: 1.3s;
   }
 }
 
-.is-back .first {
+.is-back .hero {
   --animation-duration: 0.5s;
 }
 
-.is-in .first {
+.is-in .hero {
   --animation-duration: 0s;
 }
 
-.is-held .first *,
-.is-held .first ::before,
-.is-held .first ::after {
+.is-held .hero *,
+.is-held .hero ::before,
+.is-held .hero ::after {
   animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   /* 時間表：每個元件寫 動畫名稱、--animation-delay-ratio 開始、--animation-duration-ratio 長度（都乘上 --animation-duration）。其餘設定由這一條統一給 */
-  .first *,
-  .first ::before,
-  .first ::after {
+  .hero *,
+  .hero ::before,
+  .hero ::after {
     animation-delay: calc(var(--animation-delay-ratio) * var(--animation-duration));
     animation-duration: calc(var(--animation-duration-ratio) * var(--animation-duration));
     animation-timing-function: var(--easing-standard);
@@ -1152,62 +1152,62 @@
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
   /* 寬螢幕：柯青 → 地平線、斜線 → Climus → 梅紫從切口展開 → 職稱 → 主視覺、入口 → eraTCL */
-  .hero-zh                  { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
-  .hero-line                { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: grow-x; transform-origin: left; }
+  .hero-title-cjk                  { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
+  .hero-horizon                { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: grow-x; transform-origin: left; }
   .hero-slash               { --animation-delay-ratio: .15;  --animation-duration-ratio: .6;  animation-name: slash-down; }
-  .hero-en > span           { --animation-delay-ratio: .4;   --animation-duration-ratio: .5;  animation-name: rise; }
-  .hero-field               { --animation-delay-ratio: .62;  --animation-duration-ratio: .7;  animation-name: field-open; }
-  .role-a                   { --animation-delay-ratio: .7;   --animation-duration-ratio: .4;  animation-name: wipe-left; }
-  .role-b                   { --animation-delay-ratio: .8;   --animation-duration-ratio: .4;  animation-name: wipe-role; }
-  .hero-art img             { --animation-delay-ratio: .85;  --animation-duration-ratio: .9;  animation-name: wipe-down; }
-  .entries a                { --animation-delay-ratio: .95;  --animation-duration-ratio: .4;  animation-name: wipe-right; }
-  .entries a:nth-child(2)   { --animation-delay-ratio: 1.03; }
-  .entries a:nth-child(3)   { --animation-delay-ratio: 1.11; }
-  .hero .lock               { --animation-delay-ratio: 1.25; --animation-duration-ratio: .45; animation-name: wipe-right; }
-  .hero .lock-state         { --animation-delay-ratio: 1.8;  --animation-duration-ratio: .9;  animation-name: state-on; }
+  .hero-title-latin > span           { --animation-delay-ratio: .4;   --animation-duration-ratio: .5;  animation-name: rise; }
+  .hero-panel               { --animation-delay-ratio: .62;  --animation-duration-ratio: .7;  animation-name: field-open; }
+  .hero-subtitle-left                   { --animation-delay-ratio: .7;   --animation-duration-ratio: .4;  animation-name: wipe-left; }
+  .hero-subtitle-right                   { --animation-delay-ratio: .8;   --animation-duration-ratio: .4;  animation-name: wipe-role; }
+  .hero-image img             { --animation-delay-ratio: .85;  --animation-duration-ratio: .9;  animation-name: wipe-down; }
+  .hero-links a                { --animation-delay-ratio: .95;  --animation-duration-ratio: .4;  animation-name: wipe-right; }
+  .hero-links a:nth-child(2)   { --animation-delay-ratio: 1.03; }
+  .hero-links a:nth-child(3)   { --animation-delay-ratio: 1.11; }
+  .hero-wide .hero-card               { --animation-delay-ratio: 1.25; --animation-duration-ratio: .45; animation-name: wipe-right; }
+  .hero-wide .hero-card-badge         { --animation-delay-ratio: 1.8;  --animation-duration-ratio: .9;  animation-name: state-on; }
 
   /* 窄螢幕：柯青 → 地平線 → 梅紫柱子升起 → Climus → 職稱 → 主視覺、入口逐一 → 記號 */
-  .slim-zh                  { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
-  .slim-info, .slim-role    { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: wipe-right; }   /* 地平線。手機頁首的黑線和它同時畫出（hero.js） */
-  .slim-art::before         { --animation-delay-ratio: .3;   --animation-duration-ratio: .7;  animation-name: grow-y; transform-origin: bottom; }
-  .slim-en                  { --animation-delay-ratio: .4;   --animation-duration-ratio: .5;  animation-name: rise; }
-  .slim-role span           { --animation-delay-ratio: .6;   --animation-duration-ratio: .35; animation-name: wipe-right; }
-  .slim-role span:last-child { --animation-delay-ratio: .68; }
-  .slim-role i              { --animation-delay-ratio: .9;   --animation-duration-ratio: .3;  animation-name: wipe-up; }
-  .slim-list a              { --animation-delay-ratio: .9;   --animation-duration-ratio: .4;  animation-name: wipe-right; }   /* 四個入口和人物一起收尾，臉先露出來 */
-  .slim-list a + a          { --animation-delay-ratio: .98; }
-  .slim-links a             { --animation-delay-ratio: 1.06; --animation-duration-ratio: .4;  animation-name: wipe-right; }
-  .slim-links a + a         { --animation-delay-ratio: 1.14; }
-  .slim-art img             { --animation-delay-ratio: .75;  --animation-duration-ratio: .8;  animation-name: wipe-down; }
-  .slim-art :is(svg, figcaption), .slim-art::after { --animation-delay-ratio: 1.5; --animation-duration-ratio: .4; animation-name: appear; animation-timing-function: ease-out; }
-  .slim .lock-state         { --animation-delay-ratio: 1.5;  --animation-duration-ratio: .6;  animation-name: state-on; }   /* 手機的按鈕引導接在它後面，太長訪客就先滑走了（hero.js） */
+  .hero-compact-title-cjk                  { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
+  .hero-compact-content, .hero-compact-subtitle    { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: wipe-right; }   /* 地平線。手機頁首的黑線和它同時畫出（hero.js） */
+  .hero-compact-image::before         { --animation-delay-ratio: .3;   --animation-duration-ratio: .7;  animation-name: grow-y; transform-origin: bottom; }
+  .hero-compact-title-latin                  { --animation-delay-ratio: .4;   --animation-duration-ratio: .5;  animation-name: rise; }
+  .hero-compact-subtitle span           { --animation-delay-ratio: .6;   --animation-duration-ratio: .35; animation-name: wipe-right; }
+  .hero-compact-subtitle span:last-child { --animation-delay-ratio: .68; }
+  .hero-compact-subtitle i              { --animation-delay-ratio: .9;   --animation-duration-ratio: .3;  animation-name: wipe-up; }
+  .hero-compact-links a              { --animation-delay-ratio: .9;   --animation-duration-ratio: .4;  animation-name: wipe-right; }   /* 四個入口和人物一起收尾，臉先露出來 */
+  .hero-compact-links a + a          { --animation-delay-ratio: .98; }
+  .hero-compact-secondary-links a             { --animation-delay-ratio: 1.06; --animation-duration-ratio: .4;  animation-name: wipe-right; }
+  .hero-compact-secondary-links a + a         { --animation-delay-ratio: 1.14; }
+  .hero-compact-image img             { --animation-delay-ratio: .75;  --animation-duration-ratio: .8;  animation-name: wipe-down; }
+  .hero-compact-image :is(svg, figcaption), .hero-compact-image::after { --animation-delay-ratio: 1.5; --animation-duration-ratio: .4; animation-name: appear; animation-timing-function: ease-out; }
+  .hero-compact .hero-card-badge         { --animation-delay-ratio: 1.5;  --animation-duration-ratio: .6;  animation-name: state-on; }   /* 手機的按鈕引導接在它後面，太長訪客就先滑走了（hero.js） */
 }
 
 @media (prefers-reduced-motion: no-preference) {
   /* 例外 */
   /* 人物慢慢起步 */
-  :is(.hero-art, .slim-art) img {
+  :is(.hero-image, .hero-compact-image) img {
     animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
   }
 
   /* 播完不留裁切，筆畫才不會被切掉邊 */
-  .hero-zh,
-  .slim-zh {
+  .hero-title-cjk,
+  .hero-compact-title-cjk {
     animation-fill-mode: backwards;
   }
 
   /* 輪到時才亮；播完交還給滑過的顏色 */
-  .first .lock-state {
+  .hero .hero-card-badge {
     animation-timing-function: linear;
     animation-fill-mode: none;
   }
 
   /* 打開時才播，不跟著開場的快慢 */
-  .keys a {
+  .hero-hidden-links a {
     animation: wipe-right 0.35s var(--easing-standard) both;
   }
 
-  .keys a + a {
+  .hero-hidden-links a + a {
     animation-delay: 0.1s;
   }
 }

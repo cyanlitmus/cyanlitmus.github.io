@@ -6,7 +6,7 @@
 // 第一次捲到畫面中間才播，離開就暫停，捲回來接著播。在這一段點按或把焦點移進來，立刻完成。
 // 樣式（is-entering 進場中、is-waiting 暫停）由這裡加上，程式沒有執行時內容照常顯示
 if (!calm.matches) {
-  const sections = [...document.querySelectorAll(".games, .novels, .about, .contact")].map(
+  const sections = [...document.querySelectorAll(".game, .novel, .about, .contact")].map(
     enterOnScroll,
   );
 
@@ -44,8 +44,8 @@ if (!calm.matches) {
 }
 
 function enterOnScroll(box) {
-  const cover = box.querySelector(".is-on .cover img");
-  const level = box.querySelector(".level b"); // 只有「關於」有
+  const cover = box.querySelector(".is-active .work-image img");
+  const level = box.querySelector(".about-title b"); // 只有「關於」有
   const levelText = level && level.textContent;
   let ready = false;
   let inView = false;
@@ -59,7 +59,7 @@ function enterOnScroll(box) {
   // 段落裡位置較低的部分，等自己的中線進到畫面才播。手機的段落比畫面高，只看整段的話，這些會在畫面外就播完
   const parts = [
     ...box.querySelectorAll(
-      ".bio, .titles, .gear, .skills, .loot, .mail, .contact-acts, .contact-note, .launcher",
+      ".about-description, .about-titles, .about-equipment, .about-skills, .about-drops, .contact-email, .contact-actions, .contact-description, .signal",
     ),
   ];
 

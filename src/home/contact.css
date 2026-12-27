@@ -12,7 +12,7 @@
   overflow: clip visible;
 }
 
-.mail {
+.contact-email {
   display: block;
   width: max-content;
   border-bottom: 6px solid var(--color-border-accent);
@@ -22,44 +22,44 @@
   text-decoration: none;
 }
 
-.mail:hover {
+.contact-email:hover {
   color: var(--color-text-primary);
   background: var(--color-background-accent);
 }
 
 /* 三個同樣大小的方塊，和封面的入口同一套：主要動作黑底，其餘黑框 */
-.contact-acts {
+.contact-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 8px;
 }
 
-.contact-acts > *,
-.contact .repos a {
+.contact-actions > *,
+.contact .repository-links a {
   height: 52px;
 }
 
-.contact .repos li {
+.contact .repository-links li {
   display: grid;
 }
 
-.copy {
+.contact-copy-button {
   background: var(--color-background-inverse);
   color: var(--color-text-inverse);
   font-weight: 700;
 }
 
-.copy:hover,
-.copy.is-done {
+.contact-copy-button:hover,
+.contact-copy-button.is-done {
   background: var(--color-background-accent);
   color: var(--color-text-primary);
 }
 
-.contact .repos {
+.contact .repository-links {
   display: contents;
 }
 
-.contact .repos a {
+.contact .repository-links a {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,26 +69,26 @@
   text-decoration: none;
 }
 
-.contact .repos a:hover {
+.contact .repository-links a:hover {
   background: var(--color-background-accent);
   color: var(--color-text-primary);
   box-shadow: none;
 }
 
-.contact .repos svg {
+.contact .repository-links svg {
   width: 24px;
   height: 24px;
   fill: currentColor;
 }
 
 /* 發射台：左緣是標誌畫布的左緣，右緣是平台的右緣 */
-.launcher {
+.signal {
   position: relative;
   width: calc(360.2 * var(--signal-logo-scale));
   height: calc(372 * var(--signal-logo-scale));
 }
 
-.signal {
+.signal-logo {
   position: absolute;
   right: calc(-48.7 * var(--signal-logo-scale));
   bottom: calc(-37 * var(--signal-logo-scale));
@@ -100,30 +100,30 @@
 }
 
 /* 天線從平台上的根部伸縮 */
-.signal .wedge {
+.signal-logo .logo-wedge {
   transform-box: fill-box;
   transform-origin: 8% 100%;
 }
 
 /* 繞 C 的圓心轉 */
-.signal .ring {
+.signal-logo .logo-ring {
   transform-box: view-box;
   transform-origin: 200px 190px;
 }
 
 /* 充能訊號弧：空槽是細線色 */
-.signal .bar {
+.signal-logo .signal-arc {
   stroke: var(--palette-gray-30);
   transform-box: view-box;
   transform-origin: 300px -18.5px;
 }
 
-.signal .bar.on {
+.signal-logo .signal-arc.is-active {
   stroke: currentColor;
 }
 
 /* 透明的按鈕疊在平台上，中線對齊，比看得到的平台高，比較好按 */
-.signal-btn {
+.signal-button {
   position: absolute;
   right: 0;
   bottom: calc(70.7 * var(--signal-logo-scale) - max(26px, 17 * var(--signal-logo-scale)));
@@ -140,11 +140,11 @@
   -webkit-touch-callout: none; /* 可以長按蓄力，不要選到字 */
 }
 
-.signal-btn:hover {
+.signal-button:hover {
   color: var(--color-text-accent);
 }
 
-.signal-btn:active {
+.signal-button:active {
   transform: translateY(3px);
 }
 
@@ -163,7 +163,7 @@
 }
 
 /* 座右銘和宇宙的回話在同一個位置。左緣跟著天線的斜邊走：字越大、佔得越高，就越往右讓 */
-.motto,
+.signal-tagline,
 .signal-reply {
   position: absolute;
   left: calc(229.6 * var(--signal-logo-scale) + 2.32em);
@@ -173,12 +173,12 @@
   line-height: 1.45;
 }
 
-.motto {
+.signal-tagline {
   white-space: nowrap;
 }
 
 /* 上引號的左半邊是空白，往左收掉 */
-.motto span {
+.signal-tagline span {
   margin-left: -0.5em;
 }
 
@@ -199,16 +199,16 @@
 }
 
 /* 宇宙回話後取代座右銘 */
-.launcher:has(.signal-reply:not(:empty)) .motto {
+.signal:has(.signal-reply:not(:empty)) .signal-tagline {
   visibility: hidden;
 }
 
 /* 圓環轉過時，在文字後面挖開 */
-.is-spinning :is(.motto, .signal-reply) {
+.is-spinning :is(.signal-tagline, .signal-reply) {
   isolation: isolate;
 }
 
-.is-spinning :is(.motto, .signal-reply:not(:empty))::before {
+.is-spinning :is(.signal-tagline, .signal-reply:not(:empty))::before {
   content: "";
   position: absolute;
   z-index: -1;
@@ -216,12 +216,12 @@
   background: var(--color-background);
 }
 
-.is-answered.is-spinning :is(.motto, .signal-reply)::before {
+.is-answered.is-spinning :is(.signal-tagline, .signal-reply)::before {
   background: var(--color-background-brand);
 }
 
 /* 宇宙的回答（第 500 次）：聯絡區換成深梅紫底，之後不會變回去 */
-.contact-flood {
+.contact-overlay {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -234,11 +234,11 @@
   transition: color 0.4s;
 }
 
-.is-answered .signal-btn {
+.is-answered .signal-button {
   color: var(--color-text-primary);
 }
 
-.is-answered .copy:not(.is-done, :hover) {
+.is-answered .contact-copy-button:not(.is-done, :hover) {
   background: var(--color-layer);
   color: var(--color-text-primary);
 }
@@ -256,58 +256,58 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .contact.is-entering .mail {
+  .contact.is-entering .contact-email {
     animation: wipe-right calc(0.5 * var(--animation-duration)) var(--easing-standard)
       calc(0.1 * var(--animation-duration)) both;
   }
 
-  .contact.is-entering .deck {
+  .contact.is-entering .logo-base {
     animation: wipe-right calc(0.45 * var(--animation-duration)) var(--easing-standard)
       calc(0.3 * var(--animation-duration)) both;
   }
 
-  .contact.is-entering .ring {
+  .contact.is-entering .logo-ring {
     animation: ring-draw calc(0.8 * var(--animation-duration)) var(--easing-standard)
       calc(0.4 * var(--animation-duration)) both;
   }
 
-  .contact.is-entering .wedge {
+  .contact.is-entering .logo-wedge {
     animation: wipe-up calc(0.5 * var(--animation-duration)) var(--easing-standard)
       calc(0.75 * var(--animation-duration)) both;
   }
 
-  .contact.is-entering .signal-btn {
+  .contact.is-entering .signal-button {
     animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
       calc(0.7 * var(--animation-duration)) both;
   }
 
-  .contact.is-entering .motto {
+  .contact.is-entering .signal-tagline {
     animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
       calc(1 * var(--animation-duration)) both;
   }
 
-  .contact.is-entering .copy {
+  .contact.is-entering .contact-copy-button {
     animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
       calc(0.55 * var(--animation-duration)) both;
   }
 
-  .contact.is-entering .repos li {
+  .contact.is-entering .repository-links li {
     animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard)
       calc(0.63 * var(--animation-duration)) both;
   }
 
-  .contact.is-entering .repos li + li {
+  .contact.is-entering .repository-links li + li {
     animation-delay: calc(0.71 * var(--animation-duration));
   }
 
-  .contact.is-entering .contact-note {
+  .contact.is-entering .contact-description {
     animation: wipe-right calc(0.5 * var(--animation-duration)) var(--easing-standard)
       calc(0.85 * var(--animation-duration)) both;
   }
 }
 
 /* 衝擊波：蓋過整個畫面 */
-.fx-layer {
+.signal-effects {
   position: fixed;
   inset: 0;
   z-index: 40;
@@ -315,12 +315,12 @@
   pointer-events: none;
 }
 
-.fx {
+.signal-effect {
   position: absolute;
 }
 
 /* 電波：在文字下面，往上可以飛出聯絡區，所以「關於」的文字也要在它上面 */
-.wave-layer {
+.signal-wave {
   position: absolute;
   z-index: -1;
   inset: -100vh 0 0;
@@ -328,19 +328,19 @@
   pointer-events: none;
 }
 
-.wave-layer canvas {
+.signal-wave canvas {
   position: absolute;
   left: 0;
   top: 0;
 }
 
-.about :is(.level, .bio, dl > div) {
+.about :is(.about-title, .about-description, dl > div) {
   position: relative;
   z-index: 1;
 }
 
 @media (max-width: 719px) {
-  .mail {
+  .contact-email {
     margin: 34px var(--page-padding-inline) 0;
     padding-bottom: 9px;
     font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.1296);
@@ -348,25 +348,25 @@
     letter-spacing: -0.012em; /* .1296：剛好撐滿一行 */
   }
 
-  .contact-acts {
+  .contact-actions {
     margin: 14px var(--page-padding-inline) 0;
   }
 
-  .copy,
-  .contact .repos a {
+  .contact-copy-button,
+  .contact .repository-links a {
     font-size: var(--font-size-body);
   }
 
-  .contact .repos a {
+  .contact .repository-links a {
     gap: 6px;
   }
 
-  .contact .repos svg {
+  .contact .repository-links svg {
     width: 20px;
     height: 20px;
   }
 
-  .contact-note {
+  .contact-description {
     order: 1;
     margin: 22px var(--page-padding-inline) 0;
     padding-bottom: calc(29 * var(--signal-logo-scale) + 40px); /* 充能的訊號弧會長到這裡 */
@@ -380,7 +380,7 @@
     );
   }
 
-  .launcher {
+  .signal {
     order: 2;
     margin: auto 0 32px calc(var(--page-padding-inline) - 48.5 * var(--signal-logo-scale));
   }
@@ -392,16 +392,16 @@
 }
 
 @media (max-width: 350px) {
-  .motto,
+  .signal-tagline,
   .signal-reply {
     font-size: 12px;
   }
 
-  .contact .repos a {
+  .contact .repository-links a {
     gap: 4px;
   }
 
-  .contact .repos svg {
+  .contact .repository-links svg {
     width: 18px;
     height: 18px;
   }
@@ -420,11 +420,11 @@
     min-height: var(--contact-min-height);
   }
 
-  .contact .plate {
+  .contact .section-heading {
     grid-area: plate;
   }
 
-  .mail {
+  .contact-email {
     grid-area: mail;
     margin-left: calc(var(--page-padding-inline) - 0.03em);
     border-bottom-width: clamp(6px, 0.5cqw, 10px);
@@ -433,23 +433,23 @@
   }
 
   /* 右邊的 24px 是和玩具的最小距離。左欄放不下三個 144px 時，三個一起變窄 */
-  .contact-acts {
+  .contact-actions {
     grid-area: acts;
     grid-template-columns: repeat(3, minmax(0, 144px));
     margin: 24px 24px 0 var(--page-padding-inline);
   }
 
-  .copy,
-  .contact .repos a {
+  .contact-copy-button,
+  .contact .repository-links a {
     font-size: 17px;
   }
 
-  .contact-note {
+  .contact-description {
     grid-area: note;
     margin: auto 24px var(--signal-margin-bottom) var(--page-padding-inline);
   }
 
-  .launcher {
+  .signal {
     grid-area: toy;
     align-self: end;
 
@@ -478,12 +478,12 @@
     grid-template-rows: auto auto auto 1fr;
   }
 
-  .mail {
+  .contact-email {
     margin-top: 32px;
     font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.1296);
   }
 
-  .contact-note {
+  .contact-description {
     padding-top: 32px;
   }
 }
@@ -501,18 +501,18 @@
     grid-template-areas: "plate toy" "mail toy" "acts toy" "note toy";
   }
 
-  .mail {
+  .contact-email {
     margin-top: 24px;
     font-size: calc(
       (100cqw - 2 * var(--page-padding-inline) - 360 * var(--signal-logo-scale) - 40px) * 0.1296
     );
   }
 
-  .contact-acts {
+  .contact-actions {
     margin-top: 16px;
   }
 
-  .contact-note {
+  .contact-description {
     padding-top: 20px;
   }
 }
@@ -529,36 +529,36 @@
     grid-template-rows: auto 1fr auto auto;
   }
 
-  .contact-note {
+  .contact-description {
     max-width: var(--page-text-max-width);
     margin-bottom: clamp(20px, 3.4vh, 36px);
     padding-top: 40px;
   }
 
-  .mail {
+  .contact-email {
     font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.0735);
   }
 
-  .contact-acts {
+  .contact-actions {
     margin-bottom: clamp(32px, 6vh, 64px);
   }
 }
 
 /* 一行放不下時，整句換行 */
 @media (max-width: 719px), (min-width: 1280px) {
-  .contact-note span {
+  .contact-description span {
     display: inline-block;
   }
 }
 
 @media (min-width: 1280px) and (max-height: 800px) {
-  .contact-note {
+  .contact-description {
     padding-top: 16px;
   }
 }
 
 @media (min-width: 1280px) and (max-height: 700px) {
-  .contact-acts {
+  .contact-actions {
     margin-block: 16px 20px;
   }
 }

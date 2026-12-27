@@ -4,7 +4,7 @@
 // 字型載入、視窗縮放都會改變色帶和頁尾的高度，所以直接盯著它們。矮視窗只縮色帶的內距，要看 border-box 才會發現
 {
   const contact = document.querySelector(".contact");
-  const below = [document.querySelector(".dev-band"), document.querySelector(".foot")];
+  const below = [document.querySelector(".developer-link"), document.querySelector(".footer")];
 
   const measure = () => {
     const tail = below.reduce((sum, el) => sum + el.offsetHeight, 0);
@@ -18,8 +18,8 @@
 
 // ===== 複製信箱：瀏覽器不允許寫入剪貼簿時，改成選取信箱讓訪客自己複製 =====
 {
-  const copy = document.querySelector(".copy");
-  const mail = document.querySelector(".mail");
+  const copy = document.querySelector(".contact-copy-button");
+  const mail = document.querySelector(".contact-email");
   const label = copy.textContent;
   let timer = 0;
   copy.addEventListener("click", async () => {

@@ -310,7 +310,7 @@
 .icons li { display: flex; align-items: center; gap: .6rem; }
 .icons svg { width: 28px; height: 28px; fill: none; stroke: var(--palette-black); stroke-width: 3; }
 .icons b { color: var(--palette-black); font-weight: 700; }
-.page-design .lv-key { margin: 0; }
+.page-design .rating-legend { margin: 0; }
 
 /* 16 入場時間軸 */
 #timeline { display: grid; gap: .4rem; font-size: var(--font-size-body-small); line-height: var(--line-height-body-small); }

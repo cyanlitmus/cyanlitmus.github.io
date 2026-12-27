@@ -9,9 +9,9 @@ toTop: true
 styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css", "/home/contact.css"]
 scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", "/home/contact.js", "/home/signal.js", "/home/pigeon.js"]
 ---
-{% from "partials/mark.njk" import mark %}
-{% from "partials/hero.njk" import thickArrow, thinArrow, lockText %}
-{% from "partials/works.njk" import count, cover, roster %}
+{% from "partials/logo.njk" import logo %}
+{% from "partials/hero.njk" import thickArrow, thinArrow, cardContent %}
+{% from "partials/works.njk" import tabsCount, workImage, tabs %}
 {#- 稱號：新增時加一筆 [名稱, 說明]，超過一行會自動換行 -#}
 {%- set titles = [
   ["咖哩飯不拌派", "醬和飯的混合，只能發生在我嘴裡。不接受反駁。不接受。"],
@@ -24,27 +24,27 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
 {%- set blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" -%}
   <main id="main">
     <!-- ===== 首屏 ===== -->
-    <section class="first" id="top">
+    <section class="hero" id="top">
       <!-- 寬螢幕的封面。兩種封面同時只顯示一種（條件是上面的 wide），圖片也只下載顯示的那一張 -->
-      <div class="hero">
-        <div class="hero-field" aria-hidden="true"></div>
+      <div class="hero-wide">
+        <div class="hero-panel" aria-hidden="true"></div>
         <div class="hero-slash" aria-hidden="true"></div>
-        <div class="hero-line" aria-hidden="true"></div>
-        <picture class="hero-art">
+        <div class="hero-horizon" aria-hidden="true"></div>
+        <picture class="hero-image">
           <source media="not all and {{ wide }}" srcset="{{ blank }}">
-          <img src="/assets/images/eraTCL-hero-plum.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-knock="figure">
+          <img src="/assets/images/eraTCL-hero-plum.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-click-target="image">
         </picture>
-        <h1 class="hero-name"><span class="hero-zh" data-knock="name">柯青</span> <span class="hero-en" lang="en"><span>Climus</span></span></h1>
+        <h1 class="hero-title"><span class="hero-title-cjk" data-click-target="title">柯青</span> <span class="hero-title-latin" lang="en"><span>Climus</span></span></h1>
         <!-- 職稱：分在斜線兩側，各兩行 -->
-        <p class="role">
-          <span class="role-a"><span>遊戲</span><span>程式</span></span><span class="sr-only">／</span>
-          <span class="role-b"><span>敘事</span><span>設計</span></span>
+        <p class="hero-subtitle">
+          <span class="hero-subtitle-left"><span>遊戲</span><span>程式</span></span><span class="visually-hidden">／</span>
+          <span class="hero-subtitle-right"><span>敘事</span><span>設計</span></span>
         </p>
         <!-- eraTCL 資訊塊：整塊用一個變數縮放，任何尺寸形狀都一樣 -->
-        <a class="lock" href="#games">
-          {{ lockText() }}
+        <a class="hero-card" href="#games">
+          {{ cardContent() }}
         </a>
-        <nav class="entries" aria-label="作品與技能">
+        <nav class="hero-links" aria-label="作品與技能">
           <a href="#games">
             <b>遊戲</b><small>開發中的<wbr>獨立遊戲</small>
             {{ thickArrow("down") }}
@@ -61,36 +61,36 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
       </div>
 
       <!-- 窄螢幕的封面：手機、平板、接近正方形的視窗 -->
-      <div class="slim">
-        <h1 class="slim-name"><span class="slim-zh" data-knock="name">柯青</span> <span class="slim-en" lang="en">Climus</span></h1>
-        <div class="slim-info">
-          <p class="slim-role"><span>遊戲程式</span><i aria-hidden="true">／</i><span>敘事設計</span></p>
-          <nav class="slim-list" aria-label="作品">
+      <div class="hero-compact">
+        <h1 class="hero-compact-title"><span class="hero-compact-title-cjk" data-click-target="title">柯青</span> <span class="hero-compact-title-latin" lang="en">Climus</span></h1>
+        <div class="hero-compact-content">
+          <p class="hero-compact-subtitle"><span>遊戲程式</span><i aria-hidden="true">／</i><span>敘事設計</span></p>
+          <nav class="hero-compact-links" aria-label="作品">
             <a href="#games">
-              <span class="slim-lock"><span class="lock">{{ lockText() }}</span></span>
+              <span class="hero-compact-card"><span class="hero-card">{{ cardContent() }}</span></span>
             </a>
             <a href="#novels">
               <small>小說</small><b>戀愛、喜劇、<br>實驗性小說</b>
               {{ thinArrow("down") }}
             </a>
           </nav>
-          <nav class="slim-links black-links" aria-label="聯絡與技能">
+          <nav class="hero-compact-secondary-links links-inverse" aria-label="聯絡與技能">
             <a href="#contact"><b>聯絡</b>{{ thinArrow("down") }}</a>
             <a href="/developer/"><b>開發技能</b>{{ thinArrow("right") }}</a>
           </nav>
         </div>
-        <figure class="slim-art">
+        <figure class="hero-compact-image">
           <picture>
             <source media="{{ wide }}" srcset="{{ blank }}">
-            <img src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-knock="figure">
+            <img src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-click-target="image">
           </picture>
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9"/><path d="M20 0v40M0 20h40"/></svg>
           <figcaption aria-hidden="true">eraTCL 主視覺</figcaption>
         </figure>
       </div>
 
-      <!-- 隱藏開關打開後才出現（hero.js）。連點的目標標了 data-knock -->
-      <nav class="keys black-links" aria-label="標誌與設計規範" hidden>
+      <!-- 隱藏開關打開後才出現（hero.js）。連點的目標標了 data-click-target -->
+      <nav class="hero-hidden-links links-inverse" aria-label="標誌與設計規範" hidden>
         <a href="/logo/"><b>標誌</b>{{ thinArrow("right") }}</a>
         <a href="/design/"><b>設計規範</b>{{ thinArrow("right") }}</a>
       </nav>
@@ -98,18 +98,18 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
 
     <!-- ===== 遊戲 =====
          作品資料在 src/_data/works.js。兩款以上時，下方會出現名冊 -->
-    <section class="games" id="games" data-roster style="{{ count(works.games) }}">
-      <header class="plate"><h2>遊戲</h2><span lang="en">Games</span></header>
-      <div class="stage">
+    <section class="game" id="games" data-tabs style="{{ tabsCount(works.games) }}">
+      <header class="section-heading"><h2>遊戲</h2><span lang="en">Games</span></header>
+      <div class="work-container">
 {%- for w in works.games %}
         <article class="work" id="game-{{ w.file }}">
           <h3 lang="{{ w.lang or 'zh-Hant' }}">{{ w.title }}</h3>
-          <i class="ground" aria-hidden="true"></i>
-          <div class="cover">{{ cover(w, "games", "(min-width: 1280px) 75vw, (min-width: 720px) 95vw, 420px") }}</div>
+          <i class="game-horizon" aria-hidden="true"></i>
+          <div class="work-image">{{ workImage(w, "games", "(min-width: 1280px) 75vw, (min-width: 720px) 95vw, 420px") }}</div>
 {%- if w.tagline %}
-          <p class="tagline" lang="en">{% for line in w.tagline %}<span style="--game-tagline-line-offset:{{ line[1] }}em">{{ line[0] }}</span> {% endfor %}</p>
+          <p class="game-tagline" lang="en">{% for line in w.tagline %}<span style="--game-tagline-line-offset:{{ line[1] }}em">{{ line[0] }}</span> {% endfor %}</p>
 {%- endif %}
-          <div class="info">
+          <div class="game-content">
             <dl>{% for row in w.spec %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
 {%- for p in w.synopsis %}
             <p>{{ p | safe }}</p>
@@ -118,22 +118,22 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
         </article>
 {%- endfor %}
       </div>
-{{ roster(works.games, "games", "game", "遊戲名冊 Game roster") }}
+{{ tabs(works.games, "games", "game", "遊戲名冊 Game roster") }}
     </section>
 
     <!-- ===== 小說 ===== -->
-    <section class="novels" id="novels" data-roster style="{{ count(works.novels) }}">
-      <header class="plate"><h2>小說</h2><span lang="en">Novels</span></header>
-      <div class="stage">
-        <span class="stage-field" aria-hidden="true"></span>
+    <section class="novel" id="novels" data-tabs style="{{ tabsCount(works.novels) }}">
+      <header class="section-heading"><h2>小說</h2><span lang="en">Novels</span></header>
+      <div class="work-container">
+        <span class="work-panel" aria-hidden="true"></span>
 {%- for w in works.novels %}
         <article class="work" id="novel-{{ w.file }}">
-          <div class="cover">{{ cover(w, "novels", "(min-width: 1280px) 45vw, 47vw") }}</div>
-          <div class="head">
+          <div class="work-image">{{ workImage(w, "novels", "(min-width: 1280px) 45vw, 47vw") }}</div>
+          <div class="novel-header">
             <h3{% if w.lines | length == 1 and w.title | length > 6 %} class="is-long"{% endif %}>{{ w.lines | join("<br>") | safe }}</h3>
-            <p class="genre">{{ w.genre }}</p>
+            <p class="novel-genre">{{ w.genre }}</p>
           </div>
-          <div class="synopsis">
+          <div class="novel-description">
 {%- for p in w.synopsis %}
             <p>{% for line in p.split("<br>") %}<span>{{ line | safe }}</span>{% endfor %}</p>
 {%- endfor %}
@@ -141,70 +141,70 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
         </article>
 {%- endfor %}
       </div>
-{{ roster(works.novels, "novels", "novel", "小說名冊 Novel roster") }}
+{{ tabs(works.novels, "novels", "novel", "小說名冊 Novel roster") }}
     </section>
 
     <!-- ===== 關於 ===== -->
     <section class="about" id="about">
-      <header class="plate"><h2>關於</h2><span lang="en">About</span></header>
-      <img class="avatar" src="/assets/images/avatar-mark.png" width="220" height="220" alt="柯青的標誌：深梅紫底上的白色「青」字 ／ Climus's monogram" loading="lazy" decoding="async">
-      <h3 class="level"><span>柯青，</span><b lang="en">Lv.23</b><span>的村人A。</span></h3>
-      <div class="status">
-        <p class="bio">
+      <header class="section-heading"><h2>關於</h2><span lang="en">About</span></header>
+      <img class="about-image" src="/assets/images/avatar-mark.png" width="220" height="220" alt="柯青的標誌：深梅紫底上的白色「青」字 ／ Climus's monogram" loading="lazy" decoding="async">
+      <h3 class="about-title"><span>柯青，</span><b lang="en">Lv.23</b><span>的村人A。</span></h3>
+      <div class="about-content">
+        <p class="about-description">
           寫程式也寫小說，最近則在研究怎麼把小說寫進程式裡。<br>
           筆名的由來是喜歡的咖啡廳（倒了）。<br>
           和小動物相處良好，尤其是鴿子。
         </p>
         <dl>
-          <div class="titles">
+          <div class="about-titles">
             <dt>稱號</dt>
             <dd>
-              <ul class="chips">
+              <ul class="badge-list">
 {%- for t in titles %}
-                <li style="--badge-animation-delay-ratio: {{ (loop.index0 / loop.length) | round(2) }}"><button class="chip" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="title-{{ loop.index }}">{{ t[0] }}</button></li>
+                <li style="--badge-animation-delay-ratio: {{ (loop.index0 / loop.length) | round(2) }}"><button class="badge" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="title-{{ loop.index }}">{{ t[0] }}</button></li>
 {%- endfor %}
               </ul>
-              <div class="title-desc" aria-live="polite">
+              <div class="badge-description" aria-live="polite">
 {%- for t in titles %}
-                <p id="title-{{ loop.index }}"{% if loop.first %} class="is-on"{% endif %}>{{ t[1] }}</p>
+                <p id="title-{{ loop.index }}"{% if loop.first %} class="is-active"{% endif %}>{{ t[1] }}</p>
 {%- endfor %}
               </div>
             </dd>
           </div>
-          <div class="gear"><dt>裝備</dt><dd><span><b lang="en">+5</b>宅宅眼鏡</span><span><b lang="en">+3</b>宅宅鍵盤</span></dd></div>
-          <div class="skills"><dt>技能</dt><dd><span>〈垃圾話〉</span><span>〈雜談上手〉</span></dd></div>
-          <div class="loot"><dt>掉落物</dt><dd>擊敗後不會<wbr>掉落任何道具。</dd></div>
+          <div class="about-equipment"><dt>裝備</dt><dd><span><b lang="en">+5</b>宅宅眼鏡</span><span><b lang="en">+3</b>宅宅鍵盤</span></dd></div>
+          <div class="about-skills"><dt>技能</dt><dd><span>〈垃圾話〉</span><span>〈雜談上手〉</span></dd></div>
+          <div class="about-drops"><dt>掉落物</dt><dd>擊敗後不會<wbr>掉落任何道具。</dd></div>
         </dl>
       </div>
     </section>
 
     <!-- ===== 聯絡 ===== -->
     <section class="contact" id="contact">
-      <header class="plate"><h2>聯絡</h2><span lang="en">Contact</span></header>
-      <p class="contact-note">
+      <header class="section-heading"><h2>聯絡</h2><span lang="en">Contact</span></header>
+      <p class="contact-description">
         這裡收錄了我在閒暇時，以創作者身份經營的所有專案。<span>在作為作品集的同時也兼具了連結樹功能。</span><br>
         如果你對其中的某個作品、或這麼有趣的我有些想法都歡迎來信。<br>
         期待有趣的討論與可能的合作機會：）
       </p>
-      <a class="mail" href="mailto:cyanlitmus@gmail.com" lang="en">cyanlitmus@gmail.com</a>
-      <div class="contact-acts">
-        <button class="copy" type="button" aria-live="polite">複製信箱</button>
-{% include "partials/repos.njk" %}
+      <a class="contact-email" href="mailto:cyanlitmus@gmail.com" lang="en">cyanlitmus@gmail.com</a>
+      <div class="contact-actions">
+        <button class="contact-copy-button" type="button" aria-live="polite">複製信箱</button>
+{% include "partials/repository-links.njk" %}
       </div>
 
       <!-- 發射台：CL 標誌放大，平台就是電波按鈕。
            每次一道、三種波形隨機、長按蓄力、每 10 次大招、50～450 宇宙回話、每 100 次充能、第 500 次宇宙的回答（見 signal.js） -->
-      <div class="launcher">
+      <div class="signal">
         <span class="signal-count" lang="en" aria-hidden="true"></span>
-        {{ mark("signal", "signal") }}
-        <p class="motto"><span>「</span>在世界末日前<br>向宇宙發送<br>愛的信號吧！」</p>
+        {{ logo("signal", "signal-logo") }}
+        <p class="signal-tagline"><span>「</span>在世界末日前<br>向宇宙發送<br>愛的信號吧！」</p>
         <p class="signal-reply" role="status"></p>
-        <button class="signal-btn" type="button">向宇宙發射愛的電波</button>
+        <button class="signal-button" type="button">向宇宙發射愛的電波</button>
       </div>
     </section>
 
     <!-- ===== 開發技能頁入口 ===== -->
-    <a class="dev-band" id="dev" href="/developer/">
+    <a class="developer-link" id="dev" href="/developer/">
       <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M0 12h46M35 1l11 11-11 11"/></svg>
       <h2>開發技能</h2><span lang="en">Dev Skills</span>
       <p>技能與技術棧、學歷與經歷。</p>

@@ -21,7 +21,7 @@ scripts: ["/design/design.js"]
    「例外」（.ex）只接在「應該」後面，並附原因。沒有這四個詞的句子是目前的規格。
    條件寫數值，不寫「很寬」「夠高」這類形容，也不用比喻 #}
   <header class="top">
-    <div class="wrap">
+    <div class="container">
       <h1>設計規範<span lang="en">CLIMUS — DESIGN SYSTEM</span></h1>
       <p>本文件定義網站的配色、排版、版面與互動。數值以 <code>src/css/tokens.css</code> 的 <code>:root</code> 為準，首屏構圖的變數位於 <code>src/home/hero.css</code>。引用變數的規則見 02 與 04。</p>
       <nav class="toc" aria-label="本頁分區">
@@ -33,7 +33,7 @@ scripts: ["/design/design.js"]
     </div>
   </header>
 
-  <main class="wrap" id="main">
+  <main class="container" id="main">
 
     <!-- ===== 用語 ===== -->
     <section id="glossary">
@@ -260,8 +260,8 @@ scripts: ["/design/design.js"]
     <section id="s13">
       <div class="sec-title"><b lang="en">13</b><h2>次頁<span lang="en">Subpages</span></h2></div>
       <p class="dg-cap">程度量表</p>
-      <div class="dg"><ul class="lv-key">
-        <li><span class="lv lv-3">熟練</span></li><li><span class="lv lv-2">主力／可實作／有經驗</span></li><li><span class="lv lv-1">基礎</span></li><li><span class="lv lv-0">規劃中</span></li>
+      <div class="dg"><ul class="rating-legend">
+        <li><span class="rating rating-3">熟練</span></li><li><span class="rating rating-2">主力／可實作／有經驗</span></li><li><span class="rating rating-1">基礎</span></li><li><span class="rating rating-0">規劃中</span></li>
       </ul></div>
       <ol class="steps rules after">
         <li><b>頁面標題</b>填滿版心寬度。上方加一行「標籤」字級的英文，全大寫，字距 <code>.28em</code>。</li>

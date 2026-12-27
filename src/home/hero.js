@@ -15,7 +15,7 @@
     { threshold: VISIBLE },
   );
 
-  watcher.observe(document.querySelector(".first"));
+  watcher.observe(document.querySelector(".hero"));
 
   const complete = (e) => {
     if (e.type === "keydown" && e.key !== "Tab") {
@@ -92,7 +92,7 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
 
   // 封面的「開發中」還有多久亮完。它暗下的時候才開始引導，兩處玫瑰粉不會同時出現
   const untilStateOff = () => {
-    const [motion] = document.querySelector(".slim .lock-state").getAnimations();
+    const [motion] = document.querySelector(".hero-compact .hero-card-badge").getAnimations();
     return motion ? motion.effect.getComputedTiming().endTime - motion.currentTime : 0;
   };
 
@@ -130,7 +130,7 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
 
   // 和封面的地平線同時開始（手機的地平線是職稱的上框線）。封面捲走時它會暫停，這裡就跟著等。
   // 輪到時，訪客已經自己打開選單、正要去別的段落，或畫面已經不是手機，就不播了
-  const cue = document.querySelector(".slim-role");
+  const cue = document.querySelector(".hero-compact-subtitle");
   let settled = false;
   const start = () => {
     if (settled) {
@@ -158,12 +158,12 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
 
 // ===== 隱藏開關 =====
 // 人物連點五下，再連點「柯青」五下：打開（或收起）標誌和設計規範的入口。停三秒或點到別處就重來。
-// 目標標了 data-knock="figure" 或 "name"。上面可能疊著其他圖層，所以用點擊的座標找
+// 目標標了 data-click-target="image" 或 "title"。上面可能疊著其他圖層，所以用點擊的座標找
 {
   const KNOCKS = 5;
   const PATIENCE = 3000;
 
-  const keys = document.querySelector(".keys");
+  const keys = document.querySelector(".hero-hidden-links");
   let figure = 0;
   let name = 0;
   let last = 0; // 人物、名字各點了幾下，上一下的時間
@@ -180,14 +180,15 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
     const onControl = e.target.closest("a, button");
 
     const target =
-      !onControl && document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.dataset.knock);
+      !onControl &&
+      document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.dataset.clickTarget);
 
     if (!target) {
       restart();
       return;
     }
 
-    if (target.dataset.knock === "figure") {
+    if (target.dataset.clickTarget === "image") {
       figure += 1;
       name = 0;
       return;

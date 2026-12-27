@@ -3,22 +3,22 @@
 // 連點頭像 3 次，一隻幾何鴿子從畫面底部點著頭走過去，中途停下來啄兩下。
 // 點牠會「咕咕！」一聲飛走。（自介：和小動物相處良好，尤其是鴿子）
 {
-  const avatar = document.querySelector(".about .avatar");
+  const avatar = document.querySelector(".about .about-image");
 
   const PIGEON = `
     <svg viewBox="0 0 120 96" aria-hidden="true">
       <polygon points="4,50 36,44 36,62" style="fill:var(--palette-black)"/>
-      <g class="p-leg"><rect x="55" y="72" width="3" height="16" style="fill:var(--palette-rose-50)"/><rect x="51" y="86" width="10" height="3" style="fill:var(--palette-rose-50)"/></g>
-      <g class="p-leg p-leg-b"><rect x="66" y="72" width="3" height="16" style="fill:var(--palette-rose-50)"/><rect x="62" y="86" width="10" height="3" style="fill:var(--palette-rose-50)"/></g>
-      <g class="p-body">
+      <g class="pigeon-leg"><rect x="55" y="72" width="3" height="16" style="fill:var(--palette-rose-50)"/><rect x="51" y="86" width="10" height="3" style="fill:var(--palette-rose-50)"/></g>
+      <g class="pigeon-leg pigeon-leg-back"><rect x="66" y="72" width="3" height="16" style="fill:var(--palette-rose-50)"/><rect x="62" y="86" width="10" height="3" style="fill:var(--palette-rose-50)"/></g>
+      <g class="pigeon-body">
         <ellipse cx="60" cy="58" rx="33" ry="19" style="fill:var(--palette-gray-50)"/>
-        <g class="p-wing">
+        <g class="pigeon-wing">
           <polygon points="34,50 78,44 58,68" style="fill:var(--palette-plum-80)"/>
           <rect x="44" y="51" width="22" height="4" style="fill:var(--palette-black)" transform="rotate(-8 55 53)"/>
           <rect x="46" y="58" width="16" height="4" style="fill:var(--palette-black)" transform="rotate(-8 54 60)"/>
         </g>
         <rect x="77" y="35" width="14" height="22" style="fill:var(--palette-rose-50)"/>
-        <g class="p-head">
+        <g class="pigeon-head">
           <circle cx="92" cy="30" r="11" style="fill:var(--palette-gray-60)"/>
           <circle cx="95" cy="27" r="3" style="fill:var(--palette-rose-50)"/><circle cx="95.5" cy="27" r="1.3" style="fill:var(--palette-black)"/>
           <polygon points="102,28 113,32 102,35" style="fill:var(--palette-black)"/>
@@ -32,7 +32,7 @@
   const coo = (el) => {
     const r = el.getBoundingClientRect();
     const t = document.createElement("span");
-    t.className = "pigeon-coo";
+    t.className = "pigeon-speech";
     t.textContent = "咕咕！";
     Object.assign(t.style, { left: `${r.left + r.width * 0.6}px`, top: `${r.top - 18}px` });
     document.body.appendChild(t);
@@ -72,7 +72,7 @@
       coo(p);
       const x = p.getBoundingClientRect().left;
       anims.forEach((a) => a.cancel());
-      p.querySelector(".p-wing").animate(
+      p.querySelector(".pigeon-wing").animate(
         [{ transform: "scaleY(1)" }, { transform: "scaleY(-1.3)" }, { transform: "scaleY(1)" }],
         { duration: 160, iterations: Infinity },
       );
@@ -104,7 +104,7 @@
 
     const gait = [
       loop(
-        ".p-head",
+        ".pigeon-head",
         [
           { transform: "translateX(-3px)" },
           { transform: "translateX(5px)", offset: 0.35 },
@@ -114,7 +114,7 @@
         520,
       ),
       loop(
-        ".p-leg",
+        ".pigeon-leg",
         [
           { transform: "rotate(-14deg)" },
           { transform: "rotate(14deg)" },
@@ -123,7 +123,7 @@
         520,
       ),
       loop(
-        ".p-leg-b",
+        ".pigeon-leg-back",
         [
           { transform: "rotate(14deg)" },
           { transform: "rotate(-14deg)" },
@@ -132,7 +132,7 @@
         520,
       ),
       loop(
-        ".p-body",
+        ".pigeon-body",
         [
           { transform: "translateY(0)" },
           { transform: "translateY(-2px)" },
@@ -160,7 +160,7 @@
       gait.forEach((a) => a.pause()); // 停下來啄地
 
       const peck = p
-        .querySelector(".p-head")
+        .querySelector(".pigeon-head")
         .animate(
           [
             { transform: "translate(0,0) rotate(0)" },

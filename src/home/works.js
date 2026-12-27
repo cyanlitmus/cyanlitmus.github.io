@@ -1,7 +1,7 @@
 // 首頁的遊戲與小說：作品名縮放、名冊切換。樣式在 works.css
 
 // ===== 遊戲名稱：預設字級剛好讓 eraTCL 撐滿欄寬，其他名稱依實際長度縮放；中文太長時排成兩行 =====
-const gameTitles = [...document.querySelectorAll(".games h3")];
+const gameTitles = [...document.querySelectorAll(".game h3")];
 
 const fitTitles = () =>
   gameTitles.forEach((h) => {
@@ -10,7 +10,7 @@ const fitTitles = () =>
       return;
     }
     h.style.removeProperty("--game-title-max-font-size");
-    h.classList.remove("is-two");
+    h.classList.remove("is-two-line");
     const range = document.createRange();
     range.selectNodeContents(h);
     const fit = h.clientWidth / range.getBoundingClientRect().width;
@@ -19,7 +19,7 @@ const fitTitles = () =>
     }
     const size = parseFloat(getComputedStyle(h).fontSize) * fit; // 一行剛好放得下的字級
     const two = h.lang !== "en" && fit < 0.5;
-    h.classList.toggle("is-two", two);
+    h.classList.toggle("is-two-line", two);
     h.style.setProperty("--game-title-max-font-size", `${(two ? size * 1.8 : size).toFixed(1)}px`);
   });
 
@@ -28,19 +28,19 @@ addEventListener("resize", fitTitles);
 
 // ===== 作品名冊（遊戲、小說共用；舞台一次放一部，預設第一部） =====
 // 沒有 JS 時，名冊是跳到各作品的目錄，作品依序列出
-document.querySelectorAll("[data-roster]").forEach((box) => {
+document.querySelectorAll("[data-tabs]").forEach((box) => {
   box.classList.add("is-live");
-  const list = box.querySelector(".roster");
+  const list = box.querySelector(".tabs");
   // 只有一部
   if (!list) {
-    box.querySelector(".work").classList.add("is-on");
+    box.querySelector(".work").classList.add("is-active");
     return;
   }
 
   // 目錄連結的 href 要對得上作品 id。對不上的那格略過（主控台提示），不讓單一錯字連帶讓整支程式停擺
   const workOf = (cell) => document.getElementById(cell.getAttribute("href").slice(1));
 
-  const cells = [...list.querySelectorAll(".cell")].filter((cell) => {
+  const cells = [...list.querySelectorAll(".tabs-item")].filter((cell) => {
     if (workOf(cell)) {
       return true;
     }
@@ -59,7 +59,7 @@ document.querySelectorAll("[data-roster]").forEach((box) => {
 
   // 封面預載：沒顯示的作品原本不會載入，第一次切換時圖還沒到，動畫會播在空白上。
   // 在頁面載入完、瀏覽器閒下來時才抓並先解碼，避免和捲動搶資源。訪客開了「省數據」就不預載
-  const covers = works.map((w) => w.querySelector(".cover img"));
+  const covers = works.map((w) => w.querySelector(".work-image img"));
 
   const load = (img) => {
     img.loading = "eager";
@@ -91,7 +91,7 @@ document.querySelectorAll("[data-roster]").forEach((box) => {
       return;
     }
     works.forEach((w, k) => {
-      w.classList.toggle("is-on", k === i);
+      w.classList.toggle("is-active", k === i);
     });
 
     fitTitles();

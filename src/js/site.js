@@ -100,7 +100,7 @@ addEventListener("load", () => {
 // 點選單外面或按 Esc 會收起。點連結時，等粉紅段在軸上滑到新的位置再收起。捲動不會收起，粉紅段跟著目前段落走
 // axisMenu：首頁的開場也要用到選單的部件和動畫（hero.js），所以留下這個名字。頁面上沒有選單時是 null
 const axisMenu = (() => {
-  const button = document.querySelector(".nav-btn");
+  const button = document.querySelector(".nav-button");
   const panel = document.getElementById("nav-menu");
   if (!button || !panel) {
     return null;
@@ -209,7 +209,7 @@ const axisMenu = (() => {
   let moves = [];
   // 讓選單現身，動畫停在還沒展開的那一格
   const show = () => {
-    nav.classList.add("is-axis");
+    nav.classList.add("is-open");
     if (moves.length) {
       return;
     }
@@ -225,7 +225,7 @@ const axisMenu = (() => {
   const hide = () => {
     moves.forEach((move) => move.cancel());
     moves = [];
-    nav.classList.remove("is-axis");
+    nav.classList.remove("is-open");
   };
 
   const toggle = (open) => {
@@ -274,7 +274,7 @@ const axisMenu = (() => {
   return {
     button,
     panel,
-    isShown: () => nav.classList.contains("is-axis"),
+    isShown: () => nav.classList.contains("is-open"),
     spots,
     show,
     hide,
@@ -284,7 +284,7 @@ const axisMenu = (() => {
 
 // ===== 箭頭方塊 =====
 // 捲過約六成的畫面高後出現在右下角，回到頁首。手機往下讀時收到畫面外，往上捲才出現，不擋內容
-const fly = document.querySelector(".fly");
+const fly = document.querySelector(".back-to-top");
 if (fly) {
   let lastY = scrollY;
   let hidden = false;

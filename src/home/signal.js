@@ -11,11 +11,11 @@
 // 第 500 次宇宙給出回答：一首歌（Never Gonna Give You Up，訪客自己點開，新分頁）；
 //   同時聯絡區整塊由下往上換成深梅紫底、標誌反白，之後天線自己持續發送訊號——不會再變回去。
 {
-  const sigBtn = document.querySelector(".signal-btn");
+  const sigBtn = document.querySelector(".signal-button");
   const box = sigBtn.closest(".contact");
-  const sig = box.querySelector(".signal");
-  const ring = sig.querySelector(".ring");
-  const wedge = sig.querySelector(".wedge");
+  const sig = box.querySelector(".signal-logo");
+  const ring = sig.querySelector(".logo-ring");
+  const wedge = sig.querySelector(".logo-wedge");
   const count = box.querySelector(".signal-count");
   const reply = box.querySelector(".signal-reply");
   // 顏色讀 CSS 色票，不寫死
@@ -45,12 +45,12 @@
   // 電波層：在聯絡區的底色之上、文字之下，電波掃過時字都看得見。
   // 往上多延伸一個畫面，下緣貼齊聯絡區並裁切，所以不會撐大頁面
   const back = document.createElement("div");
-  back.className = "wave-layer";
+  back.className = "signal-wave";
   back.setAttribute("aria-hidden", "true");
   box.prepend(back);
   // 衝擊波層：固定在視窗上，蓋過整個畫面
   const layer = document.createElement("div");
-  layer.className = "fx-layer";
+  layer.className = "signal-effects";
   layer.setAttribute("aria-hidden", "true");
   document.body.appendChild(layer);
 
@@ -378,7 +378,7 @@
     const edge = Math.min(0.5, (2 * 156 * k) / d); // C 的外緣（半徑 148），加上圓環自己的粗細
     const ratio = Math.min(devicePixelRatio || 1, 2); // 粗圓環不需要 3 倍解析度
     const cv = document.createElement("canvas");
-    cv.className = "fx";
+    cv.className = "signal-effect";
     cv.width = Math.round(W * ratio);
     cv.height = Math.round(H * ratio);
     Object.assign(cv.style, { left: 0, top: 0, width: `${W}px`, height: `${H}px` });
@@ -462,9 +462,12 @@
       // 最外圈比天線頂端高 29 個單位，contact.css 的 --signal-logo-scale 和說明文字的下緣都替它留了位置
       [20, 32, 44, 56].forEach((r, i) => {
         const s = document.createElementNS("http://www.w3.org/2000/svg", "path");
-        Object.entries({ d: arcPath(r), class: "bar", fill: "none", "stroke-width": 7 }).forEach(
-          ([key, v]) => s.setAttribute(key, v),
-        );
+        Object.entries({
+          d: arcPath(r),
+          class: "signal-arc",
+          fill: "none",
+          "stroke-width": 7,
+        }).forEach(([key, v]) => s.setAttribute(key, v));
 
         sig.appendChild(s);
         slots.push(s);
@@ -479,7 +482,7 @@
     }
 
     const s = slots[level - 1];
-    s.classList.add("on");
+    s.classList.add("is-active");
     if (calm.matches) {
       return;
     }
@@ -497,7 +500,7 @@
   // 宇宙的回答（第 500 次）：聯絡區由下往上換成深梅紫底，之後天線自己持續發送
   const finale = (delay) => {
     const flood = document.createElement("div");
-    flood.className = "contact-flood";
+    flood.className = "contact-overlay";
     flood.setAttribute("aria-hidden", "true");
     box.prepend(flood);
     pal = [PINK, PAPER, INK];
