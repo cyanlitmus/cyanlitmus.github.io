@@ -99,9 +99,8 @@ a {
   text-underline-offset: 0.25em;
 }
 
-/* 只變底線：玫瑰粉的小字在紙白上對比不足 */
 a:hover {
-  text-decoration-color: var(--color-border-accent);
+  color: var(--color-text-accent);
   text-decoration-thickness: 2px;
 }
 

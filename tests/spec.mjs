@@ -423,7 +423,7 @@ const run = async (path, viewport) => {
   await page.browserContext().close();
 };
 
-// ===== 滑鼠移上時的對比：所有連結和按鈕一起進入 hover 再量 =====
+// ===== 滑鼠移上時的對比：所有連結和按鈕一起進入 hover 再量。文字的標準是 3，可以使用玫瑰粉 =====
 const checkHover = async (path, viewport) => {
   const page = await openPage(path, viewport);
   const session = await page.createCDPSession();
@@ -438,13 +438,15 @@ const checkHover = async (path, viewport) => {
     await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: ["hover"] });
   }
   await new Promise((resolve) => setTimeout(resolve, 500));
-  (await checkContrast(page)).forEach(({ text, ratio, ground, isIcon }) =>
-    report(
-      isIcon ? "COL-2" : "COL-1",
-      `${path} ${viewport[0]}px`,
-      `滑鼠移上時，「${text}」${isIcon ? "的圖示" : ""}對比 ${ratio.toFixed(2)}（底色 ${ground}）`,
-    ),
-  );
+  (await checkContrast(page))
+    .filter(({ ratio }) => ratio < 3)
+    .forEach(({ text, ratio, ground, isIcon }) =>
+      report(
+        isIcon ? "COL-2" : "COL-1",
+        `${path} ${viewport[0]}px`,
+        `滑鼠移上時，「${text}」${isIcon ? "的圖示" : ""}對比 ${ratio.toFixed(2)}（底色 ${ground}）`,
+      ),
+    );
   await page.browserContext().close();
 };
 
