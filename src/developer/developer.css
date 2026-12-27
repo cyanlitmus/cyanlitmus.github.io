@@ -244,13 +244,13 @@
 }
 
 /* ---------- 對齊網格（寬螢幕） ----------
-   內容區是第 4～12 欄（9 欄），--col 是其中一欄的寬。雙欄元件的左欄佔 3 欄，第二欄一律從第 7 欄開始；
+   內容區是第 4～12 欄（9 欄），--page-column-width 是其中一欄的寬。雙欄元件的左欄佔 3 欄，第二欄一律從第 7 欄開始；
    表格欄位落在欄線上。 */
 @media (min-width: 761px) {
   .spec > div,
   .timeline li {
-    --col: calc((100% - 8 * var(--gutter)) / 9);
-    grid-template-columns: calc(3 * var(--col) + 2 * var(--gutter)) 1fr;
+    --page-column-width: calc((100% - 8 * var(--gutter)) / 9);
+    grid-template-columns: calc(3 * var(--page-column-width) + 2 * var(--gutter)) 1fr;
   }
 }
 
@@ -263,7 +263,7 @@
   }
 
   .matrix {
-    --col: calc((100cqw - 8 * var(--gutter)) / 9);
+    --page-column-width: calc((100cqw - 8 * var(--gutter)) / 9);
     table-layout: fixed;
   }
 
@@ -273,11 +273,11 @@
   }
 
   .matrix thead th:nth-child(1) {
-    width: calc(2 * var(--col) + 2 * var(--gutter));
+    width: calc(2 * var(--page-column-width) + 2 * var(--gutter));
   }
 
   .matrix thead th:nth-child(2) {
-    width: calc(4 * var(--col) + 4 * var(--gutter));
+    width: calc(4 * var(--page-column-width) + 4 * var(--gutter));
   }
 
   .matrix th:last-child,
@@ -294,20 +294,20 @@
 }
 
 /* 次頁大標撐滿版心，而且是筆畫貼齊左右緣，不是字框：中文字框左右各有留白，字越大差越多。
-   --ink-w 是整行筆畫的寬度、--ink-x 是第一個字左側的留白（都以 em 計，字距 -.04em）。換標題時要重量 */
+   --page-title-width-ratio 是整行筆畫的寬度、--page-title-left-ratio 是第一個字左側的留白（都以 em 計，字距 -.04em）。換標題時要重量 */
 .page-head h1 {
-  --ink-w: 3.789;
-  --ink-x: 0.0736; /* 「開發技能」 */
-  --fs: calc(100cqw / var(--ink-w));
-  margin-left: calc(var(--fs) * var(--ink-x) * -1);
-  font-size: var(--fs);
+  --page-title-width-ratio: 3.789;
+  --page-title-left-ratio: 0.0736; /* 「開發技能」 */
+  --page-title-font-size: calc(100cqw / var(--page-title-width-ratio));
+  margin-left: calc(var(--page-title-font-size) * var(--page-title-left-ratio) * -1);
+  font-size: var(--page-title-font-size);
   line-height: 1;
   letter-spacing: -0.04em;
 }
 
 /* 英文標籤留在版心左緣 */
 .page-head h1 span[lang="en"] {
-  margin-left: calc(var(--fs) * var(--ink-x));
+  margin-left: calc(var(--page-title-font-size) * var(--page-title-left-ratio));
 }
 
 .page-head p {

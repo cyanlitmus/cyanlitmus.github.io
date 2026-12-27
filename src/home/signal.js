@@ -459,7 +459,7 @@
 
   const charge = (level, delay = 0) => {
     if (!slots.length) {
-      // 最外圈比天線頂端高 29 個單位，contact.css 的 --u 和說明文字的下緣都替它留了位置
+      // 最外圈比天線頂端高 29 個單位，contact.css 的 --signal-logo-scale 和說明文字的下緣都替它留了位置
       [20, 32, 44, 56].forEach((r, i) => {
         const s = document.createElementNS("http://www.w3.org/2000/svg", "path");
         Object.entries({ d: arcPath(r), class: "bar", fill: "none", "stroke-width": 7 }).forEach(

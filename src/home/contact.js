@@ -8,7 +8,7 @@
 
   const measure = () => {
     const tail = below.reduce((sum, el) => sum + el.offsetHeight, 0);
-    contact.style.setProperty("--tail", `${tail}px`);
+    contact.style.setProperty("--contact-bottom-offset", `${tail}px`);
   };
 
   measure();

@@ -25,7 +25,7 @@ const COLORS = {
 function symbolInner(id, { fg, wedge }) {
   const sym = document.getElementById("m-" + id);
   const clone = sym.cloneNode(true);
-  // 用 style 掛 --wedge 的元素：粉色楔形（填色；有描邊寬度的也一起描邊，圓角靠描邊做出來）
+  // 用 style 掛 --logo-wedge-color 的元素：粉色楔形（填色；有描邊寬度的也一起描邊，圓角靠描邊做出來）
   clone.querySelectorAll("[style]").forEach((n) => {
     n.removeAttribute("style");
     n.setAttribute("fill", wedge);

@@ -3,8 +3,8 @@
 {#- 作品數，和排成 2、3、4、6 欄時各有幾列。樣式依畫面寬度取用（home/works.css） -#}
 {%- macro count(list) -%}
 {%- set n = list | length -%}
---count: {{ n }}
-{%- for cols in [2, 3, 4, 6] %}; --rows-{{ cols }}: {{ (n / cols) | round(0, "ceil") }}{% endfor %}
+--tabs-item-count: {{ n }}
+{%- for cols in [2, 3, 4, 6] %}; --tabs-columns-{{ cols }}-row-count: {{ (n / cols) | round(0, "ceil") }}{% endfor %}
 {%- endmacro -%}
 
 {%- macro cover(w, folder, sizes) -%}
@@ -25,7 +25,7 @@
 {%- if w.adult %}
           <span class="cell-pic"><b lang="en">18+</b></span>
 {%- else %}
-          <span class="cell-pic"{% if w.face %} style="--zoom: {{ w.face.zoom }}; --face-x: {{ w.face.x }}; --face-y: {{ w.face.y }}"{% endif %}>
+          <span class="cell-pic"{% if w.face %} style="--tabs-image-scale: {{ w.face.zoom }}; --tabs-image-position-x: {{ w.face.x }}; --tabs-image-position-y: {{ w.face.y }}"{% endif %}>
             <img src="/assets/images/{{ folder }}/{{ w.file }}-{{ w.width }}.webp" width="{{ w.width }}" height="{{ w.height }}" alt="" loading="lazy" decoding="async">
           </span>
 {%- endif %}

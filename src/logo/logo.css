@@ -194,17 +194,17 @@ section:last-of-type {
 .bg-lowvis {
   background: var(--paper);
   color: var(--rule);
-  --wedge: var(--rule);
+  --logo-wedge-color: var(--rule);
 }
 
 /* 單色：楔形和圓環同色 */
 .mono-ink {
-  --wedge: var(--ink);
+  --logo-wedge-color: var(--ink);
   color: var(--ink);
 }
 
 .mono-paper {
-  --wedge: var(--paper);
+  --logo-wedge-color: var(--paper);
 }
 
 /* 04 配色：一組三款排一列 */

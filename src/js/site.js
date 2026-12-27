@@ -123,8 +123,8 @@ const axisMenu = (() => {
       width = text.width;
     }
 
-    list.style.setProperty("--x", `${x}px`);
-    list.style.setProperty("--w", `${width}px`);
+    list.style.setProperty("--nav-indicator-position-x", `${x}px`);
+    list.style.setProperty("--nav-indicator-width", `${width}px`);
   };
 
   new MutationObserver(place).observe(list, { subtree: true, attributeFilter: ["aria-current"] });
@@ -299,12 +299,12 @@ if (fly) {
     const edge = phone.matches ? 12 : 0; // 手機離畫面邊緣 12px，其他貼齊
     fly.classList.toggle("is-moving", !instant);
     fly.style.setProperty(
-      "--fx",
+      "--back-to-top-position-x",
       `${Math.round(document.documentElement.clientWidth - size - edge)}px`,
     );
 
     fly.style.setProperty(
-      "--fy",
+      "--back-to-top-position-y",
       `${Math.round(shown ? innerHeight - size - edge : innerHeight + 8)}px`,
     );
 

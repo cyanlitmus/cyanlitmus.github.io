@@ -9,7 +9,7 @@ const fitTitles = () =>
     if (!h.offsetParent) {
       return;
     }
-    h.style.removeProperty("--max");
+    h.style.removeProperty("--game-title-max-font-size");
     h.classList.remove("is-two");
     const range = document.createRange();
     range.selectNodeContents(h);
@@ -20,7 +20,7 @@ const fitTitles = () =>
     const size = parseFloat(getComputedStyle(h).fontSize) * fit; // 一行剛好放得下的字級
     const two = h.lang !== "en" && fit < 0.5;
     h.classList.toggle("is-two", two);
-    h.style.setProperty("--max", `${(two ? size * 1.8 : size).toFixed(1)}px`);
+    h.style.setProperty("--game-title-max-font-size", `${(two ? size * 1.8 : size).toFixed(1)}px`);
   });
 
 document.fonts.ready.then(fitTitles);
