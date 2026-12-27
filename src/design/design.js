@@ -54,22 +54,22 @@ $("terms").innerHTML = table(["名詞", "定義"], TERMS.map(row));
 // ---------- 01 色票 ----------
 // [變數, 名稱, 工作, 用在哪]
 const CORE = [
-  ["paper", "紙白", "底色", "全站底色"],
-  ["ink", "黑", "主要文字、操作元件", "內文與標題；欄名牌、名冊、按鈕、頁尾"],
-  ["signal", "梅紫", "作品與情境色塊", "主斜線右側色面、遊戲區、狀態欄；404 頁的數字"],
-  ["marker", "玫瑰粉", "斜線、標記、互動狀態", "主斜線、選中狀態、目前位置、hover、焦點框、年份、開發技能色帶；標誌的天線"],
-  ["steel", "鋼灰", "淺底的次要文字", "欄名、說明文字；標誌的圓環與平台"],
-  ["rule", "細線灰", "分隔線、裝飾", "分列線、構成圓、導軌 hover；低可視度標誌"],
+  ["palette-gray-10", "紙白", "底色", "全站底色"],
+  ["palette-black", "黑", "主要文字、操作元件", "內文與標題；欄名牌、名冊、按鈕、頁尾"],
+  ["palette-plum-80", "梅紫", "作品與情境色塊", "主斜線右側色面、遊戲區、狀態欄；404 頁的數字"],
+  ["palette-rose-50", "玫瑰粉", "斜線、標記、互動狀態", "主斜線、選中狀態、目前位置、hover、焦點框、年份、開發技能色帶；標誌的天線"],
+  ["palette-gray-60", "鋼灰", "淺底的次要文字", "欄名、說明文字；標誌的圓環與平台"],
+  ["palette-gray-30", "細線灰", "分隔線、裝飾", "分列線、構成圓、導軌 hover；低可視度標誌"],
 ];
 const AUX = [
-  ["mist", "霧灰", "深底的次要文字", "狀態欄的欄名、名冊的作品類型、頁尾"],
-  ["white", "純白", "深底的主要文字、面板底色", "遊戲區與狀態欄的文字；導軌、卡片、表格"],
+  ["palette-gray-40", "霧灰", "深底的次要文字", "狀態欄的欄名、名冊的作品類型、頁尾"],
+  ["palette-white", "純白", "深底的主要文字、面板底色", "遊戲區與狀態欄的文字；導軌、卡片、表格"],
 ];
 // [變數, 名稱, 用途, 範圍]
 const SPECIAL = [
-  ["dim-signal", "暗梅紫", "未選中的元件", "稱號字磚；名冊的 hover 與「18+」格"],
-  ["pigeon", "鴿灰", "鴿子彩蛋", "首頁"],
-  ["code-bg", "淡紫灰", "程式碼與圖例的底色", "/design/ 與 /logo/"],
+  ["palette-plum-70", "暗梅紫", "未選中的元件", "稱號字磚；名冊的 hover 與「18+」格"],
+  ["palette-gray-50", "鴿灰", "鴿子彩蛋", "首頁"],
+  ["palette-gray-20", "淡紫灰", "程式碼與圖例的底色", "/design/ 與 /logo/"],
 ];
 const NAME = Object.fromEntries([...CORE, ...AUX].map(([k, n]) => [k, n]));
 
@@ -96,13 +96,13 @@ const contrast = (a, b) => {
 };
 const TEXT_MIN = 3.5;   // 文字的最低對比，低於此值只能用於圖形
 // 底色由淺到深、文字由深到淺：網站使用的組合會聚成左上（淺底深字）和右下（深底淺字）兩區
-const BG = ["paper", "white", "marker", "signal", "ink"];
-const FG = ["ink", "signal", "steel", "marker", "mist", "rule", "paper", "white"];
+const BG = ["palette-gray-10", "palette-white", "palette-rose-50", "palette-plum-80", "palette-black"];
+const FG = ["palette-black", "palette-plum-80", "palette-gray-60", "palette-rose-50", "palette-gray-40", "palette-gray-30", "palette-gray-10", "palette-white"];
 // 網站使用的組合：文字/底色
-const OK = new Set(["ink/paper", "signal/paper", "marker/paper", "steel/paper", "rule/paper",
-  "ink/white", "marker/white", "steel/white", "rule/white",
-  "paper/ink", "white/ink", "marker/ink", "mist/ink", "white/signal", "marker/signal", "mist/signal",
-  "ink/marker", "white/marker", "paper/marker"]);
+const OK = new Set(["palette-black/palette-gray-10", "palette-plum-80/palette-gray-10", "palette-rose-50/palette-gray-10", "palette-gray-60/palette-gray-10", "palette-gray-30/palette-gray-10",
+  "palette-black/palette-white", "palette-rose-50/palette-white", "palette-gray-60/palette-white", "palette-gray-30/palette-white",
+  "palette-gray-10/palette-black", "palette-white/palette-black", "palette-rose-50/palette-black", "palette-gray-40/palette-black", "palette-white/palette-plum-80", "palette-rose-50/palette-plum-80", "palette-gray-40/palette-plum-80",
+  "palette-black/palette-rose-50", "palette-white/palette-rose-50", "palette-gray-10/palette-rose-50"]);
 const matrixCell = (text, bg) => {
   if (text === bg) return `<td></td>`;
   const value = contrast(raw(text), raw(bg));
@@ -123,7 +123,7 @@ const UP = icon("M12 22V3M4 11l8-8 8 8");
 const LEFT = icon("M21 12H4M11 5l-7 7 7 7");
 // [元件, 預設的樣本, 預設的說明, 操作時的樣本, 操作時的說明]
 const STATES = [
-  ["文字連結", `<span style="color:var(--ink);text-decoration:underline;text-underline-offset:.25em">文字連結</span>`, "底線 1px", `<span class="s-link">文字連結</span>`, "玫瑰粉，底線 2px"],
+  ["文字連結", `<span style="color:var(--palette-black);text-decoration:underline;text-underline-offset:.25em">文字連結</span>`, "底線 1px", `<span class="s-link">文字連結</span>`, "玫瑰粉，底線 2px"],
   ["導軌", `<span class="st-nav">小說</span>`, "白底黑字", `<span class="st-nav is-hover">小說</span><span class="st-nav is-now">小說</span>`, "hover：細線灰底。目前位置：左緣加玫瑰粉線段"],
   ["手機選單項目", `<span class="st-axis"><span>小說</span></span>`, "鋼灰字，下方 2px 黑線", `<span class="st-axis is-now"><span>小說</span></span>`, "目前位置：黑字，加上與文字等寬的玫瑰粉線段"],
   ["首屏入口", `<span class="st-btn">遊戲${DOWN}</span><span class="st-btn is-line">開發技能${RIGHT}</span>`, "主要操作黑底，其餘黑框", `<span class="st-btn is-on">遊戲${DOWN}</span><span class="st-btn is-line is-on">開發技能${RIGHT}</span>`, "玫瑰粉底，文字與箭頭為黑色"],
@@ -275,7 +275,7 @@ const fill = (bg, words) => `<span class="x-fill" style="background:var(--${bg})
 
 // ---------- 02 用色比例 ----------
 // 首頁 1440×900、整頁截圖的像素比例，不含插圖與封面。首頁大改版後要重新量
-const SHARE = [["paper", 52.5], ["signal", 25.7], ["ink", 11.3], ["marker", 7.3], ["white", 3.2]];
+const SHARE = [["palette-gray-10", 52.5], ["palette-plum-80", 25.7], ["palette-black", 11.3], ["palette-rose-50", 7.3], ["palette-white", 3.2]];
 const shareBar = SHARE.map(([k, percent]) => `<i style="flex-grow:${percent};background:var(--${k})"></i>`).join("");
 const shareList = SHARE.map(([k, percent]) => `<li>${swatch(k)}${NAME[k]}<b>${percent}%</b></li>`).join("");
 $("share").innerHTML = `<div class="share-bar">${shareBar}</div><ul>${shareList}</ul>`;
@@ -283,11 +283,11 @@ $("share").innerHTML = `<div class="share-bar">${shareBar}</div><ul>${shareList}
 const colourWord = (k, words) => `<b style="color:var(--${k})">${words}</b>`;
 $("dd-colour").innerHTML = [
   ["玫瑰粉底上的字",
-    fill("marker", `<b>黑</b>` + colourWord("white", "純白") + colourWord("paper", "紙白")), "黑、純白、紙白",
-    fill("marker", colourWord("steel", "鋼灰") + colourWord("mist", "霧灰")), "鋼灰與霧灰，對比低於 2"],
+    fill("palette-rose-50", `<b>黑</b>` + colourWord("palette-white", "純白") + colourWord("palette-gray-10", "紙白")), "黑、純白、紙白",
+    fill("palette-rose-50", colourWord("palette-gray-60", "鋼灰") + colourWord("palette-gray-40", "霧灰")), "鋼灰與霧灰，對比低於 2"],
   ["梅紫底上的字",
-    fill("signal", `<b style="color:var(--white)" lang="en">Called</b>`), "整個單字使用同一顏色",
-    fill("signal", `<b style="color:var(--white)" lang="en"><em>C</em>alled</b>`), "字首改用玫瑰粉，產生大小不一的錯覺"],
+    fill("palette-plum-80", `<b style="color:var(--palette-white)" lang="en">Called</b>`), "整個單字使用同一顏色",
+    fill("palette-plum-80", `<b style="color:var(--palette-white)" lang="en"><em>C</em>alled</b>`), "字首改用玫瑰粉，產生大小不一的錯覺"],
 ].map(pair).join("");
 
 // ---------- 08 斜線的正確與錯誤 ----------
@@ -363,13 +363,13 @@ const drawJobs = ([x, y, slash], size) =>
   word("遊戲程式", x, y, size) + word("敘事設計", x, y + 2.8, size)
   + `<path class="w-m" d="M${slash + .6} ${y + 3.1}l2.2 -5.5h.6l-2.2 5.5z"/>`;
 const drawRow = ([x, y, w, h, t]) => {
-  const label = t ? word(t, x, y + h / 2 + .8, 2) + arrow("down", x + w - .4, y + h / 2, 1.8, "steel") : "";
+  const label = t ? word(t, x, y + h / 2 + .8, 2) + arrow("down", x + w - .4, y + h / 2, 1.8, "palette-gray-60") : "";
   return hline([x, y, w]) + label;
 };
 const drawEntry = ([t, dir, x, y, w, h], size, outlined) => {
   const box = outlined ? rect("o", [x + .1, y + .1, w - .2, h - .2]) : rect("k", [x, y, w, h]);
   return box + word(t, x + 1.6, y + h / 2 + size * .37, size, outlined ? "" : "is-w")
-    + arrow(dir, x + w - 1.4, y + h / 2, size * .75, outlined ? "ink" : "marker");
+    + arrow(dir, x + w - 1.4, y + h / 2, size * .75, outlined ? "palette-black" : "palette-rose-50");
 };
 const drawFrame = f => {
   const wide = !!f.slash;
@@ -452,7 +452,7 @@ const drawCells = (boxes, picW) => boxes.map((box, i) => {
   const pic = file
     ? photo(`novels/${file}-340`, [x + frameW / 2 - imgW * faceX, y + h / 2 - imgH * faceY, imgW, imgH])
     : rect("d", [x, y, frameW, h]) + word("18+", x + frameW / 2, y + h / 2 + .8, 2.2, "is-lock is-w", CENTERED);
-  const base = `<path d="${slanted(box, left, right)}" fill="var(--${selected ? "marker" : "ink"})"/>`;
+  const base = `<path d="${slanted(box, left, right)}" fill="var(--${selected ? "palette-rose-50" : "palette-black"})"/>`;
   if (picW) {
     const label = file ? word(title, x + picW + 1, y + h / 2 + .7, 1.9, selected ? "" : "is-w") : "";
     return base + clipped(slanted([x, y, picW, h], left, slant), pic) + label;
@@ -467,7 +467,7 @@ const gamesFull = [
   rect("s", [0, 0, 144, 81]),
   clipped("M8.8 0H93.3L53.4 81H8.8z", photo("games/1-eratcl-560", [3.4, -9.6, 95.6, 139.7], BRIGHTER)),
   `<path class="w-s" d="M89.3 0H144V81H56.9z"/><path class="w-m" d="M85.8 0h3.5L56.9 81h-3.5z"/>`,
-  `<path d="M65.4 59.9H144" stroke="var(--white)" stroke-width=".3"/>`,
+  `<path d="M65.4 59.9H144" stroke="var(--palette-white)" stroke-width=".3"/>`,
   word("#And This,", 87.4, 10.9, 5.68, "is-lock is-w"),
   word("They Called", 85.3, 17.7, 5.68, "is-lock is-w"),
   word("Making Love.", 82.3, 24.5, 5.68, "is-lock is-w"),
@@ -476,7 +476,7 @@ const gamesFull = [
   word("開發中", 98, 67.2, 2.8, "is-w"),
   word("尚未釋出", 113.1, 67.2, 2.8, "is-w"),
   word("2026", 131.1, 67.2, 2.8, "is-w"),
-  textLines([80.3, 71.4, 40], 1, "mist"),
+  textLines([80.3, 71.4, 40], 1, "palette-gray-40"),
   plate("遊戲", 21),
 ].join("");
 const gamesPhone = [
@@ -486,7 +486,7 @@ const gamesPhone = [
   photo("games/1-eratcl-340", [.4, 13.7, 61.7, 90.2], BRIGHTER),
   `<path class="w-s" d="M0 18.8H30.5L14 60H0z"/><path class="w-m" d="M28.9 18.8h1.6L14 60h-1.6z"/></svg>`,
   word("eraTCL", 1.6, 18.6, 10.2, "is-lock is-w", ERATCL),
-  `<path d="M0 18.7H39" stroke="var(--white)" stroke-width=".2"/>`,
+  `<path d="M0 18.7H39" stroke="var(--palette-white)" stroke-width=".2"/>`,
   word("#And This,", 4.2, 23.1, 2.5, "is-lock is-w"),
   word("They Called", 3.3, 26.1, 2.5, "is-lock is-w"),
   word("Making Love.", 2, 29.1, 2.5, "is-lock is-w"),
@@ -494,7 +494,7 @@ const gamesPhone = [
   word("開發中", 12.8, 65.5, 1.6, "is-w"),
   word("尚未釋出", 22.1, 65.5, 1.6, "is-w"),
   word("2026", 33.1, 65.5, 1.6, "is-w"),
-  textLines([2, 68.6, 30], 1, "mist"),
+  textLines([2, 68.6, 30], 1, "palette-gray-40"),
   phonePlate("遊戲", 14.5),
   `</g>`,
 ].join("");
@@ -502,7 +502,7 @@ const novelsFull = [
   `<path class="w-s" d="M100.2 0H144V70.3H72.1z"/><path class="w-m" d="M96.7 0h3.5L72.1 70.3h-3.5z"/>`,
   photo("novels/1-qunqing-560", [99.9, 0, 44.1, 70.3]),
   word("群青", 14.8, 15.2, 7.17), word("封鎖", 14.8, 23.1, 7.17), word("戀愛、旅行", 14.8, 30.2, 2.8),
-  textLines([14.8, 35, 58], 6, "steel"),
+  textLines([14.8, 35, 58], 6, "palette-gray-60"),
   rect("k", [134, 70.6, 10, 11.2]),   // 名冊最右邊留給箭頭方塊的位置
   drawCells([[8.8, 70.6, 34.2, 11.2], [38.8, 70.6, 36.4, 11.2], [71, 70.6, 36.4, 11.2], [103.2, 70.6, 34.5, 11.2]], 15.9),
   word("這樣的行為就叫做愛", 120.1, 77, 1.6, "is-w"),
@@ -513,7 +513,7 @@ const novelsPhone = [
   `<path class="w-s" d="M30.4 0H39V25.7H20.1z"/><path class="w-m" d="M28.8 0h1.6L20.1 25.7h-1.6z"/>`,
   photo("novels/1-qunqing-340", [22.9, 0, 16.1, 25.7]),
   word("群青", 2, 10.5, 3.9), word("封鎖", 2, 15, 3.9), word("戀愛、旅行", 2, 18.1, 1.4),
-  lines([2, 29.4], [34.9, 4, 34.9, 28.2, 34.9, 4, 6, 24], "steel"),
+  lines([2, 29.4], [34.9, 4, 34.9, 28.2, 34.9, 4, 6, 24], "palette-gray-60"),
   drawCells([[0, 63.4, 11.5, 8.8], [8, 63.4, 13.3, 8.8], [17.7, 63.4, 13.3, 8.8], [27.5, 63.4, 11.5, 8.8]]),
   phonePlate("小說", 15.2),
   `</g>`,
@@ -609,16 +609,16 @@ $("grids").innerHTML = GRIDS.map(gridFigure).join("")
 // 時間和 hero.css 的入場動畫一致（寬版構圖，已乘上 1.3 倍），那邊改了這裡要跟著改
 // [名稱, 延遲, 長度, 方式, 顏色, 看得到動作的起訖比例（省略時為 VISIBLE）]
 const MOTION = [
-  ["柯青", 0, .65, "由上往下", "signal"],
-  ["地平線", .13, .65, "由左往右", "signal"],
-  ["主斜線", .2, .78, "由上往下", "marker"],
-  ["Climus", .52, .65, "由地平線往上", "signal"],
-  ["梅紫色面", .81, .91, "由主斜線往右", "signal"],
-  ["職稱", .91, .65, "由主斜線往兩側", "signal"],
-  ["主視覺", 1.1, 1.17, "由上往下", "signal"],
-  ["入口", 1.23, .73, "由左往右，依序", "signal"],
-  ["eraTCL", 1.62, .59, "由左往右", "signal"],
-  ["開發中", 2.34, 1.17, "玫瑰粉底短暫顯示", "marker", [0, 1]],
+  ["柯青", 0, .65, "由上往下", "palette-plum-80"],
+  ["地平線", .13, .65, "由左往右", "palette-plum-80"],
+  ["主斜線", .2, .78, "由上往下", "palette-rose-50"],
+  ["Climus", .52, .65, "由地平線往上", "palette-plum-80"],
+  ["梅紫色面", .81, .91, "由主斜線往右", "palette-plum-80"],
+  ["職稱", .91, .65, "由主斜線往兩側", "palette-plum-80"],
+  ["主視覺", 1.1, 1.17, "由上往下", "palette-plum-80"],
+  ["入口", 1.23, .73, "由左往右，依序", "palette-plum-80"],
+  ["eraTCL", 1.62, .59, "由左往右", "palette-plum-80"],
+  ["開發中", 2.34, 1.17, "玫瑰粉底短暫顯示", "palette-rose-50", [0, 1]],
 ];
 // [操作, 時間, 動作]
 const FEEDBACK = [

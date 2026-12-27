@@ -68,9 +68,9 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
 
     const glow = button.animate(
       [
-        { color: "var(--marker)" },
-        { color: "var(--marker)", offset: 0.75 },
-        { color: "var(--ink)" },
+        { color: "var(--color-text-accent)" },
+        { color: "var(--color-text-accent)", offset: 0.75 },
+        { color: "var(--color-text-primary)" },
       ],
       { duration: GUIDE * (1 - ANSWER), delay: GUIDE * ANSWER },
     );

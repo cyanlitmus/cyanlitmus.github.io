@@ -72,7 +72,7 @@ html:not(.js) .ground {
   --tabs-item-right-skew-offset: var(--tabs-item-skew-offset);
   position: relative;
   height: var(--tabs-item-height);
-  color: var(--white);
+  color: var(--color-text-inverse);
   text-decoration: none;
   clip-path: polygon(
     var(--tabs-item-left-skew-offset) 0,
@@ -105,13 +105,13 @@ html:not(.js) .ground {
   inset: 0;
   display: grid;
   place-content: center;
-  color: var(--white);
+  color: var(--color-text-inverse);
   font: 800 24px/1 var(--font-family-latin);
 }
 
 @media (max-width: 719px) {
   .roster {
-    background: var(--paper);
+    background: var(--color-background);
   }
 
   .is-few {
@@ -152,7 +152,7 @@ html:not(.js) .ground {
   .cell-pic {
     position: absolute;
     inset: 0;
-    background: var(--ink);
+    background: var(--color-background-inverse);
     clip-path: polygon(
       calc(
           var(--tabs-item-left-skew-offset) +
@@ -181,7 +181,7 @@ html:not(.js) .ground {
 
   .cell[aria-selected="true"] {
     --tabs-item-border-width: 6px;
-    background: var(--marker);
+    background: var(--color-background-accent);
   }
 
   .cell[aria-selected="true"] img {
@@ -191,7 +191,7 @@ html:not(.js) .ground {
   .cell:focus-visible {
     --tabs-item-border-width: 6px;
     outline: 0;
-    background: var(--ink);
+    background: var(--color-background-inverse);
   }
 }
 
@@ -212,7 +212,7 @@ html:not(.js) .ground {
   .roster {
     row-gap: 3px;
     padding: 3px calc(clamp(48px, var(--page-padding-inline), 64px) + 3px) 0 0;
-    background: var(--paper);
+    background: var(--color-background);
   }
 
   /* 留給箭頭方塊的位置 */
@@ -223,13 +223,13 @@ html:not(.js) .ground {
     top: 3px;
     bottom: 0;
     width: clamp(48px, var(--page-padding-inline), 64px);
-    background: var(--ink);
+    background: var(--color-background-inverse);
   }
 
   .cell {
     width: calc(100% + var(--tabs-item-skew-offset) - 3px);
     margin-left: calc(var(--tabs-item-skew-offset) / -2);
-    background: var(--ink);
+    background: var(--color-background-inverse);
     display: flex;
     align-items: center;
     gap: 14px;
@@ -240,7 +240,7 @@ html:not(.js) .ground {
     flex: none;
     width: calc(var(--tabs-item-height) * 1.42);
     height: 100%;
-    background: var(--signal);
+    background: var(--color-background-brand);
     clip-path: polygon(
       var(--tabs-item-left-skew-offset) 0,
       100% 0,
@@ -250,7 +250,7 @@ html:not(.js) .ground {
   }
 
   .cell-pic b {
-    background: var(--dim-signal);
+    background: var(--color-background-brand-subtle);
   }
 
   .cell-text {
@@ -271,7 +271,7 @@ html:not(.js) .ground {
   .cell-text small {
     display: block;
     margin-top: 3px;
-    color: var(--mist);
+    color: var(--color-text-inverse-secondary);
     font-weight: 500;
     font-size: 14px;
     line-height: 1.4;
@@ -282,8 +282,8 @@ html:not(.js) .ground {
   }
 
   .cell:hover {
-    background: var(--dim-signal);
-    color: var(--white);
+    background: var(--color-background-brand-subtle);
+    color: var(--color-text-inverse);
   }
 
   .cell:hover img,
@@ -292,22 +292,22 @@ html:not(.js) .ground {
   }
 
   .cell[aria-selected="true"] {
-    background: var(--marker);
-    color: var(--ink);
+    background: var(--color-background-accent);
+    color: var(--color-text-primary);
   }
 
   .cell[aria-selected="true"] small {
-    color: var(--ink);
+    color: var(--color-text-primary);
   }
 
   .cell:focus-visible {
     outline: 0;
-    background: var(--white);
-    color: var(--ink);
+    background: var(--color-layer);
+    color: var(--color-text-primary);
   }
 
   .cell:focus-visible small {
-    color: var(--ink);
+    color: var(--color-text-primary);
   }
 
   :is(.games, .novels):has(.is-mid, .is-many) {
@@ -464,8 +464,8 @@ html:not(.js) .ground {
 
 /* ---------- 遊戲 ---------- */
 .games {
-  background: var(--signal);
-  color: var(--white);
+  background: var(--color-background-brand);
+  color: var(--color-text-inverse);
 }
 
 .games.is-live .work:not(.is-on) {
@@ -503,7 +503,7 @@ html:not(.js) .ground {
 .ground {
   display: block;
   height: 2px;
-  background: var(--white);
+  background: var(--color-border-inverse);
 }
 
 /* 原圖很暗，提亮後才看得到臉 */
@@ -512,7 +512,7 @@ html:not(.js) .ground {
 }
 
 .games .roster {
-  background: var(--signal);
+  background: var(--color-background-brand);
 }
 
 .games .cell img {
@@ -528,7 +528,7 @@ html:not(.js) .ground {
 }
 
 .info dt {
-  color: var(--mist);
+  color: var(--color-text-inverse-secondary);
   font-weight: 500;
   font-size: var(--font-size-label);
   line-height: 1.5;
@@ -617,7 +617,7 @@ html:not(.js) .ground {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: var(--marker);
+    background: var(--color-background-accent);
     clip-path: polygon(
       calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset) - 16px) 0,
       calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
@@ -630,7 +630,7 @@ html:not(.js) .ground {
     content: "";
     position: absolute;
     inset: 0;
-    background: var(--signal);
+    background: var(--color-background-brand);
     clip-path: polygon(
       0 0,
       calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
@@ -661,7 +661,7 @@ html:not(.js) .ground {
   }
 
   .games .cell:focus-visible {
-    background: var(--white);
+    background: var(--color-layer);
   }
 
   .info {
@@ -715,7 +715,7 @@ html:not(.js) .ground {
     position: absolute;
     top: 0;
     bottom: 0;
-    background: var(--signal);
+    background: var(--color-background-brand);
     transform: skewX(-21.8deg);
   }
 }
@@ -772,7 +772,7 @@ html:not(.js) .ground {
   .js .games .cover::after {
     right: 66cqw;
     width: 120cqw;
-    border-right: var(--work-slash-width) solid var(--marker);
+    border-right: var(--work-slash-width) solid var(--color-border-accent);
     transform-origin: 100% 100%;
   }
 
@@ -867,7 +867,7 @@ html:not(.js) .ground {
   .js .games .cover::after {
     left: var(--game-slash-left);
     right: -100cqw;
-    border-left: var(--work-slash-width) solid var(--marker);
+    border-left: var(--work-slash-width) solid var(--color-border-accent);
     transform-origin: 0 100%;
   }
 
@@ -957,8 +957,8 @@ html:not(.js) .ground {
 .js .stage-field {
   position: absolute;
   inset: 0 -60% 0 var(--novel-slash-left);
-  background: var(--signal);
-  border-left: var(--work-slash-width) solid var(--marker);
+  background: var(--color-background-brand);
+  border-left: var(--work-slash-width) solid var(--color-border-accent);
   transform: skewX(-21.8deg);
   transform-origin: 0 100%;
 }
@@ -1091,7 +1091,7 @@ html:not(.js) .ground {
 
   .novels .genre {
     margin-top: 6px;
-    color: var(--steel);
+    color: var(--color-text-secondary);
     font-weight: 500;
     font-size: var(--font-size-body-small);
   }

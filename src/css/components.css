@@ -7,12 +7,12 @@
 /* 程度量表：三格 8px 的方塊，間隔 3px。第一格是 ::before 本身，第二、三格是往右偏移 11px、22px 的陰影。
    每格＝外層的框線色＋內縮 1.5px 的底色：實心格兩層都是黑；空格是鋼灰外框、紙白內裡 */
 .lv {
-  --rating-item-1-border-color: var(--ink);
-  --rating-item-2-border-color: var(--ink);
-  --rating-item-3-border-color: var(--ink);
-  --rating-item-1-background-color: var(--ink);
-  --rating-item-2-background-color: var(--ink);
-  --rating-item-3-background-color: var(--ink);
+  --rating-item-1-border-color: var(--color-border-strong);
+  --rating-item-2-border-color: var(--color-border-strong);
+  --rating-item-3-border-color: var(--color-border-strong);
+  --rating-item-1-background-color: var(--color-background-inverse);
+  --rating-item-2-background-color: var(--color-background-inverse);
+  --rating-item-3-background-color: var(--color-background-inverse);
   display: inline-flex;
   align-items: baseline;
   font-size: var(--font-size-body-small);
@@ -42,24 +42,24 @@
 }
 
 .lv-2 {
-  --rating-item-3-border-color: var(--steel);
-  --rating-item-3-background-color: var(--paper);
+  --rating-item-3-border-color: var(--color-border-default);
+  --rating-item-3-background-color: var(--color-background);
 }
 
 .lv-1 {
-  --rating-item-2-border-color: var(--steel);
-  --rating-item-3-border-color: var(--steel);
-  --rating-item-2-background-color: var(--paper);
-  --rating-item-3-background-color: var(--paper);
+  --rating-item-2-border-color: var(--color-border-default);
+  --rating-item-3-border-color: var(--color-border-default);
+  --rating-item-2-background-color: var(--color-background);
+  --rating-item-3-background-color: var(--color-background);
 }
 
 .lv-0 {
-  --rating-item-1-border-color: var(--steel);
-  --rating-item-2-border-color: var(--steel);
-  --rating-item-3-border-color: var(--steel);
-  --rating-item-1-background-color: var(--paper);
-  --rating-item-2-background-color: var(--paper);
-  --rating-item-3-background-color: var(--paper);
+  --rating-item-1-border-color: var(--color-border-default);
+  --rating-item-2-border-color: var(--color-border-default);
+  --rating-item-3-border-color: var(--color-border-default);
+  --rating-item-1-background-color: var(--color-background);
+  --rating-item-2-background-color: var(--color-background);
+  --rating-item-3-background-color: var(--color-background);
 }
 
 /* 程度圖例：放在第一張表上方，先看懂方塊再讀表 */

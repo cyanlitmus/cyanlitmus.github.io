@@ -22,12 +22,12 @@
   const css = getComputedStyle(document.documentElement);
 
   const [PINK, PLUM, INK, PAPER, MIST, STEEL] = [
-    "--marker",
-    "--signal",
-    "--ink",
-    "--paper",
-    "--mist",
-    "--steel",
+    "--palette-rose-50",
+    "--palette-plum-80",
+    "--palette-black",
+    "--palette-gray-10",
+    "--palette-gray-40",
+    "--palette-gray-60",
   ].map((name) => css.getPropertyValue(name).trim());
   let pal = [PINK, PLUM, INK]; // 回答之後換成 [PINK, PAPER, INK]（深梅紫底上看得見）
   let presses = 0;

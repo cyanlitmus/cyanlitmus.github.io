@@ -13,12 +13,12 @@
 }
 
 .status {
-  background: var(--signal);
-  color: var(--white);
+  background: var(--color-background-brand);
+  color: var(--color-text-inverse);
 }
 
 .status dt {
-  color: var(--mist);
+  color: var(--color-text-inverse-secondary);
   font-weight: 500;
   font-size: var(--font-size-label);
   line-height: 1.5;
@@ -42,7 +42,7 @@
 .gear dd::after {
   content: "";
   position: absolute;
-  background: var(--marker);
+  background: var(--color-background-accent);
   transform: skewX(-21.8deg);
 }
 
@@ -64,8 +64,8 @@
   height: var(--badge-height);
   padding: 0 calc(var(--badge-skew-offset) + 0.31em);
   margin-right: calc(0.44em - var(--badge-skew-offset));
-  background: var(--dim-signal);
-  color: var(--white);
+  background: var(--color-background-brand-subtle);
+  color: var(--color-text-inverse);
   clip-path: polygon(
     var(--badge-skew-offset) 0,
     100% 0,
@@ -81,13 +81,13 @@
 .chip:hover,
 .chip:focus-visible {
   outline: 0;
-  background: var(--white);
-  color: var(--ink);
+  background: var(--color-layer);
+  color: var(--color-text-primary);
 }
 
 .chip[aria-pressed="true"] {
-  background: var(--marker);
-  color: var(--ink);
+  background: var(--color-background-accent);
+  color: var(--color-text-primary);
 }
 
 .title-desc {
@@ -157,21 +157,21 @@
   .level b + span {
     margin-right: calc(var(--page-padding-inline) * -1);
     padding-top: 12px;
-    border-top: 2px solid var(--ink);
+    border-top: 2px solid var(--color-border-strong);
   }
 
   /* 上緣墊紙白：梅紫才不會從自介後面透出細線 */
   .status {
     flex: 1;
     padding-bottom: 30px;
-    background: linear-gradient(var(--paper) 9px, var(--signal) 9px);
+    background: linear-gradient(var(--color-background) 9px, var(--color-background-brand) 9px);
   }
 
   .bio {
     padding: 12px var(--page-padding-inline) 40px;
     margin-bottom: 22px;
-    background: var(--paper);
-    color: var(--ink);
+    background: var(--color-background);
+    color: var(--color-text-primary);
   }
 
   .status dt,
@@ -264,7 +264,7 @@
     ); /* Lv.23 的字級：整句剛好撐滿一行 */
     margin-top: auto;
     padding: 0 var(--page-padding-inline);
-    border-bottom: 2px solid var(--ink);
+    border-bottom: 2px solid var(--color-border-strong);
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
@@ -550,7 +550,7 @@
   position: fixed;
   z-index: 61;
   pointer-events: none;
-  color: var(--marker);
+  color: var(--color-text-accent);
   font-weight: 900;
   white-space: nowrap;
 }

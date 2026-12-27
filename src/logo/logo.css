@@ -6,7 +6,7 @@
 
 /* 頁面標題區 */
 header.top {
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--color-border-strong);
   padding: clamp(2.5rem, 6vw, 4rem) 0 1.5rem;
 }
 
@@ -23,21 +23,21 @@ header.top {
   font-variation-settings: "wdth" 62;
   font-size: 0.55em;
   letter-spacing: 0.02em;
-  color: var(--steel);
+  color: var(--color-text-secondary);
   margin-top: 0.3rem;
 }
 
 .top p {
   margin-top: 1rem;
   max-width: var(--page-text-max-width);
-  color: var(--steel);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-body);
   line-height: var(--line-height-body);
 }
 
 section {
   padding: 3rem 0;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 
 /* 最後一段下面接共用的回首頁區塊（自帶粗線） */
@@ -57,7 +57,7 @@ section:last-of-type {
   font-weight: 800;
   font-variation-settings: "wdth" 62;
   font-size: var(--font-size-heading-small);
-  color: var(--marker);
+  color: var(--color-text-accent);
 }
 
 .sec-title h2 {
@@ -70,7 +70,7 @@ section:last-of-type {
   font-family: var(--font-family-latin);
   font-weight: 600;
   font-variation-settings: "wdth" 88;
-  color: var(--steel);
+  color: var(--color-text-secondary);
   font-size: 0.8em;
   margin-left: 0.4em;
 }
@@ -79,7 +79,7 @@ section:last-of-type {
   margin-top: 1rem;
   font-size: var(--font-size-body-small);
   line-height: var(--line-height-body-small);
-  color: var(--steel);
+  color: var(--color-text-secondary);
   max-width: var(--page-text-max-width);
 }
 
@@ -92,8 +92,8 @@ section:last-of-type {
 .card {
   display: flex;
   flex-direction: column;
-  border: 2px solid var(--ink);
-  background: var(--white);
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-layer);
 }
 
 .card .stage {
@@ -109,7 +109,7 @@ section:last-of-type {
 }
 
 .card figcaption {
-  border-top: 2px solid var(--ink);
+  border-top: 2px solid var(--color-border-strong);
   padding: 0.7rem 0.85rem;
   font-size: var(--font-size-body-small);
   display: flex;
@@ -126,12 +126,12 @@ section:last-of-type {
   font-family: var(--font-family-latin);
   font-weight: 600;
   font-variation-settings: "wdth" 88;
-  color: var(--steel);
+  color: var(--color-text-secondary);
 }
 
 .card figcaption p {
   flex-basis: 100%;
-  color: var(--steel);
+  color: var(--color-text-secondary);
   font-size: var(--font-size-label);
   line-height: var(--line-height-label);
 }
@@ -147,16 +147,16 @@ section:last-of-type {
   font-variation-settings: "wdth" 88;
   letter-spacing: 0.03em;
   padding: 0.4rem 0.5rem;
-  border: 1.5px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
+  border: 1.5px solid var(--color-border-strong);
+  background: var(--color-background);
+  color: var(--color-text-primary);
   text-decoration: none;
   cursor: pointer;
 }
 
 .dl :is(button, a):hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--color-background-inverse);
+  color: var(--palette-gray-10);
 }
 
 /* 08 舊圖標：點陣圖，不放大超過原尺寸 */
@@ -177,34 +177,34 @@ section:last-of-type {
 }
 
 .bg-paper {
-  background: var(--paper);
+  background: var(--palette-gray-10);
 }
 
 .bg-plum {
-  background: var(--signal);
-  color: var(--paper);
+  background: var(--palette-plum-80);
+  color: var(--palette-gray-10);
 }
 
 .bg-ink {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--palette-black);
+  color: var(--palette-gray-10);
 }
 
 /* 低可視度：全部細線灰 */
 .bg-lowvis {
-  background: var(--paper);
-  color: var(--rule);
-  --logo-wedge-color: var(--rule);
+  background: var(--palette-gray-10);
+  color: var(--palette-gray-30);
+  --logo-wedge-color: var(--palette-gray-30);
 }
 
 /* 單色：楔形和圓環同色 */
 .mono-ink {
-  --logo-wedge-color: var(--ink);
-  color: var(--ink);
+  --logo-wedge-color: var(--palette-black);
+  color: var(--palette-black);
 }
 
 .mono-paper {
-  --logo-wedge-color: var(--paper);
+  --logo-wedge-color: var(--palette-gray-10);
 }
 
 /* 04 配色：一組三款排一列 */
@@ -229,7 +229,7 @@ svg.logo-mark {
   overflow: visible;
 
   /* 主案配色：圓環與平台鋼灰。有底色或單色的卡片改用底色設定的顏色 */
-  color: var(--steel);
+  color: var(--palette-gray-60);
 }
 
 :is(.bg-plum, .bg-ink, .bg-lowvis, .mono-ink) svg.logo-mark {
@@ -277,7 +277,7 @@ svg.logo-mark {
   font-variation-settings: "wdth" 88;
   font-size: clamp(0.7rem, 1.3vw, 0.9rem);
   letter-spacing: 0.18em;
-  color: var(--steel);
+  color: var(--color-text-secondary);
   display: block;
   margin-top: 0.9em;
   border-top: 2px solid currentColor;
@@ -285,8 +285,8 @@ svg.logo-mark {
 }
 
 .bg-plum .en-sub {
-  color: var(--mist);
-  border-color: var(--paper);
+  color: var(--palette-gray-40);
+  border-color: var(--palette-gray-10);
 }
 
 .lockup-v {
@@ -313,8 +313,8 @@ svg.logo-mark {
   align-items: flex-end;
   gap: 1.5rem 2rem;
   padding: 1.5rem;
-  border: 2px solid var(--ink);
-  background: var(--white);
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-layer);
 }
 
 .ladder figure {
@@ -324,7 +324,7 @@ svg.logo-mark {
   gap: 0.4rem;
   font: 600 var(--font-size-label) var(--font-family-latin);
   font-variation-settings: "wdth" 88;
-  color: var(--steel);
+  color: var(--color-text-secondary);
 }
 
 .ladder-label {
@@ -337,7 +337,7 @@ svg.logo-mark {
   font-family: var(--font-family-latin);
   font-weight: 600;
   font-variation-settings: "wdth" 88;
-  color: var(--steel);
+  color: var(--color-text-secondary);
   margin-left: 0.4em;
 }
 
@@ -356,8 +356,8 @@ svg.logo-mark {
 }
 
 .construct .stage {
-  border: 2px solid var(--ink);
-  background: var(--white);
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-layer);
   padding: 5%;
 }
 
@@ -377,11 +377,11 @@ svg.logo-mark {
 
 .concept dd {
   margin: 0;
-  color: var(--steel);
+  color: var(--color-text-secondary);
 }
 
 .concept dd b {
-  color: var(--ink);
+  color: var(--color-text-primary);
   font-weight: 500;
 }
 
@@ -405,7 +405,7 @@ svg.logo-mark {
   gap: 0.65rem;
   font-size: var(--font-size-body-small);
   line-height: var(--line-height-body-small);
-  color: var(--steel);
+  color: var(--color-text-secondary);
 }
 
 .steps li {
@@ -421,11 +421,11 @@ svg.logo-mark {
   top: 0;
   font: 800 var(--font-size-body)/var(--line-height-body-small) var(--font-family-latin);
   font-variation-settings: "wdth" 62;
-  color: var(--marker);
+  color: var(--color-text-accent);
 }
 
 .steps li b {
-  color: var(--ink);
+  color: var(--color-text-primary);
   font-weight: 900;
 }
 
@@ -436,8 +436,8 @@ svg.logo-mark {
 code {
   font: 600 max(12px, 0.85em) var(--font-family-latin);
   font-variation-settings: "wdth" 88;
-  color: var(--ink);
-  background: var(--code-bg);
+  color: var(--color-text-primary);
+  background: var(--color-layer-accent);
   padding: 0.05em 0.35em;
   white-space: nowrap;
 }
@@ -460,8 +460,8 @@ code {
   border-collapse: collapse;
   width: 100%;
   font-size: var(--font-size-body-small);
-  background: var(--white);
-  border: 2px solid var(--ink);
+  background: var(--color-layer);
+  border: 2px solid var(--color-border-strong);
 }
 
 .tables caption {
@@ -474,7 +474,7 @@ code {
 .tables th,
 .tables td {
   padding: 0.45rem 0.6rem;
-  border-bottom: 1px solid var(--rule);
+  border-bottom: 1px solid var(--color-border-subtle);
   text-align: left;
   vertical-align: top;
 }
@@ -482,7 +482,7 @@ code {
 .tables td {
   font-family: var(--font-family-latin);
   font-variation-settings: "wdth" 88;
-  color: var(--steel);
+  color: var(--color-text-secondary);
 }
 
 .tables tbody th {
@@ -493,8 +493,8 @@ code {
 .tables thead th {
   font: 600 var(--font-size-label) var(--font-family-latin);
   font-variation-settings: "wdth" 88;
-  color: var(--steel);
-  border-bottom: 2px solid var(--ink);
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid var(--color-border-strong);
 }
 
 .compare {
@@ -513,7 +513,7 @@ code {
 .compare .arrow {
   font: 800 var(--font-size-heading) var(--font-family-latin);
   font-variation-settings: "wdth" 62;
-  color: var(--marker);
+  color: var(--color-text-accent);
 }
 
 .swatches {
@@ -525,7 +525,7 @@ code {
 
 .sw {
   width: 7.5rem;
-  border: 2px solid var(--ink);
+  border: 2px solid var(--color-border-strong);
   font: 600 var(--font-size-label)/var(--line-height-label) var(--font-family-latin);
   font-variation-settings: "wdth" 88;
 }
@@ -533,7 +533,7 @@ code {
 .sw i {
   display: block;
   height: 3.5rem;
-  border-bottom: 2px solid var(--ink);
+  border-bottom: 2px solid var(--color-border-strong);
 }
 
 .sw span {

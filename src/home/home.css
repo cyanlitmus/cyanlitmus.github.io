@@ -106,8 +106,8 @@ main {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: var(--ink);
-  color: var(--white);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
 }
 
 .plate h2 {
@@ -165,8 +165,8 @@ main {
   grid-template-columns: auto 1fr;
   align-items: baseline;
   gap: 8px 24px;
-  background: var(--marker);
-  color: var(--ink);
+  background: var(--color-background-accent);
+  color: var(--color-text-primary);
   text-decoration: none;
 }
 
@@ -177,7 +177,7 @@ main {
   bottom: 0;
   right: -10%;
   width: 34%;
-  background: var(--ink);
+  background: var(--color-background-inverse);
   transform: skewX(-21.8deg);
   transition: width 0.35s var(--easing-standard);
 }
@@ -191,7 +191,7 @@ main {
   width: clamp(52px, 5.6vw, 104px);
   overflow: visible;
   fill: none;
-  stroke: var(--white);
+  stroke: var(--color-text-inverse);
   stroke-width: 3;
   transition: transform 0.35s var(--easing-standard);
 }
@@ -214,7 +214,7 @@ main {
 }
 
 .dev-band:hover {
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 
 .dev-band:is(:hover, :focus-visible)::after {
@@ -227,7 +227,7 @@ main {
 
 .dev-band:focus-visible {
   outline-offset: -6px;
-  outline-color: var(--ink);
+  outline-color: var(--color-border-strong);
 }
 
 @media (max-width: 719px) {

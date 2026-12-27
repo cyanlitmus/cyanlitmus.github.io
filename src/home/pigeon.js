@@ -7,21 +7,21 @@
 
   const PIGEON = `
     <svg viewBox="0 0 120 96" aria-hidden="true">
-      <polygon points="4,50 36,44 36,62" style="fill:var(--ink)"/>
-      <g class="p-leg"><rect x="55" y="72" width="3" height="16" style="fill:var(--marker)"/><rect x="51" y="86" width="10" height="3" style="fill:var(--marker)"/></g>
-      <g class="p-leg p-leg-b"><rect x="66" y="72" width="3" height="16" style="fill:var(--marker)"/><rect x="62" y="86" width="10" height="3" style="fill:var(--marker)"/></g>
+      <polygon points="4,50 36,44 36,62" style="fill:var(--palette-black)"/>
+      <g class="p-leg"><rect x="55" y="72" width="3" height="16" style="fill:var(--palette-rose-50)"/><rect x="51" y="86" width="10" height="3" style="fill:var(--palette-rose-50)"/></g>
+      <g class="p-leg p-leg-b"><rect x="66" y="72" width="3" height="16" style="fill:var(--palette-rose-50)"/><rect x="62" y="86" width="10" height="3" style="fill:var(--palette-rose-50)"/></g>
       <g class="p-body">
-        <ellipse cx="60" cy="58" rx="33" ry="19" style="fill:var(--pigeon)"/>
+        <ellipse cx="60" cy="58" rx="33" ry="19" style="fill:var(--palette-gray-50)"/>
         <g class="p-wing">
-          <polygon points="34,50 78,44 58,68" style="fill:var(--signal)"/>
-          <rect x="44" y="51" width="22" height="4" style="fill:var(--ink)" transform="rotate(-8 55 53)"/>
-          <rect x="46" y="58" width="16" height="4" style="fill:var(--ink)" transform="rotate(-8 54 60)"/>
+          <polygon points="34,50 78,44 58,68" style="fill:var(--palette-plum-80)"/>
+          <rect x="44" y="51" width="22" height="4" style="fill:var(--palette-black)" transform="rotate(-8 55 53)"/>
+          <rect x="46" y="58" width="16" height="4" style="fill:var(--palette-black)" transform="rotate(-8 54 60)"/>
         </g>
-        <rect x="77" y="35" width="14" height="22" style="fill:var(--marker)"/>
+        <rect x="77" y="35" width="14" height="22" style="fill:var(--palette-rose-50)"/>
         <g class="p-head">
-          <circle cx="92" cy="30" r="11" style="fill:var(--steel)"/>
-          <circle cx="95" cy="27" r="3" style="fill:var(--marker)"/><circle cx="95.5" cy="27" r="1.3" style="fill:var(--ink)"/>
-          <polygon points="102,28 113,32 102,35" style="fill:var(--ink)"/>
+          <circle cx="92" cy="30" r="11" style="fill:var(--palette-gray-60)"/>
+          <circle cx="95" cy="27" r="3" style="fill:var(--palette-rose-50)"/><circle cx="95.5" cy="27" r="1.3" style="fill:var(--palette-black)"/>
+          <polygon points="102,28 113,32 102,35" style="fill:var(--palette-black)"/>
         </g>
       </g>
     </svg>`;

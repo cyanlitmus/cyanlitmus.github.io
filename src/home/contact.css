@@ -15,7 +15,7 @@
 .mail {
   display: block;
   width: max-content;
-  border-bottom: 6px solid var(--marker);
+  border-bottom: 6px solid var(--color-border-accent);
   font-weight: 800;
   font-variation-settings: "wdth" 62;
   white-space: nowrap;
@@ -23,8 +23,8 @@
 }
 
 .mail:hover {
-  color: var(--ink);
-  background: var(--marker);
+  color: var(--color-text-primary);
+  background: var(--color-background-accent);
 }
 
 /* 三個同樣大小的方塊，和封面的入口同一套：主要動作黑底，其餘黑框 */
@@ -44,15 +44,15 @@
 }
 
 .copy {
-  background: var(--ink);
-  color: var(--white);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
   font-weight: 700;
 }
 
 .copy:hover,
 .copy.is-done {
-  background: var(--marker);
-  color: var(--ink);
+  background: var(--color-background-accent);
+  color: var(--color-text-primary);
 }
 
 .contact .repos {
@@ -70,8 +70,8 @@
 }
 
 .contact .repos a:hover {
-  background: var(--marker);
-  color: var(--ink);
+  background: var(--color-background-accent);
+  color: var(--color-text-primary);
   box-shadow: none;
 }
 
@@ -113,7 +113,7 @@
 
 /* 充能訊號弧：空槽是細線色 */
 .signal .bar {
-  stroke: var(--rule);
+  stroke: var(--palette-gray-30);
   transform-box: view-box;
   transform-origin: 300px -18.5px;
 }
@@ -129,7 +129,7 @@
   bottom: calc(70.7 * var(--signal-logo-scale) - max(26px, 17 * var(--signal-logo-scale)));
   width: calc(199.5 * var(--signal-logo-scale));
   height: max(52px, 34 * var(--signal-logo-scale));
-  color: var(--white);
+  color: var(--color-text-inverse);
   touch-action: manipulation;
   font-weight: 900;
   font-size: clamp(14px, 18 * var(--signal-logo-scale), 30px);
@@ -141,7 +141,7 @@
 }
 
 .signal-btn:hover {
-  color: var(--marker);
+  color: var(--color-text-accent);
 }
 
 .signal-btn:active {
@@ -195,7 +195,7 @@
 
 .signal-song {
   display: inline-block;
-  text-decoration: underline 2px var(--marker);
+  text-decoration: underline 2px var(--color-border-accent);
 }
 
 /* 宇宙回話後取代座右銘 */
@@ -213,11 +213,11 @@
   position: absolute;
   z-index: -1;
   inset: -0.4em -0.7em -0.4em 0;
-  background: var(--paper);
+  background: var(--color-background);
 }
 
 .is-answered.is-spinning :is(.motto, .signal-reply)::before {
-  background: var(--signal);
+  background: var(--color-background-brand);
 }
 
 /* 宇宙的回答（第 500 次）：聯絡區換成深梅紫底，之後不會變回去 */
@@ -225,22 +225,22 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--signal);
+  background: var(--color-background-brand);
   pointer-events: none;
 }
 
 .contact.is-answered {
-  color: var(--white);
+  color: var(--color-text-inverse);
   transition: color 0.4s;
 }
 
 .is-answered .signal-btn {
-  color: var(--ink);
+  color: var(--color-text-primary);
 }
 
 .is-answered .copy:not(.is-done, :hover) {
-  background: var(--white);
-  color: var(--ink);
+  background: var(--color-layer);
+  color: var(--color-text-primary);
 }
 
 /* 進場：信箱先到，平台由左展開，圓環從平台右端繞到天線，天線由平台往上伸出，再來是按鈕和文字 */
