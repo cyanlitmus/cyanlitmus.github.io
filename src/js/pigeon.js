@@ -3,7 +3,7 @@
 // 連點頭像 3 次，一隻幾何鴿子從畫面底部點著頭走過去，中途停下來啄兩下。
 // 點牠會「咕咕！」一聲飛走。（自介：和小動物相處良好，尤其是鴿子）
 {
-  const avatar = document.querySelector('.about .avatar');
+  const avatar = document.querySelector(".about .avatar");
   const PIGEON = `
     <svg viewBox="0 0 120 96" aria-hidden="true">
       <polygon points="4,50 36,44 36,62" style="fill:var(--ink)"/>
@@ -24,85 +24,156 @@
         </g>
       </g>
     </svg>`;
-  let taps = 0, tapTimer = 0, pigeon = null;
+  let taps = 0,
+    tapTimer = 0,
+    pigeon = null;
 
   const coo = (el) => {
     const r = el.getBoundingClientRect();
-    const t = document.createElement('span');
-    t.className = 'pigeon-coo';
-    t.textContent = '咕咕！';
+    const t = document.createElement("span");
+    t.className = "pigeon-coo";
+    t.textContent = "咕咕！";
     Object.assign(t.style, { left: `${r.left + r.width * 0.6}px`, top: `${r.top - 18}px` });
     document.body.appendChild(t);
-    t.animate([{ transform: 'translateY(6px) scale(.6)', opacity: 0 }, { transform: 'translateY(-4px) scale(1)', opacity: 1, offset: 0.3 }, { transform: 'translateY(-18px)', opacity: 0 }],
-      { duration: 900, easing: 'ease-out' }).onfinish = () => t.remove();
+    t.animate(
+      [
+        { transform: "translateY(6px) scale(.6)", opacity: 0 },
+        { transform: "translateY(-4px) scale(1)", opacity: 1, offset: 0.3 },
+        { transform: "translateY(-18px)", opacity: 0 },
+      ],
+      { duration: 900, easing: "ease-out" },
+    ).onfinish = () => t.remove();
   };
 
   const release = async () => {
-    const p = document.createElement('button');
-    p.type = 'button';
-    p.className = 'pigeon';
-    p.setAttribute('aria-label', '鴿子（點牠會飛走） Pigeon');
+    const p = document.createElement("button");
+    p.type = "button";
+    p.className = "pigeon";
+    p.setAttribute("aria-label", "鴿子（點牠會飛走） Pigeon");
     p.innerHTML = PIGEON;
     document.body.appendChild(p);
     pigeon = p;
-    const leave = () => { p.remove(); pigeon = null; };
+    const leave = () => {
+      p.remove();
+      pigeon = null;
+    };
     const W = innerWidth;
     let flying = false;
-    const anims = [];   // 被點到時全部取消
+    const anims = []; // 被點到時全部取消
 
-    p.addEventListener('click', () => {
+    p.addEventListener("click", () => {
       if (flying) return;
       flying = true;
       coo(p);
       const x = p.getBoundingClientRect().left;
       anims.forEach((a) => a.cancel());
-      p.querySelector('.p-wing').animate([{ transform: 'scaleY(1)' }, { transform: 'scaleY(-1.3)' }, { transform: 'scaleY(1)' }],
-        { duration: 160, iterations: Infinity });
-      p.animate([{ transform: `translateX(${x}px)` }, { transform: `translate(${x + 260}px, -${innerHeight}px) rotate(-12deg)` }],
-        { duration: 1100, easing: 'cubic-bezier(.5,0,.8,.6)', fill: 'forwards' }).onfinish = leave;
+      p.querySelector(".p-wing").animate(
+        [{ transform: "scaleY(1)" }, { transform: "scaleY(-1.3)" }, { transform: "scaleY(1)" }],
+        { duration: 160, iterations: Infinity },
+      );
+      p.animate(
+        [
+          { transform: `translateX(${x}px)` },
+          { transform: `translate(${x + 260}px, -${innerHeight}px) rotate(-12deg)` },
+        ],
+        { duration: 1100, easing: "cubic-bezier(.5,0,.8,.6)", fill: "forwards" },
+      ).onfinish = leave;
     });
 
-    if (calm.matches) {   // 減少動態：只是出現在角落，過一會兒離開
-      p.style.transform = 'translateX(16px)';
-      setTimeout(() => { if (!flying) leave(); }, 5000);
+    if (calm.matches) {
+      // 減少動態：只是出現在角落，過一會兒離開
+      p.style.transform = "translateX(16px)";
+      setTimeout(() => {
+        if (!flying) leave();
+      }, 5000);
       return;
     }
 
     // 走路的動作：點頭、兩隻腳、身體起伏，一直重複
-    const loop = (sel, frames, duration) => p.querySelector(sel).animate(frames, { duration, iterations: Infinity });
+    const loop = (sel, frames, duration) =>
+      p.querySelector(sel).animate(frames, { duration, iterations: Infinity });
     const gait = [
-      loop('.p-head', [{ transform: 'translateX(-3px)' }, { transform: 'translateX(5px)', offset: 0.35 }, { transform: 'translateX(5px)', offset: 0.7 }, { transform: 'translateX(-3px)' }], 520),
-      loop('.p-leg', [{ transform: 'rotate(-14deg)' }, { transform: 'rotate(14deg)' }, { transform: 'rotate(-14deg)' }], 520),
-      loop('.p-leg-b', [{ transform: 'rotate(14deg)' }, { transform: 'rotate(-14deg)' }, { transform: 'rotate(14deg)' }], 520),
-      loop('.p-body', [{ transform: 'translateY(0)' }, { transform: 'translateY(-2px)' }, { transform: 'translateY(0)' }], 260),
+      loop(
+        ".p-head",
+        [
+          { transform: "translateX(-3px)" },
+          { transform: "translateX(5px)", offset: 0.35 },
+          { transform: "translateX(5px)", offset: 0.7 },
+          { transform: "translateX(-3px)" },
+        ],
+        520,
+      ),
+      loop(
+        ".p-leg",
+        [
+          { transform: "rotate(-14deg)" },
+          { transform: "rotate(14deg)" },
+          { transform: "rotate(-14deg)" },
+        ],
+        520,
+      ),
+      loop(
+        ".p-leg-b",
+        [
+          { transform: "rotate(14deg)" },
+          { transform: "rotate(-14deg)" },
+          { transform: "rotate(14deg)" },
+        ],
+        520,
+      ),
+      loop(
+        ".p-body",
+        [
+          { transform: "translateY(0)" },
+          { transform: "translateY(-2px)" },
+          { transform: "translateY(0)" },
+        ],
+        260,
+      ),
     ];
     anims.push(...gait);
 
     const walk = (from, to) => {
-      const a = p.animate([{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
-        { duration: Math.abs(to - from) / 0.09, fill: 'forwards' });   // 約 90px/s
+      const a = p.animate(
+        [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
+        { duration: Math.abs(to - from) / 0.09, fill: "forwards" },
+      ); // 約 90px/s
       anims.push(a);
       return a.finished;
     };
     const mid = Math.round(W * (0.35 + Math.random() * 0.3));
     try {
       await walk(-130, mid);
-      gait.forEach((a) => a.pause());   // 停下來啄地
-      const peck = p.querySelector('.p-head').animate(
-        [{ transform: 'translate(0,0) rotate(0)' }, { transform: 'translate(4px,16px) rotate(40deg)', offset: 0.4 }, { transform: 'translate(0,0) rotate(0)' }],
-        { duration: 450, iterations: 2, delay: 250 });
+      gait.forEach((a) => a.pause()); // 停下來啄地
+      const peck = p
+        .querySelector(".p-head")
+        .animate(
+          [
+            { transform: "translate(0,0) rotate(0)" },
+            { transform: "translate(4px,16px) rotate(40deg)", offset: 0.4 },
+            { transform: "translate(0,0) rotate(0)" },
+          ],
+          { duration: 450, iterations: 2, delay: 250 },
+        );
       anims.push(peck);
       await peck.finished;
       gait.forEach((a) => a.play());
       await walk(mid, W + 20);
       leave();
-    } catch { /* 被點了飛走：動畫取消 */ }
+    } catch {
+      /* 被點了飛走：動畫取消 */
+    }
   };
 
-  avatar.addEventListener('click', () => {
+  avatar.addEventListener("click", () => {
     taps += 1;
     clearTimeout(tapTimer);
-    tapTimer = setTimeout(() => { taps = 0; }, 900);
-    if (taps >= 3 && !pigeon) { taps = 0; release(); }
+    tapTimer = setTimeout(() => {
+      taps = 0;
+    }, 900);
+    if (taps >= 3 && !pigeon) {
+      taps = 0;
+      release();
+    }
   });
 }
