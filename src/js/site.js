@@ -2,6 +2,13 @@
 
 const reducedMotionQuery = matchMedia("(prefers-reduced-motion: reduce)"); // 訪客要求減少動態。其他腳本也用這一個
 const phoneQuery = matchMedia("(max-width: 719px)"); // 手機版面。和 CSS 的斷點相同
+// 動畫曲線讀 tokens.css 的變數。其他腳本也用這一組
+const [EASING_STANDARD, EASING_GRADUAL, EASING_DECELERATE, EASING_ACCELERATE] = [
+  "--easing-standard",
+  "--easing-gradual",
+  "--easing-decelerate",
+  "--easing-accelerate",
+].map((name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim());
 // 按著這些鍵點連結是開新分頁或下載，這一頁不會動
 const hasModifierKey = (event) => event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
 
@@ -143,8 +150,6 @@ const mobileNav = (() => {
   const OPEN_DURATION_MS = 420; // 展開的長度（ms）
   const CLOSE_PLAYBACK_RATE = 1.25; // 收起快一點
   const LINE_WIDTH = 2; // 軸線的粗細（px），和 site.css 相同
-  const EASE = "cubic-bezier(.7, 0, .2, 1)";
-  const EASE_SOFT = "cubic-bezier(.3, 0, .1, 1)";
 
   // 動畫會停留的幾個位置，依當下的版面計算
   const getKeyframeStops = () => {
@@ -177,9 +182,9 @@ const mobileNav = (() => {
     return [
       // 線縮短，再擴散
       createAnimation(panel, [
-        { clipPath: lineFull, easing: EASE },
+        { clipPath: lineFull, easing: EASING_STANDARD },
         { clipPath: lineShort, offset: 0.2 },
-        { clipPath: lineShort, offset: 0.28, easing: EASE },
+        { clipPath: lineShort, offset: 0.28, easing: EASING_STANDARD },
         { clipPath: lineFull, offset: 0.7 },
         { clipPath: lineFull },
       ]),
@@ -188,7 +193,7 @@ const mobileNav = (() => {
         panel,
         [
           { transform: lineRaised },
-          { transform: lineRaised, offset: 0.38, easing: EASE },
+          { transform: lineRaised, offset: 0.38, easing: EASING_STANDARD },
           { transform: "none", offset: 0.84 },
           { transform: "none" },
         ],
@@ -196,7 +201,7 @@ const mobileNav = (() => {
       ),
       createAnimation(list, [
         { clipPath: listTucked },
-        { clipPath: listTucked, offset: 0.38, easing: EASE },
+        { clipPath: listTucked, offset: 0.38, easing: EASING_STANDARD },
         { clipPath: "inset(0)", offset: 0.84 },
         { clipPath: "inset(0)" },
       ]),
@@ -205,7 +210,7 @@ const mobileNav = (() => {
         list,
         [
           { clipPath: "inset(0 100% 0 0)" },
-          { clipPath: "inset(0 100% 0 0)", offset: 0.74, easing: EASE_SOFT },
+          { clipPath: "inset(0 100% 0 0)", offset: 0.74, easing: EASING_DECELERATE },
           { clipPath: "inset(0)" },
         ],
         "::before",
@@ -285,7 +290,6 @@ const mobileNav = (() => {
     getKeyframeStops,
     show,
     hide,
-    EASE,
   };
 })();
 

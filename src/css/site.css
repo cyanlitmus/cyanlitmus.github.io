@@ -417,8 +417,8 @@ main:not(.container) {
     background: var(--color-background-accent);
     translate: var(--nav-indicator-position-x, 0);
     transition:
-      translate 0.25s var(--easing-standard),
-      width 0.25s var(--easing-standard);
+      translate var(--duration-fast) var(--easing-standard),
+      width var(--duration-fast) var(--easing-standard);
   }
 }
 
@@ -456,7 +456,7 @@ main:not(.container) {
   .nav-menu a {
     min-height: 52px;
     padding-left: var(--space-16);
-    font-size: 14px;
+    font-size: var(--font-size-label);
     line-height: 1.35;
   }
 
@@ -510,7 +510,7 @@ main:not(.container) {
 @media (min-width: 1280px) {
   .nav-menu a {
     padding-left: var(--space-12);
-    font-size: 16px;
+    font-size: var(--font-size-body-small);
   }
 
   .nav-menu br {
@@ -557,6 +557,11 @@ html:not(.js) .back-to-top {
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
+}
+
+/* 貼著畫面邊緣，焦點框畫在裡面才完整 */
+.back-to-top:focus-visible {
+  outline-offset: -6px;
 }
 
 .back-to-top:hover {
@@ -688,7 +693,7 @@ html:not(.js) .back-to-top {
   margin-top: var(--space-16);
 }
 
-@media (max-width: 760px) {
+@media (max-width: 719px) {
   .not-found {
     grid-template-columns: 1fr;
     align-items: start;
@@ -703,9 +708,7 @@ html:not(.js) .back-to-top {
   .not-found-content {
     margin-top: var(--space-24);
   }
-}
 
-@media (max-width: 719px) {
   /* 三行以內的短文只在標點或空格換行，不會把詞拆開；一句超過一行時才從中間斷 */
   .not-found-content p {
     word-break: keep-all;

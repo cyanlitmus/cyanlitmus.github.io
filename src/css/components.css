@@ -70,18 +70,12 @@
   margin-bottom: var(--space-20);
 }
 
-@media (max-width: 760px) {
-  .rating-legend {
-    gap: var(--space-4) var(--space-20);
-    margin-bottom: var(--space-16);
-  }
-}
-
 @media (max-width: 719px) {
   /* 四級排成兩欄，不會剩一個掉到下一行 */
   .rating-legend {
     display: grid;
     grid-template-columns: max-content 1fr;
-    column-gap: clamp(1rem, 6vw, 2rem);
+    gap: var(--space-4) clamp(1rem, 6vw, 2rem);
+    margin-bottom: var(--space-16);
   }
 }

@@ -7,7 +7,7 @@
 /* 頁面標題區 */
 header.top {
   border-bottom: 2px solid var(--color-border-strong);
-  padding: clamp(2.5rem, 6vw, 4rem) 0 1.5rem;
+  padding: clamp(2.5rem, 6vw, 4rem) 0 var(--space-24);
 }
 
 .top h1 {
@@ -24,11 +24,11 @@ header.top {
   font-size: 0.55em;
   letter-spacing: 0.02em;
   color: var(--color-text-secondary);
-  margin-top: 0.3rem;
+  margin-top: var(--space-4);
 }
 
 .top p {
-  margin-top: 1rem;
+  margin-top: var(--space-16);
   max-width: var(--page-text-max-width);
   color: var(--color-text-secondary);
   font-size: var(--font-size-body);
@@ -36,7 +36,7 @@ header.top {
 }
 
 section {
-  padding: 3rem 0;
+  padding: var(--space-48) 0;
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
@@ -48,8 +48,8 @@ section:last-of-type {
 .sec-title {
   display: flex;
   align-items: baseline;
-  gap: 0.8rem;
-  margin-bottom: 1.5rem;
+  gap: var(--space-12);
+  margin-bottom: var(--space-24);
 }
 
 .sec-title b {
@@ -76,7 +76,7 @@ section:last-of-type {
 }
 
 .note {
-  margin-top: 1rem;
+  margin-top: var(--space-16);
   font-size: var(--font-size-body-small);
   line-height: var(--line-height-body-small);
   color: var(--color-text-secondary);
@@ -85,7 +85,7 @@ section:last-of-type {
 
 .grid {
   display: grid;
-  gap: 1.25rem;
+  gap: var(--space-20);
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
 
@@ -110,12 +110,12 @@ section:last-of-type {
 
 .card figcaption {
   border-top: 2px solid var(--color-border-strong);
-  padding: 0.7rem 0.85rem;
+  padding: var(--space-12) var(--space-12);
   font-size: var(--font-size-body-small);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.3rem 0.6rem;
+  gap: var(--space-4) var(--space-8);
 }
 
 .card figcaption strong {
@@ -139,14 +139,14 @@ section:last-of-type {
 .dl {
   margin-left: auto;
   display: flex;
-  gap: 0.3rem;
+  gap: var(--space-4);
 }
 
 .dl :is(button, a) {
   font: 600 var(--font-size-label)/1 var(--font-family-latin);
   font-variation-settings: "wdth" 88;
   letter-spacing: 0.03em;
-  padding: 0.4rem 0.5rem;
+  padding: var(--space-8) var(--space-8);
   border: 1.5px solid var(--color-border-strong);
   background: var(--color-background);
   color: var(--color-text-primary);
@@ -170,7 +170,7 @@ section:last-of-type {
   grid-column: span 2;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 719px) {
   .span2 {
     grid-column: auto;
   }
@@ -209,17 +209,11 @@ section:last-of-type {
 
 /* 04 配色：一組三款排一列 */
 .grid.cols3 {
-  grid-template-columns: repeat(3, 1fr);
-}
-
-@media (max-width: 860px) {
-  .grid.cols3 {
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  }
+  grid-template-columns: repeat(auto-fill, minmax(max(220px, 30%), 1fr));
 }
 
 .grid + .ladder-label {
-  margin-top: 2rem;
+  margin-top: var(--space-32);
 }
 
 svg.logo-mark {
@@ -275,7 +269,7 @@ svg.logo-mark {
   font-family: var(--font-family-latin);
   font-weight: 600;
   font-variation-settings: "wdth" 88;
-  font-size: clamp(0.7rem, 1.3vw, 0.9rem);
+  font-size: clamp(0.75rem, 1.3vw, 0.9rem);
   letter-spacing: 0.18em;
   color: var(--color-text-secondary);
   display: block;
@@ -311,8 +305,8 @@ svg.logo-mark {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 1.5rem 2rem;
-  padding: 1.5rem;
+  gap: var(--space-24) var(--space-32);
+  padding: var(--space-24);
   border: 2px solid var(--color-border-strong);
   background: var(--color-layer);
 }
@@ -321,7 +315,7 @@ svg.logo-mark {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--space-8);
   font: 600 var(--font-size-label) var(--font-family-latin);
   font-variation-settings: "wdth" 88;
   color: var(--color-text-secondary);
@@ -330,7 +324,7 @@ svg.logo-mark {
 .ladder-label {
   font-size: var(--font-size-body-small);
   font-weight: 900;
-  margin: 1.2rem 0 0.5rem;
+  margin: var(--space-20) 0 var(--space-8);
 }
 
 .ladder-label span {
@@ -345,11 +339,11 @@ svg.logo-mark {
 .construct {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 2rem;
+  gap: var(--space-32);
   align-items: center;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 1279px) {
   .construct {
     grid-template-columns: 1fr;
   }
@@ -359,13 +353,19 @@ svg.logo-mark {
   border: 2px solid var(--color-border-strong);
   background: var(--color-layer);
   padding: 5%;
+  overflow-x: auto;
+}
+
+/* 圖中的字要有 12px：窄螢幕不縮小，改在框內橫向捲動 */
+.construct .logo-mark {
+  min-width: 450px;
 }
 
 .concept dl {
   margin: 0;
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 0.7rem 1.4rem;
+  gap: var(--space-12) var(--space-24);
   font-size: var(--font-size-body-small);
   line-height: var(--line-height-body-small);
   max-width: 52rem;
@@ -385,14 +385,14 @@ svg.logo-mark {
   font-weight: 500;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 719px) {
   .concept dl {
     grid-template-columns: 1fr;
-    gap: 0.2rem;
+    gap: var(--space-4);
   }
 
   .concept dd {
-    margin-bottom: 0.6rem;
+    margin-bottom: var(--space-8);
   }
 }
 
@@ -402,7 +402,7 @@ svg.logo-mark {
   list-style: none;
   counter-reset: st;
   display: grid;
-  gap: 0.65rem;
+  gap: var(--space-12);
   font-size: var(--font-size-body-small);
   line-height: var(--line-height-body-small);
   color: var(--color-text-secondary);
@@ -411,7 +411,7 @@ svg.logo-mark {
 .steps li {
   counter-increment: st;
   position: relative;
-  padding-left: 1.8rem;
+  padding-left: 2em;
 }
 
 .steps li::before {
@@ -446,10 +446,14 @@ code {
 .tables {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-  gap: 1.5rem;
-  margin-top: 2.5rem;
+  gap: var(--space-24);
+  margin-top: var(--space-40);
   align-items: start;
   overflow-x: auto;
+}
+
+.tables:focus-visible {
+  outline-offset: -3px;
 }
 
 .tables thead ~ tbody td {
@@ -468,12 +472,12 @@ code {
   text-align: left;
   font-weight: 900;
   font-size: var(--font-size-body-small);
-  padding-bottom: 0.4rem;
+  padding-bottom: var(--space-8);
 }
 
 .tables th,
 .tables td {
-  padding: 0.45rem 0.6rem;
+  padding: var(--space-8) var(--space-8);
   border-bottom: 1px solid var(--color-border-subtle);
   text-align: left;
   vertical-align: top;
@@ -501,9 +505,9 @@ code {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-16);
   max-width: 640px;
-  margin-bottom: 2rem;
+  margin-bottom: var(--space-32);
 }
 
 .compare .card .stage {
@@ -518,8 +522,8 @@ code {
 
 .swatches {
   display: flex;
-  gap: 0.6rem;
-  margin-top: 1.5rem;
+  gap: var(--space-8);
+  margin-top: var(--space-24);
   flex-wrap: wrap;
 }
 
@@ -538,11 +542,16 @@ code {
 
 .sw span {
   display: block;
-  padding: 0.35rem 0.5rem;
+  padding: var(--space-4) var(--space-8);
 }
 
 /* 手機：標籤字級（12px）只用在單行，會換行的說明改用內文字級 */
 @media (max-width: 719px) {
+  /* 這個字級的玫瑰粉對比不足，改用鋼灰 */
+  .sec-title b {
+    color: var(--color-text-secondary);
+  }
+
   .card figcaption p {
     font-size: var(--font-size-body-small);
     line-height: var(--line-height-body-small);

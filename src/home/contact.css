@@ -14,11 +14,11 @@
 
 .contact-email {
   display: block;
-  width: max-content;
+  width: fit-content;
   border-bottom: 6px solid var(--color-border-accent);
   font-weight: 800;
   font-variation-settings: "wdth" 62;
-  white-space: nowrap;
+  overflow-wrap: anywhere; /* 平常剛好一行；訪客加大字距時換行，不會被裁掉 */
   text-decoration: none;
 }
 
@@ -356,10 +356,10 @@
   }
 }
 
-@media (max-width: 350px) {
+@container main (max-width: 350px) {
   .signal-tagline,
   .signal-reply {
-    font-size: 12px;
+    font-size: var(--font-size-label);
   }
 
   .contact .repository-links a {
@@ -406,7 +406,7 @@
 
   .contact-copy-button,
   .contact .repository-links a {
-    font-size: 17px;
+    font-size: var(--font-size-body);
   }
 
   .contact-description {
@@ -454,31 +454,33 @@
 }
 
 /* 高度不夠上下排：分成兩欄，信箱縮到左欄，玩具用右欄的整個高度。
-   寬度不到 800px 時，左欄放不下三個按鈕，維持上下排 */
-@media (min-width: 800px) and (max-width: 1279px) and (max-height: 880px),
-  (min-width: 1000px) and (max-width: 1279px) and (max-height: 940px) {
-  .contact {
-    --signal-margin-top: 10px; /* 上面沒有東西 */
-    --signal-logo-scale: min(
-      0.115cqw,
-      (var(--contact-min-height) - var(--signal-margin-bottom) - var(--signal-margin-top)) / 401
-    );
-    grid-template-areas: "plate toy" "mail toy" "acts toy" "note toy";
-  }
+   內容寬不到 736px 時，左欄放不下三個按鈕，維持上下排 */
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 880px),
+  (min-width: 720px) and (max-width: 1279px) and (max-height: 940px) and (min-aspect-ratio: 50/47) {
+  @container main (min-width: 736px) {
+    .contact {
+      --signal-margin-top: 10px; /* 上面沒有東西 */
+      --signal-logo-scale: min(
+        0.115cqw,
+        (var(--contact-min-height) - var(--signal-margin-bottom) - var(--signal-margin-top)) / 401
+      );
+      grid-template-areas: "plate toy" "mail toy" "acts toy" "note toy";
+    }
 
-  .contact-email {
-    margin-top: var(--space-24);
-    font-size: calc(
-      (100cqw - 2 * var(--page-padding-inline) - 360 * var(--signal-logo-scale) - 40px) * 0.1296
-    );
-  }
+    .contact-email {
+      margin-top: var(--space-24);
+      font-size: calc(
+        (100cqw - 2 * var(--page-padding-inline) - 360 * var(--signal-logo-scale) - 40px) * 0.1296
+      );
+    }
 
-  .contact-actions {
-    margin-top: var(--space-16);
-  }
+    .contact-actions {
+      margin-top: var(--space-16);
+    }
 
-  .contact-description {
-    padding-top: var(--space-20);
+    .contact-description {
+      padding-top: var(--space-20);
+    }
   }
 }
 

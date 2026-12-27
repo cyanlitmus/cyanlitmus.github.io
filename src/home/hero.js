@@ -37,7 +37,7 @@
 //   引導  線縮到按鈕底下，把視線帶過去；圖示亮起玫瑰粉回應，線再從按鈕往左展開
 // 途中點按或按 Tab 就直接結束
 if (mobileNav && document.documentElement.classList.contains("is-unlined")) {
-  const { button, panel, EASE } = mobileNav;
+  const { button, panel } = mobileNav;
   // 時間（ms）
   const LINE_DRAW_MS = 500; // 畫線。長度和曲線都和封面的地平線相同，只有方向相反
   const HOLD_MS = 700; // 至少等待這麼久
@@ -50,7 +50,7 @@ if (mobileNav && document.documentElement.classList.contains("is-unlined")) {
   const playLineDraw = () =>
     panel.animate(
       { clipPath: ["inset(0 0 0 100%)", "inset(0)"] },
-      { duration: LINE_DRAW_MS, easing: EASE, fill: "both" },
+      { duration: LINE_DRAW_MS, easing: EASING_STANDARD, fill: "both" },
     );
 
   const playGuide = () => {
@@ -58,9 +58,9 @@ if (mobileNav && document.documentElement.classList.contains("is-unlined")) {
 
     const lineAnimation = panel.animate(
       [
-        { clipPath: lineFull, easing: EASE },
+        { clipPath: lineFull, easing: EASING_STANDARD },
         { clipPath: lineShort, offset: ICON_RESPONSE_RATIO },
-        { clipPath: lineShort, offset: 0.58, easing: EASE },
+        { clipPath: lineShort, offset: 0.58, easing: EASING_STANDARD },
         { clipPath: lineFull },
       ],
       { duration: GUIDE_MS, fill: "both" },

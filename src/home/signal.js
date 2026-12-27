@@ -1,4 +1,4 @@
-// 聯絡區的電波玩具「平台上的天線」。reducedMotionQuery 由 site.js 提供
+// 聯絡區的電波玩具「平台上的天線」。reducedMotionQuery、EASING_* 由 site.js 提供
 //
 // 圖形是 CL 標誌（座標規則見 /logo/），viewBox 3.3 -49.2 408.9 408.9。
 // 每按一次：粉色天線壓進平台再彈起，沿 5:2 軸線送出一道電波。一次只送一道，變化放在波形上：
@@ -9,7 +9,7 @@
 // 50～450 宇宙回話：波前反方向收回來被 C 接住，標誌一震，台詞才出現。
 // 每 100 次（充能）：接住訊號的瞬間，衝擊波從 C 掃過整個畫面，天線頂端多亮一道訊號弧（4 道滿格）。
 // 第 500 次宇宙給出回答：一首歌（Never Gonna Give You Up，訪客自己點開，新分頁）；
-//   同時聯絡區整塊由下往上換成深梅紫底、標誌反白，之後天線自己持續發送訊號——不會再變回去。
+//   同時聯絡區整塊由下往上換成深梅紫底、標誌反白，底色不會再變回去。之後天線自己持續發送訊號，按鈕變成「停止發射」，按下就停。
 {
   const signalButton = document.querySelector(".signal-button");
   const contactSection = signalButton.closest(".contact");
@@ -29,11 +29,13 @@
     "--palette-gray-40",
     "--palette-gray-60",
   ].map((name) => rootStyle.getPropertyValue(name).trim());
+  const COMBO_INTERVAL_MS = 450; // 兩次按壓短於這個時間算連點
   let palette = [ROSE_50, PLUM_80, BLACK]; // 回答之後換成 [PINK, PAPER, INK]（深梅紫底上看得見）
   let pressCount = 0;
   let comboCount = 0;
   let lastPressTime = 0;
   let latestSpin = null;
+  let autoSendTimer = 0; // 自動發送中才有值
 
   // 標誌幾何（viewBox 座標）
   const VIEW_BOX = signalLogo.viewBox.baseVal;
@@ -450,7 +452,7 @@
         new KeyframeEffect(null, null, {
           duration: 1100,
           delay: delay + i * 140,
-          easing: "cubic-bezier(.2,.6,.3,1)",
+          easing: EASING_DECELERATE,
         }),
       );
 
@@ -556,7 +558,7 @@
         { transform: "scale(1)", opacity: 1, stroke: ROSE_50, offset: 0.7 },
         { transform: "scale(1)", opacity: 1 },
       ],
-      { duration: 900, delay, easing: "cubic-bezier(.3,.6,.3,1)", fill: "backwards" },
+      { duration: 900, delay, easing: EASING_DECELERATE, fill: "backwards" },
     );
   };
 
@@ -575,7 +577,7 @@
     overlay.animate([{ clipPath: "inset(100% 0 0)" }, { clipPath: "inset(0)" }], {
       duration: 900,
       delay,
-      easing: "cubic-bezier(.7,0,.2,1)",
+      easing: EASING_STANDARD,
       fill: "backwards",
     });
 
@@ -586,21 +588,29 @@
         { transform: "scale(1.15)", offset: 0.4 },
         { transform: "scale(1)" },
       ],
-      { duration: 700, delay: delay + 500, easing: "cubic-bezier(.3,.7,.3,1)" },
+      { duration: 700, delay: delay + 500, easing: EASING_DECELERATE },
     );
 
-    // 持續發送：畫面上看得到標誌時，每 2.4 秒自己送一道，波形隨機
-    setTimeout(
-      () =>
-        setInterval(() => {
-          const rect = signalLogo.getBoundingClientRect();
-          if (document.hidden || rect.bottom < 0 || rect.top > innerHeight) {
-            return;
-          }
-          launchWave(pickShape());
-        }, 2400),
-      delay + 1600,
-    );
+    setTimeout(startAutoSend, delay + 1600);
+  };
+
+  // 持續發送：畫面上看得到標誌時，每 2.4 秒自己送一道，波形隨機。會一直動的東西要能停（MOT-2），所以按鈕暫時變成停止鈕
+  const launchLabel = signalButton.textContent;
+  const startAutoSend = () => {
+    signalButton.textContent = "停止發射";
+    autoSendTimer = setInterval(() => {
+      const rect = signalLogo.getBoundingClientRect();
+      if (document.hidden || rect.bottom < 0 || rect.top > innerHeight) {
+        return;
+      }
+      launchWave(pickShape());
+    }, 2400);
+  };
+
+  const stopAutoSend = () => {
+    clearInterval(autoSendTimer);
+    autoSendTimer = 0;
+    signalButton.textContent = launchLabel;
   };
 
   // 宇宙回應連載：到這些次數時，宇宙會回一句話。放不下一行時只從標點和 <wbr> 斷
@@ -662,7 +672,7 @@
     signalReply.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], {
       duration: 500,
       delay: textDelay,
-      easing: "cubic-bezier(.7,0,.2,1)",
+      easing: EASING_STANDARD,
       fill: "backwards",
     });
   };
@@ -725,9 +735,14 @@
 
   // holdRatio：蓄力 0～1
   const handlePress = (holdRatio) => {
+    // 連點中的不算，否則一路按到第 500 次的人會不小心關掉
+    if (autoSendTimer && performance.now() - lastPressTime > COMBO_INTERVAL_MS) {
+      stopAutoSend();
+      return;
+    }
     pressCount += 1;
     const now = performance.now();
-    comboCount = !holdRatio && now - lastPressTime < 450 ? comboCount + 1 : 0;
+    comboCount = !holdRatio && now - lastPressTime < COMBO_INTERVAL_MS ? comboCount + 1 : 0;
     if (!comboCount) {
       morseLetterIndex = 4;
     }
@@ -756,7 +771,7 @@
             { transform: "scale(1)", background: "transparent", color: textColor },
           ]
         : [{ transform: `scale(${tapScale})` }, { transform: "scale(1)" }],
-      { duration: isBurst ? 600 : 320, easing: "cubic-bezier(.2,.7,.2,1)" },
+      { duration: isBurst ? 600 : 320, easing: EASING_DECELERATE },
     );
 
     // 天線：壓進平台，再沿軸線彈出去（單位是 viewBox 座標）。每 10 次蓄得更深、更久；按住時已經沉到底，直接彈起
@@ -784,7 +799,7 @@
         },
         { transform: "translate(0, 0) scale(1)" },
       ],
-      { duration: hasWindUp ? 640 : 420, easing: "cubic-bezier(.3,.7,.3,1)" },
+      { duration: hasWindUp ? 640 : 420, easing: EASING_DECELERATE },
     );
 
     wedgeTransform = "none";
@@ -834,7 +849,7 @@
       {
         duration: 900,
         delay: launchDelay,
-        easing: "cubic-bezier(.5,0,.2,1)",
+        easing: EASING_GRADUAL,
       },
     );
 

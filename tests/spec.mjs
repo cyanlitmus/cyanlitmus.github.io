@@ -6,7 +6,7 @@ import { extname, join } from "node:path";
 import puppeteer from "puppeteer-core";
 
 const SITE = "_site";
-const PAGES = ["/", "/developer/", "/404.html"];
+const PAGES = ["/", "/developer/", "/logo/", "/404.html"];
 const VIEWPORTS = [
   [320, 568],
   [390, 664],
@@ -105,13 +105,26 @@ const checkContrast = async (page) => {
         }
       }
     }
+    // 連結和按鈕裡的圖示（COL-2）：一起量，標準是 3
+    document.querySelectorAll(":is(a, button) svg").forEach((icon) => {
+      const rect = icon.getBoundingClientRect();
+      const { visibility } = getComputedStyle(icon);
+      if (rect.width && visibility !== "hidden" && !icon.closest(".hero-card, .logo")) {
+        found.push({
+          text: icon.closest("a, button").textContent.trim().slice(0, 12),
+          box: [rect.x + scrollX, rect.y + scrollY, rect.width, rect.height],
+          isIcon: true,
+        });
+      }
+    });
     return found;
   });
 
   const shoot = () => page.screenshot({ fullPage: true, encoding: "base64" });
   const visible = await shoot();
   await page.addStyleTag({
-    content: "*, ::before, ::after { -webkit-text-fill-color: transparent !important }",
+    content: `*, ::before, ::after { -webkit-text-fill-color: transparent !important }
+      :is(a, button) svg { opacity: 0 !important }`,
   });
   const hidden = await shoot();
   const results = await page.evaluate(
@@ -135,12 +148,13 @@ const checkContrast = async (page) => {
           .map((value) => value / 255)
           .map((value) => (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4))
           .reduce((sum, value, i) => sum + value * [0.2126, 0.7152, 0.0722][i], 0);
-      return list.map(({ box, color, size, weight, text }) => {
+      return list.map(({ box, color, size, weight, text, isIcon }) => {
         const [x, y, width, height] = box.map(Math.round);
         const area = [x, y, Math.max(1, width), Math.max(1, height)];
         const front = withText.getImageData(...area).data;
         const { data } = withoutText.getImageData(...area);
         const counts = new Map();
+        const iconColors = new Map();
         let total = 0;
         for (let i = 0; i < data.length; i += 4) {
           const change = [0, 1, 2].reduce(
@@ -151,24 +165,30 @@ const checkContrast = async (page) => {
             const key = `${data[i]},${data[i + 1]},${data[i + 2]}`;
             counts.set(key, (counts.get(key) ?? 0) + 1);
             total += 1;
+            const iconColor = `${front[i]},${front[i + 1]},${front[i + 2]}`;
+            iconColors.set(iconColor, (iconColors.get(iconColor) ?? 0) + 1);
           }
         }
+        // 圖示的顏色取最多的那一色
+        const drawn = isIcon
+          ? ([...iconColors].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "0,0,0").split(",").map(Number)
+          : color;
         // 佔筆畫 5% 以上的底色才算，邊緣的反鋸齒不算
         const ratios = [...counts]
           .filter(([, count]) => count / total >= 0.05)
           .map(([key]) => {
-            const [a, b] = [luminance(color), luminance(key.split(",").map(Number))];
+            const [a, b] = [luminance(drawn), luminance(key.split(",").map(Number))];
             return [(Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), key];
           })
           .sort((a, b) => a[0] - b[0]);
         const isLarge = size >= 24 || (size >= 18.66 && weight >= 700);
-        return { text, size, ratio: ratios[0]?.[0] ?? 21, ground: ratios[0]?.[1], isLarge };
+        return { text, size, ratio: ratios[0]?.[0] ?? 21, ground: ratios[0]?.[1], isLarge, isIcon };
       });
     },
     [visible, hidden],
     texts,
   );
-  return results.filter(({ ratio, isLarge }) => ratio < (isLarge ? 3 : 4.5));
+  return results.filter(({ ratio, isLarge, isIcon }) => ratio < (isLarge || isIcon ? 3 : 4.5));
 };
 
 // ===== 其他在頁面裡量測的項目 =====
@@ -194,7 +214,9 @@ const measure = () => {
     if (!walker.currentNode.data.trim() || !isShown(element) || element.closest(".hero-card")) {
       continue;
     }
-    if (parseFloat(getComputedStyle(element).fontSize) < 11.99) {
+    // SVG 裡的字會跟著圖縮放
+    const scale = element.ownerSVGElement ? element.getScreenCTM().a : 1;
+    if (parseFloat(getComputedStyle(element).fontSize) * scale < 11.9) {
       add("TYP-2", `${nameOf(element)} 小於 12px`);
     }
   }
@@ -272,7 +294,69 @@ const measure = () => {
 };
 
 // ===== 鍵盤：每個停留點都看得見焦點，而且沒有被蓋住 =====
-const checkFocus = async (page, where) => {
+// 焦點標準（WCAG 2.4.13）：對比 3 以上的變化，面積至少等於元件外圍 2px 的框。回傳倍數
+const measureFocusChange = async (page) => {
+  const box = await page.evaluate(() => {
+    const element = document.activeElement;
+    const rect = element.getBoundingClientRect();
+    window.focusedElement = element;
+    const [x, y] = [Math.max(0, rect.x - 8), Math.max(0, rect.y - 8)];
+    const [width, height] = [
+      Math.min(innerWidth, rect.right + 8) - x,
+      Math.min(innerHeight, rect.bottom + 8) - y,
+    ];
+    // 比畫面大的元件，只算看得到的邊
+    const sides = [rect.y >= 0, rect.bottom <= innerHeight].filter(Boolean).length;
+    return {
+      clip: { x: x + scrollX, y: y + scrollY, width, height },
+      perimeter: sides * Math.min(rect.width, width) + 2 * Math.min(rect.height, height),
+    };
+  });
+  // 不在畫面裡：由 INT-3 回報
+  if (box.clip.width < 1 || box.clip.height < 1) {
+    return 1;
+  }
+  const shoot = () =>
+    page.screenshot({ clip: box.clip, encoding: "base64", captureBeyondViewport: false });
+  const focused = await shoot();
+  await page.evaluate(() => window.focusedElement.blur());
+  const plain = await shoot();
+  await page.evaluate(() => window.focusedElement.focus({ preventScroll: true }));
+  const changed = await page.evaluate(
+    async (sources) => {
+      const [a, b] = await Promise.all(
+        sources.map(async (source) => {
+          const picture = new Image();
+          picture.src = `data:image/png;base64,${source}`;
+          await picture.decode();
+          const canvas = new OffscreenCanvas(picture.width, picture.height);
+          const context = canvas.getContext("2d");
+          context.drawImage(picture, 0, 0);
+          return context.getImageData(0, 0, picture.width, picture.height).data;
+        }),
+      );
+      const luminance = (data, i) =>
+        [0.2126, 0.7152, 0.0722].reduce((sum, weight, k) => {
+          const value = data[i + k] / 255;
+          return (
+            sum + weight * (value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+          );
+        }, 0);
+      let count = 0;
+      for (let i = 0; i < a.length; i += 4) {
+        const [x, y] = [luminance(a, i), luminance(b, i)];
+        if ((Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05) >= 3) {
+          count += 1;
+        }
+      }
+      return count;
+    },
+    [focused, plain],
+  );
+  return changed / (box.perimeter * 2);
+};
+
+const checkFocus = async (page, where, checkRing) => {
   await page.evaluate(() => scrollTo(0, 0));
   let first = null;
   for (let i = 0; i < 80; i += 1) {
@@ -310,6 +394,12 @@ const checkFocus = async (page, where) => {
       break;
     }
     first ??= state.index;
+    if (checkRing) {
+      const size = await measureFocusChange(page);
+      if (size < 1) {
+        report("INT-4", where, `${state.name} 焦點變化的面積只有標準的 ${Math.round(size * 100)}%`);
+      }
+    }
     if (!state.isVisible) {
       report("INT-3", where, `${state.name} 取得焦點時外觀沒有變化`);
     }
@@ -323,19 +413,212 @@ const run = async (path, viewport) => {
   const where = `${path} ${viewport[0]}px`;
   const page = await openPage(path, viewport);
   (await page.evaluate(measure)).forEach(([rule, message]) => report(rule, where, message));
-  await checkFocus(page, where);
+  await checkFocus(page, where, viewport[0] === 390 || viewport[0] === 1536);
   await page.evaluate(() => {
     document.activeElement.blur();
     scrollTo(0, 0);
   });
-  (await checkContrast(page)).forEach(({ text, size, ratio, ground }) =>
+  (await checkContrast(page)).forEach(({ text, size, ratio, ground, isIcon }) =>
     report(
-      "COL-1",
+      isIcon ? "COL-2" : "COL-1",
       where,
-      `「${text}」${size.toFixed(1)}px 對比 ${ratio.toFixed(2)}（底色 ${ground}）`,
+      `「${text}」${isIcon ? "的圖示" : `${size.toFixed(1)}px`} 對比 ${ratio.toFixed(2)}（底色 ${ground}）`,
     ),
   );
   await page.browserContext().close();
+};
+
+// ===== 加大行高與字距（WCAG 1.4.12 的數值）後，文字沒有被裁掉，也沒有互相重疊 =====
+const checkTextSpacing = async (path, viewport) => {
+  const page = await openPage(path, viewport);
+  const findBroken = () =>
+    page.evaluate(() => {
+      const lines = [];
+      const broken = [];
+      const walker = document.createTreeWalker(
+        document.querySelector("main"),
+        NodeFilter.SHOW_TEXT,
+      );
+      while (walker.nextNode()) {
+        const element = walker.currentNode.parentElement;
+        const text = walker.currentNode.data.trim();
+        if (
+          !text ||
+          getComputedStyle(element).visibility === "hidden" ||
+          // 首屏的名字視同標誌
+          element.closest(
+            ".visually-hidden, .table thead, .hero-card, .hero-title, .hero-compact-title, svg, [aria-hidden]",
+          )
+        ) {
+          continue;
+        }
+        const range = document.createRange();
+        range.selectNodeContents(walker.currentNode);
+        for (const rect of range.getClientRects()) {
+          // 字框比筆畫高，上下各去掉四分之一
+          const box = {
+            left: rect.left + 1,
+            right: rect.right - 1,
+            top: rect.top + rect.height / 4,
+            bottom: rect.bottom - rect.height / 4,
+          };
+          if (box.right <= box.left || box.bottom <= box.top) {
+            continue;
+          }
+          const name = `「${text.slice(0, 12)}」`;
+          // 捲得到就不算遮住
+          if (box.right > Math.max(innerWidth, document.documentElement.scrollWidth) + 1) {
+            const scroller = element.closest(".tables, .stage");
+            if (!scroller) {
+              broken.push(`${name}超出畫面`);
+            }
+          }
+          for (let parent = element; parent !== document.body; parent = parent.parentElement) {
+            const style = getComputedStyle(parent);
+            const outer = parent.getBoundingClientRect();
+            const isScrollable = style.overflowX === "auto" || style.overflowX === "scroll";
+            if (style.overflowX !== "visible" && !isScrollable) {
+              const isCut = box.right > outer.right + 2 || box.left < outer.left - 2;
+              if (isCut || box.bottom > outer.bottom + 2 || box.top < outer.top - 2) {
+                broken.push(`${name}被 ${parent.className} 裁掉`);
+              }
+            }
+            if (isScrollable) {
+              break;
+            }
+          }
+          lines
+            .filter((line) => line.element !== element)
+            .forEach((line) => {
+              const width = Math.min(line.box.right, box.right) - Math.max(line.box.left, box.left);
+              const height =
+                Math.min(line.box.bottom, box.bottom) - Math.max(line.box.top, box.top);
+              if (width > 2 && height > 2) {
+                broken.push(`${name}和${line.name}重疊`);
+              }
+            });
+          lines.push({ element, box, name });
+        }
+      }
+      return [...new Set(broken)];
+    });
+  const before = new Set(await findBroken());
+  await page.addStyleTag({
+    content: `main * { line-height: 1.5 !important; letter-spacing: 0.12em !important; word-spacing: 0.16em !important }
+      main p { margin-bottom: 2em !important }`,
+  });
+  // 作品名的字級由程式依寬度計算，重算一次
+  await page.evaluate(async () => {
+    dispatchEvent(new Event("resize"));
+    await new Promise((resolve) => setTimeout(resolve, 300));
+  });
+  (await findBroken())
+    .filter((message) => !before.has(message))
+    .forEach((message) =>
+      report("TYP-4", `${path} ${viewport[0]}px`, `加大行距字距後，${message}`),
+    );
+  await page.browserContext().close();
+};
+
+// ===== 分頁籤與手機選單照 WAI-ARIA APG 的角色與按鍵 =====
+const checkPatterns = async () => {
+  const page = await openPage("/", [390, 664]);
+  const lists = await page.$$("[role=tablist]");
+  for (const list of lists) {
+    const read = () =>
+      list.evaluate((element) => {
+        const tabs = [...element.querySelectorAll("[role=tab]")];
+        const selected = tabs.filter((tab) => tab.getAttribute("aria-selected") === "true");
+        const panels = tabs.map((tab) =>
+          document.getElementById(tab.getAttribute("aria-controls")),
+        );
+        const index = tabs.indexOf(selected[0]);
+        return {
+          index,
+          count: tabs.length,
+          isValid:
+            selected.length === 1 &&
+            tabs.every((tab, i) => tab.tabIndex === (i === index ? 0 : -1)) &&
+            panels.every((panel) => panel?.getAttribute("role") === "tabpanel") &&
+            panels.every(
+              (panel, i) => panel.checkVisibility({ visibilityProperty: true }) === (i === index),
+            ),
+          isFocused: document.activeElement === selected[0],
+          hasName: Boolean(element.getAttribute("aria-label") ?? element.ariaLabelledByElements),
+        };
+      });
+    const start = await read();
+    if (!start.hasName) {
+      report("INT-5", "/", "分頁籤沒有名稱");
+    }
+    await list.evaluate((element) => element.querySelector("[aria-selected=true]").focus());
+    const last = start.count - 1;
+    for (const [key, target] of [
+      ["End", last],
+      ["ArrowRight", 0],
+      ["ArrowLeft", last],
+      ["Home", 0],
+    ]) {
+      await page.keyboard.press(key);
+      let state = await read();
+      // 切換要等封面載入，最多 0.7 秒
+      for (let i = 0; i < 20 && !state.isValid; i += 1) {
+        await new Promise((resolve) => setTimeout(resolve, 100));
+        state = await read();
+      }
+      if (state.index !== target || !state.isFocused || !state.isValid) {
+        report("INT-5", "/", `分頁籤按 ${key} 的結果不對 ${JSON.stringify(state)}`);
+      }
+    }
+  }
+
+  const readMenu = () =>
+    page.evaluate(() => {
+      const button = document.querySelector(".nav-button");
+      const menu = document.getElementById(button.getAttribute("aria-controls"));
+      return {
+        isExpanded: button.getAttribute("aria-expanded") === "true",
+        isMenuShown: Boolean(menu) && getComputedStyle(menu).visibility === "visible",
+        isFocused: document.activeElement === button,
+      };
+    });
+  await page.focus(".nav-button");
+  for (const [key, isOpen] of [
+    ["Enter", true],
+    ["Escape", false],
+    ["Space", true],
+    ["Escape", false],
+  ]) {
+    await page.keyboard.press(key);
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    const state = await readMenu();
+    if (state.isExpanded !== isOpen || state.isMenuShown !== isOpen || !state.isFocused) {
+      report("INT-5", "/", `手機選單按 ${key} 的結果不對 ${JSON.stringify(state)}`);
+    }
+  }
+  await page.browserContext().close();
+};
+
+// ===== 原始碼：腳本不寫死動畫曲線，全站變數都有人用 =====
+const checkSource = async () => {
+  const names = (await readdir("src", { recursive: true })).filter((name) =>
+    /\.(css|js|njk|html)$/.test(name),
+  );
+  const files = await Promise.all(
+    names.map(async (name) => [name, await readFile(join("src", name), "utf8")]),
+  );
+  files.forEach(([name, text]) => {
+    if (name.endsWith(".js") && text.includes("cubic-bezier(")) {
+      report("MOT-4", name, "腳本寫死動畫曲線，改用 site.js 的 EASING_*");
+    }
+  });
+  const all = files.map(([, text]) => text).join("\n");
+  const tokens = await readFile("src/css/tokens.css", "utf8");
+  new Set(tokens.match(/--[a-z0-9-]+(?=:)/g)).forEach((name) => {
+    if (!new RegExp(`${name}(?![a-z0-9:-])`).test(all)) {
+      report("TOK-5", "tokens.css", `${name} 沒有人使用`);
+    }
+  });
 };
 
 // ===== 沒有 JavaScript 時，每部作品都看得到 =====
@@ -395,7 +678,12 @@ const checkExif = async () => {
 
 // 一次開四頁：再多會互相拖慢，焦點與載入的量測就不準
 const jobs = PAGES.flatMap((path) => VIEWPORTS.map((viewport) => () => run(path, viewport)));
-jobs.push(checkWithoutScript, checkListSizes, checkExif);
+for (const path of PAGES) {
+  for (const viewport of [VIEWPORTS[1], VIEWPORTS[2], VIEWPORTS[4]]) {
+    jobs.push(() => checkTextSpacing(path, viewport));
+  }
+}
+jobs.push(checkWithoutScript, checkListSizes, checkPatterns, checkSource, checkExif);
 const count = jobs.length;
 await Promise.all(
   Array.from({ length: 4 }, async () => {

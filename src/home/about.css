@@ -78,15 +78,20 @@
   white-space: nowrap;
 }
 
-.badge:hover,
-.badge:focus-visible {
-  outline: 0;
+.badge:hover {
   background: var(--color-layer);
   color: var(--color-text-primary);
 }
 
 .badge[aria-pressed="true"] {
   background: var(--color-background-accent);
+  color: var(--color-text-primary);
+}
+
+/* 放在選中之後：選中的字磚取得焦點時也要看得出來 */
+.badge:focus-visible {
+  outline: 0;
+  background: var(--color-layer);
   color: var(--color-text-primary);
 }
 
@@ -118,7 +123,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .badge-description p.is-active {
-    animation: wipe-right 0.2s var(--easing-standard) both;
+    animation: wipe-right var(--duration-fast) var(--easing-standard) both;
   }
 
   /* 進場時是同一個動畫，只改時間：進場結束後才不會再播一次 */
@@ -153,6 +158,8 @@
   .about-title b {
     margin: var(--space-24) 0 0 calc(var(--space-4) * -1);
     font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.414);
+    white-space: normal;
+    overflow-wrap: anywhere; /* 訪客加大字距時換行，不會被裁掉 */
   }
 
   .about-title b + span {
@@ -267,6 +274,7 @@
     padding: 0 var(--page-padding-inline);
     border-bottom: 2px solid var(--color-border-strong);
     display: flex;
+    flex-wrap: wrap; /* 訪客加大字距時換行，不會被裁掉 */
     align-items: flex-end;
     justify-content: space-between;
     font-size: calc(var(--about-title-font-size) * 0.225);

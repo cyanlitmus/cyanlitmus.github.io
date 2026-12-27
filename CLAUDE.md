@@ -39,8 +39,9 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 - CSS 變數：`--元件-部位-修飾-屬性`，例如 `--tabs-item-left-skew-offset`。class：`元件-部位-修飾`，狀態用 `is-`。
 - 沿用現有的部位與屬性用詞，不要替同一件事另創說法。`-ratio` 是倍率，`-offset` 是位移的長度。
 - 顏色優先使用 `--color-*`；沒有對應用途時才用 `--palette-*`。不寫死色碼。
-- 間距用 `--space-*`，圖層用 `--z-index-*`，動畫時間與曲線用 `--duration-*`、`--easing-*`。
+- 間距用 `--space-*`，圖層用 `--z-index-*`，動畫時間與曲線用 `--duration-*`、`--easing-*`，腳本用 `site.js` 的 `EASING_*`。
   例外寫 `stylelint-disable-next-line 規則 -- 例外 編號：原因`。
+- 斷點只用 720 與 1280。元件要在其他寬度調整時，用 `@container main`（扣掉導軌後的內容寬）；同時有高度條件時，外面包一層 `@media`。
 - JavaScript：camelCase；固定常數 UPPER_SNAKE_CASE，單位寫在結尾（`HOLD_MIN_MS`）；`matchMedia` 的結果以 `Query` 結尾。
 - 註解用繁體中文，寫在程式碼上一行，說明原因而不是重複程式碼。
 - 動畫時間表（`/* prettier-ignore */` 的 `@media`）一個元件一行，欄位對齊。

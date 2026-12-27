@@ -87,7 +87,7 @@
           { transform: `translateX(${x}px)` },
           { transform: `translate(${x + 260}px, -${innerHeight}px) rotate(-12deg)` },
         ],
-        { duration: 1100, easing: "cubic-bezier(.5,0,.8,.6)", fill: "forwards" },
+        { duration: 1100, easing: EASING_ACCELERATE, fill: "forwards" },
       ).onfinish = removePigeon;
     });
 

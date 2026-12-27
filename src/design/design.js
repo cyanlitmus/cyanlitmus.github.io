@@ -177,7 +177,7 @@ const SCALE = [
   ["font-size-body-small", "小字", "line-height-body-small", "說明文字、選單、技能備註、手機的作品類型"],
   ["font-size-body", "內文", "line-height-body", "段落、小說節錄、技能名稱"],
   ["font-size-body-large", "強調", "line-height-body-large", "次頁導言、連結、技能類別、手機的欄位值"],
-  ["font-size-heading-small", "區段", "line-height-heading-small", "欄名牌、欄位值、作品類型、404 頁標題"],
+  ["font-size-heading-small", "區段", "", "欄名牌、欄位值、作品類型、404 頁標題"],
   ["font-size-heading", "大標題", "", "次頁區段標題、開發技能色帶、年份"],
 ];
 const scaleCell = (font, leading, size) => {
@@ -195,7 +195,7 @@ const PHONE_SCALE = [
   ["標籤", "font-size-label", "line-height-label", "單行", "欄名、欄名牌的英文、圖說、頁尾"],
   ["內文", "font-size-body", "line-height-body", "每行 26 字", "段落、小說內文、說明、技能名稱、作品類型、按鈕、選單、字磚"],
   ["強調", "font-size-body-large", "line-height-body-large", "單行", "欄位值、裝備與技能、首屏入口、技能類別"],
-  ["區段", "font-size-heading-small", "line-height-heading-small", "單行", "欄名牌、首屏職稱、跳轉卡、404 頁標題"],
+  ["區段", "font-size-heading-small", "", "單行", "欄名牌、首屏職稱、跳轉卡、404 頁標題"],
   ["大標題", "font-size-heading", "", "單行", "次頁區段標題、開發技能色帶、年份、等級的前後文"],
 ];
 $("phone-scale").innerHTML = table(["名稱", "字級／行高", "排列", "適用範圍"], PHONE_SCALE.map(([name, font, leading, lines, uses]) =>

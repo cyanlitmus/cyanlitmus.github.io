@@ -4,6 +4,11 @@
    區段版面、規格表、時間軸、技能表、跳轉卡。程度方塊在 css/components.css
    ========================================================= */
 
+/* 容器：版面依扣掉導軌後的內容寬調整 */
+main {
+  container: main / inline-size;
+}
+
 /* ---------- Sections：左欄標題（固定）＋ 右欄內容 ---------- */
 .section {
   display: grid;
@@ -63,7 +68,7 @@
   min-width: 0;
 }
 
-@media (max-width: 860px) {
+@container main (max-width: 796px) {
   .section {
     grid-template-columns: 1fr;
     /* stylelint-disable-next-line declaration-property-value-disallowed-list -- 例外 LAY-3：既有的留白，換成相鄰級距會移動 3px */
@@ -134,7 +139,7 @@
 }
 
 /* 窄螢幕：標籤與值仍左右並排，標籤欄固定寬 */
-@media (max-width: 520px) {
+@container main (max-width: 520px) {
   .description-list > div {
     grid-template-columns: 4.5rem 1fr;
     gap: var(--space-12);
@@ -169,7 +174,7 @@
 }
 
 /* 標題移到內容上方後，左欄不再空著，圓會壓到表格 */
-@media (max-width: 860px) {
+@container main (max-width: 796px) {
   .section-decoration {
     display: none;
   }
@@ -232,7 +237,7 @@
 }
 
 /* 窄螢幕：年份放在上方當標籤，標題與說明用整行寬度 */
-@media (max-width: 520px) {
+@container main (max-width: 520px) {
   .timeline li {
     grid-template-columns: 1fr;
     row-gap: var(--space-8);
@@ -247,7 +252,7 @@
 /* ---------- 對齊網格（寬螢幕） ----------
    內容區是第 4～12 欄（9 欄），--page-column-width 是其中一欄的寬。雙欄元件的左欄佔 3 欄，第二欄一律從第 7 欄開始；
    表格欄位落在欄線上。 */
-@media (min-width: 761px) {
+@media (min-width: 720px) {
   .description-list > div,
   .timeline li {
     --page-column-width: calc((100% - 8 * var(--page-column-gap)) / 9);
@@ -257,8 +262,8 @@
 
 /* 技能表：類別 2 欄、技術 4 欄、程度 3 欄。
    表格欄寬不接受「百分比＋長度」的 calc，改用容器單位：100cqw = 內容區寬。
-   欄寬太窄放不下時（1000px 以下）改用下方的直排清單 */
-@media (min-width: 1001px) {
+   欄寬太窄放不下時（main 936px 以下）改用下方的直排清單 */
+@container main (min-width: 937px) {
   .section-content {
     container-type: inline-size;
   }
@@ -330,6 +335,18 @@
   .page-links {
     flex-wrap: nowrap;
   }
+
+  .page-links > div {
+    min-width: 0;
+  }
+}
+
+@media (min-width: 720px) {
+  @container main (max-width: 680px) {
+    .page-links {
+      column-gap: var(--space-24);
+    }
+  }
 }
 
 /* 文字上下各多 8px 可以點，位置不變 */
@@ -337,7 +354,7 @@
   display: inline-block;
   margin-block: calc(var(--space-8) * -1);
   padding-block: var(--space-8);
-  white-space: nowrap;
+  overflow-wrap: anywhere; /* 訪客加大字距時換行，不會超出畫面 */
 }
 
 .page-links dt {
@@ -434,7 +451,7 @@
 
 /* 窄螢幕與中等寬度：表格改成直排清單，不橫向捲動。
    類別獨立一行 → 技術與程度並排；欄名由內容自己說明，只留給讀屏器 */
-@media (max-width: 1000px) {
+@container main (max-width: 936px) {
   .table,
   .table tbody {
     display: block;
@@ -549,6 +566,11 @@
   line-height: var(--line-height-body-small);
 }
 
+/* 兩張卡相連，焦點框畫在裡面才不會被隔壁蓋住 */
+.page-nav a:focus-visible {
+  outline-offset: -6px;
+}
+
 .page-nav a:hover {
   background: var(--color-background-inverse);
   color: var(--palette-gray-10);
@@ -559,7 +581,7 @@
 }
 
 /* 開發技能頁窄螢幕：提高資訊量。頁首與連結收緊、跳轉卡維持並排、區段標題不斷行、技能列高收緊 */
-@media (max-width: 760px) {
+@media (max-width: 719px) {
   .page-header {
     padding: var(--space-32) 0;
   }
