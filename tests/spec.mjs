@@ -741,4 +741,11 @@ server.close();
   console.log(`✗ ${message}\n    ${[...new Set(places)].join("、")}`);
 });
 console.log(problems.size ? `\n${problems.size} 項不符合規範` : `全部符合（${count} 組檢查）`);
+// 在 GitHub 上執行時，把結果標在執行摘要，不必翻紀錄。%0A 是換行
+if (process.env.GITHUB_ACTIONS && problems.size) {
+  const lines = [...problems].map(
+    ([message, places]) => `${message}（${[...new Set(places)].join("、")}）`,
+  );
+  console.log(`::error title=設計規範檢查::${lines.sort().join("%0A")}`);
+}
 process.exitCode = problems.size ? 1 : 0;
