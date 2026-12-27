@@ -1,0 +1,4 @@
+# 只改格式的 commit，git blame 略過
+# 本機啟用：git config blame.ignoreRevsFile .git-blame-ignore-revs
+972156226379a59d3ad83de6cb445241c370683a
+d172f5164517e5b16ef7414c9d683c5634dad56e

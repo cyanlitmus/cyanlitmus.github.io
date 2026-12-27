@@ -1,0 +1,14 @@
+{#- 開發技能頁：技能表的內容。資料在 _data/skills.js -#}
+{%- macro skillRows(groups) -%}
+{%- for group in groups %}{% for skill in group.skills %}
+            <tr{% if loop.first %} class="table-group-start"{% endif %}>
+{%- if loop.first %}
+              <th scope="row"{% if group.skills | length > 1 %} rowspan="{{ group.skills | length }}"{% endif %}>{{ group.zh }} <span lang="en">{{ group.en }}</span></th>
+{%- endif %}
+              <td class="table-title"{% if not skill.zh %} lang="en"{% endif %}>{{ skill.zh or skill.en }}
+{%- if skill.zh %}<span lang="en">{{ skill.en }}</span>{% endif %}
+{%- if skill.note %}<span class="table-note" lang="zh-Hant">{{ skill.note }}</span>{% endif %}</td>
+              <td><span class="rating rating-{{ skill.rating }}">{{ skill.level }}</span></td>
+            </tr>
+{%- endfor %}{% endfor %}
+{%- endmacro -%}

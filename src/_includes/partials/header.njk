@@ -1,13 +1,13 @@
-{#- 全站共用的導覽：720px 以上是左側導軌，手機是頂端一列，選單預設收起，點開後往下展開成一條軸（main.js）；沒有 JS 時連結直接攤開。
+{#- 全站共用的導覽：720px 以上是左側導軌，手機是頂端一列，選單預設收起，點開後往下展開成一條軸（site.js）；沒有 JS 時連結直接攤開。
     首頁的選單連結用 #games（才能捲動與標示目前段落），其他頁用 /#games 回首頁的段落。
     頁面的 front matter 有 menu 時（設計規範），改用那一頁自己的分區 -#}
-{%- from "partials/mark.njk" import mark -%}
+{%- from "partials/logo.njk" import logo -%}
 {%- set isHome = page.url == "/" -%}
 {%- set base = "" if isHome else "/" -%}
   <!-- ===== 導覽 ===== -->
   <header class="nav">
-    <a class="nav-logo" href="{{ '#top' if isHome else '/' }}" aria-label="柯青 Climus，{{ '回到頁首' if isHome else '回首頁' }}">{{ mark("nav") }}<span class="nav-brand" aria-hidden="true">柯青<span lang="en">Climus</span></span></a>
-    <button class="nav-btn" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="選單"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M0 .875h20"/><path d="M0 6h20"/><path d="M0 11.125h20"/></svg></button>
+    <a class="nav-logo" href="{{ '#top' if isHome else '/' }}" aria-label="柯青 Climus，{{ '回到頁首' if isHome else '回首頁' }}">{{ logo("nav") }}<span class="nav-title" aria-hidden="true">柯青<span lang="en">Climus</span></span></a>
+    <button class="nav-button" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="選單"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M0 .875h20"/><path d="M0 6h20"/><path d="M0 11.125h20"/></svg></button>
     <nav class="nav-menu" id="nav-menu" aria-label="{{ '本頁分區' if menu else '主選單 Main' }}">
       <ul>
 {%- if menu %}
@@ -22,5 +22,5 @@
 {%- endif %}
       </ul>
     </nav>
-{% include "partials/repos.njk" %}
+{% include "partials/repository-links.njk" %}
   </header>

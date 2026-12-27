@@ -1,11 +1,9 @@
   <!-- ===== Footer ===== -->
-  <footer class="foot">
+  <footer class="footer">
     <p lang="en"><span id="year">2026</span> CyanLitmus ©</p>
 {%- if page.url != "/" %}
     <ul>
-{%- for link in site.links %}
-      <li><a href="{{ link.href }}" lang="en">{{ link.label }}</a></li>
-{%- endfor %}
+      <li><a href="mailto:{{ site.email }}" lang="en">Email</a></li>
     </ul>
 {%- endif %}
   </footer>

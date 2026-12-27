@@ -1,0 +1,1393 @@
+/* =========================================================
+   首頁：遊戲與小說
+   ---------------------------------------------------------
+   舞台、名冊、兩個區段的版面、進場與切換作品的動畫。行為在 works.js
+   ========================================================= */
+
+/* ---------- 作品：舞台＋名冊 ----------
+   舞台一次放一部，名冊列出全部；新增作品只會讓名冊變長。
+     --tabs-item-count 作品數、--tabs-columns-N-row-count 排成 N 欄時的列數（works.njk 算好，寫在區段上）
+     --tabs-column-count 欄數   --tabs-item-height 一格的高度   --work-slash-width 主斜線的寬 */
+.game,
+.novel {
+  --tabs-column-count: var(--tabs-item-count);
+  --work-slash-width: clamp(28px, 2.6cqw, 56px);
+  --section-heading-height: 64px;
+}
+
+.work-container {
+  position: relative;
+}
+
+/* 沒有 JS：作品依序列出 */
+html:not(.js) .work {
+  padding: var(--space-32) var(--page-padding-inline);
+}
+
+html:not(.js) .work-container {
+  margin-top: 0;
+}
+
+html:not(.js) .work-image {
+  width: 240px;
+  margin: var(--space-20) 0;
+}
+
+html:not(.js) .work-image img {
+  width: 100%;
+  height: auto;
+}
+
+html:not(.js) .game :is(h3, .game-content) {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: var(--space-16) 0;
+}
+
+html:not(.js) .game h3 {
+  font-size: 72px;
+  white-space: normal;
+}
+
+html:not(.js) .game-horizon {
+  display: none;
+}
+
+/* 名冊：格子的左右緣是 5:2 斜線，相鄰兩格貼齊；每列頭尾的外側切直。
+     --tabs-item-skew-offset 斜線的水平位移   --tabs-item-left-skew-offset --tabs-item-right-skew-offset 這一格左、右緣的位移，切直時是 0 */
+.tabs {
+  --tabs-item-skew-offset: calc(var(--tabs-item-height) * 0.4);
+  position: relative;
+  z-index: 3;
+  flex: none;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: repeat(var(--tabs-column-count), minmax(0, 1fr));
+}
+
+.tabs-item {
+  --tabs-item-left-skew-offset: var(--tabs-item-skew-offset);
+  --tabs-item-right-skew-offset: var(--tabs-item-skew-offset);
+  position: relative;
+  height: var(--tabs-item-height);
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  clip-path: polygon(
+    var(--tabs-item-left-skew-offset) 0,
+    100% 0,
+    calc(100% - var(--tabs-item-right-skew-offset)) 100%,
+    0 100%
+  );
+}
+
+.tabs-image {
+  overflow: hidden;
+}
+
+/* 臉的中心對準格子的中央（--tabs-image-scale、--tabs-image-position-x、--tabs-image-position-y 來自 works.js 的 face，沒寫就取整張封面的中央） */
+.tabs-image img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--tabs-image-scale, 100%);
+  max-width: none;
+  height: auto;
+  transform: translate(
+    calc(var(--tabs-image-position-x, 50%) * -1),
+    calc(var(--tabs-image-position-y, 50%) * -1)
+  );
+}
+
+.tabs-image b {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--color-text-inverse);
+  font: 800 24px/1 var(--font-family-latin);
+}
+
+@media (max-width: 719px) {
+  .tabs {
+    background: var(--color-background);
+  }
+
+  .is-few {
+    --tabs-item-height: 88px;
+  }
+
+  .is-mid {
+    --tabs-column-count: 5;
+    --tabs-item-height: 64px;
+  }
+
+  .is-many {
+    --tabs-column-count: 6;
+    --tabs-item-height: 60px;
+  }
+
+  .is-few .tabs-item:first-child,
+  .is-mid .tabs-item:nth-child(5n + 1),
+  .is-many .tabs-item:nth-child(6n + 1) {
+    --tabs-item-left-skew-offset: 0px;
+    --tabs-item-border-left-width: 0px;
+  }
+
+  .is-few .tabs-item:last-child,
+  .is-mid .tabs-item:nth-child(5n),
+  .is-many .tabs-item:nth-child(6n) {
+    --tabs-item-right-skew-offset: 0px;
+    --tabs-item-border-right-width: 0px;
+  }
+
+  /* 圖比格子小一圈，露出來的底色就是框線。--tabs-item-border-width 框線粗細；--tabs-item-border-left-width --tabs-item-border-right-width 左、右框線，貼著畫面邊緣時是 0 */
+  .tabs-item {
+    --tabs-item-border-width: 2px;
+    width: calc(100% + var(--tabs-item-skew-offset));
+    margin-left: calc(var(--tabs-item-skew-offset) / -2);
+  }
+
+  .tabs-image {
+    position: absolute;
+    inset: 0;
+    background: var(--color-background-inverse);
+    clip-path: polygon(
+      calc(
+          var(--tabs-item-left-skew-offset) +
+            var(--tabs-item-border-left-width, var(--tabs-item-border-width))
+        )
+        var(--tabs-item-border-width),
+      calc(100% - var(--tabs-item-border-right-width, var(--tabs-item-border-width)))
+        var(--tabs-item-border-width),
+      calc(
+          100% - var(--tabs-item-right-skew-offset) -
+            var(--tabs-item-border-right-width, var(--tabs-item-border-width))
+        )
+        calc(100% - var(--tabs-item-border-width)),
+      var(--tabs-item-border-left-width, var(--tabs-item-border-width))
+        calc(100% - var(--tabs-item-border-width))
+    );
+  }
+
+  .tabs-text {
+    display: none;
+  }
+
+  .tabs-item img {
+    filter: saturate(0.55) brightness(0.82);
+  }
+
+  .tabs-item[aria-selected="true"] {
+    --tabs-item-border-width: 6px;
+    background: var(--color-background-accent);
+  }
+
+  .tabs-item[aria-selected="true"] img {
+    filter: none;
+  }
+
+  .tabs-item:focus-visible {
+    --tabs-item-border-width: 6px;
+    outline: 0;
+    background: var(--color-background-inverse);
+  }
+}
+
+@media (min-width: 720px) {
+  /* --tabs-row-count 列數；--tabs-height 整個名冊的高度（每列上面有 3px 的線），舞台用一屏扣掉它。只有一部時沒有名冊 */
+  .game,
+  .novel {
+    --tabs-column-count: 4;
+    --tabs-row-count: var(--tabs-columns-4-row-count);
+    --tabs-item-height: clamp(68px, 7svh, 140px);
+    --tabs-height: calc((var(--tabs-item-height) + 3px) * var(--tabs-row-count));
+  }
+
+  :is(.game, .novel):not(:has(.tabs)) {
+    --tabs-height: 0px;
+  }
+
+  .tabs {
+    row-gap: 3px;
+    padding: 3px calc(clamp(48px, var(--page-padding-inline), 64px) + 3px) 0 0;
+    background: var(--color-background);
+  }
+
+  /* 留給箭頭方塊的位置 */
+  .tabs::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 3px;
+    bottom: 0;
+    width: clamp(48px, var(--page-padding-inline), 64px);
+    background: var(--color-background-inverse);
+  }
+
+  /* 每一格往兩側伸進鄰格各半個位移，右邊留 --tabs-item-gap 的間隔。
+     每列頭尾的那一格（下面依欄數指定）把外側的位移設成 0，寬度和位置就會跟著切直 */
+  .tabs-item {
+    --tabs-item-gap: 3px;
+    width: calc(
+      100% + (var(--tabs-item-left-skew-offset) + var(--tabs-item-right-skew-offset)) / 2 -
+        var(--tabs-item-gap)
+    );
+    margin-left: calc(var(--tabs-item-left-skew-offset) / -2);
+    background: var(--color-background-inverse);
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+  }
+
+  .tabs-image {
+    position: relative;
+    flex: none;
+    width: calc(var(--tabs-item-height) * 1.42);
+    height: 100%;
+    background: var(--color-background-brand);
+    clip-path: polygon(
+      var(--tabs-item-left-skew-offset) 0,
+      100% 0,
+      calc(100% - var(--tabs-item-skew-offset)) 100%,
+      0 100%
+    );
+  }
+
+  .tabs-image b {
+    background: var(--color-background-brand-subtle);
+  }
+
+  .tabs-text {
+    min-width: 0;
+    padding-right: calc(var(--tabs-item-skew-offset) - 2px);
+  }
+
+  .tabs-text b {
+    display: block;
+    font-weight: 900;
+    font-size: clamp(17px, 1.7svh, 26px);
+    line-height: 1.3;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .tabs-text small {
+    display: block;
+    margin-top: 3px;
+    color: var(--color-text-inverse-secondary);
+    font-weight: 500;
+    font-size: var(--font-size-label);
+    line-height: 1.4;
+  }
+
+  .tabs-item img {
+    filter: saturate(0.6) brightness(0.85);
+  }
+
+  .tabs-item:hover {
+    background: var(--color-background-brand-subtle);
+    color: var(--color-text-inverse);
+  }
+
+  .tabs-item:hover small {
+    color: var(--color-text-inverse);
+  }
+
+  .tabs-item:hover img,
+  .tabs-item[aria-selected="true"] img {
+    filter: none;
+  }
+
+  .tabs-item[aria-selected="true"] {
+    background: var(--color-background-accent);
+    color: var(--color-text-primary);
+  }
+
+  .tabs-item[aria-selected="true"] small {
+    color: var(--color-text-primary);
+  }
+
+  .tabs-item:focus-visible {
+    outline: 0;
+    background: var(--color-layer);
+    color: var(--color-text-primary);
+  }
+
+  .tabs-item:focus-visible small {
+    color: var(--color-text-primary);
+  }
+
+  :is(.game, .novel):has(.is-mid, .is-many) {
+    --tabs-item-height: 64px;
+  }
+
+  :is(.is-mid, .is-many) .tabs-item {
+    gap: var(--space-8);
+  }
+
+  :is(.is-mid, .is-many) .tabs-text b {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: var(--font-size-body-small);
+    word-break: normal;
+  }
+
+  :is(.is-mid, .is-many) .tabs-text small {
+    display: none;
+  }
+}
+
+/* 欄數：四部以內兩欄（全螢幕和平板橫放一列），更多時三、四、六欄 */
+@media (min-width: 720px) and (max-width: 1279px) {
+  :is(.game, .novel):has(.is-few) {
+    --tabs-column-count: 2;
+    --tabs-row-count: var(--tabs-columns-2-row-count);
+  }
+
+  .is-few .tabs-item:nth-child(2n + 1) {
+    --tabs-item-left-skew-offset: 0px;
+  }
+
+  .is-few .tabs-item:nth-child(2n) {
+    --tabs-item-right-skew-offset: 0px;
+    --tabs-item-gap: 0px;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 1279px) {
+  @container main (max-width: 839px) {
+    :is(.game, .novel):has(.is-mid, .is-many) {
+      --tabs-column-count: 3;
+      --tabs-row-count: var(--tabs-columns-3-row-count);
+    }
+
+    :is(.is-mid, .is-many) .tabs-item:nth-child(3n + 1) {
+      --tabs-item-left-skew-offset: 0px;
+    }
+
+    :is(.is-mid, .is-many) .tabs-item:nth-child(3n) {
+      --tabs-item-right-skew-offset: 0px;
+      --tabs-item-gap: 0px;
+    }
+  }
+
+  @container main (min-width: 840px) {
+    :is(.is-mid, .is-many) .tabs-item:nth-child(4n + 1) {
+      --tabs-item-left-skew-offset: 0px;
+    }
+
+    :is(.is-mid, .is-many) .tabs-item:nth-child(4n) {
+      --tabs-item-right-skew-offset: 0px;
+      --tabs-item-gap: 0px;
+    }
+  }
+}
+
+/* 平板橫放：高度不夠，四部以內改排一列。先還原兩欄時設的切邊 */
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 900px) {
+  @container main (min-width: 840px) {
+    :is(.game, .novel):has(.is-few) {
+      --tabs-column-count: var(--tabs-item-count);
+      --tabs-row-count: 1;
+    }
+
+    .is-few .tabs-item:nth-child(n) {
+      --tabs-item-left-skew-offset: var(--tabs-item-skew-offset);
+      --tabs-item-right-skew-offset: var(--tabs-item-skew-offset);
+      --tabs-item-gap: 3px;
+      gap: var(--space-8);
+    }
+
+    .is-few .tabs-image {
+      width: var(--tabs-item-height);
+    }
+
+    .is-few .tabs-text {
+      padding-right: var(--space-16);
+    }
+
+    .is-few .tabs-text b {
+      font-size: var(--font-size-body-small);
+      word-break: normal;
+    }
+
+    .is-few .tabs-text small {
+      display: none;
+    }
+
+    .is-few .tabs-item:first-child {
+      --tabs-item-left-skew-offset: 0px;
+    }
+
+    .is-few .tabs-item:last-child {
+      --tabs-item-right-skew-offset: 0px;
+      --tabs-item-gap: 0px;
+    }
+  }
+}
+
+@media (min-width: 1280px) {
+  .game,
+  .novel {
+    --tabs-column-count: 6;
+    --tabs-row-count: var(--tabs-columns-6-row-count);
+    --tabs-item-height: 112px;
+  }
+
+  :is(.game, .novel):has(.is-mid, .is-many) {
+    --tabs-item-height: 80px;
+  }
+
+  :is(.is-mid, .is-many) .tabs-item:nth-child(6n + 1) {
+    --tabs-item-left-skew-offset: 0px;
+  }
+
+  :is(.is-mid, .is-many) .tabs-item:nth-child(6n) {
+    --tabs-item-right-skew-offset: 0px;
+    --tabs-item-gap: 0px;
+  }
+
+  .is-few .tabs-text {
+    padding-right: calc(var(--tabs-item-skew-offset) + 6px);
+  }
+
+  .is-few .tabs-text b {
+    font-size: clamp(17px, 1.15cqw, 22px);
+  }
+
+  :is(.game, .novel):has(.is-few) {
+    --tabs-column-count: var(--tabs-item-count);
+    --tabs-row-count: 1;
+  }
+
+  .is-few .tabs-item:first-child {
+    --tabs-item-left-skew-offset: 0px;
+  }
+
+  .is-few .tabs-item:last-child {
+    --tabs-item-right-skew-offset: 0px;
+    --tabs-item-gap: 0px;
+  }
+}
+
+@media (min-width: 1280px) {
+  @container main (max-width: 1599px) {
+    .is-few .tabs-image {
+      width: calc(var(--tabs-item-height) * 1.15);
+    }
+  }
+}
+
+/* ---------- 遊戲 ---------- */
+.game {
+  background: var(--color-background-brand);
+  color: var(--color-text-inverse);
+}
+
+.game.is-live .work:not(.is-active) {
+  display: none;
+}
+
+/* 作品名：
+     --game-title-font-size   eraTCL 剛好撐滿欄寬的字級。它的字寬是 3.42em，所以是欄寬 × .292
+     --game-title-max-font-size   其他名稱依實際長度算出的上限（works.js）
+     --game-title-height-ratio  字佔的高度，以字級為 1 */
+.game h3 {
+  --game-title-height-ratio: 0.74;
+  font-weight: 800;
+  font-size: min(var(--game-title-font-size), var(--game-title-max-font-size, 100vw));
+  line-height: 0.74;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.game h3:not([lang="en"]) {
+  --game-title-height-ratio: 1.06;
+  font-family: var(--font-family-cjk);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.game h3.is-two-line {
+  --game-title-height-ratio: 2.12;
+  white-space: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+
+.game-horizon {
+  display: block;
+  height: 2px;
+  background: var(--color-border-inverse);
+}
+
+/* 原圖很暗，提亮後才看得到臉 */
+.game .work-image img {
+  filter: brightness(1.35) contrast(1.08);
+}
+
+.game .tabs {
+  background: var(--color-background-brand);
+}
+
+.game .tabs-item img {
+  filter: saturate(0.7) brightness(1.15);
+}
+
+.game .tabs-item[aria-selected="true"] img {
+  filter: brightness(1.35) contrast(1.08);
+}
+
+.game-content dl {
+  display: grid;
+}
+
+.game-content dt {
+  color: var(--color-text-inverse-secondary);
+  font-weight: 500;
+  font-size: var(--font-size-label);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+
+.game-content dd {
+  font-weight: 900;
+  font-size: var(--font-size-heading-small);
+  line-height: 1.4;
+}
+
+/* 標語：三行的開頭落在一條 5:2 斜線上，和主斜線平行；結尾落在另一條線上，每行往右多 .2em。
+   字形、字距都維持正常，這三行的自然長度剛好等差；只微調行首（--game-tagline-line-offset，寫在 works.js）。整組寬 6.4 × --game-tagline-font-size */
+.game-tagline {
+  --game-tagline-line-height: 1.2em;
+  --game-tagline-skew-offset: calc(var(--game-tagline-line-height) * 0.4);
+  width: max-content;
+  font: 800 var(--game-tagline-font-size)/var(--game-tagline-line-height) var(--font-family-latin);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.game-tagline > span {
+  display: block;
+  padding-left: calc(var(--game-tagline-line-skew-offset, 0em) + var(--game-tagline-line-offset));
+  word-spacing: 0.03em;
+}
+
+.game-tagline > span:nth-last-child(2) {
+  --game-tagline-line-skew-offset: var(--game-tagline-skew-offset);
+}
+
+.game-tagline > span:nth-last-child(3) {
+  --game-tagline-line-skew-offset: calc(var(--game-tagline-skew-offset) * 2);
+}
+
+@media (max-width: 719px) {
+  /* 手機：欄名牌、作品名、斜切封面（標語在左）、名冊、資料。封面吃掉剩下的高度 */
+  .game {
+    --game-title-font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.292);
+    --game-tagline-font-size: clamp(19px, 6.4cqw, 40px);
+  }
+
+  .js .game {
+    display: grid;
+    grid-template: 46px 140px 2px minmax(176px, 1fr) auto auto / 100%;
+  }
+
+  .js .game .work-container,
+  .js .game .work.is-active {
+    display: contents;
+  }
+
+  .game h3 {
+    grid-area: 2 / 1;
+    align-self: end;
+    margin: 0 var(--page-padding-inline) 0 calc(var(--page-padding-inline) - 4px);
+    font-size: min(
+      var(--game-title-font-size),
+      var(--game-title-max-font-size, 100vw),
+      126px / var(--game-title-height-ratio)
+    ); /* 兩行也收在 140px 的標題列裡 */
+  }
+
+  .game h3:not([lang="en"]) {
+    margin-bottom: var(--space-8);
+  }
+
+  .game .game-horizon {
+    grid-area: 3 / 1;
+  }
+
+  /* 斜線：--game-slash-right-position-x 底端的右緣，--game-slash-skew-offset 上下端的水平位移，寬 16px */
+  .js .game .work-image {
+    --game-slash-right-position-x: calc(57% - 20cqh);
+    --game-slash-skew-offset: 40cqh;
+    grid-area: 4 / 1;
+    position: relative;
+    overflow: clip;
+    container-type: size;
+  }
+
+  .js .game .work-image::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--color-background-accent);
+    clip-path: polygon(
+      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset) - 16px) 0,
+      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
+      var(--game-slash-right-position-x) 100%,
+      calc(var(--game-slash-right-position-x) - 16px) 100%
+    );
+  }
+
+  .js .game .work-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--color-background-brand);
+    clip-path: polygon(
+      0 0,
+      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
+      var(--game-slash-right-position-x) 100%,
+      0 100%
+    );
+  }
+
+  /* --game-image-width 圖寬。圖上兩眼之間（離左緣 .49、離上緣 .409 倍圖寬）對準封面寬的 78.5%、高的 49% */
+  .js .game .work-image img {
+    --game-image-width: max(400px, 150cqh);
+    position: absolute;
+    left: calc(78.5cqw - 0.49 * var(--game-image-width));
+    top: calc(49cqh - 0.409 * var(--game-image-width));
+    width: var(--game-image-width);
+    max-width: none;
+    height: auto;
+  }
+
+  .js .game .game-tagline {
+    grid-area: 4 / 1;
+    z-index: 2;
+    padding: var(--space-20) 0 0 var(--page-padding-inline);
+  }
+
+  .game .tabs {
+    grid-area: 5 / 1;
+  }
+
+  .game .tabs-item:focus-visible {
+    background: var(--color-layer);
+  }
+
+  .game-content {
+    grid-area: 6 / 1;
+    padding: var(--space-20) var(--page-padding-inline) var(--space-24);
+  }
+
+  .game-content dl {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: var(--space-12);
+  }
+
+  /* 高度是整數，封面底部才不會透出細縫 */
+  .game-content dd {
+    font-size: var(--font-size-body-large);
+    line-height: var(--line-height-body-large);
+  }
+
+  .game-content > p {
+    margin-top: var(--space-12);
+  }
+}
+
+@media (min-width: 720px) {
+  .game .tabs-item:hover img {
+    filter: brightness(1.35) contrast(1.08);
+  }
+
+  .game .work-container {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: calc(var(--space-64) * -1);
+  }
+
+  .js .game .work-image {
+    overflow: clip;
+  }
+
+  .js .game .work-image img {
+    position: absolute;
+    width: var(--game-image-width);
+    max-width: none;
+    height: auto;
+  }
+
+  /* 主斜線：右邊的梅紫蓋住封面 */
+  .js .game .work-image::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--color-background-brand);
+    transform: skewX(-21.8deg);
+  }
+}
+
+@media (min-width: 720px) and (max-width: 1279px) {
+  /* 分頁視窗：標題在上，封面在斜線右邊、標語在左，資料在下 */
+  .game {
+    --game-title-font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.292);
+
+    /* 封面的高：一屏扣掉名冊、其他各列和作品名（21.6cqw ＝ 29.2cqw × .74） */
+    --game-image-height: clamp(
+      280px,
+      calc(var(--section-min-height) - var(--tabs-height) - 246px - 21.6cqw),
+      92cqw
+    );
+
+    /* 標語的字級：不碰到右邊的斜線 */
+    --game-tagline-font-size: min(
+      clamp(40px, 4.4svh, 84px),
+      (
+          34cqw - var(--work-slash-width) - var(--page-padding-inline) + var(--game-image-height) *
+            0.4 - 28px
+        ) /
+        7.9
+    );
+  }
+
+  .js .game .work {
+    display: grid;
+    grid-template: 1fr 2px var(--game-image-height) auto / 100%;
+    padding-top: var(--space-64);
+  }
+
+  .game h3 {
+    align-self: end;
+    margin: var(--space-32) var(--page-padding-inline) 0 calc(var(--page-padding-inline) - 0.03em);
+  }
+
+  .game h3:not([lang="en"]) {
+    margin-bottom: var(--space-8);
+  }
+
+  .js .game .work-image {
+    --game-image-width: max(88cqw, 1.3 * var(--game-image-height));
+    grid-area: 3 / 1;
+    position: relative;
+  }
+
+  .js .game .work-image img {
+    left: calc(70cqw - 0.49 * var(--game-image-width));
+    top: calc(0.46 * var(--game-image-height) - 0.409 * var(--game-image-width));
+  }
+
+  .js .game .work-image::after {
+    right: 66cqw;
+    width: 120cqw;
+    border-right: var(--work-slash-width) solid var(--color-border-accent);
+    transform-origin: 100% 100%;
+  }
+
+  .js .game .game-tagline {
+    grid-area: 3 / 1;
+    z-index: 1;
+    padding: var(--space-24) var(--page-padding-inline);
+  }
+
+  .game-content {
+    padding: var(--space-20) var(--page-padding-inline) var(--space-32);
+  }
+
+  .game-content dl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .game-content > p {
+    margin-top: var(--space-16);
+  }
+}
+
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 900px) {
+  /* 平板橫放：標題縮小一級，整段才收得進一屏 */
+  .game {
+    --game-title-font-size: min((100cqw - 2 * var(--page-padding-inline)) * 0.292, 25svh);
+    --game-image-height: clamp(
+      220px,
+      calc(
+        var(--section-min-height) - var(--tabs-height) - 262px - var(--game-title-font-size) * 0.74
+      ),
+      92cqw
+    );
+  }
+
+  .game h3 {
+    margin-top: var(--space-20);
+  }
+
+  .game-content {
+    padding: var(--space-16) var(--page-padding-inline) var(--space-20);
+  }
+
+  .game-content > p {
+    margin-top: var(--space-8);
+  }
+}
+
+@media (min-width: 1280px) {
+  /* 全螢幕：封面在左、斜線、作品名站在白色地平線上 */
+  .game {
+    --game-slash-left: 33cqw; /* 斜線底端的左緣 */
+    --game-horizon-bottom: 212px; /* 地平線離底的高度，也是資料欄的高 */
+    --game-title-left: calc(
+      var(--game-slash-left) + var(--work-slash-width) + var(--game-horizon-bottom) * 0.4 + 11cqw
+    ); /* 作品名和資料欄的左緣 */
+    --game-title-width: calc(
+      100cqw - var(--page-padding-inline) - var(--game-title-left)
+    ); /* 作品名的欄寬 */
+    --game-title-font-size: calc(var(--game-title-width) * 0.292);
+    --game-tagline-top: clamp(40px, 7svh, 84px); /* 標語的上緣 */
+
+    /* 標語的字級：視窗矮、名冊多列時先縮標語，留高度給作品名 */
+    --game-tagline-font-size: min(
+      clamp(44px, 4.2cqw, 104px),
+      (
+          var(--section-min-height) - var(--tabs-height) - var(--game-horizon-bottom) -
+            var(--game-tagline-top) - 24px
+        ) *
+        0.175
+    );
+  }
+
+  /* --game-height 舞台的高 */
+  .game .work-container {
+    --game-height: calc(var(--section-min-height) - var(--tabs-height));
+    min-height: var(--game-height);
+  }
+
+  .js .game .work-image {
+    --game-image-width: max(70cqw, 118svh);
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--game-slash-left) + 42cqw);
+  }
+
+  .js .game .work-image img {
+    left: calc(var(--game-image-width) * -0.057);
+    top: calc(var(--game-image-width) * -0.1);
+  }
+
+  .js .game .work-image::after {
+    left: var(--game-slash-left);
+    right: -100cqw;
+    border-left: var(--work-slash-width) solid var(--color-border-accent);
+    transform-origin: 0 100%;
+  }
+
+  /* 蓋在封面的梅紫斜面之上 */
+  .js .game :is(h3, .game-horizon, .game-tagline, .game-content) {
+    z-index: 1;
+  }
+
+  /* 視窗矮、名冊多列時，作品名不撞到上面的標語（高 3.6 × --game-tagline-font-size：三行，行高 1.2） */
+  .game h3 {
+    position: absolute;
+    left: var(--game-title-left);
+    bottom: var(--game-horizon-bottom);
+    width: var(--game-title-width);
+    margin: 0 0 -1px -0.03em;
+    font-size: min(
+      var(--game-title-font-size),
+      var(--game-title-max-font-size, 100vw),
+      (
+          var(--game-height) - var(--game-horizon-bottom) - var(--game-tagline-top) -
+            var(--game-tagline-font-size) * 3.6 - 24px
+        ) /
+        var(--game-title-height-ratio)
+    );
+  }
+
+  /* 中文的筆畫比英文低 */
+  .game h3:not([lang="en"]) {
+    margin-bottom: var(--space-8);
+  }
+
+  .game .game-horizon {
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--game-horizon-bottom) - 2px);
+    left: calc(
+      var(--game-slash-left) + var(--work-slash-width) + var(--game-horizon-bottom) * 0.4
+    ); /* 斜線在這個高度的右緣 */
+  }
+
+  /* 標語和主斜線平行：以最後一列的下緣算起點 */
+  .js .game .game-tagline {
+    position: absolute;
+    top: var(--game-tagline-top);
+    left: calc(
+      var(--game-slash-left) + var(--work-slash-width) +
+        (var(--game-height) - var(--game-tagline-top) - var(--game-tagline-font-size) * 3.6) * 0.4 +
+        var(--game-tagline-font-size) * 0.6
+    );
+  }
+
+  .game-content {
+    position: absolute;
+    left: var(--game-title-left);
+    right: var(--page-padding-inline);
+    bottom: 0;
+    height: var(--game-horizon-bottom);
+    padding-top: var(--space-24);
+  }
+
+  .game-content dl {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+
+  .game-content > p {
+    margin-top: var(--space-16);
+  }
+}
+
+/* ---------- 小說 ---------- */
+.novel .novel-genre {
+  font-weight: 700;
+  font-size: var(--font-size-heading-small);
+  line-height: 1.4;
+}
+
+/* 一個 span 是作者自己換的一行 */
+.novel-description span {
+  display: block;
+}
+
+.novel-description p + p {
+  margin-top: 0.8em;
+}
+
+.js .work-panel {
+  position: absolute;
+  inset: 0 -60% 0 var(--novel-slash-left);
+  background: var(--color-background-brand);
+  border-left: var(--work-slash-width) solid var(--color-border-accent);
+  transform: skewX(-21.8deg);
+  transform-origin: 0 100%;
+}
+
+.js .novel .work-container {
+  flex: 1;
+  margin-top: calc(var(--section-heading-height) * -1);
+  padding-top: var(--section-heading-height);
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* 全部疊在同一格，高度由最長的那部決定，切換時名冊不會跳動 */
+.js .novel .work {
+  grid-area: 1 / 1;
+  margin-left: var(--page-padding-inline);
+}
+
+.js .novel .work:not(.is-active) {
+  visibility: hidden;
+}
+
+.js .novel .work-image {
+  position: absolute;
+  right: 0;
+}
+
+.js .novel .work-image img {
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+
+.novel h3 {
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 1279px) {
+  /* 上下兩區：上面是書名和封面，封面貼齊右上角，主斜線從它後面露出左下一角；下面是內文，用整行的寬度。
+       --novel-title-top 書名的上緣   --novel-image-top 封面的上緣   --novel-image-height --novel-image-width 封面的高、寬
+       --novel-slash-bottom-width 斜線在封面底端露出的寬   --novel-column-gap 文字離封面多遠   --novel-title-width 封面左邊的欄寬   --novel-description-width 內文的欄寬 */
+  .novel {
+    --novel-height: calc(var(--section-min-height) - var(--tabs-height));
+    --novel-title-top: calc(var(--section-heading-height) + clamp(16px, 3svh, 40px));
+    --novel-image-top: 0px;
+    --novel-image-height: min(70cqw, var(--novel-height) * 0.47);
+    --novel-image-width: calc(var(--novel-image-height) * 0.6264);
+    --novel-slash-bottom-width: calc(var(--novel-image-height) * 0.17);
+    --novel-slash-left: calc(100cqw - var(--novel-image-width) - var(--novel-slash-bottom-width));
+    --novel-column-gap: clamp(14px, 2.6cqw, 28px);
+    --novel-title-width: calc(
+      100cqw - var(--novel-image-width) - var(--page-padding-inline) - var(--novel-column-gap)
+    );
+    --novel-description-width: calc(100cqw - 2 * var(--page-padding-inline));
+  }
+
+  .js .work-panel {
+    bottom: auto;
+    height: calc(var(--novel-image-top) + var(--novel-image-height));
+  }
+
+  .js .novel .work-image {
+    top: var(--novel-image-top);
+    height: var(--novel-image-height);
+  }
+
+  .js .novel .work {
+    margin-right: var(--page-padding-inline);
+    padding-top: calc(var(--novel-title-top) - var(--section-heading-height));
+  }
+
+  .js .novel .novel-header {
+    width: var(--novel-title-width);
+    min-height: calc(var(--novel-image-top) + var(--novel-image-height) - var(--novel-title-top));
+  }
+
+  /* 一行五個字撐滿封面左邊，三行不超過封面的高 */
+  .novel h3 {
+    font-size: clamp(
+      24px,
+      min(var(--novel-title-width) / 5, var(--novel-image-height) * 0.19),
+      84px
+    );
+  }
+
+  .novel .novel-genre {
+    margin-top: var(--space-8);
+  }
+
+  .novel-description {
+    /* 左右對齊；欄寬取整數個字，字距才不會被拉開；行首的「不留半格空白 */
+    max-width: var(--page-text-max-width);
+    max-width: round(down, min(100%, var(--page-text-max-width)), 1em);
+    font-size: clamp(
+      14px,
+      min(var(--novel-description-width) / 36.05, 1.65svh),
+      30px
+    ); /* 一行 36 個字；視窗太矮時再小一點 */
+    line-height: 1.75;
+    text-align: justify;
+    text-spacing-trim: trim-start;
+  }
+
+  .js .novel-description {
+    padding: var(--space-24) 0;
+  }
+
+  .novel-description span + span {
+    margin-top: 0.4em;
+  }
+
+  .novel-description p + p {
+    margin-top: 1.1em;
+  }
+}
+
+@media (max-width: 719px) {
+  .novel {
+    --section-heading-height: 46px;
+    --work-slash-width: 16px;
+    --tabs-height: 88px;
+    --novel-image-height: min(66cqw, 47svh);
+  }
+
+  .novel h3 {
+    line-height: 1.16;
+  }
+
+  .novel .novel-genre {
+    margin-top: var(--space-8);
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    font-size: var(--font-size-body-small);
+  }
+
+  .novel-description {
+    font-size: var(--font-size-body);
+  }
+
+  .js .novel-description {
+    padding-top: var(--space-16);
+  }
+}
+
+/* 橫式：高度不夠上下排，內文改放在封面左邊，仍然是固定寬度的一欄 */
+@media (max-width: 1279px) and (min-aspect-ratio: 1/1) {
+  @container main (min-width: 600px) {
+    /* 寬度不小於高度：文字全部排在封面左邊的一欄 */
+    .novel {
+      --novel-image-top: var(--novel-title-top);
+      --novel-image-height: min(55.9cqw, var(--novel-height) - var(--novel-title-top));
+      --novel-title-width: calc(
+        100cqw - var(--novel-image-width) - var(--novel-slash-bottom-width) -
+          var(--page-padding-inline) - var(--novel-column-gap)
+      );
+      --novel-description-width: var(--novel-title-width);
+    }
+
+    .js .novel .work {
+      width: var(--novel-title-width);
+      margin-right: 0;
+    }
+
+    .js .novel .novel-header {
+      width: auto;
+      min-height: 0;
+    }
+
+    .js .novel-description {
+      padding: var(--space-12) 0 var(--space-20);
+    }
+  }
+}
+
+/* 手機的內文比畫面長時，名冊停在畫面底部，換作品不必捲動。最多露出兩列，橫放時不停，才不會擋掉太多內文 */
+@media (max-width: 719px) and (min-height: 480px) {
+  .novel .tabs {
+    position: sticky;
+    bottom: 0;
+  }
+
+  .novel .is-many {
+    bottom: min(0px, (2 - var(--tabs-columns-6-row-count)) * var(--tabs-item-height));
+  }
+}
+
+@media (min-width: 1280px) {
+  .novel {
+    --novel-height: calc(var(--section-min-height) - var(--tabs-height)); /* 舞台的高 */
+    --novel-image-height: min(var(--novel-height), 55.9cqw); /* 封面的高：最寬 35cqw */
+
+    /* 斜線底端的左緣。1.0264 ＝ 封面寬（高 × .6264）＋ 斜線位移（高 × .4） */
+    --novel-slash-left: min(
+      48cqw,
+      100cqw - 1.0264 * var(--novel-image-height) - var(--work-slash-width) - 6px
+    );
+    --novel-description-padding-top: clamp(28px, 4.6svh, 56px);
+    --novel-description-padding-bottom: 24px; /* 文字欄的上下內距 */
+  }
+
+  .js .novel .work-image {
+    bottom: 0;
+    height: min(100%, 55.9cqw);
+  }
+
+  .js .novel .work {
+    padding: var(--novel-description-padding-top) 0 var(--novel-description-padding-bottom);
+  }
+
+  .novel h3 {
+    font-size: clamp(60px, 5.3cqw, 120px);
+    white-space: nowrap;
+  }
+
+  .novel h3.is-long {
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .novel .novel-genre {
+    margin: var(--space-12) 0 var(--space-16);
+  }
+
+  .novel-description {
+    max-width: var(--page-text-max-width);
+  }
+
+  /* 內文太長時，先用掉下內距（留 6px），再撐高這一段 */
+  .js .novel-description {
+    margin-bottom: calc(6px - var(--novel-description-padding-bottom));
+  }
+
+  /* 行寬跟著主斜線走：一個看不見的浮動元素佔住斜線以右，越上面的行越寬。高度從底部算起，內文再長也對得上。
+     --novel-description-right-position-x 最後一行的右緣，離斜線 32px */
+  .js .novel .work::before {
+    --novel-description-right-position-x: calc(
+      var(--novel-slash-left) - var(--page-padding-inline) - 32px
+    );
+    content: "";
+    float: right;
+    width: 100%;
+    height: 100%;
+    min-height: calc(
+      var(--novel-height) - var(--section-heading-height) - var(--novel-description-padding-top) -
+        var(--novel-description-padding-bottom)
+    ); /* 瀏覽器估算段落高度時不看百分比，沒有這行會估得太矮 */
+    shape-outside: polygon(
+      calc(var(--novel-description-right-position-x) + var(--novel-height) * 0.4)
+        calc(100% - var(--novel-height)),
+      100% calc(100% - var(--novel-height)),
+      100% 100%,
+      var(--novel-description-right-position-x) 100%
+    );
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 900px) {
+  .novel {
+    --novel-description-padding-top: 24px;
+    --novel-description-padding-bottom: 20px;
+  }
+
+  .novel h3 {
+    font-size: clamp(44px, 4cqw, 64px);
+  }
+
+  .novel .novel-genre {
+    margin: var(--space-8) 0 var(--space-8);
+    font-size: var(--font-size-body-large);
+  }
+
+  .novel-description {
+    font-size: var(--font-size-body-small);
+    line-height: 1.65;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 900px) {
+  :is(.game, .novel):has(.is-mid, .is-many) {
+    --tabs-item-height: 64px;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 720px) {
+  .game,
+  .novel {
+    --tabs-item-height: 88px;
+  }
+
+  .novel {
+    --novel-description-padding-bottom: 14px;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 600px) {
+  .game,
+  .novel {
+    --tabs-item-height: 80px;
+  }
+
+  .novel {
+    --novel-description-padding-top: 14px;
+    --novel-description-padding-bottom: 10px;
+  }
+
+  .novel-description {
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 900px),
+  (min-width: 720px) and (max-width: 1279px) and (min-aspect-ratio: 1/1) {
+  /* 書名改成兩行，最長的一行約 7.5 個字 */
+  .novel h3 {
+    font-size: min(7svh, var(--novel-title-width) / 7.6);
+  }
+
+  .novel-description {
+    line-height: 1.6;
+  }
+
+  .novel-description span + span {
+    margin-top: 0.25em;
+  }
+
+  .novel-description p + p {
+    margin-top: 0.8em;
+  }
+}
+
+/* 全螢幕、橫向和較矮的視窗：書名最多兩行，只留最後一個換行 */
+@media (min-width: 1280px),
+  (min-width: 720px) and (max-height: 900px),
+  (min-width: 720px) and (min-aspect-ratio: 1/1) {
+  .novel h3 br:not(:last-of-type) {
+    display: none;
+  }
+}
+
+/* 高的視窗（直式平板、直放的螢幕）：內文跟著高度放大一點 */
+@media (min-width: 720px) and (max-width: 1279px) and (max-aspect-ratio: 1/1) {
+  .about-content,
+  .contact-description {
+    font-size: clamp(17px, 1.5svh, 28px);
+    line-height: 1.7;
+  }
+
+  .game-content dt,
+  .about-content dt {
+    font-size: clamp(14px, 1.2svh, 21px);
+  }
+
+  .game-content dd,
+  .novel .novel-genre {
+    font-size: clamp(24px, 2.1svh, 38px);
+  }
+}
+
+/* ---------- 進場與切換作品 ---------- */
+/* prettier-ignore */
+@media (prefers-reduced-motion: no-preference) {
+  .game:is(.is-entering, .is-swapping) .is-active h3                                { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: rise; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-horizon                     { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: grow-x; transform-origin: left; }
+  .game:is(.is-entering, .is-swapping) .is-active .work-image::after                { --animation-delay-ratio: .2;  --animation-duration-ratio: .6; animation-name: wipe-down; }
+  .game:is(.is-entering, .is-swapping) .is-active .work-image img                   { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
+  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(1) { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(2) { --animation-delay-ratio: .73; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(3) { --animation-delay-ratio: .81; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-content                     { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .novel:is(.is-entering, .is-swapping) .is-active h3                               { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .novel:is(.is-entering, .is-swapping) .work-panel                                 { --animation-delay-ratio: .2;  --animation-duration-ratio: .8; animation-name: plane-open; }
+  .novel:is(.is-entering, .is-swapping) .is-active .novel-genre                     { --animation-delay-ratio: .45; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .novel:is(.is-entering, .is-swapping) .is-active .work-image                      { --animation-delay-ratio: .7;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
+  .novel:is(.is-entering, .is-swapping) .is-active .novel-description               { --animation-delay-ratio: .8;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .is-entering .tabs                                                                { --animation-delay-ratio: 1;   --animation-duration-ratio: .6; animation-name: wipe-right; }
+}
+
+/* prettier-ignore */
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+  /* 手機的斜線和色面是用裁切做的，從斜線的形狀展開 */
+  .game:is(.is-entering, .is-swapping) .is-active .work-image::after  {                                                              animation-name: none; }
+  .game:is(.is-entering, .is-swapping) .is-active .work-image::before { --animation-delay-ratio: .2; --animation-duration-ratio: .6; animation-name: cover-slash; }
+}
+
+/* 斜線先劈到底，梅紫再往右展開 */
+@keyframes plane-open {
+  from {
+    clip-path: inset(0 calc(100% - var(--work-slash-width)) 100% 0);
+  }
+
+  45% {
+    clip-path: inset(0 calc(100% - var(--work-slash-width)) 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes cover-slash {
+  from {
+    clip-path: polygon(
+      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset) - 16px) 0,
+      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
+      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
+      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset) - 16px) 0
+    );
+  }
+}

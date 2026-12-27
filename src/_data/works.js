@@ -14,22 +14,42 @@
 export default {
   games: [
     {
-      file: "1-eratcl", lang: "en", title: "eraTCL", lines: ["eraTCL"], genre: "開發中",
-      width: 560, height: 818, large: 832,
+      file: "1-eratcl",
+      lang: "en",
+      title: "eraTCL",
+      lines: ["eraTCL"],
+      genre: "開發中",
+      width: 560,
+      height: 818,
+      large: 832,
       alt: "eraTCL 封面：站在昏暗門口、抬頭望向鏡頭的短髮女孩",
       face: { zoom: "150%", x: "49%", y: "34%" },
-      // 標語：固定三行（home.css 照三行排），一行一組 [文字, 行首微調 em]。
+      // 標語：固定三行（home/works.css 照三行排），一行一組 [文字, 行首微調 em]。
       // 微調讓三行開頭的筆畫貼在同一條斜線上，改字要重新量
-      tagline: [["#And This,", -.067], ["They Called", .05], ["Making Love.", 0]],
+      tagline: [
+        ["#And This,", -0.067],
+        ["They Called", 0.05],
+        ["Making Love.", 0],
+      ],
       synopsis: ["以基於 C# 的遊戲引擎 Emuera 開發中的獨立遊戲。"],
-      spec: [["引擎", "Emuera"], ["狀態", "開發中"], ["Demo", "尚未釋出"], ["開始", "2026"]],
+      spec: [
+        ["引擎", "Emuera"],
+        ["狀態", "開發中"],
+        ["Demo", "尚未釋出"],
+        ["開始", "2026"],
+      ],
     },
   ],
 
   novels: [
     {
-      file: "1-qunqing", title: "群青封鎖", lines: ["群青", "封鎖"], genre: "戀愛、旅行",
-      width: 560, height: 894, large: 840,
+      file: "1-qunqing",
+      title: "群青封鎖",
+      lines: ["群青", "封鎖"],
+      genre: "戀愛、旅行",
+      width: 560,
+      height: 894,
+      large: 840,
       alt: "《群青封鎖》封面：背著背包的女孩站在藍天與海邊小鎮前",
       face: { zoom: "225%", x: "39%", y: "50%" },
       synopsis: [
@@ -37,8 +57,13 @@ export default {
       ],
     },
     {
-      file: "2-meiyitian", title: "喜歡上妳的每一天", lines: ["喜歡上妳的", "每一天"], genre: "戀愛、喜劇",
-      width: 560, height: 894, large: 840,
+      file: "2-meiyitian",
+      title: "喜歡上妳的每一天",
+      lines: ["喜歡上妳的", "每一天"],
+      genre: "戀愛、喜劇",
+      width: 560,
+      height: 894,
+      large: 840,
       alt: "《喜歡上妳的每一天》封面：戴圓框眼鏡、微笑回頭的長髮女孩",
       face: { zoom: "160%", x: "38%", y: "21%" },
       synopsis: [
@@ -47,8 +72,13 @@ export default {
       ],
     },
     {
-      file: "3-ds", title: "D/s：無可救藥的我的一切", lines: ["D/s：", "無可救藥的", "我的一切"], genre: "實驗性小說",
-      width: 560, height: 894, large: 840,
+      file: "3-ds",
+      title: "D/s：無可救藥的我的一切",
+      lines: ["D/s：", "無可救藥的", "我的一切"],
+      genre: "實驗性小說",
+      width: 560,
+      height: 894,
+      large: 840,
       alt: "《D/s：無可救藥的我的一切》封面：教室裡扶著眼鏡的制服女孩",
       face: { zoom: "235%", x: "51%", y: "49%" },
       synopsis: [
@@ -58,8 +88,14 @@ export default {
       ],
     },
     {
-      file: "4-tcl", adult: true, title: "這樣的行為就叫做愛", lines: ["這樣的行為", "就叫做愛"], genre: "成人、喜劇、實驗型小說",
-      width: 560, height: 894, large: 840,
+      file: "4-tcl",
+      adult: true,
+      title: "這樣的行為就叫做愛",
+      lines: ["這樣的行為", "就叫做愛"],
+      genre: "成人、喜劇、實驗型小說",
+      width: 560,
+      height: 894,
+      large: 840,
       alt: "《這樣的行為就叫做愛》Vol.1 封面：短髮女孩站在門口",
       synopsis: [
         "為了解決少子化問題也好、單純作為社會風俗也罷──讓擅長於戀愛的孩子作為「初夜引領」帶領大家擺脫童貞，作為社會的默契，普通的產生出了這樣的約定成俗。<br>不論男性或是女性、不論高矮胖瘦美醜，初夜引領都會帶給你最美好的一夜。",

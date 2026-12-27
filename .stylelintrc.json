@@ -1,0 +1,95 @@
+{
+  "extends": "stylelint-config-standard",
+  "ignoreFiles": ["_site/**"],
+  "rules": {
+    "at-rule-empty-line-before": [
+      "always",
+      {
+        "except": ["first-nested"],
+        "ignore": ["after-comment"]
+      }
+    ],
+    "comment-empty-line-before": [
+      "always",
+      {
+        "except": ["first-nested"],
+        "ignore": ["after-comment", "stylelint-commands"]
+      }
+    ],
+    "custom-property-empty-line-before": null,
+    "declaration-empty-line-before": null,
+    "rule-empty-line-before": [
+      "always-multi-line",
+      {
+        "except": ["first-nested"],
+        "ignore": ["after-comment"]
+      }
+    ],
+    "no-descending-specificity": null,
+    "color-hex-length": "long",
+    "keyframe-selector-notation": null,
+    "media-feature-range-notation": "prefix",
+    "property-no-vendor-prefix": null,
+    "value-keyword-case": [
+      "lower",
+      {
+        "camelCaseSvgKeywords": true
+      }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(?:row-|column-)?gap$/": [
+          "/(?<!\\([^()]*)(?<![\\w.(-])-?(?!0(?:px|rem)|[1-3]px)[\\d.]+(?:px|rem)(?=\\s|$)/"
+        ],
+        "/^(?:padding|margin)/": [
+          "/(?<!\\([^()]*)(?<![\\w.(-])-?(?!0(?:px|rem)|[1-3]px)[\\d.]+(?:px|rem)(?=\\s|$)/"
+        ],
+        "z-index": ["/^(?:[6-9]|\\d{2,})$/"],
+        "/^(?:transition|animation)/": [
+          "/cubic-bezier/",
+          "/(?<![\\w-])[\\d.]+m?s\\s+var\\(--easing/"
+        ]
+      },
+      {
+        "message": "改用 tokens.css 的變數（間距 --space-*、圖層 --z-index-*、動畫 --duration-*、--easing-*）。例外要用 stylelint-disable 註解寫明原因"
+      }
+    ],
+    "color-no-hex": [
+      true,
+      {
+        "message": "顏色用 --color-*，色碼只寫在 tokens.css"
+      }
+    ],
+    "unit-disallowed-list": [
+      ["vh"],
+      {
+        "message": "改用 svh"
+      }
+    ],
+    "media-feature-name-value-allowed-list": [
+      {
+        "/^(?:min|max)-width$/": ["720px", "719px", "1280px", "1279px"],
+        "/^(?:min|max)-height$/": ["480px", "600px", "720px", "900px"],
+        "/^(?:min|max)-aspect-ratio$/": ["1/1", "3/2", "2/1", "7/3"]
+      },
+      {
+        "message": "切換值只用固定的幾個，列在 CLAUDE.md「命名與寫法」的斷點；元件內部用 @container main"
+      }
+    ],
+    "custom-property-pattern": [
+      "^(?:palette|color|font-family|font-size|line-height|space|z-index|duration|easing|animation|page|nav|section|back-to-top|logo|hero|tabs|badge|rating|table|footer|work|game|novel|about|contact|signal)-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      {
+        "message": "變數名稱要是 --元件-部位-修飾-屬性"
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": ["src/css/tokens.css"],
+      "rules": {
+        "color-no-hex": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,212 @@
+{#- /design/ 的「設計概念」：每個概念一兩句話，配一張圖例。圖都是示意，在建置時畫好，不需要腳本。
+    首屏的座標量自實際頁面，一單位是 10px；首屏構圖大改時要重新量 -#}
+{%- from "partials/logo.njk" import logo -%}
+
+{%- macro word(text, x, y, size, cls="") -%}
+<text class="diagram-word {{ cls }}" x="{{ x }}" y="{{ y }}" font-size="{{ size }}">{{ text }}</text>
+{%- endmacro -%}
+
+{%- macro name(x, top, size, latinX, latinSize, lineWidth) -%}
+{{ word("柯", x, top + size * 0.88, size) }}{{ word("青", x, top + size * 1.88, size) }}
+{{- word("Climus", latinX, top + size, latinSize, "is-latin") }}<path class="diagram-line" d="M{{ latinX }} {{ top + size }}h{{ lineWidth }}"/>
+{%- endmacro -%}
+
+{#- 箭頭：尖端在 (x, y) -#}
+{%- macro arrow(direction, x, y, size, cls="") -%}
+{%- if direction == "down" -%}
+<path class="diagram-arrow {{ cls }}" stroke-width="{{ size * 0.16 }}" d="M{{ x }} {{ y - size }}v{{ size }}m{{ -size * 0.4 }} {{ -size * 0.4 }}l{{ size * 0.4 }} {{ size * 0.4 }}l{{ size * 0.4 }} {{ -size * 0.4 }}"/>
+{%- else -%}
+<path class="diagram-arrow {{ cls }}" stroke-width="{{ size * 0.16 }}" d="M{{ x - size }} {{ y }}h{{ size }}m{{ -size * 0.4 }} {{ -size * 0.4 }}l{{ size * 0.4 }} {{ size * 0.4 }}l{{ -size * 0.4 }} {{ size * 0.4 }}"/>
+{%- endif -%}
+{%- endmacro -%}
+
+{#- 寬螢幕的首屏。step：畫到第幾步，和閱讀順序的四格相同 -#}
+{%- macro heroWide(step) -%}
+{%- if step >= 2 -%}
+<path class="diagram-plum" d="M81.6 24.1H144V81H58.8z"/><path class="diagram-rose" d="M76.4 24.1h5.2L58.8 81h-5.2z"/>
+{{- word("遊戲", 56.4, 32.3, 6.9) }}{{ word("程式", 53.5, 39.6, 6.9) }}{{ word("敘事", 83.2, 32.3, 6.9, "is-inverse") }}{{ word("設計", 80.3, 39.6, 6.9, "is-inverse") }}
+{%- endif -%}
+<path class="diagram-paper" d="M0 0h8.8v81H0z"/><path class="diagram-line" d="M8.8 0v81"/>{{ name(14.8, 3.4, 20.7, 37.2, 26.9, 106.8) }}
+{%- if step >= 3 -%}
+<image href="/assets/images/eraTCL-hero-plum.webp" x="97.6" y="1.3" width="45.4" height="96.9"/>
+{%- endif -%}
+{%- if step >= 4 -%}
+<path class="diagram-ink" d="M14.8 48.4h37.4v9.1H14.8z"/><path class="diagram-outline" d="M15 58.6h37v8.7H15zM15 68.5h37v8.7H15z"/>
+{{- word("遊戲", 16.6, 54.3, 3.6, "is-inverse") }}{{ word("小說", 16.6, 64.3, 3.6) }}{{ word("開發技能", 16.6, 74.2, 3.6) }}
+{{- arrow("down", 49, 54.6, 3) }}{{ arrow("down", 49, 64.6, 3, "is-ink") }}{{ arrow("right", 50.5, 72.9, 3, "is-ink") }}
+{%- endif -%}
+{%- endmacro -%}
+
+{#- 手機的首屏 -#}
+{%- macro heroPhone() -%}
+<path class="diagram-plum" d="M26.5 40.1H37v22.4H26.5z"/><image href="/assets/images/eraTCL-hero.webp" x="21.2" y="31.7" width="14.4" height="30.8"/>
+<path class="diagram-line" d="M0 5.8h39"/>{{ name(2, 18, 9.4, 12.1, 10.6, 24.9) }}{{ word("遊戲程式", 12.1, 30.9, 1.8) }}{{ word("敘事設計", 12.1, 33.7, 1.8) }}<path class="diagram-rose" d="M20.7 34l2.2-5.5h.6L21.3 34z"/>
+<path class="diagram-line" d="M2 38.7h18.4M2 45.3h18.4"/>{{ word("eraTCL", 2, 43.6, 4, "is-card") }}{{ word("小說", 2, 49.4, 2.2) }}
+<path class="diagram-ink" d="M2 52.1h18.4v4.8H2zM2 57.7h18.4v4.8H2z"/>{{ word("聯絡", 3.2, 55.3, 2, "is-inverse") }}{{ word("開發技能", 3.2, 60.9, 2, "is-inverse") }}{{ arrow("down", 18, 55.3, 1.6) }}{{ arrow("right", 19, 60.1, 1.6) }}
+{%- endmacro -%}
+
+{#- 作品的一段：左邊文字、右邊封面、下面名冊。height：舞台的高度，cover：封面的檔名 -#}
+{%- macro stage(height, cover) -%}
+{%- set coverWidth = height * 0.55 -%}
+{%- set coverX = 144 - coverWidth - 6 -%}
+<path class="diagram-plum" d="M{{ coverX + height * 0.2 }} 0H144V{{ height }}H{{ coverX - height * 0.2 }}z"/><path class="diagram-rose" d="M{{ coverX + height * 0.2 - 4 }} 0h4L{{ coverX - height * 0.2 }} {{ height }}h-4z"/>
+<image href="/assets/images/novels/{{ cover }}-340.webp" x="{{ coverX }}" y="5" width="{{ coverWidth }}" height="{{ height - 5 }}" preserveAspectRatio="xMidYMin slice"/>
+<path class="diagram-ink" d="M0 0h22v7H0z"/><path class="diagram-ink" d="M8 15h32v7H8z"/><path class="diagram-text" d="M8 28h48v2H8zM8 33h52v2H8zM8 38h40v2H8z"/>
+{%- endmacro -%}
+
+{#- 名冊的一列。每格往右傾 5:2，頭尾切直；selected：選中的那一格 -#}
+{%- macro rosterRow(count, top, height, selected, hasText) -%}
+{%- set cell = 134 / count -%}
+{%- set lean = height * 0.2 -%}
+{%- for i in range(0, count) -%}
+{%- set left = i * cell -%}
+{%- set right = left + cell - 0.6 -%}
+{%- set topLeft = left if i == 0 else left + lean -%}
+{%- set bottomLeft = left if i == 0 else left - lean -%}
+{%- set topRight = right if loop.last else right + lean -%}
+{%- set bottomRight = right if loop.last else right - lean -%}
+<path class="{{ 'diagram-rose' if i == selected else 'diagram-ink' }}" d="M{{ topLeft }} {{ top }}H{{ topRight }}L{{ bottomRight }} {{ top + height }}H{{ bottomLeft }}z"/>
+<path class="diagram-face" d="M{{ topLeft }} {{ top }}h{{ height * 0.9 }}l{{ -height * 0.4 }} {{ height }}H{{ bottomLeft }}z"/>
+{%- set textX = left + height * 1.1 -%}
+<path class="{{ 'diagram-ink' if i == selected else 'diagram-paper' }}" d="M{{ textX }} {{ top + height * (0.3 if hasText else 0.4) }}h{{ cell * 0.42 }}v{{ height * 0.16 }}h{{ -cell * 0.42 }}z"/>
+{%- if hasText -%}
+<path class="{{ 'diagram-ink' if i == selected else 'diagram-text' }}" d="M{{ textX }} {{ top + height * 0.58 }}h{{ cell * 0.28 }}v{{ height * 0.1 }}h{{ -cell * 0.28 }}z"/>
+{%- endif -%}
+{%- endfor -%}
+{%- endmacro %}
+
+    <section id="concepts">
+      <div class="sec-title"><h2>設計概念<span lang="en">Concepts</span></h2></div>
+      <p class="section-intro">概念不是限制。有更好的做法時可以不照做，只要說得出理由。</p>
+
+      <article class="concept">
+        <h3>體驗優先於視覺</h3>
+        <p>設計可以大膽，但不能讓人讀不到、找不到、按不到。兩者衝突時，選擇好讀、好用的做法。</p>
+        <ul class="concept-list">
+          <li>標題與它的內文放在一起，中間不插入導覽</li>
+          <li>內文維持整齊的一欄，不配合圖片變形</li>
+          <li>文字不壓在圖像的細節上</li>
+        </ul>
+      </article>
+
+      <article class="concept">
+        <h3>一條斜線貫穿全站</h3>
+        <p>5:2 的斜線來自標誌的天線，用來分開兩個面、指出方向。所有斜邊使用同一個角度。</p>
+        <div class="diagram is-four">
+          <figure>
+            <div class="diagram-frame diagram-logo">{{ logo("concept-logo") }}<svg viewBox="0 0 160 100" aria-hidden="true"><path class="diagram-axis" d="M105.9 0 65.9 100"/></svg></div>
+            <figcaption><b>來源</b>標誌的天線</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 160 100" role="img" aria-label="斜線把畫面分成紙白與梅紫兩面"><path class="diagram-plum" d="M108 0h52v100H68z"/><path class="diagram-rose" d="M96 0h12L68 100H56z"/></svg>
+            <figcaption><b>分開兩個面</b>首屏、遊戲、小說</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 160 100" role="img" aria-label="並排的格子用同樣的斜邊相接，其中一格是玫瑰粉"><path class="diagram-ink" d="M0 32h54.4L40 68H0zM110.4 32H160v36H96z"/><path class="diagram-rose" d="M57.4 32h50L93 68H43z"/></svg>
+            <figcaption><b>排在一起</b>名冊、稱號</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 160 100" role="img" aria-label="斜線右邊是黑色色面與向右的箭頭"><path class="diagram-rose" d="M0 0h108L68 100H0z"/><path class="diagram-ink" d="M108 0h52v100H68z"/>{{ arrow("right", 138, 50, 32) }}</svg>
+            <figcaption><b>指出方向</b>前往開發技能的色帶</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="concept">
+        <h3>用排版做裝飾</h3>
+        <p>畫面的張力來自既有的內容：放大名字、拉開大小對比、安排位置。不為了填補空間加入沒有資訊的文字或編號。字形保持原樣，不拉伸、不壓縮。</p>
+      </article>
+
+      <article class="concept">
+        <h3>每個畫面有一個主角</h3>
+        <p>先決定訪客第一眼要看到什麼，其他元素退後。空間變小時，先減少元素，而不是把全部縮小。留白是構圖的一部分，不需要填滿。</p>
+        <div class="diagram is-pairs">
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="封面最大，標題、內文與名冊都比它小">{{ stage(69, works.novels[0].file) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
+            <figcaption><b>建議</b>封面是主角，文字與名冊退後</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="三張封面一樣大，各有一樣大的標題與內文">
+              {%- for i in range(0, 3) %}<image href="/assets/images/novels/{{ works.novels[i].file }}-340.webp" x="{{ 12 + i * 43 }}" y="6" width="34" height="46" preserveAspectRatio="xMidYMin slice"/><path class="diagram-ink" d="M{{ 12 + i * 43 }} 56h34v6h-34z"/><path class="diagram-text" d="M{{ 12 + i * 43 }} 66h34v2h-34zM{{ 12 + i * 43 }} 71h28v2h-28z"/>{% endfor -%}
+            </svg>
+            <figcaption><b>避免</b>每樣一樣大，不知道先看哪裡</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 39 78" role="img" aria-label="手機的首屏：元素較少，名字與人物仍然夠大">{{ heroPhone() }}</svg>
+            <figcaption><b>建議</b>減少元素</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 39 78" role="img" aria-label="寬螢幕的首屏整張縮進手機，字小到讀不到"><path class="diagram-line" d="M0 5.8h39"/><svg x="0" y="28" width="39" height="21.9" viewBox="0 0 144 81">{{ heroWide(4) }}</svg></svg>
+            <figcaption><b>避免</b>全部縮小</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="concept">
+        <h3>顏色精簡，各有分工</h3>
+        <p>色系在精不在多。加入新顏色之前，先確認現有的顏色做不到。</p>
+        {#- 首頁 1440×900 整頁截圖、不含圖片的像素比例。首頁大改時要重新量 #}
+        <ul class="color-share">
+          <li style="flex-grow: 46"><i class="is-paper"></i><b>紙白</b>閱讀的底色</li>
+          <li style="flex-grow: 40"><i class="is-plum"></i><b>梅紫</b>作品與情境的氣氛</li>
+          <li style="flex-grow: 9"><i class="is-ink"></i><b>黑</b>文字與操作</li>
+          <li style="flex-grow: 5"><i class="is-rose"></i><b>玫瑰粉</b>強調與互動</li>
+        </ul>
+      </article>
+
+      <article class="concept">
+        <h3>每一段都是完整的畫面</h3>
+        <p>不同尺寸使用不同構圖，不是同一張圖的縮放。名字、人物與入口都留著，人物的頭部保持完整。</p>
+        <div class="diagram is-scaled">
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="寬螢幕的首屏：斜線把畫面切成兩面，人物站在右邊">{{ heroWide(4) }}</svg>
+            <figcaption><b>寬螢幕</b>斜線把畫面切成兩面</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 102.4 69" role="img" aria-label="平板橫放的首屏：入口排在名字下面，人物在右邊的窄柱">
+              <path class="diagram-paper" d="M0 0h6.4v69H0z"/><path class="diagram-line" d="M6.4 0v69"/><path class="diagram-plum" d="M84.5 19.3h14v38.4h-14z"/><image href="/assets/images/eraTCL-hero.webp" x="74.9" y="11.6" width="21.6" height="46.1"/>
+              {{ name(10.2, 10.6, 16.3, 27.9, 17.1, 40.6) }}{{ word("遊戲程式", 27.9, 30.9, 2.4) }}{{ word("敘事設計", 27.9, 33.7, 2.4) }}<path class="diagram-rose" d="M39 34l2.2-5.5h.6L39.6 34z"/>
+              <path class="diagram-line" d="M27.9 35.6h19.3M49.1 35.6h19.3"/>{{ word("eraTCL", 29.1, 42.4, 4, "is-card") }}{{ word("小說", 50.3, 42.4, 3) }}
+              <path class="diagram-ink" d="M27.9 48.1h19.3v9.6H27.9zM49.1 48.1h19.3v9.6H49.1z"/>{{ word("聯絡", 29.1, 52, 3, "is-inverse") }}{{ word("開發技能", 50.3, 52, 3, "is-inverse") }}{{ arrow("down", 45, 56.4, 2) }}{{ arrow("right", 67.2, 55.6, 2) }}
+            </svg>
+            <figcaption><b>平板</b>入口排在名字下面，人物站進窄柱</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 39 78" role="img" aria-label="手機的首屏：名字撐滿寬度，入口和人物並排">{{ heroPhone() }}</svg>
+            <figcaption><b>手機</b>左右並排</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="concept">
+        <h3>動態跟著閱讀順序</h3>
+        <p>先看到名字，再看到斜線與人物，最後是入口。訪客一操作，畫面就立即到位。</p>
+        <ol class="diagram is-four">
+          {%- for step in ["名字", "斜線與職稱", "人物", "入口"] %}
+          <li>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="首屏進場的第 {{ loop.index }} 步，出現{{ step }}">{{ heroWide(loop.index) }}</svg>
+            <p><b lang="en">{{ loop.index }}</b>{{ step }}</p>
+          </li>
+          {%- endfor %}
+        </ol>
+      </article>
+
+      <article class="concept">
+        <h3>內容會一直增加</h3>
+        <p>設計清單時，同時想像只有一項和有十幾項的樣子。作品變多時，由名冊調整，舞台上的封面仍是主角。</p>
+        <div class="diagram is-three">
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="一部作品：沒有名冊，封面使用整個高度">{{ stage(81, works.novels[0].file) }}</svg>
+            <figcaption><b>1 部</b>不需要名冊</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="四部作品：名冊排成一列，寫出名稱與類型">{{ stage(69, works.novels[0].file) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
+            <figcaption><b>4 部</b>排成一列，寫出名稱與類型</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="十二部作品：名冊排成兩列，只留名稱">{{ stage(63.8, works.novels[0].file) }}<path class="diagram-ink" d="M134 64.4h10V81h-10z"/>{{ rosterRow(6, 64.4, 8, 0, false) }}{{ rosterRow(6, 73, 8, -1, false) }}</svg>
+            <figcaption><b>12 部</b>排成兩列，只留名稱</figcaption>
+          </figure>
+        </div>
+      </article>
+    </section>

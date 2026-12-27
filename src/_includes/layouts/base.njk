@@ -13,11 +13,11 @@
 {% include "partials/home-link.njk" %}
 {% endif %}
 {% if toTop %}
-{% include "partials/to-top.njk" %}
+{% include "partials/back-to-top.njk" %}
 {% endif %}
 {% include "partials/footer.njk" %}
 
-  <script src="{{ '/js/main.js' | v }}"></script>
+  <script src="{{ '/js/site.js' | v }}"></script>
 {%- for src in scripts %}
   <script src="{{ src | v }}"></script>
 {%- endfor %}

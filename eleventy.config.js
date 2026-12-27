@@ -9,17 +9,27 @@ export default function (eleventyConfig) {
   // 各資料夾裡的 CSS、JS、圖。[a-z]* 只取字母開頭的資料夾：底線開頭的 _data、_includes 是建置用的，不公開
   eleventyConfig.addPassthroughCopy("src/[a-z]*/**/*.{css,js,png,ico,svg}");
 
+  // 改檔名之前的 CSS、JS，原樣放回舊網址：剛部署時，訪客的瀏覽器可能還留著舊的 HTML（約 10 分鐘）。
+  // 下一次部署時，連同 compat/ 一起刪除
+  eleventyConfig.addPassthroughCopy({ compat: "/" });
+
   // 快取版本號：依檔案內容自動產生，例如 /css/style.css?v=3f9a1c2e
   // 內容沒變，網址就不變；內容一改，訪客的瀏覽器就會抓新檔，不必再手動改 ?v=
   const hashes = new Map();
   eleventyConfig.addFilter("v", (url) => {
     if (!hashes.has(url)) {
-      const hash = createHash("sha256").update(readFileSync(`src${url}`)).digest("hex").slice(0, 8);
+      const hash = createHash("sha256")
+        .update(readFileSync(`src${url}`))
+        .digest("hex")
+        .slice(0, 8);
       hashes.set(url, hash);
     }
     return `${url}?v=${hashes.get(url)}`;
   });
   // 預覽時改了 CSS/JS 要重算
+  // 設計規範頁的數值表來自 tokens.css，預覽時改了要重新產生
+  eleventyConfig.addWatchTarget("src/css/tokens.css");
+
   eleventyConfig.on("eleventy.before", () => hashes.clear());
 
   return {
