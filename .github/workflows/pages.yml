@@ -31,6 +31,8 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+      # 測試機沒有中文字型，網頁字型載入時的版面位移會比真實裝置大很多
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-noto-cjk
       - run: npm test
       - uses: actions/configure-pages@v6
         if: github.event_name != 'pull_request'
