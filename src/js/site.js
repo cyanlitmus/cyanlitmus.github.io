@@ -109,12 +109,11 @@ addEventListener("load", () => {
 
 // ===== 手機頁首的選單：預設收起，點開後往下展開成軸 =====
 // 點選單外面或按 Esc 會收起。點連結時，等粉紅段在軸上滑到新的位置再收起。捲動不會收起，粉紅段跟著目前段落走
-// mobileNav：首頁的開場也要用到選單的部件和動畫（hero.js），所以留下這個名字。頁面上沒有選單時是 null
-const mobileNav = (() => {
+(() => {
   const button = document.querySelector(".nav-button");
   const panel = document.getElementById("nav-menu");
   if (!button || !panel) {
-    return null;
+    return;
   }
   const nav = button.closest(".nav");
   const list = panel.querySelector("ul");
@@ -282,15 +281,6 @@ const mobileNav = (() => {
     setOpen(false);
     hide();
   });
-
-  return {
-    button,
-    panel,
-    isShown: () => nav.classList.contains("is-open"),
-    getKeyframeStops,
-    show,
-    hide,
-  };
 })();
 
 // ===== 箭頭方塊 =====

@@ -1,13 +1,14 @@
-// 首頁：各段的進場動畫。作品切換在 works.js，稱號在 about.js，聯絡區在 contact.js
+// 首頁：各段的進場動畫、手機選單的引導。作品切換在 works.js，稱號在 about.js，聯絡區在 contact.js
 // 要在 works.js、about.js 之後載入：等第一部作品選好，才知道要播哪些動畫
-// reducedMotionQuery（訪客是否要求減少動態）由 site.js 提供
+// reducedMotionQuery（訪客是否要求減少動態）、phoneQuery 由 site.js 提供
 
 // ===== 遊戲、小說、關於、聯絡的進場 =====
 // 第一次捲到畫面中間才播，離開就暫停，捲回來接著播。在這一段點按或把焦點移進來，立刻完成。
 // 樣式（is-entering 進場中、is-waiting 暫停）由這裡加上，程式沒有執行時內容照常顯示
 if (!reducedMotionQuery.matches) {
+  const guideMenu = createMenuGuide(() => sections.some((section) => section.isPlaying()));
   const sections = [...document.querySelectorAll(".game, .novel, .about, .contact")].map(
-    enterOnScroll,
+    (section) => enterOnScroll(section, guideMenu),
   );
 
   // 點頁內連結時，等捲到定位才開演：路過的段落不會先播掉，抵達的段落從頭播。
@@ -44,7 +45,60 @@ if (!reducedMotionQuery.matches) {
   addEventListener("scrollend", resumeSections);
 }
 
-function enterOnScroll(section) {
+// 手機選單的引導：讓訪客注意到右上角的按鈕。首屏自己有入口，捲離之後才用得到選單，
+// 所以等第一個段落演完進場、畫面靜下來才播，只播一次。訪客已經用過選單，或從別頁回來，就不播。
+// 傳回的函式在段落演完時呼叫
+function createMenuGuide(isAnySectionPlaying) {
+  const REST_MS = 400; // 畫面靜止這麼久才播
+
+  const nav = document.querySelector(".nav");
+  const button = nav.querySelector(".nav-button");
+  const hero = document.querySelector(".hero");
+  let isDone = document.documentElement.classList.contains("is-back");
+  let restTimer = 0;
+
+  const stop = () => {
+    isDone = true;
+    clearTimeout(restTimer);
+    removeEventListener("scroll", waitForRest);
+    nav.classList.remove("is-guiding");
+  };
+
+  // 條件還沒到就不播，等下一次捲動停下，或下一個段落演完
+  const play = () => {
+    const isHeroGone = hero.getBoundingClientRect().bottom < innerHeight / 4;
+    if (phoneQuery.matches && isHeroGone && !isAnySectionPlaying()) {
+      removeEventListener("scroll", waitForRest);
+      nav.classList.add("is-guiding");
+    }
+  };
+
+  const waitForRest = () => {
+    clearTimeout(restTimer);
+    restTimer = setTimeout(play, REST_MS);
+  };
+
+  button.addEventListener("click", stop, { once: true });
+  // 三條線的動畫也會傳到按鈕，圖示的顏色是最後結束的
+  ["animationend", "animationcancel"].forEach((type) =>
+    button.addEventListener(type, (event) => {
+      if (event.animationName === "menu-highlight") {
+        stop();
+      }
+    }),
+  );
+
+  return () => {
+    if (isDone) {
+      return;
+    }
+    addEventListener("scroll", waitForRest, { passive: true });
+    waitForRest();
+  };
+}
+
+// onComplete：動畫自然演完時呼叫。訪客點按而提早完成的不算
+function enterOnScroll(section, onComplete) {
   const coverImage = section.querySelector(".is-active .work-image img");
   const levelElement = section.querySelector(".about-title b"); // 只有「關於」有
   const levelText = levelElement && levelElement.textContent;
@@ -85,7 +139,12 @@ function enterOnScroll(section) {
         completions.push(countUp(levelElement, clock, () => isFinished));
       }
       // 手機中途轉向會取消一部分動畫，其餘播完後一樣要收尾
-      Promise.allSettled(completions).then(finish);
+      Promise.allSettled(completions).then(() => {
+        if (!isFinished) {
+          finish();
+          onComplete();
+        }
+      });
     }
 
     startVisibleParts();
@@ -179,6 +238,7 @@ function enterOnScroll(section) {
   section.addEventListener("click", finish, true);
   section.addEventListener("focusin", handleFocus);
   return {
+    isPlaying: () => isPlaying && !isFinished,
     setPaused: (isPaused) => {
       isHeld = isPaused;
       updatePlayback();
