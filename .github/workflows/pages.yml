@@ -1,9 +1,12 @@
-# 推上 develop 時，用 Eleventy 建置網站並發布到 GitHub Pages
+# 推上 develop 時，檢查、用 Eleventy 建置網站並發布到 GitHub Pages。
+# 對 develop 發 pull request 時只檢查和建置，不發布
 # 需要先在 repo 的 Settings → Pages → Source 選「GitHub Actions」
 name: Deploy to GitHub Pages
 
 on:
   push:
+    branches: [develop]
+  pull_request:
     branches: [develop]
   workflow_dispatch:
 
@@ -13,7 +16,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.event_name == 'pull_request' && github.ref || 'pages' }}
   cancel-in-progress: false
 
 jobs:
@@ -26,14 +29,19 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
+      - run: npm test
       - uses: actions/configure-pages@v6
+        if: github.event_name != 'pull_request'
       - uses: actions/upload-pages-artifact@v5
+        if: github.event_name != 'pull_request'
         with:
           path: _site
 
   deploy:
     needs: build
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
