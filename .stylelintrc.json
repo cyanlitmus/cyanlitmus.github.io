@@ -1,6 +1,6 @@
 {
   "extends": "stylelint-config-standard",
-  "ignoreFiles": ["src/design/**", "_site/**"],
+  "ignoreFiles": ["_site/**"],
   "rules": {
     "at-rule-empty-line-before": [
       "always",

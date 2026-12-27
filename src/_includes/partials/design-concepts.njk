@@ -37,6 +37,14 @@
 {%- endif -%}
 {%- endmacro -%}
 
+{#- 手機的首屏 -#}
+{%- macro heroPhone() -%}
+<path class="diagram-plum" d="M26.5 40.1H37v22.4H26.5z"/><image href="/assets/images/eraTCL-hero.webp" x="21.2" y="31.7" width="14.4" height="30.8"/>
+<path class="diagram-line" d="M0 5.8h39"/>{{ name(2, 18, 9.4, 12.1, 10.6, 24.9) }}{{ word("遊戲程式", 12.1, 30.9, 1.8) }}{{ word("敘事設計", 12.1, 33.7, 1.8) }}<path class="diagram-rose" d="M20.7 34l2.2-5.5h.6L21.3 34z"/>
+<path class="diagram-line" d="M2 38.7h18.4M2 45.3h18.4"/>{{ word("eraTCL", 2, 43.6, 4, "is-card") }}{{ word("小說", 2, 49.4, 2.2) }}
+<path class="diagram-ink" d="M2 52.1h18.4v4.8H2zM2 57.7h18.4v4.8H2z"/>{{ word("聯絡", 3.2, 55.3, 2, "is-inverse") }}{{ word("開發技能", 3.2, 60.9, 2, "is-inverse") }}{{ arrow("down", 18, 55.3, 1.6) }}{{ arrow("right", 19, 60.1, 1.6) }}
+{%- endmacro -%}
+
 {#- 作品的一段：左邊文字、右邊封面、下面名冊。height：舞台的高度，cover：封面的檔名 -#}
 {%- macro stage(height, cover) -%}
 {%- set coverWidth = height * 0.55 -%}
@@ -69,6 +77,17 @@
 
     <section id="concepts">
       <div class="sec-title"><h2>設計概念<span lang="en">Concepts</span></h2></div>
+      <p class="section-intro">概念不是限制。有更好的做法時可以不照做，只要說得出理由。</p>
+
+      <article class="concept">
+        <h3>體驗優先於視覺</h3>
+        <p>設計可以大膽，但不能讓人讀不到、找不到、按不到。兩者衝突時，選擇好讀、好用的做法。</p>
+        <ul class="concept-list">
+          <li>標題與它的內文放在一起，中間不插入導覽</li>
+          <li>內文維持整齊的一欄，不配合圖片變形</li>
+          <li>文字不壓在圖像的細節上</li>
+        </ul>
+      </article>
 
       <article class="concept">
         <h3>一條斜線貫穿全站</h3>
@@ -94,6 +113,48 @@
       </article>
 
       <article class="concept">
+        <h3>用排版做裝飾</h3>
+        <p>畫面的張力來自既有的內容：放大名字、拉開大小對比、安排位置。不為了填補空間加入沒有資訊的文字或編號。字形保持原樣，不拉伸、不壓縮。</p>
+      </article>
+
+      <article class="concept">
+        <h3>每個畫面有一個主角</h3>
+        <p>先決定訪客第一眼要看到什麼，其他元素退後。空間變小時，先減少元素，而不是把全部縮小。留白是構圖的一部分，不需要填滿。</p>
+        <div class="diagram is-pairs">
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="封面最大，標題、內文與名冊都比它小">{{ stage(69, works.novels[0].file) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
+            <figcaption><b>建議</b>封面是主角，文字與名冊退後</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="三張封面一樣大，各有一樣大的標題與內文">
+              {%- for i in range(0, 3) %}<image href="/assets/images/novels/{{ works.novels[i].file }}-340.webp" x="{{ 12 + i * 43 }}" y="6" width="34" height="46" preserveAspectRatio="xMidYMin slice"/><path class="diagram-ink" d="M{{ 12 + i * 43 }} 56h34v6h-34z"/><path class="diagram-text" d="M{{ 12 + i * 43 }} 66h34v2h-34zM{{ 12 + i * 43 }} 71h28v2h-28z"/>{% endfor -%}
+            </svg>
+            <figcaption><b>避免</b>每樣一樣大，不知道先看哪裡</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 39 78" role="img" aria-label="手機的首屏：元素較少，名字與人物仍然夠大">{{ heroPhone() }}</svg>
+            <figcaption><b>建議</b>減少元素</figcaption>
+          </figure>
+          <figure>
+            <svg class="diagram-frame" viewBox="0 0 39 78" role="img" aria-label="寬螢幕的首屏整張縮進手機，字小到讀不到"><path class="diagram-line" d="M0 5.8h39"/><svg x="0" y="28" width="39" height="21.9" viewBox="0 0 144 81">{{ heroWide(4) }}</svg></svg>
+            <figcaption><b>避免</b>全部縮小</figcaption>
+          </figure>
+        </div>
+      </article>
+
+      <article class="concept">
+        <h3>顏色精簡，各有分工</h3>
+        <p>色系在精不在多。加入新顏色之前，先確認現有的顏色做不到。</p>
+        {#- 首頁 1440×900 整頁截圖、不含圖片的像素比例。首頁大改時要重新量 #}
+        <ul class="color-share">
+          <li style="flex-grow: 46"><i class="is-paper"></i><b>紙白</b>閱讀的底色</li>
+          <li style="flex-grow: 40"><i class="is-plum"></i><b>梅紫</b>作品與情境的氣氛</li>
+          <li style="flex-grow: 9"><i class="is-ink"></i><b>黑</b>文字與操作</li>
+          <li style="flex-grow: 5"><i class="is-rose"></i><b>玫瑰粉</b>強調與互動</li>
+        </ul>
+      </article>
+
+      <article class="concept">
         <h3>每一段都是完整的畫面</h3>
         <p>不同尺寸使用不同構圖，不是同一張圖的縮放。名字、人物與入口都留著，人物的頭部保持完整。</p>
         <div class="diagram is-scaled">
@@ -111,12 +172,7 @@
             <figcaption><b>平板</b>入口排在名字下面，人物站進窄柱</figcaption>
           </figure>
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 39 78" role="img" aria-label="手機的首屏：名字撐滿寬度，入口和人物並排">
-              <path class="diagram-plum" d="M26.5 40.1H37v22.4H26.5z"/><image href="/assets/images/eraTCL-hero.webp" x="21.2" y="31.7" width="14.4" height="30.8"/>
-              <path class="diagram-line" d="M0 5.8h39"/>{{ name(2, 18, 9.4, 12.1, 10.6, 24.9) }}{{ word("遊戲程式", 12.1, 30.9, 1.8) }}{{ word("敘事設計", 12.1, 33.7, 1.8) }}<path class="diagram-rose" d="M20.7 34l2.2-5.5h.6L21.3 34z"/>
-              <path class="diagram-line" d="M2 38.7h18.4M2 45.3h18.4"/>{{ word("eraTCL", 2, 43.6, 4, "is-card") }}{{ word("小說", 2, 49.4, 2.2) }}
-              <path class="diagram-ink" d="M2 52.1h18.4v4.8H2zM2 57.7h18.4v4.8H2z"/>{{ word("聯絡", 3.2, 55.3, 2, "is-inverse") }}{{ word("開發技能", 3.2, 60.9, 2, "is-inverse") }}{{ arrow("down", 18, 55.3, 1.6) }}{{ arrow("right", 19, 60.1, 1.6) }}
-            </svg>
+            <svg class="diagram-frame" viewBox="0 0 39 78" role="img" aria-label="手機的首屏：名字撐滿寬度，入口和人物並排">{{ heroPhone() }}</svg>
             <figcaption><b>手機</b>左右並排</figcaption>
           </figure>
         </div>

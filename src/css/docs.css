@@ -1,0 +1,151 @@
+/* =========================================================
+   說明文件的共用樣式：標誌設計稿（/logo/）與設計規範（/design/）
+   ---------------------------------------------------------
+   頁面標題、分段、段名、程式碼、表格
+   ========================================================= */
+
+/* 頁面標題區 */
+header.top {
+  border-bottom: 2px solid var(--color-border-strong);
+  padding: clamp(2.5rem, 6vw, 4rem) 0 var(--space-24);
+}
+
+.top h1 {
+  font-weight: 900;
+  font-size: var(--font-size-heading);
+  line-height: 1.1;
+}
+
+.top h1 span {
+  display: block;
+  font-family: var(--font-family-latin);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  font-size: 0.55em;
+  letter-spacing: 0.02em;
+  color: var(--color-text-secondary);
+  margin-top: var(--space-4);
+}
+
+.top p {
+  margin-top: var(--space-16);
+  max-width: var(--page-text-max-width);
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+section {
+  padding: var(--space-48) 0;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+/* 最後一段下面接共用的回首頁區塊（自帶粗線） */
+section:last-of-type {
+  border-bottom: 0;
+}
+
+.sec-title {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-12);
+  margin-bottom: var(--space-24);
+}
+
+.sec-title b {
+  font-family: var(--font-family-latin);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  font-size: var(--font-size-heading-small);
+  color: var(--color-text-accent);
+}
+
+.sec-title h2 {
+  font-weight: 900;
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body);
+}
+
+.sec-title h2 span {
+  font-family: var(--font-family-latin);
+  font-weight: 600;
+  font-variation-settings: "wdth" 88;
+  color: var(--color-text-secondary);
+  font-size: 0.8em;
+  margin-left: 0.4em;
+}
+
+code {
+  font: 600 max(12px, 0.85em) var(--font-family-latin);
+  font-variation-settings: "wdth" 88;
+  color: var(--color-text-primary);
+  background: var(--color-layer-accent);
+  padding: 0.05em 0.35em;
+  white-space: nowrap;
+}
+
+/* 座標表在手機放不下，在這一塊裡橫向捲動 */
+.tables {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: var(--space-24);
+  margin-top: var(--space-40);
+  align-items: start;
+  overflow-x: auto;
+}
+
+.tables:focus-visible {
+  outline-offset: -3px;
+}
+
+.tables thead ~ tbody td {
+  white-space: nowrap;
+}
+
+.tables table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: var(--font-size-body-small);
+  background: var(--color-layer);
+  border: 2px solid var(--color-border-strong);
+}
+
+.tables caption {
+  text-align: left;
+  font-weight: 900;
+  font-size: var(--font-size-body-small);
+  padding-bottom: var(--space-8);
+}
+
+.tables th,
+.tables td {
+  padding: var(--space-8) var(--space-8);
+  border-bottom: 1px solid var(--color-border-subtle);
+  text-align: left;
+  vertical-align: top;
+}
+
+.tables td {
+  font-family: var(--font-family-latin);
+  font-variation-settings: "wdth" 88;
+  color: var(--color-text-secondary);
+}
+
+.tables tbody th {
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tables thead th {
+  font: 600 var(--font-size-label) var(--font-family-latin);
+  font-variation-settings: "wdth" 88;
+  color: var(--color-text-secondary);
+  border-bottom: 2px solid var(--color-border-strong);
+}
+
+@media (max-width: 719px) {
+  /* 這個字級的玫瑰粉對比不足，改用鋼灰 */
+  .sec-title b {
+    color: var(--color-text-secondary);
+  }
+}

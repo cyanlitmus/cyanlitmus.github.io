@@ -1,12 +1,12 @@
 // 設計規範的自動檢查。先執行 npm run build，再執行 npm test
-// 每一項對應 /design/ 的條文編號。視窗大小取自實際使用的手機、平板與筆電
+// 每一項對應 /design/「基本要求」的編號。視窗大小取自實際使用的手機、平板與筆電
 import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import puppeteer from "puppeteer-core";
 
 const SITE = "_site";
-const PAGES = ["/", "/developer/", "/logo/", "/404.html"];
+const PAGES = ["/", "/developer/", "/design/", "/logo/", "/404.html"];
 const VIEWPORTS = [
   [320, 568],
   [390, 664],
@@ -202,11 +202,15 @@ const measure = () => {
     add("ENG-1", `版面位移 ${window.layoutShift.toFixed(2)}，超過 0.1`);
   }
 
-  // 裝飾用的資訊塊等比縮放，不在字級的範圍內
+  // 裝飾用的資訊塊和設計規範的圖例都等比縮放，視同圖片，不在字級的範圍內
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walker.nextNode()) {
     const element = walker.currentNode.parentElement;
-    if (!walker.currentNode.data.trim() || !isShown(element) || element.closest(".hero-card")) {
+    if (
+      !walker.currentNode.data.trim() ||
+      !isShown(element) ||
+      element.closest(".hero-card, .diagram")
+    ) {
       continue;
     }
     // SVG 裡的字會跟著圖縮放
@@ -260,7 +264,7 @@ const measure = () => {
       !isShown(element) ||
       element.closest("p") ||
       element.matches(".skip-link") ||
-      element.inert
+      element.closest("[inert]")
     ) {
       return;
     }
@@ -467,9 +471,9 @@ const checkTextSpacing = async (path, viewport) => {
         if (
           !text ||
           getComputedStyle(element).visibility === "hidden" ||
-          // 首屏的名字視同標誌
+          // 首屏的名字視同標誌；inert 是設計規範的展示品，在首頁已經檢查過
           element.closest(
-            ".visually-hidden, .table thead, .hero-card, .hero-title, .hero-compact-title, svg, [aria-hidden]",
+            ".visually-hidden, .table thead, .hero-card, .hero-title, .hero-compact-title, svg, [aria-hidden], [inert]",
           )
         ) {
           continue;

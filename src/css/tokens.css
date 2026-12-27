@@ -27,23 +27,23 @@
   --color-background-brand-subtle: var(--palette-plum-70); /* 未選取的稱號、名冊 hover、18+ 格 */
   --color-background-accent: var(--palette-rose-50); /* 斜線、選取、hover、目前位置 */
   --color-layer: var(--palette-white); /* 導軌、卡片、表格；深底上的白色方塊 */
-  --color-layer-hover: var(--palette-gray-30);
+  --color-layer-hover: var(--palette-gray-30); /* 導軌選單的 hover */
   --color-layer-accent: var(--palette-gray-20); /* 程式碼與圖例 */
 
   /* ---------- 語意顏色：文字與圖示 ---------- */
-  --color-text-primary: var(--palette-black);
-  --color-text-secondary: var(--palette-gray-60);
-  --color-text-brand: var(--palette-plum-80);
-  --color-text-accent: var(--palette-rose-50);
-  --color-text-inverse: var(--palette-white); /* inverse：用在深底上 */
-  --color-text-inverse-secondary: var(--palette-gray-40);
+  --color-text-primary: var(--palette-black); /* 標題、內文 */
+  --color-text-secondary: var(--palette-gray-60); /* 說明、欄名 */
+  --color-text-brand: var(--palette-plum-80); /* 404 的大數字 */
+  --color-text-accent: var(--palette-rose-50); /* 記號、箭頭、hover 的文字 */
+  --color-text-inverse: var(--palette-white); /* 深底上的文字 */
+  --color-text-inverse-secondary: var(--palette-gray-40); /* 深底上的說明、欄名 */
 
   /* ---------- 語意顏色：線與框 ---------- */
   --color-border-subtle: var(--palette-gray-30); /* 分隔線、裝飾圓 */
   --color-border-default: var(--palette-gray-60); /* 空的程度方塊 */
   --color-border-strong: var(--palette-black); /* 結構線 */
-  --color-border-inverse: var(--palette-white);
-  --color-border-accent: var(--palette-rose-50);
+  --color-border-inverse: var(--palette-white); /* 深底上的結構線 */
+  --color-border-accent: var(--palette-rose-50); /* 主斜線、信箱的底線 */
   --color-focus: var(--palette-rose-50); /* 鍵盤焦點 */
 
   /* ---------- 字體 ---------- */
@@ -101,7 +101,7 @@
   /* ---------- 動態 ---------- */
   --duration-fast: 0.2s; /* 操作回饋：hover、按下 */
   --duration-moderate: 0.35s; /* 元件展開、滑動 */
-  --easing-standard: cubic-bezier(0.7, 0, 0.2, 1);
+  --easing-standard: cubic-bezier(0.7, 0, 0.2, 1); /* 預設 */
   --easing-gradual: cubic-bezier(0.6, 0, 0.3, 1); /* 起步較慢：人物與封面 */
   --easing-decelerate: cubic-bezier(0.3, 0.7, 0.3, 1); /* 一開始就快、慢慢停下：電波、放開後彈回 */
   --easing-accelerate: cubic-bezier(0.5, 0, 0.8, 0.6); /* 越來越快：離開畫面 */

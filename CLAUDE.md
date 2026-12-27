@@ -30,6 +30,8 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 | 聯絡 | `src/home/contact.css`、`contact.js`、`signal.js` |
 | 各段共用樣式、捲動進場的控制 | `src/home/home.css`、`home.js` |
 | 開發技能頁 | `src/developer/` |
+| 設計規範頁 | `src/design/`、圖例 `partials/design-concepts.njk`、數值表 `src/_data/tokens.js` |
+| 設計規範與標誌頁的共用樣式 | `src/css/docs.css` |
 
 只有一頁使用的樣式與腳本放該頁的資料夾，兩頁以上使用才放 `src/css/`、`src/js/`。
 頁面專屬的檔案列在 front matter 的 `styles`、`scripts`，順序就是載入順序。
@@ -57,7 +59,9 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 - `home.js` 的 `parts` 以 class 列出分批進場的部位，改 class 時要一起改。
 - `signal.js` 的訊號弧高度：`contact.css` 的 `--signal-logo-scale` 為它留了位置。
 - 遊戲標語固定三行，`works.css` 照三行排。
-- `src/design/design.css` 有幾個元件是手抄的樣式，不會跟著網站更新；`design.js` 以字串組出變數名，漏改不會報錯，只會顯示空白。
+- 變數的用途寫在 `tokens.css` 同一行的註解，會直接顯示在 `/design/` 的數值表。
+- `/design/` 展示的元件用首頁的樣式與片段，會自動更新；圖例的首屏座標（`design-concepts.njk`）是量出來的，首屏構圖大改時要重新量。
+- `tests/spec.mjs` 新增或改變檢查時，更新 `/design/` 的「基本要求」。
 
 ## 驗證
 

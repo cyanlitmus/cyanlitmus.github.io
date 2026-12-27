@@ -27,6 +27,9 @@ export default function (eleventyConfig) {
     return `${url}?v=${hashes.get(url)}`;
   });
   // 預覽時改了 CSS/JS 要重算
+  // 設計規範頁的數值表來自 tokens.css，預覽時改了要重新產生
+  eleventyConfig.addWatchTarget("src/css/tokens.css");
+
   eleventyConfig.on("eleventy.before", () => hashes.clear());
 
   return {
