@@ -239,7 +239,7 @@ const LINES = [
   ["struct", "結構線", "<code>2px</code> 黑", "導軌、首屏入口的框線；次頁的區段、表格、外框"],
   ["gap", "格線", "<code>3px</code> 間隙，手機 <code>4px</code>，顯示底色", "名冊各格之間"],
   ["under", "底線", "<code>4～10px</code> 玫瑰粉", "信箱、次頁區段上緣、手機選單的目前位置。導軌的目前位置為垂直方向"],
-  ["thin", "細線", "<code>1px</code> 黑", "手機的選單按鈕、窄版構圖的入口列表；技能表的類別之間、時間軸"],
+  ["thin", "細線", "<code>1px</code> 黑", "窄版構圖的入口列表；技能表的類別之間、時間軸"],
   ["row", "分列線", "<code>1px</code> 細線灰", "技能表的同一類別內"],
 ];
 $("lines").innerHTML = table(["樣本", "名稱", "規格", "適用範圍"], LINES.map(([style, name, spec, uses]) =>
@@ -340,10 +340,10 @@ const drawNav = ({ vw, vh, rail, bar }) => {
     return rect("w", [0, 0, rail, vh]) + `<path class="w-e" d="M${rail} 0v${vh}"/>` + items.join("");
   }
   return word("柯青", 2, 3.5, 1.6) + word("Climus", 5.8, 3.5, 1.6, "is-en")
-    + rect("o", [31.4, 1.4, 5.6, 3]) + word("選單", 34.2, 3.4, 1.4, "", CENTERED)
+    + `<path class="w-m" d="M35 2.35h2M35 2.86h2M35 3.37h2"/>`
     + hline([0, bar, vw]);
 };
-// 資訊塊：em 是整塊寬度的 1/16.4，尺寸和 home.css 的 .lock 相同。colour：字與色塊的顏色，on：色塊上的字
+// 資訊塊：em 是整塊寬度的 1/16.4，尺寸和 cover.css 的 .lock 相同。colour：字與色塊的顏色，on：色塊上的字
 const drawLock = ([x, y, w], colour, on) => {
   const em = w / 16.4;
   const h = 2.114 * em;           // 第一行的高度，等於大寫字高
@@ -398,13 +398,15 @@ $("frames").innerHTML = FRAMES.map(([size, name, f]) => `<figure style="--w:${f.
   <figcaption><b>${name}</b>${size}</figcaption></figure>`).join("");
 
 // ---------- 10 手機選單展開的三格：收合、展開中、展開 ----------
+const MENU_ICON = `<svg class="mn-btn" viewBox="0 0 20 12" aria-hidden="true"><path d="M0 .875h20M0 6h20M0 11.125h20"/></svg>`;
+const CLOSE_ICON = `<svg class="mn-btn" viewBox="0 0 20 12" aria-hidden="true"><path d="M2.93 -1.07l14.14 14.14M2.93 13.07L17.07 -1.07"/></svg>`;
 const menuStep = (state, button, inner = "") => `<div class="mn is-${state}">
-  <div class="mn-top"><span class="mn-brand">柯青<span lang="en">Climus</span></span><span class="mn-btn">${button}</span></div>${inner}</div>`;
+  <div class="mn-top"><span class="mn-brand">柯青<span lang="en">Climus</span></span>${button}</div>${inner}</div>`;
 const MENU_AXIS = `<div class="mn-axis"><span>遊戲</span><span class="is-now">小說</span><span>關於</span><span>聯絡</span><span>開發技能</span></div>`;
 $("menu-steps").innerHTML = [
-  [menuStep("closed", "選單"), "收合", "頁首僅顯示名稱與按鈕"],
-  [menuStep("short", "關閉", `<i class="mn-short"></i>`), "展開中", "下緣線縮短至按鈕寬度，再展開並下移"],
-  [menuStep("open", "關閉", MENU_AXIS), "展開", "線條成為選單的軸線，玫瑰粉線段標示目前位置"],
+  [menuStep("closed", MENU_ICON), "收合", "頁首僅顯示名稱與按鈕"],
+  [menuStep("short", CLOSE_ICON, `<i class="mn-short"></i>`), "展開中", "下緣線縮短至按鈕寬度，再展開並下移"],
+  [menuStep("open", CLOSE_ICON, MENU_AXIS), "展開", "線條成為選單的軸線，玫瑰粉線段標示目前位置"],
 ].map(([html, name, note]) => `<figure>${html}<figcaption><b>${name}</b>${note}</figcaption></figure>`).join("");
 
 // ---------- 11 資訊塊 ----------
@@ -604,7 +606,7 @@ $("grids").innerHTML = GRIDS.map(gridFigure).join("")
   + `<figure><figcaption><b>手機</b>719px 以下</figcaption><div class="gd is-phone">${phoneStack}</div><p>不使用網格，單欄由上至下排列</p></figure>`;
 
 // ---------- 16 動態 ----------
-// 時間和 home.css 的首屏入場一致（寬版構圖，已乘上 1.3 倍），那邊改了這裡要跟著改
+// 時間和 cover.css 的入場動畫一致（寬版構圖，已乘上 1.3 倍），那邊改了這裡要跟著改
 // [名稱, 延遲, 長度, 方式, 顏色, 看得到動作的起訖比例（省略時為 VISIBLE）]
 const MOTION = [
   ["柯青", 0, .65, "由上往下", "signal"],

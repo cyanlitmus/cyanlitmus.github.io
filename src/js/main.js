@@ -1,4 +1,4 @@
-// 全站共用：目前段落標示、乾淨網址、手機選單、箭頭方塊、頁尾年份。首頁專用的在 home.js、signal.js、pigeon.js
+// 全站共用：目前段落標示、乾淨網址、手機選單、箭頭方塊、頁尾年份。首頁專用的在 cover.js、home.js、signal.js、pigeon.js
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');   // 訪客要求減少動態。其他腳本也用這一個
 const phone = matchMedia('(max-width: 719px)');                // 手機版面。和 CSS 的斷點相同
@@ -61,16 +61,18 @@ addEventListener('load', () => {
 
 // ===== 手機頁首的選單：預設收起，點開後往下展開成軸 =====
 // 點選單外面或按 Esc 會收起。點連結時，等粉紅段在軸上滑到新的位置再收起。捲動不會收起，粉紅段跟著目前段落走
-const navBtn = document.querySelector('.nav-btn');
-const navMenu = document.getElementById('nav-menu');
-if (navBtn && navMenu) {
-  const nav = navBtn.closest('.nav');
-  const list = navMenu.querySelector('ul');
-  const isOpen = () => navBtn.getAttribute('aria-expanded') === 'true';
+// axisMenu：首頁的開場也要用到選單的部件和動畫（cover.js），所以留下這個名字。頁面上沒有選單時是 null
+const axisMenu = (() => {
+  const button = document.querySelector('.nav-btn');
+  const panel = document.getElementById('nav-menu');
+  if (!button || !panel) return null;
+  const nav = button.closest('.nav');
+  const list = panel.querySelector('ul');
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
 
   // 粉紅段的位置：對齊目前段落的文字。沒有目前段落時縮到最左邊
   const place = () => {
-    const current = navMenu.querySelector('[aria-current]');
+    const current = panel.querySelector('[aria-current]');
     let x = 0, width = 0;
     if (current) {
       const range = document.createRange();
@@ -88,84 +90,104 @@ if (navBtn && navMenu) {
 
   // 展開：標頭的下緣線縮成按鈕那麼長 → 往兩側擴散 → 往下移，選單在線的上方露出來 → 粉紅段沿著軸長出來。
   // 收起是同一組動畫倒著播，中途改變主意也能從當下的位置折返
-  const TOTAL = 420;
-  let moves = [];
+  const TOTAL = 420;           // 展開的長度（ms）
+  const CLOSE_SPEED = 1.25;    // 收起快一點
+  const LINE = 2;              // 軸線的粗細（px），和 style.css 相同
+  const EASE = 'cubic-bezier(.7, 0, .2, 1)';
+  const EASE_SOFT = 'cubic-bezier(.3, 0, .1, 1)';
+
+  // 動畫會停留的幾個位置，依當下的版面計算
+  const spots = () => {
+    const { left, right } = button.getBoundingClientRect();
+    const overlap = nav.clientHeight - panel.offsetTop;   // 選單往上疊進標頭多少
+    return {
+      lineFull: 'inset(0 0px 0 0px)',
+      lineShort: `inset(0 ${document.documentElement.clientWidth - right}px 0 ${left}px)`,   // 和按鈕一樣長
+      lineRaised: `translateY(${overlap + LINE - panel.offsetHeight}px)`,   // 軸線在選單的最下面，先抬回標頭的下緣
+      listTucked: `inset(0 0 calc(100% - ${overlap}px) 0)`,                 // 項目收在標頭的下緣以上，那一段沒有字
+    };
+  };
+
   const build = () => {
-    const ease = 'cubic-bezier(.7, 0, .2, 1)', soft = 'cubic-bezier(.3, 0, .1, 1)';
-    const button = navBtn.getBoundingClientRect();
-    const full = 'inset(0 0px 0 0px)';
-    const short = `inset(0 ${document.documentElement.clientWidth - button.right}px 0 ${button.left}px)`;   // 和按鈕一樣長
-    const raised = `translateY(${2 - navMenu.offsetHeight}px)`;   // 軸線在選單的最下面，先抬回標頭的下緣（線粗 2px）
+    const { lineFull, lineShort, lineRaised, listTucked } = spots();
     const run = (el, frames, pseudoElement) => {
-      const a = el.animate(frames, { duration: TOTAL, fill: 'both', ...(pseudoElement && { pseudoElement }) });
-      a.pause();
-      return a;
+      const move = el.animate(frames, { duration: TOTAL, fill: 'both', ...(pseudoElement && { pseudoElement }) });
+      move.pause();
+      return move;
     };
     return [
       // 線縮短，再擴散
-      run(navMenu, [
-        { clipPath: full, easing: ease },
-        { clipPath: short, offset: 0.2 },
-        { clipPath: short, offset: 0.28, easing: ease },
-        { clipPath: full, offset: 0.7 },
-        { clipPath: full },
+      run(panel, [
+        { clipPath: lineFull, easing: EASE },
+        { clipPath: lineShort, offset: 0.2 },
+        { clipPath: lineShort, offset: 0.28, easing: EASE },
+        { clipPath: lineFull, offset: 0.7 },
+        { clipPath: lineFull },
       ]),
-      // 線往下移，選單跟著露出來
-      run(navMenu, [
-        { transform: raised },
-        { transform: raised, offset: 0.38, easing: ease },
+      // 線往下移，項目跟著露出來
+      run(panel, [
+        { transform: lineRaised },
+        { transform: lineRaised, offset: 0.38, easing: EASE },
         { transform: 'none', offset: 0.84 },
         { transform: 'none' },
       ], '::after'),
       run(list, [
-        { clipPath: 'inset(0 0 100% 0)' },
-        { clipPath: 'inset(0 0 100% 0)', offset: 0.38, easing: ease },
+        { clipPath: listTucked },
+        { clipPath: listTucked, offset: 0.38, easing: EASE },
         { clipPath: 'inset(0)', offset: 0.84 },
         { clipPath: 'inset(0)' },
       ]),
       // 粉紅段
       run(list, [
         { clipPath: 'inset(0 100% 0 0)' },
-        { clipPath: 'inset(0 100% 0 0)', offset: 0.74, easing: soft },
+        { clipPath: 'inset(0 100% 0 0)', offset: 0.74, easing: EASE_SOFT },
         { clipPath: 'inset(0)' },
       ], '::before'),
     ];
   };
-  const reset = () => {
-    moves.forEach((a) => a.cancel());
+
+  let moves = [];
+  // 讓選單現身，動畫停在還沒展開的那一格
+  const show = () => {
+    nav.classList.add('is-axis');
+    if (moves.length) return;
+    moves = build();
+    moves[0].onfinish = () => { if (!isOpen()) hide(); };
+  };
+  // 選單消失，不留下任何動畫狀態
+  const hide = () => {
+    moves.forEach((move) => move.cancel());
     moves = [];
     nav.classList.remove('is-axis');
   };
   const toggle = (open) => {
     if (open === isOpen()) return;
-    navBtn.setAttribute('aria-expanded', String(open));
-    navBtn.textContent = open ? '關閉' : '選單';
-    if (open) nav.classList.add('is-axis');
-    if (!moves.length) {
-      moves = build();
-      moves[0].onfinish = () => { if (!isOpen()) reset(); };
-    }
-    moves.forEach((a) => {
-      a.playbackRate = open ? 1 : -1.25;
-      a.play();
-      if (calm.matches) a.finish();
+    button.setAttribute('aria-expanded', String(open));
+    show();
+    moves.forEach((move) => {
+      move.playbackRate = open ? 1 : -CLOSE_SPEED;
+      move.play();
+      if (calm.matches) move.finish();
     });
   };
+
   let closing = 0;
-  navBtn.addEventListener('click', () => toggle(!isOpen()));
+  button.addEventListener('click', () => toggle(!isOpen()));
   document.addEventListener('click', (e) => {
     clearTimeout(closing);
-    if (navBtn.contains(e.target)) return;
-    if (!navMenu.contains(e.target)) toggle(false);
+    if (button.contains(e.target)) return;
+    if (!panel.contains(e.target)) toggle(false);
     else if (e.target.closest('a')) closing = setTimeout(() => toggle(false), 350);
   });
   addEventListener('keydown', (e) => {
     if (e.key !== 'Escape' || !isOpen()) return;
     toggle(false);
-    navBtn.focus({ preventScroll: true });
+    button.focus({ preventScroll: true });
   });
-  phone.addEventListener('change', () => { toggle(false); reset(); });   // 轉成導軌時不留下任何動畫狀態
-}
+  phone.addEventListener('change', () => { toggle(false); hide(); });   // 轉成導軌時收乾淨
+
+  return { button, panel, isShown: () => nav.classList.contains('is-axis'), spots, show, hide, EASE };
+})();
 
 // ===== 箭頭方塊 =====
 // 捲過約六成的畫面高後出現在右下角，回到頁首。手機往下讀時收到畫面外，往上捲才出現，不擋內容

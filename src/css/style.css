@@ -2,7 +2,7 @@
    柯青 Climus — 全站共用樣式
    ---------------------------------------------------------
    這裡放：變數、基底、導覽、箭頭方塊、頁尾、次頁（開發技能、404）的版面。
-   首頁專用的在 home.css；/logo/ 與 /design/ 專用的在各自的資料夾。
+   首頁專用的在 cover.css、home.css；/logo/ 與 /design/ 專用的在各自的資料夾。
    顏色、字級、行高只在 :root 定義，元件一律引用變數。用途與規則見 /design/
    ========================================================= */
 
@@ -136,13 +136,21 @@ main:not(.wrap) { width: 100%; }
   .nav-menu br, .nav .repos { display: none; }
   .js .nav { justify-content: space-between; padding-right: var(--pad); }
   .js .nav-btn {
-    position: relative; display: block; width: 56px; height: 30px;
-    border: 1px solid var(--ink); font-weight: 700; font-size: var(--fs-small); line-height: 1;
+    position: relative; display: block; width: 20px; height: 12px;   /* 上下緣對齊左邊的「Climus」，線和它的筆畫一樣粗 */
   }
-  .js .nav-btn::after { content: ""; position: absolute; inset: -9px -13px; }   /* 看起來小，點按範圍仍有 80 × 46 */
+  .js .nav-btn::after { content: ""; position: absolute; inset: -16px -18px; }   /* 看起來小，點按範圍有 56 × 44 */
+  /* 三條線，打開時變成叉 */
+  .nav-btn svg { width: 100%; fill: none; stroke: currentColor; stroke-width: 1.75; overflow: visible; }
+  /* 分兩步：先併到中間，再轉開（關上時相反）。同時進行的話，途中會歪成箭頭 */
+  .nav-btn path { transform-box: fill-box; transform-origin: center; transition: translate .12s ease-out .13s, rotate .15s ease-in, opacity 0s .13s; }
+  .nav-btn[aria-expanded="true"] path { transition: translate .12s ease-in, rotate .15s ease-out .12s, opacity 0s .12s; }
+  .nav-btn[aria-expanded="true"] path:nth-child(1) { translate: 0 5.125px; rotate: 45deg; }
+  .nav-btn[aria-expanded="true"] path:nth-child(2) { opacity: 0; }
+  .nav-btn[aria-expanded="true"] path:nth-child(3) { translate: 0 -5.125px; rotate: -45deg; }
   /* 軸：和標頭共用一條線。展開時標頭的下緣線縮成按鈕那麼長，再擴散下移，落在最下面當軸線（動畫在 main.js） */
   .js .nav.is-axis { border-color: transparent; }
-  .js .nav-menu { position: absolute; left: 0; right: 0; top: 100%; margin: 0; overflow: hidden; visibility: hidden; }
+  /* 往上借用標頭下半部的 12px 空白：矮螢幕上，軸線才不會壓到封面的大名字 */
+  .js .nav-menu { position: absolute; left: 0; right: 0; top: calc(100% - 12px); margin: 0; overflow: hidden; visibility: hidden; }
   .js .is-axis .nav-menu { visibility: visible; }
   .js .nav-menu::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--ink); }
   .js .nav-menu ul { position: relative; padding-bottom: 2px; background: var(--paper); }
@@ -150,7 +158,7 @@ main:not(.wrap) { width: 100%; }
   .js .nav-menu li { position: relative; flex: 2 0 auto; }
   .js .nav-menu li:is(:first-child, :last-child) { flex-grow: 1; }
   .js .nav-menu a {
-    justify-content: center; height: 46px; padding: 0 0 4px;
+    justify-content: center; height: 44px; padding: 0 0 4px;
     font-size: var(--fs-small); line-height: 1; color: var(--steel);
   }
   .js .nav-menu li:first-child a { justify-content: flex-start; padding-left: var(--pad); }
@@ -191,7 +199,7 @@ main:not(.wrap) { width: 100%; }
   .nav-menu a { padding-left: 14px; font-size: 16px; }
   .nav-menu br { display: none; }
 }
-@media (prefers-reduced-motion: reduce) { .nav-menu a::before, .js .nav-menu ul::before { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-btn path, .nav-menu a::before, .js .nav-menu ul::before { transition: none; } }
 
 /* ---------- 箭頭方塊 ----------
    停在右下角「回到頁首」，捲動後才出現（位置 --fx、--fy 由 main.js 算） */

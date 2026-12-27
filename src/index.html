@@ -6,10 +6,11 @@ description: "柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL �
 ogDescription: "遊戲程式／敘事設計 ｜ Game programming / Narrative design"
 ogType: website
 toTop: true
-styles: ["/css/home.css"]
-scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
+styles: ["/css/cover.css", "/css/home.css"]
+scripts: ["/js/cover.js", "/js/home.js", "/js/signal.js", "/js/pigeon.js"]
 ---
 {% from "partials/mark.njk" import mark %}
+{% from "partials/cover.njk" import thickArrow, thinArrow, lockText %}
 {% from "partials/works.njk" import count, cover, roster %}
 {#- 稱號：新增時加一筆 [名稱, 說明]，超過一行會自動換行 -#}
 {%- set titles = [
@@ -17,28 +18,23 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
   ["巨大機器人擁護者", "那可是巨大機器人耶。真的有人不喜歡巨大機器人電影嗎？"],
   ["遊戲阿宅", "如果要分手遊和主機的話，毫無疑問是主機派。順便一提，單機遊戲就是該用手把對吧！"]
 ] -%}
+{#- 用寬螢幕封面的條件：和 cover.css 的「切換」相同，改的時候兩邊要一起改 -#}
+{%- set wide = "(min-width: 1280px) and (min-aspect-ratio: 29/20)" -%}
 {#- 1×1 的透明圖：給沒顯示的那種封面用，瀏覽器才不會下載兩張主視覺 -#}
 {%- set blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" -%}
-  <!-- 開場動畫：同一個分頁看過以後，從別頁回來改播快版。重新整理會播完整版 -->
-  <script>
-    try {
-      if (sessionStorage.getItem("intro") && performance.getEntriesByType("navigation")[0].type !== "reload") document.documentElement.classList.add("is-back");
-      sessionStorage.setItem("intro", "1");
-    } catch {}
-  </script>
   <main id="main">
     <!-- ===== 首屏 ===== -->
     <section class="first" id="top">
-      <!-- 寬螢幕的封面。兩種封面同時只顯示一種（條件見 home.css），圖片也只下載顯示的那一張 -->
+      <!-- 寬螢幕的封面。兩種封面同時只顯示一種（條件是上面的 wide），圖片也只下載顯示的那一張 -->
       <div class="hero">
         <div class="hero-field" aria-hidden="true"></div>
         <div class="hero-slash" aria-hidden="true"></div>
         <div class="hero-line" aria-hidden="true"></div>
         <picture class="hero-art">
-          <source media="not all and (min-width: 1280px) and (min-aspect-ratio: 29/20)" srcset="{{ blank }}">
-          <img src="/assets/images/eraTCL-hero-plum.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high">
+          <source media="not all and {{ wide }}" srcset="{{ blank }}">
+          <img src="/assets/images/eraTCL-hero-plum.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-knock="figure">
         </picture>
-        <h1 class="hero-name"><span class="zh">柯青</span> <span class="en" lang="en"><span>Climus</span></span></h1>
+        <h1 class="hero-name"><span class="hero-zh" data-knock="name">柯青</span> <span class="hero-en" lang="en"><span>Climus</span></span></h1>
         <!-- 職稱：分在斜線兩側，各兩行 -->
         <p class="role">
           <span class="role-a"><span>遊戲</span><span>程式</span></span><span class="sr-only">／</span>
@@ -46,61 +42,57 @@ scripts: ["/js/home.js", "/js/signal.js", "/js/pigeon.js"]
         </p>
         <!-- eraTCL 資訊塊：整塊用一個變數縮放，任何尺寸形狀都一樣 -->
         <a class="lock" href="#games">
-          <span class="lock-top"><b lang="en">eraTCL</b><span class="lock-state">開發中</span></span>
-          <span class="lock-tag" lang="en">#And this, they called making love.</span>
+          {{ lockText() }}
         </a>
         <nav class="entries" aria-label="作品與技能">
           <a href="#games">
             <b>遊戲</b><small>開發中的<wbr>獨立遊戲</small>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+            {{ thickArrow("down") }}
           </a>
           <a href="#novels">
             <b>小說</b><small>戀愛、喜劇、實驗性小說</small>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v17M5 13l7 7 7-7"/></svg>
+            {{ thickArrow("down") }}
           </a>
           <a href="/developer/">
             <b>開發技能</b><small>技能與技術棧、學歷與經歷</small>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>
+            {{ thickArrow("right") }}
           </a>
         </nav>
       </div>
 
       <!-- 窄螢幕的封面：手機、平板、接近正方形的視窗 -->
       <div class="slim">
-        <h1 class="slim-name"><span class="slim-zh">柯青</span> <span class="slim-en" lang="en">Climus</span></h1>
+        <h1 class="slim-name"><span class="slim-zh" data-knock="name">柯青</span> <span class="slim-en" lang="en">Climus</span></h1>
         <div class="slim-info">
           <p class="slim-role"><span>遊戲程式</span><i aria-hidden="true">／</i><span>敘事設計</span></p>
           <nav class="slim-list" aria-label="作品">
             <a href="#games">
-              <span class="slim-lock"><span class="lock">
-                <span class="lock-top"><b lang="en">eraTCL</b><span class="lock-state">開發中</span></span>
-                <span class="lock-tag" lang="en">#And this, they called making love.</span>
-              </span></span>
+              <span class="slim-lock"><span class="lock">{{ lockText() }}</span></span>
             </a>
             <a href="#novels">
               <small>小說</small><b>戀愛、喜劇、<br>實驗性小說</b>
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg>
+              {{ thinArrow("down") }}
             </a>
           </nav>
-          <nav class="slim-links" aria-label="聯絡與技能">
-            <a href="#contact"><b>聯絡</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v11M3 8.5l5 5 5-5"/></svg></a>
-            <a href="/developer/"><b>開發技能</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a>
+          <nav class="slim-links black-links" aria-label="聯絡與技能">
+            <a href="#contact"><b>聯絡</b>{{ thinArrow("down") }}</a>
+            <a href="/developer/"><b>開發技能</b>{{ thinArrow("right") }}</a>
           </nav>
         </div>
         <figure class="slim-art">
           <picture>
-            <source media="(min-width: 1280px) and (min-aspect-ratio: 29/20)" srcset="{{ blank }}">
-            <img src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high">
+            <source media="{{ wide }}" srcset="{{ blank }}">
+            <img src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-knock="figure">
           </picture>
           <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9"/><path d="M20 0v40M0 20h40"/></svg>
           <figcaption aria-hidden="true">eraTCL 主視覺</figcaption>
         </figure>
       </div>
 
-      <!-- 隱藏開關打開後才出現（home.js） -->
-      <nav class="keys" aria-label="標誌與設計規範" hidden>
-        <a href="/logo/"><b>標誌</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a>
-        <a href="/design/"><b>設計規範</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M8.5 3l5 5-5 5"/></svg></a>
+      <!-- 隱藏開關打開後才出現（cover.js）。連點的目標標了 data-knock -->
+      <nav class="keys black-links" aria-label="標誌與設計規範" hidden>
+        <a href="/logo/"><b>標誌</b>{{ thinArrow("right") }}</a>
+        <a href="/design/"><b>設計規範</b>{{ thinArrow("right") }}</a>
       </nav>
     </section>
 

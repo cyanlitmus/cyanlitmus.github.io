@@ -54,7 +54,8 @@ git checkout develop && git merge master && git push origin develop
 | 遊戲與小說的作品資料 | `src/_data/works.js` |
 | 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊 | `src/_includes/` |
 | 全站樣式與腳本 | `src/css/style.css`、`src/js/main.js` |
-| 首頁樣式與腳本 | `src/css/home.css`、`src/js/home.js`（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
+| 首頁封面 | `src/css/cover.css`、`src/js/cover.js` |
+| 首頁其他段落 | `src/css/home.css`、`src/js/home.js`（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
 | 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/logo/logo.css` |
 | 圖片資源 | `src/assets/images/` |
 | 設計變數（色彩、字級、行高） | `src/css/style.css` 的 `:root` |

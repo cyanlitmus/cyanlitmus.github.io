@@ -184,7 +184,7 @@
 .x-page { display: block; width: 100%; }
 .dd-stage:has(.x-page) { padding: 0; }
 
-/* 12 標語、11 資訊塊：樣式和 home.css 的 .tagline、.lock 相同，那邊改了這裡要跟著改 */
+/* 12 標語、11 資訊塊：樣式和 home.css 的 .tagline、cover.css 的 .lock 相同，那邊改了這裡要跟著改 */
 .dg.is-plum { background: var(--signal); color: var(--white); }
 .tag-demo { --row: 1.2em; --st: calc(var(--row) * .4); position: relative; width: max-content; margin: .5em .3em; font: 800 clamp(1.75rem, 9cqw, 5rem)/var(--row) var(--en); letter-spacing: -.02em; white-space: nowrap; }
 .tag-demo > span { display: block; padding-left: calc(var(--dx, 0em) + var(--n)); word-spacing: .03em; }
@@ -276,6 +276,7 @@
 @container (max-width: 480px) { .frames { --k: calc(100cqw / 144); } }
 .w-k { fill: var(--ink); }
 .w-s { fill: var(--signal); }
+.w-m { fill: none; stroke: var(--ink); stroke-width: .175; }
 .w-m { fill: var(--marker); }
 .w-d { fill: var(--dim-signal); }
 .w-w { fill: var(--white); }
@@ -298,10 +299,10 @@
 .is-closed .mn-top { border-bottom: 2px solid var(--ink); }
 .mn-brand { font-weight: 900; font-size: 16px; line-height: 1; letter-spacing: .04em; }
 .mn-brand span { margin-left: .3em; font-weight: 500; font-variation-settings: "wdth" 75; letter-spacing: 0; }
-.mn-btn { display: grid; place-items: center; width: 56px; height: 30px; border: 1px solid var(--ink); font-weight: 700; font-size: 13px; line-height: 1; }
-.mn-short { position: absolute; right: 16px; top: 56px; width: 56px; height: 2px; background: var(--ink); }
-.mn-axis { display: flex; justify-content: space-between; padding: 0 16px; border-bottom: 2px solid var(--ink); color: var(--steel); font-weight: 700; font-size: 13px; line-height: 1; }
-.mn-axis span { padding: 14px 0 10px; border-bottom: 4px solid transparent; }
+.mn-btn { width: 20px; fill: none; stroke: var(--ink); stroke-width: 1.75; overflow: visible; }
+.mn-short { position: absolute; right: 16px; top: 56px; width: 20px; height: 2px; background: var(--ink); }
+.mn-axis { position: relative; margin-top: -12px; display: flex; justify-content: space-between; padding: 0 16px; border-bottom: 2px solid var(--ink); color: var(--steel); font-weight: 700; font-size: 13px; line-height: 1; }
+.mn-axis span { padding: 13px 0 12px; border-bottom: 4px solid transparent; }
 .mn-axis .is-now { border-color: var(--marker); color: var(--ink); font-weight: 900; }
 
 /* 14 圖示 */

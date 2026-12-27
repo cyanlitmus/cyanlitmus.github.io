@@ -1,48 +1,5 @@
-// 首頁：開場、作品名冊、進場、稱號、複製信箱。電波玩具在 signal.js，鴿子在 pigeon.js
+// 首頁：作品名冊、進場、稱號、複製信箱。封面在 cover.js，電波玩具在 signal.js，鴿子在 pigeon.js
 // calm（訪客是否要求減少動態）由 main.js 提供
-
-// ===== 開場動畫 =====
-// 捲動不會打斷。封面離開畫面（或一載入就在頁面下方）時先暫停，捲回來再接著播。
-// 點按或按 Tab 代表訪客要開始操作，直接完成
-{
-  const root = document.documentElement;
-  const cover = document.querySelector('.first');
-  const seen = new IntersectionObserver((entries) => {
-    root.classList.toggle('is-held', entries.at(-1).intersectionRatio < 0.25);
-  }, { threshold: 0.25 });
-  seen.observe(cover);
-  const enter = (e) => {
-    if (e.type === 'keydown' && e.key !== 'Tab') return;
-    root.classList.add('is-in');
-    root.classList.remove('is-held');
-    seen.disconnect();
-    ['click', 'keydown'].forEach((t) => removeEventListener(t, enter));
-  };
-  ['click', 'keydown'].forEach((t) => addEventListener(t, enter));
-}
-
-// ===== 隱藏開關 =====
-// 人物連點五下，再連點「柯青」五下：打開（或收起）標誌和設計規範的入口。停三秒或點到別處就重來。
-// 人物和名字上面可能疊著其他圖層，所以用點擊的座標找
-{
-  const keys = document.querySelector('.keys');
-  const targets = '.hero-art img, .slim-art img, .hero-name .zh, .slim-zh';
-  let art = 0, name = 0, last = 0;
-  document.addEventListener('click', (e) => {
-    const onControl = e.target.closest('a, button');
-    const hit = !onControl && document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.matches(targets));
-    if (!hit || e.timeStamp - last > 3000) art = name = 0;
-    last = e.timeStamp;
-    if (!hit) return;
-    if (hit.matches('img')) { art += 1; name = 0; return; }
-    if (art < 5) { art = 0; return; }
-    name += 1;
-    if (name < 5) return;
-    art = name = 0;
-    keys.hidden = !keys.hidden;
-    if (!keys.hidden) keys.scrollIntoView({ block: 'nearest' });
-  });
-}
 
 // ===== 遊戲名稱：預設字級剛好讓 eraTCL 撐滿欄寬，其他名稱依實際長度縮放；中文太長時排成兩行 =====
 const gameTitles = [...document.querySelectorAll('.games h3')];
