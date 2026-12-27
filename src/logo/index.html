@@ -1,12 +1,12 @@
 ---
 layout: layouts/base.njk
 permalink: /logo/
-title: "Logo 設計稿 — 柯青 Climus"
+title: "Logo 設計稿 ｜ 柯青 Climus"
 robots: "noindex, nofollow"
 bodyId: top
 bodyClass: page-logo
 toTop: true
-styles: ["/logo/logo.css"]
+styles: ["/css/docs.css", "/logo/logo.css"]
 scripts: ["/logo/logo.js"]
 ---
 {# 隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt #}
@@ -17,7 +17,7 @@ scripts: ["/logo/logo.js"]
       <symbol id="m-original" viewBox="0 0 400 400">
         <circle cx="240" cy="160" r="150" fill="none" stroke="currentColor" stroke-width="3"/>
         <rect x="70" y="238" width="290" height="22" fill="currentColor"/>
-        <polygon points="35.8,365.8 354.4,24.4 385.6,55.6 44.2,374.2" style="fill:var(--wedge,#d4517e);stroke:var(--wedge,#d4517e)" stroke-width="8" stroke-linejoin="round"/>
+        <polygon points="35.8,365.8 354.4,24.4 385.6,55.6 44.2,374.2" style="fill:var(--logo-wedge-color,#d4517e);stroke:var(--logo-wedge-color,#d4517e)" stroke-width="8" stroke-linejoin="round"/>
       </symbol>
 
       <!--
@@ -25,18 +25,18 @@ scripts: ["/logo/logo.js"]
         R=140、圓心 (200,190)、s=R/9；圓環線寬 s；粉色軸線 5:2 過圓心右 1s；平台上緣 cy+R/3、厚 2s
         粉色 s→5s、伸出圓環外緣 5s；平台留邊 1s、右端伸出圓環外緣 1s；挖空 s/2；圓角 s/4
       -->
-      <symbol id="m-cl" viewBox="3.3 -49.2 408.9 408.9"><defs><mask id="m-cl-ko" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="#fff"/><path d="M187.73 252.22Q183.84 252.22 184.88 248.48L260.76 -23.58Q261.80 -27.33 265.41 -25.88L330.40 0.12Q334.01 1.56 332.19 4.99L202.45 248.79Q200.62 252.22 196.73 252.22Z" fill="#000" stroke="#000" stroke-width="15.56" stroke-linejoin="round"/><path d="M171.58 240.41Q172.62 236.67 176.51 236.67L350.77 236.67Q354.66 236.67 355.70 240.41L362.29 264.03Q363.33 267.78 359.44 267.78L167.83 267.78Q163.94 267.78 164.99 264.03Z" fill="#000" stroke="#000" stroke-width="15.56" stroke-linejoin="round"/><polygon points="200.00,190.00 436.13,-250.73 666.24,9.40 671.40,356.67" fill="#000"/></mask></defs><circle cx="200" cy="190" r="140" fill="none" stroke="currentColor" stroke-width="15.56" mask="url(#m-cl-ko)"/><path d="M187.73 252.22Q183.84 252.22 184.88 248.48L260.76 -23.58Q261.80 -27.33 265.41 -25.88L330.40 0.12Q334.01 1.56 332.19 4.99L202.45 248.79Q200.62 252.22 196.73 252.22Z" style="fill:var(--wedge,#d4517e)"/><path d="M171.58 240.41Q172.62 236.67 176.51 236.67L350.77 236.67Q354.66 236.67 355.70 240.41L362.29 264.03Q363.33 267.78 359.44 267.78L167.83 267.78Q163.94 267.78 164.99 264.03Z" fill="currentColor"/></symbol>
+      <symbol id="m-cl" viewBox="3.3 -49.2 408.9 408.9"><defs><mask id="m-cl-ko" maskUnits="userSpaceOnUse" x="-400" y="-400" width="1200" height="1200"><rect x="-400" y="-400" width="1200" height="1200" fill="#fff"/><path d="M187.73 252.22Q183.84 252.22 184.88 248.48L260.76 -23.58Q261.80 -27.33 265.41 -25.88L330.40 0.12Q334.01 1.56 332.19 4.99L202.45 248.79Q200.62 252.22 196.73 252.22Z" fill="#000" stroke="#000" stroke-width="15.56" stroke-linejoin="round"/><path d="M171.58 240.41Q172.62 236.67 176.51 236.67L350.77 236.67Q354.66 236.67 355.70 240.41L362.29 264.03Q363.33 267.78 359.44 267.78L167.83 267.78Q163.94 267.78 164.99 264.03Z" fill="#000" stroke="#000" stroke-width="15.56" stroke-linejoin="round"/><polygon points="200.00,190.00 436.13,-250.73 666.24,9.40 671.40,356.67" fill="#000"/></mask></defs><circle cx="200" cy="190" r="140" fill="none" stroke="currentColor" stroke-width="15.56" mask="url(#m-cl-ko)"/><path d="M187.73 252.22Q183.84 252.22 184.88 248.48L260.76 -23.58Q261.80 -27.33 265.41 -25.88L330.40 0.12Q334.01 1.56 332.19 4.99L202.45 248.79Q200.62 252.22 196.73 252.22Z" style="fill:var(--logo-wedge-color,#d4517e)"/><path d="M171.58 240.41Q172.62 236.67 176.51 236.67L350.77 236.67Q354.66 236.67 355.70 240.41L362.29 264.03Q363.33 267.78 359.44 267.78L167.83 267.78Q163.94 267.78 164.99 264.03Z" fill="currentColor"/></symbol>
 
       <!-- 小尺寸：s=R/6，粉色伸出外緣 1s、上端寬 4s，其餘規則相同。
            平台下緣（含挖空）到圓環內緣留 1s，C 的底部保持完整；見頁面「小尺寸版」表格 -->
-      <symbol id="m-cl-bold" viewBox="48.3 17.8 326.7 326.7"><defs><mask id="m-cl-bold-ko" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="4400" height="4400"><rect x="-2000" y="-2000" width="4400" height="4400" fill="#fff"/><polygon points="192.66,254.17 246.76,28.45 320.88,58.10 207.12,254.17" fill="#000" stroke="#000" stroke-width="35.00" stroke-linejoin="round"/><polygon points="163.73,277.50 172.12,242.50 359.21,242.50 367.60,277.50" fill="#000" stroke="#000" stroke-width="35.00" stroke-linejoin="round"/><polygon points="200.00,190.00 1241.88,-1517.18 2084.51,-479.81 2085.62,856.67" fill="#000"/></mask></defs><circle cx="200.0" cy="190.0" r="140.0" fill="none" stroke="currentColor" stroke-width="23.33" mask="url(#m-cl-bold-ko)"/><polygon points="192.66,254.17 246.76,28.45 320.88,58.10 207.12,254.17" style="fill:var(--wedge,#d4517e);stroke:var(--wedge,#d4517e)" stroke-width="11.67" stroke-linejoin="round"/><polygon points="163.73,277.50 172.12,242.50 359.21,242.50 367.60,277.50" fill="currentColor" stroke="currentColor" stroke-width="11.67" stroke-linejoin="round"/></symbol>
+      <symbol id="m-cl-bold" viewBox="48.3 17.8 326.7 326.7"><defs><mask id="m-cl-bold-ko" maskUnits="userSpaceOnUse" x="-2000" y="-2000" width="4400" height="4400"><rect x="-2000" y="-2000" width="4400" height="4400" fill="#fff"/><polygon points="192.66,254.17 246.76,28.45 320.88,58.10 207.12,254.17" fill="#000" stroke="#000" stroke-width="35.00" stroke-linejoin="round"/><polygon points="163.73,277.50 172.12,242.50 359.21,242.50 367.60,277.50" fill="#000" stroke="#000" stroke-width="35.00" stroke-linejoin="round"/><polygon points="200.00,190.00 1241.88,-1517.18 2084.51,-479.81 2085.62,856.67" fill="#000"/></mask></defs><circle cx="200.0" cy="190.0" r="140.0" fill="none" stroke="currentColor" stroke-width="23.33" mask="url(#m-cl-bold-ko)"/><polygon points="192.66,254.17 246.76,28.45 320.88,58.10 207.12,254.17" style="fill:var(--logo-wedge-color,#d4517e);stroke:var(--logo-wedge-color,#d4517e)" stroke-width="11.67" stroke-linejoin="round"/><polygon points="163.73,277.50 172.12,242.50 359.21,242.50 367.60,277.50" fill="currentColor" stroke="currentColor" stroke-width="11.67" stroke-linejoin="round"/></symbol>
     </defs>
   </svg>
 
   <header class="top">
-    <div class="wrap">
+    <div class="container">
       <h1>個人標誌設計稿<span lang="en">CLIMUS — LOGO STUDY · v7 “ANTENNA ON A PLATFORM”</span></h1>
-      <p>從主站「聯絡」區塊的構成圖（大圓、黑橫條、玫瑰粉楔形）出發，總意象是<b>「平台上的天線」</b>：</p>
+      <p>從主站「聯絡」區塊的構成圖（大圓、黑橫條、玫瑰粉楔形）出發，總意象是<br><b>「平台上的天線」</b>：</p>
       <p>圖案的元素為「CyanLitmus」中的字母「C」和「L」。<br>
         其中，構成圓在右側打開成 <b>C</b>；<br>
         粉色楔形立在平台上、穿過 C 的開口向宇宙發射愛的電波，同時是 <b>L</b> 的豎畫，灰色梯形平台則是 L 的橫畫。<br>
@@ -44,7 +44,7 @@ scripts: ["/logo/logo.js"]
     </div>
   </header>
 
-  <main class="wrap" id="main">
+  <main class="container" id="main">
 
     <!-- 01 改了什麼 -->
     <section>
@@ -89,10 +89,10 @@ scripts: ["/logo/logo.js"]
               <circle cx="200" cy="190" r="3.5" fill="#000"/>
               <circle cx="214.4" cy="195.8" r="3.5" fill="#d4517e"/>
               <text x="187" y="207" fill="#000">O</text>
-              <path d="M214.4 195.8L240 190" stroke="#d4517e" stroke-width="1"/><text x="243" y="193" fill="#d4517e">P：軸線過 O 右 1s</text>
+              <path d="M214.4 195.8L240 190" stroke="#d4517e" stroke-width="1"/><text x="243" y="193" fill="#000">P：軸線過 O 右 1s</text>
               <circle cx="266.1" cy="66.6" r="3" fill="#000"/>
               <circle cx="332" cy="236.7" r="3" fill="#000"/>
-              <text x="292" y="140" fill="#d4517e">C 開口 81.3°</text>
+              <text x="292" y="140" fill="#000">C 開口 81.3°</text>
               <text x="292" y="154" fill="#66646f">61.8° → −19.5°</text>
               <text x="342" y="20" fill="#66646f">外緣＋5s</text>
               <path d="M198.1 236.7h46" stroke="#000" stroke-width="1" stroke-dasharray="3 3"/>
@@ -177,13 +177,13 @@ scripts: ["/logo/logo.js"]
         <figure class="card">
           <div class="stage"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>主案</strong><span class="en">Primary</span>
-            <span class="dl"><button data-v="cl" data-c="primary">SVG</button><button data-v="cl" data-c="primary" data-png="1024">PNG</button></span>
+            <span class="dl"><button data-variant="cl" data-colorway="primary">SVG</button><button data-variant="cl" data-colorway="primary" data-png-size="1024">PNG</button></span>
             <p>48px 以上使用。</p></figcaption>
         </figure>
         <figure class="card">
           <div class="stage"><svg class="logo-mark"><use href="#m-cl-bold"/></svg></div>
           <figcaption><strong>小尺寸</strong><span class="en">Small sizes</span>
-            <span class="dl"><button data-v="cl-bold" data-c="primary">SVG</button><button data-v="cl-bold" data-c="primary" data-png="512">PNG</button></span>
+            <span class="dl"><button data-variant="cl-bold" data-colorway="primary">SVG</button><button data-variant="cl-bold" data-colorway="primary" data-png-size="512">PNG</button></span>
             <p>同一套規則，s 改為 R/6（圓環、楔形、平台一起加粗），粉色只伸出 1s、上端寬 4s，外框收小，在圖示裡才能放大。給 favicon、App 圖示、頭像角標。</p></figcaption>
         </figure>
       </div>
@@ -197,13 +197,13 @@ scripts: ["/logo/logo.js"]
         <figure class="card">
           <div class="stage"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>主案</strong><span class="en">Primary</span>
-            <span class="dl"><button data-v="cl" data-c="primary">SVG</button><button data-v="cl" data-c="primary" data-png="1024">PNG</button></span>
+            <span class="dl"><button data-variant="cl" data-colorway="primary">SVG</button><button data-variant="cl" data-colorway="primary" data-png-size="1024">PNG</button></span>
             <p>圓環與平台用鋼灰 #66646F。白底或透明底的標準用法。</p></figcaption>
         </figure>
         <figure class="card">
           <div class="stage bg-plum"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>深梅紫底</strong><span class="en">On signal</span>
-            <span class="dl"><button data-v="cl" data-c="plum">SVG</button><button data-v="cl" data-c="plum" data-png="1024">PNG</button></span></figcaption>
+            <span class="dl"><button data-variant="cl" data-colorway="plum">SVG</button><button data-variant="cl" data-colorway="plum" data-png-size="1024">PNG</button></span></figcaption>
         </figure>
       </div>
       <p class="ladder-label">單色<span lang="en">Mono — one color, gaps kept</span></p>
@@ -211,19 +211,19 @@ scripts: ["/logo/logo.js"]
         <figure class="card">
           <div class="stage bg-paper mono-ink"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>單色黑</strong><span class="en">Mono · print / stamp</span>
-            <span class="dl"><button data-v="cl" data-c="mono">SVG</button><button data-v="cl" data-c="mono" data-png="1024">PNG</button></span>
+            <span class="dl"><button data-variant="cl" data-colorway="mono">SVG</button><button data-variant="cl" data-colorway="mono" data-png-size="1024">PNG</button></span>
             <p>網站 favicon、印刷、印章。</p></figcaption>
         </figure>
         <figure class="card">
           <div class="stage bg-ink mono-paper"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>反白</strong><span class="en">Reversed</span>
-            <span class="dl"><button data-v="cl" data-c="black">SVG</button><button data-v="cl" data-c="black" data-png="1024">PNG</button></span>
+            <span class="dl"><button data-variant="cl" data-colorway="black">SVG</button><button data-variant="cl" data-colorway="black" data-png-size="1024">PNG</button></span>
             <p>單色黑反過來：黑底上全部紙白。</p></figcaption>
         </figure>
         <figure class="card">
           <div class="stage bg-lowvis"><svg class="logo-mark"><use href="#m-cl"/></svg></div>
           <figcaption><strong>低可視度</strong><span class="en">Low visibility</span>
-            <span class="dl"><button data-v="cl" data-c="lowvis">SVG</button><button data-v="cl" data-c="lowvis" data-png="1024">PNG</button></span>
+            <span class="dl"><button data-variant="cl" data-colorway="lowvis">SVG</button><button data-variant="cl" data-colorway="lowvis" data-png-size="1024">PNG</button></span>
             <p>紙白底上全部用細線灰 #D3D1DA，給浮水印、壓印、背景紋理等不搶主角的場合。</p></figcaption>
         </figure>
       </div>
@@ -234,15 +234,15 @@ scripts: ["/logo/logo.js"]
       <div class="sec-title"><b lang="en">05</b><h2>頭像與圖示<span lang="en">Avatar &amp; app icon</span></h2></div>
       <div class="grid">
         <figure class="card">
-          <div class="stage"><svg class="logo-mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f4f3f6"/><svg x="6.25" y="3.865" width="87.5" height="87.5" style="color:#000;--wedge:#000"><use href="#m-cl-bold"/></svg></svg></div>
+          <div class="stage"><svg class="logo-mark" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f4f3f6"/><svg x="6.25" y="3.865" width="87.5" height="87.5" style="color:#000;--logo-wedge-color:#000"><use href="#m-cl-bold"/></svg></svg></div>
           <figcaption><strong>圓角方塊</strong><span class="en">App icon</span>
-            <span class="dl"><button data-v="icon">SVG</button><button data-v="icon" data-png="1024">PNG</button></span>
+            <span class="dl"><button data-variant="icon">SVG</button><button data-variant="icon" data-png-size="1024">PNG</button></span>
             <p>用小尺寸版、單色黑配色（紙白底，圓環、楔形、平台全黑，挖空保留），標誌佔畫面約 88%。位置對齊 16px 像素格：平台上緣在第 10 像素、圓環左緣在第 1 像素，重心略高於中心。<b>網站 favicon 與主畫面圖示用的就是這一款。</b></p></figcaption>
         </figure>
         <figure class="card">
           <div class="stage"><svg class="logo-mark" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f4f3f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#000" stroke-width="3"/><svg x="21" y="21" width="58" height="58"><use href="#m-cl"/></svg></svg></div>
           <figcaption><strong>圓形頭像</strong><span class="en">Social avatar</span>
-            <span class="dl"><button data-v="avatar">SVG</button><button data-v="avatar" data-png="1024">PNG</button></span></figcaption>
+            <span class="dl"><button data-variant="avatar">SVG</button><button data-variant="avatar" data-png-size="1024">PNG</button></span></figcaption>
         </figure>
       </div>
     </section>
@@ -286,9 +286,9 @@ scripts: ["/logo/logo.js"]
     <section>
       <div class="sec-title"><b lang="en">07</b><h2>尺寸測試<span lang="en">Size ladder</span></h2></div>
       <p class="ladder-label">主案<span lang="en">Primary</span></p>
-      <div class="ladder" data-sym="m-cl"></div>
+      <div class="ladder" data-symbol="m-cl"></div>
       <p class="ladder-label">小尺寸<span lang="en">Small sizes</span></p>
-      <div class="ladder" data-sym="m-cl-bold"></div>
+      <div class="ladder" data-symbol="m-cl-bold"></div>
       <p class="note">建議：48px 以上用主案，32px 以下（favicon、留言頭像）用小尺寸版。</p>
     </section>
 

@@ -1,0 +1,10 @@
+  <!-- 首頁的封面怎麼開場。一定要放在 <head>：畫面畫出來以後才決定，開場會先播錯版本。之後的行為在 hero.js -->
+  <script>
+    try {
+      const root = document.documentElement;
+      const seen = sessionStorage.getItem("intro");   // 這個分頁播過了
+      const reloaded = performance.getEntriesByType("navigation")[0].type === "reload";
+      if (seen && !reloaded) root.classList.add("is-back");                       // 從別頁回來：播快版
+      sessionStorage.setItem("intro", "1");
+    } catch {}   // 瀏覽器不給用 sessionStorage 時，照常播完整版
+  </script>

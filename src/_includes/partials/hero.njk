@@ -1,0 +1,13 @@
+{#- 封面重複用到的零件（index.html） -#}
+{#- 箭頭：粗的給寬螢幕的方塊，細的給其他入口。down 捲到這一頁的段落，right 前往別頁 -#}
+{%- macro thickArrow(direction) -%}
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ 'M12 3v17M5 13l7 7 7-7' if direction == 'down' else 'M3 12h17M13 5l7 7-7 7' }}"/></svg>
+{%- endmacro -%}
+{%- macro thinArrow(direction) -%}
+<svg viewBox="0 0 16 16" aria-hidden="true"><path d="{{ 'M8 2v11M3 8.5l5 5 5-5' if direction == 'down' else 'M2 8h11M8.5 3l5 5-5 5' }}"/></svg>
+{%- endmacro -%}
+{#- eraTCL 資訊塊的內容。外框的 .hero-card 由使用的地方寫：寬螢幕是連結，窄螢幕是文字 -#}
+{%- macro cardContent() -%}
+<span class="hero-card-header"><b lang="en">eraTCL</b><span class="hero-card-badge">開發中</span></span>
+<span class="hero-card-tagline" lang="en">#And this, they called making love.</span>
+{%- endmacro -%}

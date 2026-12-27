@@ -14,12 +14,18 @@ export default function (eleventyConfig) {
   const hashes = new Map();
   eleventyConfig.addFilter("v", (url) => {
     if (!hashes.has(url)) {
-      const hash = createHash("sha256").update(readFileSync(`src${url}`)).digest("hex").slice(0, 8);
+      const hash = createHash("sha256")
+        .update(readFileSync(`src${url}`))
+        .digest("hex")
+        .slice(0, 8);
       hashes.set(url, hash);
     }
     return `${url}?v=${hashes.get(url)}`;
   });
   // 預覽時改了 CSS/JS 要重算
+  // 設計規範頁的數值表來自 tokens.css，預覽時改了要重新產生
+  eleventyConfig.addWatchTarget("src/css/tokens.css");
+
   eleventyConfig.on("eleventy.before", () => hashes.clear());
 
   return {

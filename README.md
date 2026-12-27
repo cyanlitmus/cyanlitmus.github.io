@@ -10,6 +10,9 @@
 npm install     # 安裝相依套件
 npm start       # 啟動開發伺服器：http://localhost:8080（支援即時重新載入）
 npm run build   # 建置並輸出至 _site/
+npm run format  # 以 Prettier 整理 CSS 與 JS 的格式
+npm run lint    # 檢查格式（Prettier）與 CSS 寫法（Stylelint）
+npm test        # 以 Chrome 檢查對比、點按範圍、鍵盤焦點等設計規範，須先建置
 ```
 
 `src/` 內的 HTML 為模板原始檔，不含共用的頁首與頁尾，請透過開發伺服器預覽。
@@ -20,6 +23,8 @@ npm run build   # 建置並輸出至 _site/
 | --- | --- |
 | `develop` | 開發與部署分支。**推送後自動部署至正式環境**，未完成的功能請於其他分支開發 |
 | `master` | 預設分支，保存版本紀錄，每個 commit 對應一個版本。不觸發部署 |
+
+部署時只執行建置，建置成功就會發布。`npm test` 於提交前在本機執行，不影響部署。
 
 發布新版本時，以 squash merge 將 `develop` 合併至 `master`：
 
@@ -50,14 +55,17 @@ git checkout develop && git merge master && git push origin develop
 
 | 項目 | 位置 |
 | --- | --- |
-| 導覽選單、頁尾連結、社群分享預覽圖 | `src/_data/site.json` |
-| 遊戲與小說的作品資料 | `src/_data/works.js` |
-| 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊 | `src/_includes/` |
-| 全站樣式與腳本 | `src/css/style.css`、`src/js/main.js` |
-| 首頁樣式與腳本 | `src/css/home.css`、`src/js/home.js`（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
-| 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/logo/logo.css` |
+| 導覽選單、聯絡連結、社群分享預覽圖 | `src/_data/site.json` |
+| 遊戲與小說的作品 | `src/_data/works.js` |
+| 稱號 | `src/_data/titles.js` |
+| 開發技能 | `src/_data/skills.js` |
+| 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊、技能表 | `src/_includes/` |
+| 全站樣式與腳本 | `src/css/site.css`、`src/js/site.js`；多頁共用的元件在 `src/css/components.css`，設計規範與標誌頁共用的樣式在 `src/css/docs.css` |
+| 首頁首屏 | `src/home/hero.css`、`src/home/hero.js` |
+| 首頁其他段落 | `src/home/`：`home` 共用與進場、`works` 遊戲與小說、`about` 關於、`contact` 聯絡（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
+| 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/developer/developer.css`、`src/logo/logo.css` |
 | 圖片資源 | `src/assets/images/` |
-| 設計變數（色彩、字級、行高） | `src/css/style.css` 的 `:root` |
+| 設計變數（色彩、字級、行高、間距、圖層、動態、版面尺寸） | `src/css/tokens.css` |
 
 ## 開發指南
 
@@ -89,9 +97,12 @@ description: "頁面描述（供搜尋引擎使用）"
 
 ### 開發規範
 
+- **格式**：CSS 與 JS 以 Prettier 的格式為準，需要時執行 `npm run format` 整理、`npm run lint` 檢查，不是提交或部署的條件。HTML 模板不在範圍內。
+- **命名**：CSS 變數為 `--元件-部位-修飾-屬性`，class 為 `元件-部位-修飾`，狀態以 `is-` 開頭；JavaScript 使用 camelCase，固定常數使用 UPPER_SNAKE_CASE。
+- **顏色**：元件使用語意變數（`--color-*`），沒有對應用途時才直接使用色票（`--palette-*`）。
 - **路徑**：站內連結一律使用以 `/` 開頭的根目錄相對路徑，確保 404 頁面在任何層級的網址下皆能正確載入資源。
 - **快取**：靜態資源的版本參數（`?v=`）於建置時依檔案內容自動產生，請勿手動設定。
-- **設計**：樣式須遵循 `/design/` 的設計規範；該頁面會自動讀取設計變數的數值，但名稱、用途與規則變更時須手動更新。
+- **設計**：設計時參考 `/design/` 的設計概念，並須符合其中的基本要求。數值表於建置時由 `src/css/tokens.css` 產生，變數的用途取自同一行的註解。
 - **無障礙**：所有動態效果須支援 `prefers-reduced-motion`。
 
 ## 待辦事項
