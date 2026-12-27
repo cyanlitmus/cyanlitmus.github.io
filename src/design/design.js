@@ -173,12 +173,12 @@ const toPx = value => {
 };
 // [變數, 名稱, 行高變數, 用在哪]
 const SCALE = [
-  ["fs-label", "標籤", "lh-label", "欄名、欄名牌的英文、圖說"],
-  ["fs-small", "小字", "lh-small", "說明文字、選單、技能備註、手機的作品類型"],
-  ["fs-body", "內文", "lh-body", "段落、小說節錄、技能名稱"],
-  ["fs-lead", "強調", "lh-lead", "次頁導言、連結、技能類別、手機的欄位值"],
-  ["fs-sub", "區段", "lh-sub", "欄名牌、欄位值、作品類型、404 頁標題"],
-  ["fs-title", "大標題", "", "次頁區段標題、開發技能色帶、年份"],
+  ["font-size-label", "標籤", "line-height-label", "欄名、欄名牌的英文、圖說"],
+  ["font-size-body-small", "小字", "line-height-body-small", "說明文字、選單、技能備註、手機的作品類型"],
+  ["font-size-body", "內文", "line-height-body", "段落、小說節錄、技能名稱"],
+  ["font-size-body-large", "強調", "line-height-body-large", "次頁導言、連結、技能類別、手機的欄位值"],
+  ["font-size-heading-small", "區段", "line-height-heading-small", "欄名牌、欄位值、作品類型、404 頁標題"],
+  ["font-size-heading", "大標題", "", "次頁區段標題、開發技能色帶、年份"],
 ];
 const scaleCell = (font, leading, size) => {
   const lineHeight = leading ? `<span>／${toPx(valueAt(`--${leading}`, size))}</span>` : "";
@@ -192,18 +192,18 @@ $("scale").innerHTML = table(["變數", "名稱", ...SIZES, "適用範圍", "樣
 
 // 手機的五級：[名稱, 變數, 行高變數, 排列, 適用]。數值同樣讀自 tokens.css
 const PHONE_SCALE = [
-  ["標籤", "fs-label", "lh-label", "單行", "欄名、欄名牌的英文、圖說、頁尾"],
-  ["內文", "fs-body", "lh-body", "每行 26 字", "段落、小說內文、說明、技能名稱、作品類型、按鈕、選單、字磚"],
-  ["強調", "fs-lead", "lh-lead", "單行", "欄位值、裝備與技能、首屏入口、技能類別"],
-  ["區段", "fs-sub", "lh-sub", "單行", "欄名牌、首屏職稱、跳轉卡、404 頁標題"],
-  ["大標題", "fs-title", "", "單行", "次頁區段標題、開發技能色帶、年份、等級的前後文"],
+  ["標籤", "font-size-label", "line-height-label", "單行", "欄名、欄名牌的英文、圖說、頁尾"],
+  ["內文", "font-size-body", "line-height-body", "每行 26 字", "段落、小說內文、說明、技能名稱、作品類型、按鈕、選單、字磚"],
+  ["強調", "font-size-body-large", "line-height-body-large", "單行", "欄位值、裝備與技能、首屏入口、技能類別"],
+  ["區段", "font-size-heading-small", "line-height-heading-small", "單行", "欄名牌、首屏職稱、跳轉卡、404 頁標題"],
+  ["大標題", "font-size-heading", "", "單行", "次頁區段標題、開發技能色帶、年份、等級的前後文"],
 ];
 $("phone-scale").innerHTML = table(["名稱", "字級／行高", "排列", "適用範圍"], PHONE_SCALE.map(([name, font, leading, lines, uses]) =>
   `<tr><th>${name}</th>${scaleCell(font, leading, 0).replace(/ data-label="[^"]*"/, "")}<td class="w1">${lines}</td><td class="nt">${uses}</td></tr>`));
 
 // ---------- 05 標題 ----------
 // [名稱, 英文, 大小, 行高, 字距, 用在哪, 樣本, 樣本樣式]
-const EN = "font-family:var(--en);font-weight:800";
+const EN = "font-family:var(--font-family-latin);font-weight:800";
 const ROLES = [
   ["展示字", "Display", "遊戲名、等級、次頁頁面標題填滿版心寬度；首頁名稱與 404 依構圖計算", "中文 1～1.06，英文與數字 .74～.8", "-.045～0em", "首頁名稱、遊戲名、等級、次頁頁面標題、404", "eraTCL", `${EN};font-size:clamp(4rem, 11vw, 9rem);line-height:.74;letter-spacing:-.035em`],
   ["書名", "Title", "全螢幕 44～120px，分頁視窗 40～84px，手機 28～80px", "1.1～1.16", "-.02～0em", "小說區", "群青封鎖", "font-size:clamp(2.5rem, 5.3vw, 5rem);line-height:1.1;letter-spacing:-.02em"],
@@ -221,7 +221,7 @@ $("roles").innerHTML = ROLES.map(([name, en, size, leading, spacing, uses, sampl
 // [字體, 用在哪, 字重與寬度, 樣本, 樣本樣式]
 const FACES = [
   ["Noto Sans TC", "所有中文", "標題、欄位值 900；選單、按鈕 700；欄名 500；內文 400", "遊戲程式", "font-weight:900"],
-  ["Archivo", "英文與數字", "遊戲名、標語、等級：800，寬度 100。Climus、信箱、數值：800，寬度 62。標籤：600～700。次頁的技能名稱與連結：500～700，寬度 88～92", "eraTCL 2026", "font-family:var(--en);font-weight:800"],
+  ["Archivo", "英文與數字", "遊戲名、標語、等級：800，寬度 100。Climus、信箱、數值：800，寬度 62。標籤：600～700。次頁的技能名稱與連結：500～700，寬度 88～92", "eraTCL 2026", "font-family:var(--font-family-latin);font-weight:800"],
 ];
 $("faces").innerHTML = table(["字體", "適用範圍", "字重與寬度", "樣本"], FACES.map(([name, uses, weights, sample, css]) =>
   `<tr><th>${name}</th><td class="nt">${uses}</td><td class="nt">${weights}</td><td class="face"><span style="${css}">${sample}</span></td></tr>`));
@@ -562,11 +562,11 @@ $("breaks").innerHTML = table(["條件", "版面變化"], BREAKS.map(row));
 
 // 尺寸變數：和字級一樣，從 tokens.css 的三段 :root 讀出
 const SPACE = [
-  ["pad", "內距", "內容區邊緣至版心的距離"],
-  ["gutter", "欄距", "12 欄網格的欄間距"],
-  ["rail", "導軌", "寬度"],
-  ["bar-h", "頁首", "高度"],
-  ["tile", "回到頁首按鈕", "邊長"],
+  ["page-padding-inline", "內距", "內容區邊緣至版心的距離"],
+  ["page-column-gap", "欄距", "12 欄網格的欄間距"],
+  ["nav-width", "導軌", "寬度"],
+  ["nav-height", "頁首", "高度"],
+  ["back-to-top-width", "回到頁首按鈕", "邊長"],
 ];
 $("space").innerHTML = table(["變數", "名稱", ...SIZES, "說明"], SPACE.map(([v, name, uses]) => `<tr>
   <th><code>--${v}</code></th><td class="w1">${name}</td>

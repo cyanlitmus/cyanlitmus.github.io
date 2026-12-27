@@ -84,7 +84,7 @@ main {
 }
 
 /* ---------- 各段共用 ----------
-   每一段至少佔滿一屏（--one），下一段不會露出來。區段名是左上角的黑色欄名牌 */
+   每一段至少佔滿一屏（--section-min-height），下一段不會露出來。區段名是左上角的黑色欄名牌 */
 .games,
 .novels,
 .about,
@@ -92,7 +92,7 @@ main {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: var(--one);
+  min-height: var(--section-min-height);
   overflow: clip;
 }
 
@@ -102,7 +102,7 @@ main {
   flex: none;
   width: max-content;
   height: 64px;
-  padding: 0 24px 0 var(--pad);
+  padding: 0 24px 0 var(--page-padding-inline);
   display: flex;
   align-items: center;
   gap: 12px;
@@ -111,13 +111,13 @@ main {
 }
 
 .plate h2 {
-  font-size: var(--fs-sub);
+  font-size: var(--font-size-heading-small);
   line-height: 1.3;
 }
 
 .plate span {
   font-weight: 600;
-  font-size: var(--fs-label);
+  font-size: var(--font-size-label);
   line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -152,14 +152,14 @@ main {
 
 @media (prefers-reduced-motion: no-preference) {
   .is-entering .plate {
-    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--ease) both;
+    animation: wipe-right calc(0.4 * var(--animation-duration)) var(--easing-standard) both;
   }
 }
 
 /* ---------- 開發技能頁入口：玫瑰粉色帶，右邊的黑塊用主斜線切開 ---------- */
 .dev-band {
   position: relative;
-  padding: clamp(28px, 3vw, 56px) var(--pad);
+  padding: clamp(28px, 3vw, 56px) var(--page-padding-inline);
   overflow: clip;
   display: grid;
   grid-template-columns: auto 1fr;
@@ -179,13 +179,13 @@ main {
   width: 34%;
   background: var(--ink);
   transform: skewX(-21.8deg);
-  transition: width 0.35s var(--ease);
+  transition: width 0.35s var(--easing-standard);
 }
 
 .dev-band svg {
   position: absolute;
   z-index: 1;
-  right: max(7%, var(--tile) + 20px);
+  right: max(7%, var(--back-to-top-width) + 20px);
   top: 50%;
   translate: 0 -50%;
   width: clamp(52px, 5.6vw, 104px);
@@ -193,17 +193,17 @@ main {
   fill: none;
   stroke: var(--white);
   stroke-width: 3;
-  transition: transform 0.35s var(--ease);
+  transition: transform 0.35s var(--easing-standard);
 }
 
 .dev-band h2 {
-  font-size: var(--fs-title);
+  font-size: var(--font-size-heading);
   line-height: 1.15;
 }
 
 .dev-band > span {
   font-weight: 600;
-  font-size: var(--fs-label);
+  font-size: var(--font-size-label);
   line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;

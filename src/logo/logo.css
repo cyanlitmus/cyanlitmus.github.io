@@ -12,13 +12,13 @@ header.top {
 
 .top h1 {
   font-weight: 900;
-  font-size: var(--fs-title);
+  font-size: var(--font-size-heading);
   line-height: 1.1;
 }
 
 .top h1 span {
   display: block;
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
   font-weight: 800;
   font-variation-settings: "wdth" 62;
   font-size: 0.55em;
@@ -29,10 +29,10 @@ header.top {
 
 .top p {
   margin-top: 1rem;
-  max-width: var(--measure);
+  max-width: var(--page-text-max-width);
   color: var(--steel);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
 }
 
 section {
@@ -53,21 +53,21 @@ section:last-of-type {
 }
 
 .sec-title b {
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
   font-weight: 800;
   font-variation-settings: "wdth" 62;
-  font-size: var(--fs-sub);
+  font-size: var(--font-size-heading-small);
   color: var(--marker);
 }
 
 .sec-title h2 {
   font-weight: 900;
-  font-size: var(--fs-lead);
-  line-height: var(--lh-body);
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body);
 }
 
 .sec-title h2 span {
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
   font-weight: 600;
   font-variation-settings: "wdth" 88;
   color: var(--steel);
@@ -77,10 +77,10 @@ section:last-of-type {
 
 .note {
   margin-top: 1rem;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
   color: var(--steel);
-  max-width: var(--measure);
+  max-width: var(--page-text-max-width);
 }
 
 .grid {
@@ -111,7 +111,7 @@ section:last-of-type {
 .card figcaption {
   border-top: 2px solid var(--ink);
   padding: 0.7rem 0.85rem;
-  font-size: var(--fs-small);
+  font-size: var(--font-size-body-small);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -123,7 +123,7 @@ section:last-of-type {
 }
 
 .card figcaption .en {
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
   font-weight: 600;
   font-variation-settings: "wdth" 88;
   color: var(--steel);
@@ -132,8 +132,8 @@ section:last-of-type {
 .card figcaption p {
   flex-basis: 100%;
   color: var(--steel);
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
 }
 
 .dl {
@@ -143,7 +143,7 @@ section:last-of-type {
 }
 
 .dl :is(button, a) {
-  font: 600 var(--fs-label)/1 var(--en);
+  font: 600 var(--font-size-label)/1 var(--font-family-latin);
   font-variation-settings: "wdth" 88;
   letter-spacing: 0.03em;
   padding: 0.4rem 0.5rem;
@@ -261,7 +261,7 @@ svg.logo-mark {
 }
 
 .en-name {
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
   font-weight: 800;
   font-variation-settings: "wdth" 62;
   font-size: clamp(2.2rem, 5.4vw, 3.8rem);
@@ -272,7 +272,7 @@ svg.logo-mark {
 }
 
 .en-sub {
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
   font-weight: 600;
   font-variation-settings: "wdth" 88;
   font-size: clamp(0.7rem, 1.3vw, 0.9rem);
@@ -322,19 +322,19 @@ svg.logo-mark {
   flex-direction: column;
   align-items: center;
   gap: 0.4rem;
-  font: 600 var(--fs-label) var(--en);
+  font: 600 var(--font-size-label) var(--font-family-latin);
   font-variation-settings: "wdth" 88;
   color: var(--steel);
 }
 
 .ladder-label {
-  font-size: var(--fs-small);
+  font-size: var(--font-size-body-small);
   font-weight: 900;
   margin: 1.2rem 0 0.5rem;
 }
 
 .ladder-label span {
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
   font-weight: 600;
   font-variation-settings: "wdth" 88;
   color: var(--steel);
@@ -366,8 +366,8 @@ svg.logo-mark {
   display: grid;
   grid-template-columns: max-content 1fr;
   gap: 0.7rem 1.4rem;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
   max-width: 52rem;
 }
 
@@ -403,8 +403,8 @@ svg.logo-mark {
   counter-reset: st;
   display: grid;
   gap: 0.65rem;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
   color: var(--steel);
 }
 
@@ -419,7 +419,7 @@ svg.logo-mark {
   position: absolute;
   left: 0;
   top: 0;
-  font: 800 var(--fs-body)/var(--lh-small) var(--en);
+  font: 800 var(--font-size-body)/var(--line-height-body-small) var(--font-family-latin);
   font-variation-settings: "wdth" 62;
   color: var(--marker);
 }
@@ -434,7 +434,7 @@ svg.logo-mark {
 }
 
 code {
-  font: 600 max(12px, 0.85em) var(--en);
+  font: 600 max(12px, 0.85em) var(--font-family-latin);
   font-variation-settings: "wdth" 88;
   color: var(--ink);
   background: var(--code-bg);
@@ -459,7 +459,7 @@ code {
 .tables table {
   border-collapse: collapse;
   width: 100%;
-  font-size: var(--fs-small);
+  font-size: var(--font-size-body-small);
   background: var(--white);
   border: 2px solid var(--ink);
 }
@@ -467,7 +467,7 @@ code {
 .tables caption {
   text-align: left;
   font-weight: 900;
-  font-size: var(--fs-small);
+  font-size: var(--font-size-body-small);
   padding-bottom: 0.4rem;
 }
 
@@ -480,7 +480,7 @@ code {
 }
 
 .tables td {
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
   font-variation-settings: "wdth" 88;
   color: var(--steel);
 }
@@ -491,7 +491,7 @@ code {
 }
 
 .tables thead th {
-  font: 600 var(--fs-label) var(--en);
+  font: 600 var(--font-size-label) var(--font-family-latin);
   font-variation-settings: "wdth" 88;
   color: var(--steel);
   border-bottom: 2px solid var(--ink);
@@ -511,7 +511,7 @@ code {
 }
 
 .compare .arrow {
-  font: 800 var(--fs-title) var(--en);
+  font: 800 var(--font-size-heading) var(--font-family-latin);
   font-variation-settings: "wdth" 62;
   color: var(--marker);
 }
@@ -526,7 +526,7 @@ code {
 .sw {
   width: 7.5rem;
   border: 2px solid var(--ink);
-  font: 600 var(--fs-label)/var(--lh-label) var(--en);
+  font: 600 var(--font-size-label)/var(--line-height-label) var(--font-family-latin);
   font-variation-settings: "wdth" 88;
 }
 
@@ -544,7 +544,7 @@ code {
 /* 手機：標籤字級（12px）只用在單行，會換行的說明改用內文字級 */
 @media (max-width: 719px) {
   .card figcaption p {
-    font-size: var(--fs-small);
-    line-height: var(--lh-small);
+    font-size: var(--font-size-body-small);
+    line-height: var(--line-height-body-small);
   }
 }

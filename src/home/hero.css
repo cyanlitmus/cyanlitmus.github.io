@@ -16,7 +16,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: var(--one);
+  min-height: var(--section-min-height);
 }
 
 /* 名字。--hero-title-font-size：一個中文字的大小，兩種封面各自計算。
@@ -64,12 +64,12 @@
   --hero-content-offset: max(
     0px,
     (
-        var(--hero-image-max-left) - var(--pad) - var(--hero-title-font-size) *
+        var(--hero-image-max-left) - var(--page-padding-inline) - var(--hero-title-font-size) *
           var(--hero-title-width-ratio) - 5cqw
       ) /
       2
   ); /* 超寬螢幕往內移多少，整組才會置中 */
-  --hero-content-left: calc(var(--pad) + var(--hero-content-offset));
+  --hero-content-left: calc(var(--page-padding-inline) + var(--hero-content-offset));
 
   /* 主視覺 */
   --hero-image-width: min(var(--hero-height) * 0.56, 40cqw);
@@ -85,7 +85,7 @@
   --hero-title-width-ratio: 3.96;
   --hero-title-height-ratio: 2.08;
   --hero-title-fit-width-font-size: calc(
-    (var(--hero-image-max-left) - var(--hero-image-width) * 0.015 - var(--pad)) /
+    (var(--hero-image-max-left) - var(--hero-image-width) * 0.015 - var(--page-padding-inline)) /
       var(--hero-title-width-ratio)
   );
   --hero-title-fit-height-font-size: calc(
@@ -432,7 +432,7 @@
   --hero-card-title-font-size-ratio: 3.02;
   width: 16.4em;
   color: var(--white);
-  font: 700 var(--hero-card-font-size)/1 var(--en);
+  font: 700 var(--hero-card-font-size)/1 var(--font-family-latin);
   text-decoration: none;
   white-space: nowrap;
 }
@@ -459,7 +459,7 @@
   background: var(--white);
   color: var(--ink);
   clip-path: polygon(0.77em 0, 100% 0, 100% 100%, 0 100%);
-  font: 900 1.1em/1 var(--zh);
+  font: 900 1.1em/1 var(--font-family-cjk);
   letter-spacing: 0.02em;
 }
 
@@ -603,7 +603,7 @@
   grid-area: 1 / 1;
   color: var(--steel);
   font-weight: 500;
-  font-size: var(--fs-label);
+  font-size: var(--font-size-label);
   line-height: 1.25rem;
   letter-spacing: 0.2em;
 }
@@ -864,7 +864,7 @@
 
 @media (max-width: 719px) {
   .slim-role {
-    font-size: var(--fs-sub);
+    font-size: var(--font-size-heading-small);
   }
 
   .slim-role i {
@@ -882,7 +882,7 @@
 
   .slim-list a > b {
     grid-area: 2 / 1;
-    font-size: var(--fs-body);
+    font-size: var(--font-size-body);
     word-break: keep-all;
   }
 
@@ -977,7 +977,7 @@
 
 @media (max-width: 719px) {
   .black-links b {
-    font-size: var(--fs-lead);
+    font-size: var(--font-size-body-large);
   }
 }
 
@@ -1070,7 +1070,7 @@
   /* 隱藏的入口放在右下角，底部和左邊的入口對齊 */
   .keys {
     position: absolute;
-    right: var(--pad);
+    right: var(--page-padding-inline);
     bottom: var(--hero-padding-bottom);
     grid-template-columns: repeat(2, 144px);
     column-gap: 0.5rem;
@@ -1144,7 +1144,7 @@
   .first ::after {
     animation-delay: calc(var(--animation-delay-ratio) * var(--animation-duration));
     animation-duration: calc(var(--animation-duration-ratio) * var(--animation-duration));
-    animation-timing-function: var(--ease);
+    animation-timing-function: var(--easing-standard);
     animation-fill-mode: both;
   }
 }
@@ -1204,7 +1204,7 @@
 
   /* 打開時才播，不跟著開場的快慢 */
   .keys a {
-    animation: wipe-right 0.35s var(--ease) both;
+    animation: wipe-right 0.35s var(--easing-standard) both;
   }
 
   .keys a + a {

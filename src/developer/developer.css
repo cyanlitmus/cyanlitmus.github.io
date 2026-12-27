@@ -8,7 +8,7 @@
 .sec {
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--gutter);
+  column-gap: var(--page-column-gap);
   border-top: 2px solid var(--ink);
   padding: 1.4rem 0 clamp(4rem, 9vw, 7rem);
 }
@@ -30,8 +30,8 @@
 /* 區段標題：左欄放得下兩個字，四字斷成兩行 */
 .sec-head h2 {
   position: sticky;
-  top: calc(var(--bar-h) + 1.4rem);
-  font-size: var(--fs-title);
+  top: calc(var(--nav-height) + 1.4rem);
+  font-size: var(--font-size-heading);
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
@@ -42,8 +42,8 @@
   display: block;
   margin-bottom: 0.9rem;
   font-weight: 700;
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
   text-transform: uppercase;
   letter-spacing: 0.28em;
 }
@@ -100,8 +100,8 @@
   color: var(--steel);
   font-weight: 400;
   font-style: italic;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
 }
 
 /* ---------- Spec 表（工業規格表） ---------- */
@@ -113,7 +113,7 @@
 .spec > div {
   display: grid;
   grid-template-columns: minmax(7rem, 1fr) 3fr;
-  gap: var(--gutter);
+  gap: var(--page-column-gap);
   padding: 0.9rem 0;
   border-bottom: 1px solid var(--rule);
   align-items: baseline;
@@ -122,8 +122,8 @@
 /* 規格表的欄名是標籤：標註字級、字距拉開、鋼灰，值才是主角 */
 .spec dt {
   font-weight: 500;
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
   letter-spacing: 0.2em;
   color: var(--steel);
 }
@@ -178,7 +178,7 @@
 .timeline li {
   display: grid;
   grid-template-columns: minmax(6rem, 1fr) 3fr;
-  gap: var(--gutter);
+  gap: var(--page-column-gap);
   padding: 1rem 0 1.4rem;
   border-top: 1px solid var(--ink);
   align-items: baseline;
@@ -199,7 +199,7 @@
   font-weight: 800;
   font-variation-settings: "wdth" 62;
   font-variant-numeric: tabular-nums;
-  font-size: var(--fs-title);
+  font-size: var(--font-size-heading);
   line-height: 0.9;
   letter-spacing: -0.02em;
 }
@@ -214,16 +214,16 @@
   color: var(--ink);
   font-weight: 700;
   font-variation-settings: "wdth" 100;
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
   text-transform: uppercase;
   letter-spacing: 0.24em;
 }
 
 .timeline h3 {
   font-weight: 500;
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
 }
 
 .timeline p {
@@ -249,8 +249,8 @@
 @media (min-width: 761px) {
   .spec > div,
   .timeline li {
-    --page-column-width: calc((100% - 8 * var(--gutter)) / 9);
-    grid-template-columns: calc(3 * var(--page-column-width) + 2 * var(--gutter)) 1fr;
+    --page-column-width: calc((100% - 8 * var(--page-column-gap)) / 9);
+    grid-template-columns: calc(3 * var(--page-column-width) + 2 * var(--page-column-gap)) 1fr;
   }
 }
 
@@ -263,21 +263,21 @@
   }
 
   .matrix {
-    --page-column-width: calc((100cqw - 8 * var(--gutter)) / 9);
+    --page-column-width: calc((100cqw - 8 * var(--page-column-gap)) / 9);
     table-layout: fixed;
   }
 
   .matrix th,
   .matrix td {
-    padding-right: var(--gutter);
+    padding-right: var(--page-column-gap);
   }
 
   .matrix thead th:nth-child(1) {
-    width: calc(2 * var(--page-column-width) + 2 * var(--gutter));
+    width: calc(2 * var(--page-column-width) + 2 * var(--page-column-gap));
   }
 
   .matrix thead th:nth-child(2) {
-    width: calc(4 * var(--page-column-width) + 4 * var(--gutter));
+    width: calc(4 * var(--page-column-width) + 4 * var(--page-column-gap));
   }
 
   .matrix th:last-child,
@@ -312,8 +312,8 @@
 
 .page-head p {
   margin-top: clamp(1.4rem, 3.4vw, 3rem);
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
 }
 
 /* ---------- 開發技能頁：連結、技能表、程度量表、跳轉卡 ---------- */
@@ -325,16 +325,16 @@
 }
 
 .code-links dt {
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
   color: var(--steel);
 }
 
 .code-links dd {
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
   font-weight: 500;
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
   font-variation-settings: "wdth" 88;
 }
 
@@ -343,7 +343,7 @@
   width: 100%;
   border-collapse: collapse;
   border-top: 2px solid var(--ink);
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
 }
 
 .matrix th,
@@ -356,8 +356,8 @@
 /* 表頭下緣的線由第一組的上緣畫：兩邊都設，Chrome 會疊成 2px */
 .matrix thead th {
   font-weight: 500;
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
 }
 
 /* 英文是術語標註：斜體鋼灰，和中文主名分開。類別用「標籤」字級；技術項目是專業名詞，用「小字」才讀得清楚 */
@@ -370,20 +370,20 @@
 }
 
 .matrix th span {
-  font-size: var(--fs-label);
-  line-height: var(--lh-label);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
 }
 
 .matrix td > span[lang="en"] {
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
 }
 
 /* 類別是分組標題：比項目大一級 */
 .matrix tbody th {
   font-weight: 900;
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
 }
 
 /* 線一律畫在列的上緣。合併邊框時，同寬的上下兩條線由上面那格勝出：畫在下緣的話，分列線會蓋掉下一組的分組線 */
@@ -402,8 +402,8 @@
 /* 技能名稱：粗體，是每一列的主角。中英文同字重、同字級 */
 .matrix .tech {
   font-weight: 700;
-  font-size: var(--fs-body);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body-small);
   font-variation-settings: "wdth" 92;
 }
 
@@ -412,8 +412,8 @@
   display: block;
   color: var(--steel);
   font-weight: 400;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
 }
 
 /* 窄螢幕與中等寬度：表格改成直排清單，不橫向捲動。
@@ -435,7 +435,7 @@
   /* 程度欄固定寬、靠左：每一列都是獨立的網格，欄寬固定，方塊才會上下對齊（最長是「■■□ 規劃中」：方塊 38px ＋ 三個字） */
   .matrix tr {
     display: grid;
-    grid-template-columns: 1fr calc(38px + 3 * var(--fs-small));
+    grid-template-columns: 1fr calc(38px + 3 * var(--font-size-body-small));
     align-items: baseline;
     gap: 0.15rem 1rem;
     padding: 0.85rem 0;
@@ -443,7 +443,7 @@
   }
 
   .matrix td {
-    line-height: var(--lh-small);
+    line-height: var(--line-height-body-small);
   }
 
   /* 線改畫在 tr 上；上面畫在格子上的線權重較高，要用 !important 蓋掉 */
@@ -480,8 +480,8 @@
   }
 
   .matrix tbody th span {
-    font-size: var(--fs-small);
-    line-height: var(--lh-small);
+    font-size: var(--font-size-body-small);
+    line-height: var(--line-height-body-small);
   }
 
   .matrix td:last-child {
@@ -510,7 +510,7 @@
 .jump-title {
   display: block;
   font-weight: 900;
-  font-size: var(--fs-sub);
+  font-size: var(--font-size-heading-small);
   line-height: 1.25;
   letter-spacing: 0.02em;
 }
@@ -521,16 +521,16 @@
   color: var(--marker);
   font-weight: 800;
   font-variation-settings: "wdth" 62;
-  font-size: var(--fs-lead);
-  line-height: var(--lh-lead);
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
 }
 
 .jump-desc {
   display: block;
   margin-top: 0.8rem;
   color: var(--steel);
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
 }
 
 .jump a:hover {
@@ -549,8 +549,8 @@
   }
 
   .page-head p {
-    font-size: var(--fs-body);
-    line-height: var(--lh-body);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body);
   }
 
   /* 三個連結排成兩欄：GitHub｜GitGud，Email 滿寬 */
@@ -566,8 +566,8 @@
   }
 
   .code-links dd {
-    font-size: var(--fs-body);
-    line-height: var(--lh-small);
+    font-size: var(--font-size-body);
+    line-height: var(--line-height-body-small);
   }
 
   /* 跳轉卡：左右並排的索引卡 */
@@ -581,14 +581,14 @@
 
   .jump-en {
     margin-top: 0.1rem;
-    font-size: var(--fs-small);
-    line-height: var(--lh-label);
+    font-size: var(--font-size-body-small);
+    line-height: var(--line-height-label);
   }
 
   .jump-desc {
     margin-top: 0.5rem;
-    font-size: var(--fs-label);
-    line-height: var(--lh-label);
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-label);
   }
 
   /* 技能清單：列高收緊 */
@@ -599,7 +599,7 @@
 
   .matrix td > span[lang="en"],
   .matrix .tech-note {
-    line-height: var(--lh-label);
+    line-height: var(--line-height-label);
   }
 
   .matrix tbody th {
@@ -609,8 +609,8 @@
 
 @media (max-width: 719px) {
   .jump-desc {
-    font-size: var(--fs-small);
-    line-height: var(--lh-small);
+    font-size: var(--font-size-body-small);
+    line-height: var(--line-height-body-small);
   }
 
   /* 三行以內的短文只在標點或空格換行，不會把詞拆開；一句超過一行時才從中間斷 */

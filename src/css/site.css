@@ -12,7 +12,7 @@
 }
 
 html {
-  scroll-padding-top: var(--bar-h);
+  scroll-padding-top: var(--nav-height);
 
   /* 和 body 一起設：只設 body 時，瀏覽器會把它轉給視窗，body 自己不裁切，手機版面會被撐寬，頁首也跟著被帶出畫面 */
   overflow-x: clip;
@@ -31,19 +31,19 @@ body {
   flex-direction: column;
   min-height: 100svh;
   margin: 0;
-  padding-left: var(--rail);
+  padding-left: var(--nav-width);
   overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--zh);
-  font-size: var(--fs-body);
-  line-height: var(--lh-body);
+  font-family: var(--font-family-cjk);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
   line-break: strict;
   -webkit-font-smoothing: antialiased;
 }
 
 [lang="en"] {
-  font-family: var(--en);
+  font-family: var(--font-family-latin);
 }
 
 img,
@@ -138,7 +138,7 @@ a:hover {
 }
 
 .wrap {
-  width: min(100% - 2 * var(--pad), 1200px);
+  width: min(100% - 2 * var(--page-padding-inline), 1200px);
   margin-inline: auto;
 }
 
@@ -185,7 +185,7 @@ main:not(.wrap) {
   content: "";
   position: absolute;
   background: var(--marker);
-  transition: transform 0.2s var(--ease);
+  transition: transform 0.2s var(--easing-standard);
 }
 
 @media (max-width: 719px) {
@@ -194,8 +194,8 @@ main:not(.wrap) {
     top: 0;
     display: flex;
     align-items: center;
-    height: var(--bar-h);
-    padding: 0 14px 0 var(--pad);
+    height: var(--nav-height);
+    padding: 0 14px 0 var(--page-padding-inline);
     background: var(--paper);
     border-bottom: 2px solid var(--ink);
   }
@@ -215,7 +215,7 @@ main:not(.wrap) {
   .nav-brand {
     display: block;
     font-weight: 900;
-    font-size: var(--fs-lead);
+    font-size: var(--font-size-body-large);
     line-height: 1;
     letter-spacing: 0.04em;
     white-space: nowrap;
@@ -246,7 +246,7 @@ main:not(.wrap) {
   .nav-menu a {
     height: 56px;
     padding: 0 6px;
-    font-size: var(--fs-small);
+    font-size: var(--font-size-body-small);
   }
 
   .nav-menu a::before {
@@ -269,7 +269,7 @@ main:not(.wrap) {
 
   .js .nav {
     justify-content: space-between;
-    padding-right: var(--pad);
+    padding-right: var(--page-padding-inline);
   }
 
   .js .nav-btn {
@@ -376,19 +376,19 @@ main:not(.wrap) {
     justify-content: center;
     height: 44px;
     padding: 0 0 4px;
-    font-size: var(--fs-small);
+    font-size: var(--font-size-body-small);
     line-height: 1;
     color: var(--steel);
   }
 
   .js .nav-menu li:first-child a {
     justify-content: flex-start;
-    padding-left: var(--pad);
+    padding-left: var(--page-padding-inline);
   }
 
   .js .nav-menu li:last-child a {
     justify-content: flex-end;
-    padding-right: var(--pad);
+    padding-right: var(--page-padding-inline);
   }
 
   .js .nav-menu a[aria-current] {
@@ -415,8 +415,8 @@ main:not(.wrap) {
     background: var(--marker);
     translate: var(--nav-indicator-position-x, 0);
     transition:
-      translate 0.25s var(--ease),
-      width 0.25s var(--ease);
+      translate 0.25s var(--easing-standard),
+      width 0.25s var(--easing-standard);
   }
 }
 
@@ -426,7 +426,7 @@ main:not(.wrap) {
     left: 0;
     top: 0;
     bottom: 0;
-    width: var(--rail);
+    width: var(--nav-width);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -443,7 +443,7 @@ main:not(.wrap) {
   }
 
   .nav-logo .cl {
-    width: calc(var(--rail) - 34px);
+    width: calc(var(--nav-width) - 34px);
   }
 
   .nav-menu {
@@ -479,7 +479,7 @@ main:not(.wrap) {
   .nav .repos a {
     display: grid;
     place-items: center;
-    width: var(--rail);
+    width: var(--nav-width);
     height: 44px;
   }
 
@@ -541,8 +541,8 @@ main:not(.wrap) {
   z-index: 40;
   display: grid;
   place-items: center;
-  width: var(--tile);
-  height: var(--tile);
+  width: var(--back-to-top-width);
+  height: var(--back-to-top-width);
   background: var(--ink);
   color: var(--white);
   overflow: hidden;
@@ -573,7 +573,7 @@ html:not(.js) .fly {
 @media (prefers-reduced-motion: no-preference) {
   .fly.is-moving {
     transition:
-      transform 0.35s var(--ease),
+      transform 0.35s var(--easing-standard),
       background 0.2s;
   }
 }
@@ -583,12 +583,12 @@ html:not(.js) .fly {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px calc(var(--tile) + 24px) 16px var(--pad); /* 右側留給箭頭方塊 */
+  padding: 16px calc(var(--back-to-top-width) + 24px) 16px var(--page-padding-inline); /* 右側留給箭頭方塊 */
   background: var(--ink);
   color: var(--mist);
   font-weight: 600;
-  font-size: var(--fs-label);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-body-small);
 }
 
 .foot a {
@@ -617,8 +617,8 @@ html:not(.js) .fly {
   background: var(--ink);
   color: var(--paper);
   font-weight: 500;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
   text-decoration: none;
   transition:
     background 0.2s,
@@ -651,9 +651,9 @@ html:not(.js) .fly {
   position: relative;
   display: grid;
   grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--gutter);
+  column-gap: var(--page-column-gap);
   align-items: end;
-  min-height: min(100svh - var(--bar-h) - 15rem, 640px); /* 15rem 留給下面的回首頁與頁尾 */
+  min-height: min(100svh - var(--nav-height) - 15rem, 640px); /* 15rem 留給下面的回首頁與頁尾 */
   padding: clamp(3rem, 6vw, 6rem) 0;
 }
 
@@ -684,7 +684,7 @@ html:not(.js) .fly {
 }
 
 .nf-body h1 {
-  font-size: var(--fs-sub);
+  font-size: var(--font-size-heading-small);
   line-height: 1.25;
   letter-spacing: 0.02em;
 }

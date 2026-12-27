@@ -15,8 +15,8 @@
   --rating-item-3-background-color: var(--ink);
   display: inline-flex;
   align-items: baseline;
-  font-size: var(--fs-small);
-  line-height: var(--lh-small);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
   white-space: nowrap;
 }
 

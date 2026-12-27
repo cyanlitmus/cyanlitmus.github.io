@@ -142,7 +142,7 @@ scripts: ["/design/design.js"]
       <div class="sec-title"><b lang="en">07</b><h2>段落、標籤與語言<span lang="en">Text, labels &amp; language</span></h2></div>
       <div class="measure-demo">
         <p class="md-ruler" aria-hidden="true"></p>
-        <p class="md-text">段落寬度上限為 <code>--measure</code>（36em），即每行最多 36 個中文字，並隨字級等比縮放。尺標每格為一個字。可用寬度不足時，本段依可容納的整數字數縮減。</p>
+        <p class="md-text">段落寬度上限為 <code>--page-text-max-width</code>（36em），即每行最多 36 個中文字，並隨字級等比縮放。尺標每格為一個字。可用寬度不足時，本段依可容納的整數字數縮減。</p>
       </div>
       <p class="dg-cap">欄名牌與欄位的組成</p>
       <figure class="dg"><div class="ana">
@@ -192,7 +192,7 @@ scripts: ["/design/design.js"]
       <div class="tables one"><table id="space"></table></div>
       <ol class="steps rules after">
         <li><b>以內容區寬度計算</b>首頁的版面寬度使用 <code>cqw</code>（內容區寬度，不含導軌與捲軸），不使用 <code>vw</code>。</li>
-        <li><b>統一左側起始線</b>各區段最左側的欄名牌文字、標題、內文，應該由 <code>--pad</code> 開始。色塊、封面、名冊可以延伸至內容區邊緣。<span class="ex">首屏依構圖定位，見 11。全螢幕的遊戲區由封面佔據左側，文字從主斜線右側開始。</span></li>
+        <li><b>統一左側起始線</b>各區段最左側的欄名牌文字、標題、內文，應該由 <code>--page-padding-inline</code> 開始。色塊、封面、名冊可以延伸至內容區邊緣。<span class="ex">首屏依構圖定位，見 11。全螢幕的遊戲區由封面佔據左側，文字從主斜線右側開始。</span></li>
         <li><b>不得出現橫向捲動</b>支援的最小視窗寬度為 320px。</li>
       </ol>
     </section>
@@ -238,7 +238,7 @@ scripts: ["/design/design.js"]
       <p class="dg-cap">遊戲區封面在左，小說區封面在右</p>
       <div class="dg"><div class="frames" id="works"></div></div>
       <ol class="steps rules after">
-        <li><b>區段高度</b>首屏、遊戲、小說、關於的高度必須各在一屏（<code>--one</code>）以上；聯絡、開發技能色帶、頁尾的合計高度必須在一屏以上。點選選單抵達遊戲、小說、關於時，畫面內不得出現下一個區段。</li>
+        <li><b>區段高度</b>首屏、遊戲、小說、關於的高度必須各在一屏（<code>--section-min-height</code>）以上；聯絡、開發技能色帶、頁尾的合計高度必須在一屏以上。點選選單抵達遊戲、小說、關於時，畫面內不得出現下一個區段。</li>
         <li><b>清單容量</b>首頁各區段的清單必須支援 10 項以上，新增作品或稱號時不得改變既有版面。作品使用舞台與名冊，2 部以上時顯示名冊。稱號使用可換行的字磚。裝備超過 4 件時，改用一般字級的清單。</li>
         <li><b>遊戲區</b>梅紫底。封面滿版，由主斜線裁切。遊戲名位於白色地平線上。</li>
         <li><b>小說區</b>紙白底。舞台的封面必須完整顯示，並貼齊右緣。書名、類型、內文由上而下排列，三者之間不得插入名冊或其他元件。</li>
@@ -313,7 +313,7 @@ scripts: ["/design/design.js"]
       <p class="dg-cap">首屏進場的時間軸，單位為秒。長條為動作可見的區間</p>
       <div class="dg"><div id="timeline"></div></div>
       <ol class="steps rules after">
-        <li><b>動態形式</b>進場動畫應該沿單一方向逐步顯示（遮罩），不使用淡入；主斜線的方向為由上往下。不得使用上浮、彈跳。緩動曲線使用 <code>--ease</code>，主視覺與封面使用 <code>cubic-bezier(.6, 0, .3, 1)</code>。<span class="ex">窄版構圖人物旁的小方塊、準星、直排圖說使用淡入：尺寸過小，無法辨識遮罩的方向。</span></li>
+        <li><b>動態形式</b>進場動畫應該沿單一方向逐步顯示（遮罩），不使用淡入；主斜線的方向為由上往下。不得使用上浮、彈跳。緩動曲線使用 <code>--easing-standard</code>，主視覺與封面使用 <code>cubic-bezier(.6, 0, .3, 1)</code>。<span class="ex">窄版構圖人物旁的小方塊、準星、直排圖說使用淡入：尺寸過小，無法辨識遮罩的方向。</span></li>
         <li><b>播放順序</b>依序為名稱、地平線與主斜線、職稱、主視覺、入口。前後動畫必須重疊，不等前一項結束。窄版構圖沒有主斜線，改為梅紫色塊由下往上顯示，全長 2.1 秒；入口必須晚於主視覺開始，並與主視覺同時結束。上圖為寬版構圖。</li>
         <li><b>人物的顯示方向</b>必須由上往下，確保頭部最先出現。</li>
         <li><b>暫停與跳過</b>捲動不得中斷進場動畫：區段離開畫面時暫停，返回時由原處繼續。每次載入頁面僅播放一次。在播放中的區段內點選或以鍵盤移入焦點時，立即顯示最終畫面。</li>
