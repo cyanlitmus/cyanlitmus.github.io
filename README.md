@@ -10,6 +10,8 @@
 npm install     # 安裝相依套件
 npm start       # 啟動開發伺服器：http://localhost:8080（支援即時重新載入）
 npm run build   # 建置並輸出至 _site/
+npm run format  # 以 Prettier 整理 CSS 與 JS 的格式
+npm run lint    # 檢查格式（Prettier）與 CSS 寫法（Stylelint）
 ```
 
 `src/` 內的 HTML 為模板原始檔，不含共用的頁首與頁尾，請透過開發伺服器預覽。
@@ -90,6 +92,7 @@ description: "頁面描述（供搜尋引擎使用）"
 
 ### 開發規範
 
+- **格式**：CSS 與 JS 由 Prettier 統一格式，提交前執行 `npm run format` 與 `npm run lint`。HTML 模板與 `/design/` 不在範圍內。
 - **路徑**：站內連結一律使用以 `/` 開頭的根目錄相對路徑，確保 404 頁面在任何層級的網址下皆能正確載入資源。
 - **快取**：靜態資源的版本參數（`?v=`）於建置時依檔案內容自動產生，請勿手動設定。
 - **設計**：樣式須遵循 `/design/` 的設計規範；該頁面會自動讀取設計變數的數值，但名稱、用途與規則變更時須手動更新。
