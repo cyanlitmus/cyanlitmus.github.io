@@ -7,12 +7,13 @@ bodyId: top
 bodyClass: page-design
 toTop: true
 menu:
+  - { id: concepts, zh: 概念 }
   - { id: glossary, zh: 用語 }
   - { id: colour, zh: 配色 }
   - { id: type, zh: 排版 }
   - { id: layout, zh: 版面 }
   - { id: interaction, zh: 互動 }
-styles: ["/css/components.css", "/logo/logo.css", "/design/design.css"]
+styles: ["/css/components.css", "/logo/logo.css", "/design/design.css", "/design/concepts.css"]
 scripts: ["/design/design.js"]
 ---
 {# 隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt。版面沿用 /logo/ 的樣式。
@@ -34,6 +35,8 @@ scripts: ["/design/design.js"]
   </header>
 
   <main class="container" id="main">
+
+    {% include "partials/design-concepts.njk" %}
 
     <!-- ===== 用語 ===== -->
     <section id="glossary">
