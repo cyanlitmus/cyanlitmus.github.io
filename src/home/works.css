@@ -829,7 +829,7 @@ html:not(.js) .game-horizon {
       100cqw - var(--page-padding-inline) - var(--game-title-left)
     ); /* 作品名的欄寬 */
     --game-title-font-size: calc(var(--game-title-width) * 0.292);
-    --game-tagline-top: clamp(40px, 7vh, 84px); /* 標語的上緣 */
+    --game-tagline-top: clamp(40px, 7svh, 84px); /* 標語的上緣 */
 
     /* 標語的字級：視窗矮、名冊多列時先縮標語，留高度給作品名 */
     --game-tagline-font-size: min(
@@ -1151,7 +1151,7 @@ html:not(.js) .game-horizon {
       48cqw,
       100cqw - 1.0264 * var(--novel-image-height) - var(--work-slash-width) - 6px
     );
-    --novel-description-padding-top: clamp(28px, 4.6vh, 56px);
+    --novel-description-padding-top: clamp(28px, 4.6svh, 56px);
     --novel-description-padding-bottom: 24px; /* 文字欄的上下內距 */
   }
 

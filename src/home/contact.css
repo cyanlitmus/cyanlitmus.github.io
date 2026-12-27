@@ -286,7 +286,7 @@
 .signal-wave {
   position: absolute;
   z-index: -1;
-  inset: -100vh 0 0;
+  inset: -100vh 0 0; /* 用 vh 不用 svh：手機網址列收起時 svh 比畫面矮，電波的上緣會被切掉 */
   overflow: clip;
   pointer-events: none;
 }
@@ -376,7 +376,7 @@
     --contact-min-height: calc(
       var(--section-min-height) - var(--contact-bottom-offset, 272px)
     ); /* 這一段的最小高度。--contact-bottom-offset 是下面的色帶加頁尾，由 contact.js 量 */
-    --signal-margin-bottom: clamp(20px, 4vh, 44px); /* 標誌到底的距離 */
+    --signal-margin-bottom: clamp(20px, 4svh, 44px); /* 標誌到底的距離 */
     --signal-margin-top: 10px; /* 訊號弧上方至少留的距離 */
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -494,7 +494,7 @@
 
   .contact-description {
     max-width: var(--page-text-max-width);
-    margin-bottom: clamp(20px, 3.4vh, 36px);
+    margin-bottom: clamp(20px, 3.4svh, 36px);
     padding-top: 40px;
   }
 
@@ -503,7 +503,7 @@
   }
 
   .contact-actions {
-    margin-bottom: clamp(32px, 6vh, 64px);
+    margin-bottom: clamp(32px, 6svh, 64px);
   }
 }
 
