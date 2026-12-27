@@ -71,8 +71,7 @@ main {
 @container main (max-width: 796px) {
   .section {
     grid-template-columns: 1fr;
-    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- 例外 LAY-3：既有的留白，換成相鄰級距會移動 3px */
-    padding-bottom: 3.2rem;
+    padding-bottom: var(--space-48);
   }
 
   .section-header,
