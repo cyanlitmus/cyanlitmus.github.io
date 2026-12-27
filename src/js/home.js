@@ -231,7 +231,7 @@ function enterOnScroll(box) {
 
 // 關於的等級從 1 數到 Lv. 後面的數字。慢、快、慢：開頭和最後幾級看得清楚，中間連跳
 function countUp(el, clock, isCancelled) {
-  const DELAY = 300, DURATION = 1700;   // 字先長出來，再開始數
+  const DELAY = 200, DURATION = 1100;   // 字先長出來，再開始數
   const text = el.textContent;
   const max = parseInt(text.replace(/\D/g, ''), 10);
   el.style.minWidth = `${el.getBoundingClientRect().width}px`;   // 寬度先固定，旁邊的字才不會跟著動

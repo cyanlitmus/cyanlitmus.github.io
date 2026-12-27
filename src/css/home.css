@@ -905,9 +905,9 @@ html:not(.js) .ground { display: none; }
 
 /* 作品進場，和首屏同一套邏輯：作品名先到，斜線劈下，封面由上往下露出，其他文字由左掃開，前後重疊。
      is-entering 第一次捲到這一段（完整版，再加上欄名牌和名冊）；is-swapping 從名冊換作品（順序和速度都一樣）
-     is-waiting 這一段不在畫面中間、或段落裡的這個部分還沒捲到，暫停（home.js）。時間都乘上 --s，寬螢幕放慢成 1.3 倍 */
-:is(.is-entering, .is-swapping) { --s: 1s; }
-@media (min-width: 1280px) and (min-aspect-ratio: 29/20) { :is(.is-entering, .is-swapping) { --s: 1.3s; } }
+     is-waiting 這一段不在畫面中間、或段落裡的這個部分還沒捲到，暫停（home.js）。時間都乘上 --s，寬螢幕稍慢 */
+:is(.is-entering, .is-swapping) { --s: .7s; }
+@media (min-width: 1280px) and (min-aspect-ratio: 29/20) { :is(.is-entering, .is-swapping) { --s: .85s; } }
 .is-waiting, .is-waiting *, .is-waiting ::before, .is-waiting ::after { animation-play-state: paused !important; }
 @media (prefers-reduced-motion: no-preference) {
   .is-entering .plate { animation: wipe-right calc(0.4 * var(--s)) var(--ease) both; }
@@ -992,7 +992,7 @@ html:not(.js) .ground { display: none; }
   .1% { opacity: 1; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .title-desc p.is-on { animation: wipe-right .25s var(--ease) both; }
+  .title-desc p.is-on { animation: wipe-right .2s var(--ease) both; }
   /* 進場時是同一個動畫，只改時間：進場結束後才不會再播一次 */
   .about.is-entering .title-desc p.is-on { animation-duration: calc(0.4 * var(--s)); animation-delay: calc(1.3 * var(--s)); }
 }
@@ -1117,6 +1117,7 @@ html:not(.js) .ground { display: none; }
   position: absolute; right: 0; bottom: calc(70.7 * var(--u) - max(26px, 17 * var(--u)));
   width: calc(199.5 * var(--u)); height: max(52px, 34 * var(--u)); color: var(--white); touch-action: manipulation;
   font-weight: 900; font-size: clamp(14px, 18 * var(--u), 30px); line-height: 1; white-space: nowrap;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;   /* 可以長按蓄力，不要選到字 */
 }
 .signal-btn:hover { color: var(--marker); }
 .signal-btn:active { transform: translateY(3px); }
@@ -1269,12 +1270,12 @@ html:not(.js) .ground { display: none; }
 }
 .dev-band::after {
   content: ""; position: absolute; top: 0; bottom: 0; right: -10%; width: 34%;
-  background: var(--ink); transform: skewX(-21.8deg); transition: width .5s var(--ease);
+  background: var(--ink); transform: skewX(-21.8deg); transition: width .35s var(--ease);
 }
 .dev-band svg {
   position: absolute; z-index: 1; right: max(7%, var(--tile) + 20px); top: 50%; translate: 0 -50%;
   width: clamp(52px, 5.6vw, 104px); overflow: visible;
-  fill: none; stroke: var(--white); stroke-width: 3; transition: transform .5s var(--ease);
+  fill: none; stroke: var(--white); stroke-width: 3; transition: transform .35s var(--ease);
 }
 .dev-band h2 { font-size: var(--fs-title); line-height: 1.15; }
 .dev-band > span {

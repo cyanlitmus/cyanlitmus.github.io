@@ -88,7 +88,7 @@ if (navBtn && navMenu) {
 
   // 展開：標頭的下緣線縮成按鈕那麼長 → 往兩側擴散 → 往下移，選單在線的上方露出來 → 粉紅段沿著軸長出來。
   // 收起是同一組動畫倒著播，中途改變主意也能從當下的位置折返
-  const TOTAL = 560;
+  const TOTAL = 420;
   let moves = [];
   const build = () => {
     const ease = 'cubic-bezier(.7, 0, .2, 1)', soft = 'cubic-bezier(.3, 0, .1, 1)';
