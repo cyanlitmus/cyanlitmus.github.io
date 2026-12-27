@@ -31,7 +31,7 @@
 .contact-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .contact-actions > *,
@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-8);
   box-shadow: inset 0 0 0 2px currentColor;
   font-weight: 700;
   text-decoration: none;
@@ -231,7 +231,7 @@
 
 .contact.is-answered {
   color: var(--color-text-inverse);
-  transition: color 0.4s;
+  transition: color var(--duration-moderate);
 }
 
 .is-answered .signal-button {
@@ -273,7 +273,7 @@
 .signal-effects {
   position: fixed;
   inset: 0;
-  z-index: 40;
+  z-index: var(--z-index-floating);
   overflow: hidden;
   pointer-events: none;
 }
@@ -286,7 +286,8 @@
 .signal-wave {
   position: absolute;
   z-index: -1;
-  inset: -100vh 0 0; /* 用 vh 不用 svh：手機網址列收起時 svh 比畫面矮，電波的上緣會被切掉 */
+  /* stylelint-disable-next-line unit-disallowed-list -- 例外 LAY-4：手機網址列收起時 svh 比畫面矮，電波的上緣會被切掉 */
+  inset: -100vh 0 0;
   overflow: clip;
   pointer-events: none;
 }
@@ -304,15 +305,15 @@
 
 @media (max-width: 719px) {
   .contact-email {
-    margin: 34px var(--page-padding-inline) 0;
-    padding-bottom: 9px;
+    margin: var(--space-32) var(--page-padding-inline) 0;
+    padding-bottom: var(--space-8);
     font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.1296);
     line-height: 1;
     letter-spacing: -0.012em; /* .1296：剛好撐滿一行 */
   }
 
   .contact-actions {
-    margin: 14px var(--page-padding-inline) 0;
+    margin: var(--space-12) var(--page-padding-inline) 0;
   }
 
   .contact-copy-button,
@@ -321,7 +322,7 @@
   }
 
   .contact .repository-links a {
-    gap: 6px;
+    gap: var(--space-8);
   }
 
   .contact .repository-links svg {
@@ -331,7 +332,7 @@
 
   .contact-description {
     order: 1;
-    margin: 22px var(--page-padding-inline) 0;
+    margin: var(--space-20) var(--page-padding-inline) 0;
     padding-bottom: calc(29 * var(--signal-logo-scale) + 40px); /* 充能的訊號弧會長到這裡 */
   }
 
@@ -345,7 +346,8 @@
 
   .signal {
     order: 2;
-    margin: auto 0 32px calc(var(--page-padding-inline) - 48.5 * var(--signal-logo-scale));
+    margin: auto 0 var(--space-32)
+      calc(var(--page-padding-inline) - 48.5 * var(--signal-logo-scale));
   }
 
   /* 回話可以用到畫面右緣前 12px */
@@ -361,7 +363,7 @@
   }
 
   .contact .repository-links a {
-    gap: 4px;
+    gap: var(--space-4);
   }
 
   .contact .repository-links svg {
@@ -399,7 +401,7 @@
   .contact-actions {
     grid-area: acts;
     grid-template-columns: repeat(3, minmax(0, 144px));
-    margin: 24px 24px 0 var(--page-padding-inline);
+    margin: var(--space-24) var(--space-24) 0 var(--page-padding-inline);
   }
 
   .contact-copy-button,
@@ -409,7 +411,7 @@
 
   .contact-description {
     grid-area: note;
-    margin: auto 24px var(--signal-margin-bottom) var(--page-padding-inline);
+    margin: auto var(--space-24) var(--signal-margin-bottom) var(--page-padding-inline);
   }
 
   .signal {
@@ -442,12 +444,12 @@
   }
 
   .contact-email {
-    margin-top: 32px;
+    margin-top: var(--space-32);
     font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.1296);
   }
 
   .contact-description {
-    padding-top: 32px;
+    padding-top: var(--space-32);
   }
 }
 
@@ -465,18 +467,18 @@
   }
 
   .contact-email {
-    margin-top: 24px;
+    margin-top: var(--space-24);
     font-size: calc(
       (100cqw - 2 * var(--page-padding-inline) - 360 * var(--signal-logo-scale) - 40px) * 0.1296
     );
   }
 
   .contact-actions {
-    margin-top: 16px;
+    margin-top: var(--space-16);
   }
 
   .contact-description {
-    padding-top: 20px;
+    padding-top: var(--space-20);
   }
 }
 
@@ -495,7 +497,7 @@
   .contact-description {
     max-width: var(--page-text-max-width);
     margin-bottom: clamp(20px, 3.4svh, 36px);
-    padding-top: 40px;
+    padding-top: var(--space-40);
   }
 
   .contact-email {
@@ -516,12 +518,12 @@
 
 @media (min-width: 1280px) and (max-height: 800px) {
   .contact-description {
-    padding-top: 16px;
+    padding-top: var(--space-16);
   }
 }
 
 @media (min-width: 1280px) and (max-height: 700px) {
   .contact-actions {
-    margin-block: 16px 20px;
+    margin-block: var(--space-16) var(--space-20);
   }
 }

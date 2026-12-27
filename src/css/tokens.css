@@ -80,7 +80,31 @@
   --nav-height: 58px; /* 手機頁首的高度；導軌版是 0 */
   --back-to-top-width: 56px; /* 箭頭方塊：56｜64 */
   --section-min-height: calc(100svh - var(--nav-height)); /* 一屏：首頁每一段至少這麼高 */
+
+  /* ---------- 間距：名稱就是預設字級下的 px ---------- */
+  --space-4: 0.25rem;
+  --space-8: 0.5rem;
+  --space-12: 0.75rem;
+  --space-16: 1rem;
+  --space-20: 1.25rem;
+  --space-24: 1.5rem;
+  --space-32: 2rem;
+  --space-40: 2.5rem;
+  --space-48: 3rem;
+  --space-64: 4rem;
+  --space-96: 6rem;
+
+  /* ---------- 圖層：會蓋過其他區段的東西才用。區段內部的前後順序用 -1～5 ---------- */
+  --z-index-floating: 40; /* 回到頁首、電波的衝擊波 */
+  --z-index-nav: 50; /* 導軌、手機頁首 */
+  --z-index-overlay: 60; /* 鴿子：走過所有內容的前面 */
+  --z-index-skip-link: 100; /* 跳到主要內容 */
+
+  /* ---------- 動態 ---------- */
+  --duration-fast: 0.2s; /* 操作回饋：hover、按下 */
+  --duration-moderate: 0.35s; /* 元件展開、滑動 */
   --easing-standard: cubic-bezier(0.7, 0, 0.2, 1);
+  --easing-gradual: cubic-bezier(0.6, 0, 0.3, 1); /* 起步較慢：人物與封面 */
 
   /* 主斜線的斜率是 5:2（和 CL 標誌的天線相同）：高度 × .4 ＝ 水平位移，skewX(-21.8deg) */
 }

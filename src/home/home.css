@@ -102,10 +102,10 @@ main {
   flex: none;
   width: max-content;
   height: 64px;
-  padding: 0 24px 0 var(--page-padding-inline);
+  padding: 0 var(--space-24) 0 var(--page-padding-inline);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--space-12);
   background: var(--color-background-inverse);
   color: var(--color-text-inverse);
 }
@@ -126,7 +126,7 @@ main {
 @media (max-width: 719px) {
   .section-heading {
     height: 46px;
-    padding-right: 16px;
+    padding-right: var(--space-16);
   }
 }
 
@@ -177,7 +177,7 @@ main {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: baseline;
-  gap: 8px 24px;
+  gap: var(--space-8) var(--space-24);
   background: var(--color-background-accent);
   color: var(--color-text-primary);
   text-decoration: none;
@@ -192,7 +192,7 @@ main {
   width: 34%;
   background: var(--color-background-inverse);
   transform: skewX(-21.8deg);
-  transition: width 0.35s var(--easing-standard);
+  transition: width var(--duration-moderate) var(--easing-standard);
 }
 
 .developer-link svg {
@@ -206,7 +206,7 @@ main {
   fill: none;
   stroke: var(--color-text-inverse);
   stroke-width: 3;
-  transition: transform 0.35s var(--easing-standard);
+  transition: transform var(--duration-moderate) var(--easing-standard);
 }
 
 .developer-link h2 {
@@ -265,7 +265,7 @@ main {
 
 @media (min-width: 1280px) and (max-height: 700px) {
   .developer-link {
-    padding-block: 20px;
+    padding-block: var(--space-20);
   }
 }
 

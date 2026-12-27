@@ -10,7 +10,7 @@
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--page-column-gap);
   border-top: 2px solid var(--color-border-strong);
-  padding: 1.4rem 0 clamp(4rem, 9vw, 7rem);
+  padding: var(--space-24) 0 clamp(4rem, 9vw, 7rem);
 }
 
 .section-header {
@@ -24,7 +24,7 @@
   width: 2.5rem;
   height: 6px;
   background: var(--color-background-accent);
-  margin: -1.4rem 0 1.2rem;
+  margin: calc(var(--space-24) * -1) 0 var(--space-20);
 }
 
 /* 區段標題：左欄放得下兩個字，四字斷成兩行 */
@@ -40,7 +40,7 @@
 .section-header h2 span[lang="en"],
 .page-header h1 span[lang="en"] {
   display: block;
-  margin-bottom: 0.9rem;
+  margin-bottom: var(--space-16);
   font-weight: 700;
   font-size: var(--font-size-label);
   line-height: var(--line-height-label);
@@ -59,13 +59,14 @@
 
 .section-content {
   grid-column: 4 / 13;
-  padding-top: 0.4rem;
+  padding-top: var(--space-8);
   min-width: 0;
 }
 
 @media (max-width: 860px) {
   .section {
     grid-template-columns: 1fr;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- 例外 LAY-3：既有的留白，換成相鄰級距會移動 3px */
     padding-bottom: 3.2rem;
   }
 
@@ -76,11 +77,11 @@
 
   .section-header h2 {
     position: static;
-    margin-bottom: 1.4rem;
+    margin-bottom: var(--space-24);
   }
 
   .section-header h2 span[lang="en"] {
-    margin-bottom: 0.6rem;
+    margin-bottom: var(--space-8);
   }
 
   /* 四字標題在左欄放不下才斷行；單欄滿寬放得下，取消斷行，「與」回到行內 */
@@ -114,7 +115,7 @@
   display: grid;
   grid-template-columns: minmax(7rem, 1fr) 3fr;
   gap: var(--page-column-gap);
-  padding: 0.9rem 0;
+  padding: var(--space-16) 0;
   border-bottom: 1px solid var(--color-border-subtle);
   align-items: baseline;
 }
@@ -136,7 +137,7 @@
 @media (max-width: 520px) {
   .description-list > div {
     grid-template-columns: 4.5rem 1fr;
-    gap: 0.7rem;
+    gap: var(--space-12);
   }
 }
 
@@ -179,7 +180,7 @@
   display: grid;
   grid-template-columns: minmax(6rem, 1fr) 3fr;
   gap: var(--page-column-gap);
-  padding: 1rem 0 1.4rem;
+  padding: var(--space-16) 0 var(--space-24);
   border-top: 1px solid var(--color-border-strong);
   align-items: baseline;
 }
@@ -210,7 +211,7 @@
 
 .timeline-date-note {
   display: block;
-  margin-top: 0.6rem;
+  margin-top: var(--space-8);
   color: var(--color-text-primary);
   font-weight: 700;
   font-variation-settings: "wdth" 100;
@@ -227,14 +228,14 @@
 }
 
 .timeline p {
-  margin-top: 0.6rem;
+  margin-top: var(--space-8);
 }
 
 /* 窄螢幕：年份放在上方當標籤，標題與說明用整行寬度 */
 @media (max-width: 520px) {
   .timeline li {
     grid-template-columns: 1fr;
-    row-gap: 0.6rem;
+    row-gap: var(--space-8);
   }
 
   .timeline-date-note {
@@ -320,8 +321,23 @@
 .page-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem 2.4rem;
-  margin-top: 2rem;
+  gap: var(--space-16) var(--space-40);
+  margin-top: var(--space-32);
+}
+
+/* 一列排得下就不折行：備用字型比較寬，載入途中折成兩行會讓整頁上下跳動 */
+@media (min-width: 720px) {
+  .page-links {
+    flex-wrap: nowrap;
+  }
+}
+
+/* 文字上下各多 8px 可以點，位置不變 */
+.page-links a {
+  display: inline-block;
+  margin-block: calc(var(--space-8) * -1);
+  padding-block: var(--space-8);
+  white-space: nowrap;
 }
 
 .page-links dt {
@@ -350,7 +366,7 @@
 .table td {
   text-align: left;
   vertical-align: baseline;
-  padding: 0.85rem 1rem 0.85rem 0;
+  padding: var(--space-12) var(--space-16) var(--space-12) 0;
 }
 
 /* 表頭下緣的線由第一組的上緣畫：兩邊都設，Chrome 會疊成 2px */
@@ -437,8 +453,8 @@
     display: grid;
     grid-template-columns: 1fr calc(38px + 3 * var(--font-size-body-small));
     align-items: baseline;
-    gap: 0.15rem 1rem;
-    padding: 0.85rem 0;
+    gap: 2px var(--space-16);
+    padding: var(--space-12) 0;
     border-top: 1px solid var(--color-border-subtle);
   }
 
@@ -471,8 +487,8 @@
     grid-column: 1 / -1;
     display: flex;
     align-items: baseline;
-    gap: 0.6rem;
-    margin: 0.6rem 0 0.8rem;
+    gap: var(--space-8);
+    margin: var(--space-8) 0 var(--space-12);
   }
 
   .table tr.table-group-start:first-child th {
@@ -493,13 +509,13 @@
 .page-nav {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  margin-top: 2.6rem;
+  margin-top: var(--space-40);
   border: 2px solid var(--color-border-strong);
 }
 
 .page-nav a {
   display: block;
-  padding: 1.2rem 1.4rem 1.3rem;
+  padding: var(--space-20) var(--space-24) var(--space-20);
   text-decoration: none;
 }
 
@@ -517,7 +533,7 @@
 
 .page-nav-subtitle {
   display: block;
-  margin-top: 0.2rem;
+  margin-top: var(--space-4);
   color: var(--color-text-accent);
   font-weight: 800;
   font-variation-settings: "wdth" 62;
@@ -527,7 +543,7 @@
 
 .page-nav-description {
   display: block;
-  margin-top: 0.8rem;
+  margin-top: var(--space-12);
   color: var(--color-text-secondary);
   font-size: var(--font-size-body-small);
   line-height: var(--line-height-body-small);
@@ -545,7 +561,7 @@
 /* 開發技能頁窄螢幕：提高資訊量。頁首與連結收緊、跳轉卡維持並排、區段標題不斷行、技能列高收緊 */
 @media (max-width: 760px) {
   .page-header {
-    padding: 2rem 0;
+    padding: var(--space-32) 0;
   }
 
   .page-header p {
@@ -557,8 +573,8 @@
   .page-links {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 0.8rem 1rem;
-    margin-top: 1.4rem;
+    gap: var(--space-12) var(--space-16);
+    margin-top: var(--space-24);
   }
 
   .page-links > div:last-child {
@@ -572,28 +588,30 @@
 
   /* 跳轉卡：左右並排的索引卡 */
   .page-nav {
-    margin-top: 1.6rem;
+    margin-top: var(--space-24);
   }
 
   .page-nav a {
-    padding: 0.8rem 0.9rem 0.9rem;
+    padding: var(--space-12) var(--space-16) var(--space-16);
   }
 
+  /* 這個字級的玫瑰粉對比不足，改用鋼灰 */
   .page-nav-subtitle {
-    margin-top: 0.1rem;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
     font-size: var(--font-size-body-small);
     line-height: var(--line-height-label);
   }
 
   .page-nav-description {
-    margin-top: 0.5rem;
+    margin-top: var(--space-8);
     font-size: var(--font-size-label);
     line-height: var(--line-height-label);
   }
 
   /* 技能清單：列高收緊 */
   .table tr {
-    padding: 0.55rem 0;
+    padding: var(--space-8) 0;
     row-gap: 0;
   }
 
@@ -603,7 +621,7 @@
   }
 
   .table tbody th {
-    margin: 0.3rem 0 0.45rem;
+    margin: var(--space-4) 0 var(--space-8);
   }
 }
 

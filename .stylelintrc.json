@@ -35,6 +35,82 @@
       {
         "camelCaseSvgKeywords": true
       }
+    ],
+    "declaration-property-value-disallowed-list": [
+      {
+        "/^(?:row-|column-)?gap$/": [
+          "/(?<!\\([^()]*)(?<![\\w.(-])-?(?!0(?:px|rem)|[1-3]px)[\\d.]+(?:px|rem)(?=\\s|$)/"
+        ],
+        "/^(?:padding|margin)/": [
+          "/(?<!\\([^()]*)(?<![\\w.(-])-?(?!0(?:px|rem)|[1-3]px)[\\d.]+(?:px|rem)(?=\\s|$)/"
+        ],
+        "z-index": ["/^(?:[6-9]|\\d{2,})$/"],
+        "/^(?:transition|animation)/": ["/cubic-bezier/"]
+      },
+      {
+        "message": "改用 tokens.css 的變數（間距 --space-*、圖層 --z-index-*、曲線 --easing-*）。例外要用 stylelint-disable 註解寫明原因"
+      }
+    ],
+    "color-no-hex": [
+      true,
+      {
+        "message": "顏色用 --color-*，色碼只寫在 tokens.css"
+      }
+    ],
+    "unit-disallowed-list": [
+      ["vh"],
+      {
+        "message": "改用 svh"
+      }
+    ],
+    "media-feature-name-value-allowed-list": [
+      {
+        "/^(?:min|max)-width$/": [
+          "720px",
+          "719px",
+          "1280px",
+          "1279px",
+          "350px",
+          "520px",
+          "600px",
+          "760px",
+          "761px",
+          "800px",
+          "860px",
+          "899px",
+          "900px",
+          "1000px",
+          "1001px",
+          "1599px",
+          "1600px",
+          "1799px"
+        ]
+      },
+      {
+        "message": "整頁的版面只在 720 與 1280 切換，元件內部用 @container。其他寬度是既有的，不再新增"
+      }
+    ],
+    "custom-property-pattern": [
+      "^(?:palette|color|font-family|font-size|line-height|space|z-index|duration|easing|animation|page|nav|section|back-to-top|logo|hero|tabs|badge|rating|table|footer|work|game|novel|about|contact|signal)-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      {
+        "message": "變數名稱要是 --元件-部位-修飾-屬性"
+      }
     ]
-  }
+  },
+  "overrides": [
+    {
+      "files": ["src/css/tokens.css"],
+      "rules": {
+        "color-no-hex": null,
+        "declaration-property-value-disallowed-list": null
+      }
+    },
+    {
+      "files": ["src/logo/logo.css"],
+      "rules": {
+        "declaration-property-value-disallowed-list": null,
+        "media-feature-name-value-allowed-list": null
+      }
+    }
+  ]
 }

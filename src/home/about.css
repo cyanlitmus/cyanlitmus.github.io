@@ -55,7 +55,7 @@
 .badge-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 0;
+  gap: var(--space-8) 0;
 }
 
 .badge {
@@ -92,7 +92,7 @@
 
 .badge-description {
   display: grid;
-  margin-top: 14px;
+  margin-top: var(--space-12);
 }
 
 .js .badge-description p {
@@ -138,6 +138,7 @@
   }
 
   .about-title {
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- 例外 LAY-3：既有的留白，換成相鄰級距會移動 4px */
     margin: 28px var(--page-padding-inline) 0;
     font-size: var(--font-size-heading);
     line-height: 1.2;
@@ -150,26 +151,26 @@
   }
 
   .about-title b {
-    margin: 26px 0 0 -5px;
+    margin: var(--space-24) 0 0 calc(var(--space-4) * -1);
     font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.414);
   }
 
   .about-title b + span {
     margin-right: calc(var(--page-padding-inline) * -1);
-    padding-top: 12px;
+    padding-top: var(--space-12);
     border-top: 2px solid var(--color-border-strong);
   }
 
   /* 上緣墊紙白：梅紫才不會從自介後面透出細線 */
   .about-content {
     flex: 1;
-    padding-bottom: 30px;
+    padding-bottom: var(--space-32);
     background: linear-gradient(var(--color-background) 9px, var(--color-background-brand) 9px);
   }
 
   .about-description {
-    padding: 12px var(--page-padding-inline) 40px;
-    margin-bottom: 22px;
+    padding: var(--space-12) var(--page-padding-inline) var(--space-40);
+    margin-bottom: var(--space-20);
     background: var(--color-background);
     color: var(--color-text-primary);
   }
@@ -181,12 +182,12 @@
   }
 
   .about-content dl > div + div {
-    margin-top: 22px;
+    margin-top: var(--space-20);
   }
 
   .badge-list {
-    margin-top: 8px;
-    padding: 0 var(--page-padding-inline) 0 8px;
+    margin-top: var(--space-8);
+    padding: 0 var(--page-padding-inline) 0 var(--space-8);
   }
 
   /* 字縮小，點按的高度不變 */
@@ -196,7 +197,7 @@
   }
 
   .about-equipment dd {
-    margin-top: 4px;
+    margin-top: var(--space-4);
   }
 
   .about-equipment dd > span {
@@ -206,11 +207,11 @@
   }
 
   .about-equipment dd > span:nth-child(2n) {
-    padding-left: 34px;
+    padding-left: var(--space-32);
   }
 
   .about-equipment b {
-    margin-bottom: 8px;
+    margin-bottom: var(--space-8);
     font-size: 92px;
     line-height: 0.86;
   }
@@ -225,15 +226,15 @@
   .about-skills dd {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
-    padding: 4px calc(var(--page-padding-inline) - 10px);
+    gap: var(--space-8);
+    padding: var(--space-4) calc(var(--page-padding-inline) - 10px);
     font-size: var(--font-size-body-large);
     line-height: 1.4;
     white-space: nowrap;
   }
 
   .about-drops dd {
-    margin-top: 4px;
+    margin-top: var(--space-4);
     font-size: var(--font-size-body-large);
     line-height: 1.4;
   }
@@ -296,6 +297,7 @@
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-template-rows: 1fr auto auto;
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- 例外 LAY-3：既有的留白，換成相鄰級距會移動 4px */
     gap: 28px clamp(24px, 2vw, 40px);
   }
 
@@ -324,11 +326,11 @@
   }
 
   .badge-list {
-    margin: 10px 0 0 -4px;
+    margin: var(--space-8) 0 0 calc(var(--space-4) * -1);
   }
 
   .about-equipment b {
-    margin: 6px 0 6px -0.04em;
+    margin: var(--space-8) 0 var(--space-8) -0.04em;
     font-size: clamp(72px, min(13cqw, 13svh), 170px);
     line-height: 0.9;
   }
@@ -364,7 +366,7 @@
     grid-template-rows: auto 1fr;
     padding: clamp(36px, 6.4svh, 96px) var(--page-padding-inline);
     min-height: 36svh;
-    row-gap: 20px;
+    row-gap: var(--space-20);
   }
 
   .about-description {
@@ -404,7 +406,7 @@
 
 /* 超過四件裝備時改成一般字級的清單 */
 .about-equipment dd:has(span:nth-child(5)) {
-  gap: 4px 16px;
+  gap: var(--space-4) var(--space-16);
 }
 
 .about-equipment dd:has(span:nth-child(5))::after {
@@ -414,7 +416,7 @@
 .about-equipment dd:has(span:nth-child(5)) > span {
   display: flex;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--space-8);
   padding-left: var(--about-list-padding-left, 0);
   font-size: 16px;
 }
@@ -431,7 +433,7 @@
   }
 
   .about-skills dd:has(span:nth-child(5)) {
-    gap: 2px 4px;
+    gap: 2px var(--space-4);
   }
 }
 
@@ -468,7 +470,7 @@
   position: fixed;
   left: 0;
   bottom: 0;
-  z-index: 60;
+  z-index: var(--z-index-overlay);
   width: 96px;
   transform: translateX(-130px);
 }
@@ -496,7 +498,7 @@
 
 .pigeon-speech {
   position: fixed;
-  z-index: 61;
+  z-index: var(--z-index-overlay);
   pointer-events: none;
   color: var(--color-text-accent);
   font-weight: 900;

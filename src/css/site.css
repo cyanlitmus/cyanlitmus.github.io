@@ -129,8 +129,8 @@ a:hover {
   position: absolute;
   left: 1rem;
   top: -100px;
-  z-index: 100;
-  padding: 0.5rem 1rem;
+  z-index: var(--z-index-skip-link);
+  padding: var(--space-8) var(--space-16);
   background: var(--color-background-inverse);
   color: var(--palette-gray-10);
 }
@@ -162,7 +162,7 @@ main:not(.container) {
    點開後標頭往下展開，下緣的黑線移下去變成軸線，每一段立在軸上。
    目前位置用玫瑰粉標示：導軌是左緣的記號，手機是軸線上的一段 */
 .nav {
-  z-index: 50;
+  z-index: var(--z-index-nav);
 }
 
 .nav a {
@@ -187,7 +187,7 @@ main:not(.container) {
   content: "";
   position: absolute;
   background: var(--color-background-accent);
-  transition: transform 0.2s var(--easing-standard);
+  transition: transform var(--duration-fast) var(--easing-standard);
 }
 
 @media (max-width: 719px) {
@@ -197,7 +197,7 @@ main:not(.container) {
     display: flex;
     align-items: center;
     height: var(--nav-height);
-    padding: 0 14px 0 var(--page-padding-inline);
+    padding: 0 var(--space-12) 0 var(--page-padding-inline);
     background: var(--color-background);
     border-bottom: 2px solid var(--color-border-strong);
   }
@@ -247,7 +247,7 @@ main:not(.container) {
 
   .nav-menu a {
     height: 56px;
-    padding: 0 6px;
+    padding: 0 var(--space-8);
     font-size: var(--font-size-body-small);
   }
 
@@ -377,7 +377,7 @@ main:not(.container) {
   .js .nav-menu a {
     justify-content: center;
     height: 44px;
-    padding: 0 0 4px;
+    padding: 0 0 var(--space-4);
     font-size: var(--font-size-body-small);
     line-height: 1;
     color: var(--color-text-secondary);
@@ -432,7 +432,7 @@ main:not(.container) {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 12px 0;
+    padding: var(--space-12) 0;
     background: var(--color-layer);
     border-right: 2px solid var(--color-border-strong);
   }
@@ -455,7 +455,7 @@ main:not(.container) {
 
   .nav-menu a {
     min-height: 52px;
-    padding-left: 15px;
+    padding-left: var(--space-16);
     font-size: 14px;
     line-height: 1.35;
   }
@@ -509,7 +509,7 @@ main:not(.container) {
 
 @media (min-width: 1280px) {
   .nav-menu a {
-    padding-left: 14px;
+    padding-left: var(--space-12);
     font-size: 16px;
   }
 
@@ -532,7 +532,7 @@ main:not(.container) {
   position: fixed;
   left: 0;
   top: 0;
-  z-index: 40;
+  z-index: var(--z-index-floating);
   display: grid;
   place-items: center;
   width: var(--back-to-top-width);
@@ -567,8 +567,8 @@ html:not(.js) .back-to-top {
 @media (prefers-reduced-motion: no-preference) {
   .back-to-top.is-moving {
     transition:
-      transform 0.35s var(--easing-standard),
-      background 0.2s;
+      transform var(--duration-moderate) var(--easing-standard),
+      background var(--duration-fast);
   }
 }
 
@@ -577,7 +577,8 @@ html:not(.js) .back-to-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px calc(var(--back-to-top-width) + 24px) 16px var(--page-padding-inline); /* 右側留給箭頭方塊 */
+  padding: var(--space-16) calc(var(--back-to-top-width) + 24px) var(--space-16)
+    var(--page-padding-inline); /* 右側留給箭頭方塊 */
   background: var(--color-background-inverse);
   color: var(--color-text-inverse-secondary);
   font-weight: 600;
@@ -587,8 +588,8 @@ html:not(.js) .back-to-top {
 
 .footer a {
   display: block;
-  padding: 10px 0;
-  margin: -10px 0;
+  padding: var(--space-8) 0;
+  margin: calc(var(--space-8) * -1) 0;
   color: var(--color-text-inverse);
 }
 
@@ -599,14 +600,14 @@ html:not(.js) .back-to-top {
 /* ---------- 回首頁：首頁以外每一頁的最尾端，頁尾正上方 ---------- */
 .page-footer {
   border-top: 2px solid var(--color-border-strong);
-  padding: 1.4rem 0 clamp(3rem, 6vw, 4.5rem);
+  padding: var(--space-24) 0 clamp(3rem, 6vw, 4.5rem);
 }
 
 .home-link {
   display: inline-flex;
   align-items: center;
-  gap: 1.2rem;
-  padding: 0.7rem 1rem;
+  gap: var(--space-20);
+  padding: var(--space-12) var(--space-16);
   border: 2px solid var(--color-border-strong);
   background: var(--color-background-inverse);
   color: var(--palette-gray-10);
@@ -615,8 +616,8 @@ html:not(.js) .back-to-top {
   line-height: var(--line-height-body-small);
   text-decoration: none;
   transition:
-    background 0.2s,
-    border-color 0.2s;
+    background var(--duration-fast),
+    border-color var(--duration-fast);
 }
 
 .home-link .home-link-icon {
@@ -625,8 +626,8 @@ html:not(.js) .back-to-top {
   flex: none;
   color: var(--color-text-accent);
   transition:
-    transform 0.2s,
-    color 0.2s;
+    transform var(--duration-fast),
+    color var(--duration-fast);
 }
 
 .home-link:hover {
@@ -674,7 +675,7 @@ html:not(.js) .back-to-top {
 .not-found-content {
   grid-column: 7 / 13;
   border-top: 2px solid var(--color-border-strong);
-  padding-top: 1.2rem;
+  padding-top: var(--space-20);
 }
 
 .not-found-content h1 {
@@ -684,7 +685,7 @@ html:not(.js) .back-to-top {
 }
 
 .not-found-content p {
-  margin-top: 1rem;
+  margin-top: var(--space-16);
 }
 
 @media (max-width: 760px) {
@@ -700,7 +701,7 @@ html:not(.js) .back-to-top {
   }
 
   .not-found-content {
-    margin-top: 1.5rem;
+    margin-top: var(--space-24);
   }
 }
 

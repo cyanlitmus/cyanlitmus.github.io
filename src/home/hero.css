@@ -404,7 +404,7 @@
   (min-width: 1280px) and (max-aspect-ratio: 17/10) {
   .hero-links {
     grid-template: repeat(3, 1fr) / 1fr;
-    gap: 8px;
+    gap: var(--space-8);
   }
 
   .hero-links a {
@@ -552,11 +552,11 @@
 .hero-compact-content {
   grid-area: 2 / 1 / 3 / 10;
   margin-left: var(--hero-title-text-indent);
-  padding-top: 1rem;
+  padding-top: var(--space-16);
   border-top: 2px solid var(--color-border-strong); /* 地平線 */
   display: grid;
   grid-template: auto 1fr / repeat(4, minmax(0, 1fr));
-  gap: 0.8rem var(--hero-compact-column-gap);
+  gap: var(--space-12) var(--hero-compact-column-gap);
 }
 
 /* 職稱：兩行，右邊一條玫瑰粉細斜線 */
@@ -595,7 +595,7 @@
   display: grid;
   grid-template: auto 1fr auto / 1fr auto;
   min-width: 0;
-  padding: 0.7rem 0.8rem 0.8rem;
+  padding: var(--space-12) var(--space-12) var(--space-12);
   border-top: 2px solid var(--color-border-strong);
 }
 
@@ -624,8 +624,8 @@
   color: var(--color-text-secondary);
   stroke-width: 1.6;
   transition:
-    transform 0.2s,
-    color 0.2s;
+    transform var(--duration-fast),
+    color var(--duration-fast);
 }
 
 .hero-compact-links a:hover > :is(b, svg) {
@@ -745,7 +745,7 @@
   .hero-compact {
     grid-template: var(--hero-title-font-size) auto / minmax(0, 1fr) 44%;
     align-content: start;
-    column-gap: 0.75rem;
+    column-gap: var(--space-12);
   }
 
   .hero-compact-title-cjk {
@@ -767,7 +767,7 @@
   .hero-compact-subtitle {
     grid-area: 2 / 1 / 3 / -1;
     margin-left: var(--hero-title-text-indent);
-    padding-top: 0.8rem;
+    padding-top: var(--space-12);
     font-size: 1.25rem;
     border-top: 2px solid var(--color-border-strong); /* 這裡的地平線畫在職稱頂端 */
   }
@@ -786,13 +786,13 @@
 
   .hero-compact-links {
     grid-row: 3;
-    margin-top: 1.2rem;
+    margin-top: var(--space-20);
   }
 
   .hero-compact-secondary-links {
     grid-row: 4;
-    margin-top: 0.5rem;
-    gap: 0.5rem;
+    margin-top: var(--space-8);
+    gap: var(--space-8);
   }
 
   .hero-compact-links a {
@@ -902,11 +902,11 @@
   display: grid;
   grid-template: 1fr auto / 1fr auto;
   min-width: 0;
-  padding: 0.8rem;
+  padding: var(--space-12);
   background: var(--color-background-inverse);
   color: var(--palette-gray-10);
   text-decoration: none;
-  transition: background 0.2s;
+  transition: background var(--duration-fast);
 }
 
 .links-inverse b {
@@ -926,8 +926,8 @@
   stroke-width: 1.8;
   color: var(--color-text-accent);
   transition:
-    transform 0.2s,
-    color 0.2s;
+    transform var(--duration-fast),
+    color var(--duration-fast);
 }
 
 .links-inverse a:hover {
@@ -960,7 +960,7 @@
     align-items: center;
     min-height: 0;
     height: 48px;
-    padding: 0 0.75rem;
+    padding: 0 var(--space-12);
   }
 
   .links-inverse b {
@@ -1045,7 +1045,7 @@
   .hero-hidden-links {
     --hero-hidden-links-height: 48px;
     --hero-hidden-links-gap: 0.5rem;
-    column-gap: 0.5rem;
+    column-gap: var(--space-8);
     padding: 0;
   }
 
@@ -1075,7 +1075,7 @@
     right: var(--page-padding-inline);
     bottom: var(--hero-padding-bottom);
     grid-template-columns: repeat(2, 144px);
-    column-gap: 0.5rem;
+    column-gap: var(--space-8);
     width: auto;
     height: 48px;
     margin: 0;
@@ -1085,7 +1085,7 @@
   .hero-hidden-links a {
     grid-template: auto / 1fr auto;
     align-items: center;
-    padding: 0 0.75rem;
+    padding: 0 var(--space-12);
   }
 
   .hero-hidden-links a:first-child {
@@ -1189,7 +1189,7 @@
   /* 例外 */
   /* 人物慢慢起步 */
   :is(.hero-image, .hero-compact-image) img {
-    animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1);
+    animation-timing-function: var(--easing-gradual);
   }
 
   /* 播完不留裁切，筆畫才不會被切掉邊 */
@@ -1217,7 +1217,7 @@
 /* 手機的完整開場：頁首一開始沒有黑線，和地平線一起畫出來（hero.js）。封面捲走時頁首蓋在內文上，線先回來 */
 @media (max-width: 719px) {
   .is-unlined.is-held .nav {
-    transition: border-color 0.2s;
+    transition: border-color var(--duration-fast);
   }
 
   .is-unlined:not(.is-held) .nav {
