@@ -12,12 +12,6 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
 {% from "partials/logo.njk" import logo %}
 {% from "partials/hero.njk" import thickArrow, thinArrow, cardContent %}
 {% from "partials/works.njk" import tabsCount, workImage, tabs %}
-{#- 稱號：新增時加一筆 [名稱, 說明]，超過一行會自動換行 -#}
-{%- set titles = [
-  ["咖哩飯不拌派", "醬和飯的混合，只能發生在我嘴裡。不接受反駁。不接受。"],
-  ["巨大機器人擁護者", "那可是巨大機器人耶。真的有人不喜歡巨大機器人電影嗎？"],
-  ["遊戲阿宅", "如果要分手遊和主機的話，毫無疑問是主機派。順便一提，單機遊戲就是該用手把對吧！"]
-] -%}
 {#- 用寬螢幕封面的條件：共四處，要一起改，位置列在 hero.css 的「切換」 -#}
 {%- set wide = "(min-width: 1280px) and (min-aspect-ratio: 29/20)" -%}
 {#- 1×1 的透明圖：給沒顯示的那種封面用，瀏覽器才不會下載兩張主視覺 -#}
@@ -161,12 +155,12 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
             <dd>
               <ul class="badge-list">
 {%- for t in titles %}
-                <li style="--badge-animation-delay-ratio: {{ (loop.index0 / loop.length) | round(2) }}"><button class="badge" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="title-{{ loop.index }}">{{ t[0] }}</button></li>
+                <li style="--badge-animation-delay-ratio: {{ (loop.index0 / loop.length) | round(2) }}"><button class="badge" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="title-{{ loop.index }}">{{ t.name }}</button></li>
 {%- endfor %}
               </ul>
               <div class="badge-description" aria-live="polite">
 {%- for t in titles %}
-                <p id="title-{{ loop.index }}"{% if loop.first %} class="is-active"{% endif %}>{{ t[1] }}</p>
+                <p id="title-{{ loop.index }}"{% if loop.first %} class="is-active"{% endif %}>{{ t.description }}</p>
 {%- endfor %}
               </div>
             </dd>
@@ -186,7 +180,7 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
         如果你對其中的某個作品、或這麼有趣的我有些想法都歡迎來信。<br>
         期待有趣的討論與可能的合作機會：）
       </p>
-      <a class="contact-email" href="mailto:cyanlitmus@gmail.com" lang="en">cyanlitmus@gmail.com</a>
+      <a class="contact-email" href="mailto:{{ site.email }}" lang="en">{{ site.email }}</a>
       <div class="contact-actions">
         <button class="contact-copy-button" type="button" aria-live="polite">複製信箱</button>
 {% include "partials/repository-links.njk" %}
