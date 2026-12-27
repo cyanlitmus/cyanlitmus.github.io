@@ -41,7 +41,8 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 - 顏色優先使用 `--color-*`；沒有對應用途時才用 `--palette-*`。不寫死色碼。
 - 間距用 `--space-*`，圖層用 `--z-index-*`，動畫時間與曲線用 `--duration-*`、`--easing-*`，腳本用 `site.js` 的 `EASING_*`。
   例外寫 `stylelint-disable-next-line 規則 -- 例外 編號：原因`。
-- 斷點只用 720 與 1280。元件要在其他寬度調整時，用 `@container main`（扣掉導軌後的內容寬）；同時有高度條件時，外面包一層 `@media`。
+- 斷點只用 720 與 1280。元件要在其他寬度調整時，用 `@container main`（扣掉導軌後的內容寬），只用 600、840、1200、1600；同時有高度條件時，外面包一層 `@media`。
+  高度只用 480、600、720、900，寬高比只用 1/1、3/2、2/1、7/3。只差一點就放不下時，用 `clamp()` 隨寬度縮放，不另加切換值。
 - JavaScript：camelCase；固定常數 UPPER_SNAKE_CASE，單位寫在結尾（`HOLD_MIN_MS`）；`matchMedia` 的結果以 `Query` 結尾。
 - 註解用繁體中文，寫在程式碼上一行，說明原因而不是重複程式碼。
 - 動畫時間表（`/* prettier-ignore */` 的 `@media`）一個元件一行，欄位對齊。
@@ -49,7 +50,7 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 
 ## 必須同步修改
 
-- 寬螢幕首屏的條件 `(min-width: 1280px) and (min-aspect-ratio: 29/20)`：共四處，列在 `hero.css` 的「切換」。
+- 寬螢幕首屏的條件 `(min-width: 1280px) and (min-aspect-ratio: 3/2)`：共四處，列在 `hero.css` 的「切換」。
 - 手機斷點 719px：CSS 各檔與 `site.js` 的 `phoneQuery`。
 - `site.js` 的 `LINE_WIDTH`：與 `site.css` 選單軸線的粗細相同。
 - `home.js` 要在 `works.js`、`about.js` 之後載入：進場要等第一部作品選好。

@@ -13,7 +13,7 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
 {% from "partials/hero.njk" import thickArrow, thinArrow, cardContent %}
 {% from "partials/works.njk" import tabsCount, workImage, tabs %}
 {#- 用寬螢幕封面的條件：共四處，要一起改，位置列在 hero.css 的「切換」 -#}
-{%- set wide = "(min-width: 1280px) and (min-aspect-ratio: 29/20)" -%}
+{%- set wide = "(min-width: 1280px) and (min-aspect-ratio: 3/2)" -%}
 {#- 1×1 的透明圖：給沒顯示的那種封面用，瀏覽器才不會下載兩張主視覺 -#}
 {%- set blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" -%}
   <main id="main">

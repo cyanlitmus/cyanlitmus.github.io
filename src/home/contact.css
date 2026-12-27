@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-8);
+  gap: clamp(var(--space-4), 1.8cqw, var(--space-8));
   box-shadow: inset 0 0 0 2px currentColor;
   font-weight: 700;
   text-decoration: none;
@@ -76,8 +76,8 @@
 }
 
 .contact .repository-links svg {
-  width: 24px;
-  height: 24px;
+  width: clamp(18px, 6.2cqw, 24px);
+  height: clamp(18px, 6.2cqw, 24px);
   fill: currentColor;
 }
 
@@ -169,7 +169,7 @@
   left: calc(229.6 * var(--signal-logo-scale) + 2.32em);
   bottom: calc(103 * var(--signal-logo-scale));
   font-weight: 900;
-  font-size: clamp(13px, 14.5 * var(--signal-logo-scale), 30px);
+  font-size: clamp(clamp(12px, 3.5cqw, 13px), 14.5 * var(--signal-logo-scale), 30px);
   line-height: 1.45;
 }
 
@@ -356,22 +356,6 @@
   }
 }
 
-@container main (max-width: 350px) {
-  .signal-tagline,
-  .signal-reply {
-    font-size: var(--font-size-label);
-  }
-
-  .contact .repository-links a {
-    gap: var(--space-4);
-  }
-
-  .contact .repository-links svg {
-    width: 18px;
-    height: 18px;
-  }
-}
-
 /* 平板和桌機：用格線排，玩具自己佔一格，任何尺寸都不會和文字、按鈕重疊。高度不夠時，這一段會變高 */
 @media (min-width: 720px) {
   .contact {
@@ -454,10 +438,9 @@
 }
 
 /* 高度不夠上下排：分成兩欄，信箱縮到左欄，玩具用右欄的整個高度。
-   內容寬不到 736px 時，左欄放不下三個按鈕，維持上下排 */
-@media (min-width: 720px) and (max-width: 1279px) and (max-height: 880px),
-  (min-width: 720px) and (max-width: 1279px) and (max-height: 940px) and (min-aspect-ratio: 50/47) {
-  @container main (min-width: 736px) {
+   內容寬不到 600px 時，左欄放不下三個按鈕，維持上下排 */
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 900px) {
+  @container main (min-width: 600px) {
     .contact {
       --signal-margin-top: 10px; /* 上面沒有東西 */
       --signal-logo-scale: min(
@@ -476,6 +459,21 @@
 
     .contact-actions {
       margin-top: var(--space-16);
+    }
+
+    /* 內容寬不到 780px 時按鈕變窄，字和圖示一起縮小，才不會貼到邊框 */
+    .contact-copy-button,
+    .contact .repository-links a {
+      font-size: clamp(14px, 2.2cqw, var(--font-size-body));
+    }
+
+    .contact .repository-links a {
+      gap: clamp(4px, 4cqw - 23.2px, 8px);
+    }
+
+    .contact .repository-links svg {
+      width: clamp(18px, 6cqw - 22.8px, 24px);
+      height: clamp(18px, 6cqw - 22.8px, 24px);
     }
 
     .contact-description {
@@ -518,13 +516,13 @@
   }
 }
 
-@media (min-width: 1280px) and (max-height: 800px) {
+@media (min-width: 1280px) and (max-height: 900px) {
   .contact-description {
     padding-top: var(--space-16);
   }
 }
 
-@media (min-width: 1280px) and (max-height: 700px) {
+@media (min-width: 1280px) and (max-height: 720px) {
   .contact-actions {
     margin-block: var(--space-16) var(--space-20);
   }

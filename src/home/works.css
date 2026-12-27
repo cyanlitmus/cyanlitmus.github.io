@@ -360,7 +360,7 @@ html:not(.js) .game-horizon {
 }
 
 @media (min-width: 720px) and (max-width: 1279px) {
-  @container main (max-width: 835px) {
+  @container main (max-width: 839px) {
     :is(.game, .novel):has(.is-mid, .is-many) {
       --tabs-column-count: 3;
       --tabs-row-count: var(--tabs-columns-3-row-count);
@@ -376,7 +376,7 @@ html:not(.js) .game-horizon {
     }
   }
 
-  @container main (min-width: 836px) {
+  @container main (min-width: 840px) {
     :is(.is-mid, .is-many) .tabs-item:nth-child(4n + 1) {
       --tabs-item-left-skew-offset: 0px;
     }
@@ -389,8 +389,8 @@ html:not(.js) .game-horizon {
 }
 
 /* 平板橫放：高度不夠，四部以內改排一列。先還原兩欄時設的切邊 */
-@media (min-width: 720px) and (max-width: 1279px) and (max-height: 760px) {
-  @container main (min-width: 836px) {
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 900px) {
+  @container main (min-width: 840px) {
     :is(.game, .novel):has(.is-few) {
       --tabs-column-count: var(--tabs-item-count);
       --tabs-row-count: 1;
@@ -476,7 +476,7 @@ html:not(.js) .game-horizon {
 }
 
 @media (min-width: 1280px) {
-  @container main (max-width: 1511px) {
+  @container main (max-width: 1599px) {
     .is-few .tabs-image {
       width: calc(var(--tabs-item-height) * 1.15);
     }
@@ -816,7 +816,7 @@ html:not(.js) .game-horizon {
   }
 }
 
-@media (min-width: 720px) and (max-width: 1279px) and (max-height: 760px) {
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 900px) {
   /* 平板橫放：標題縮小一級，整段才收得進一屏 */
   .game {
     --game-title-font-size: min((100cqw - 2 * var(--page-padding-inline)) * 0.292, 25svh);
@@ -1238,7 +1238,7 @@ html:not(.js) .game-horizon {
   }
 }
 
-@media (min-width: 1280px) and (max-height: 890px) {
+@media (min-width: 1280px) and (max-height: 900px) {
   .novel {
     --novel-description-padding-top: 24px;
     --novel-description-padding-bottom: 20px;
@@ -1259,13 +1259,13 @@ html:not(.js) .game-horizon {
   }
 }
 
-@media (min-width: 1280px) and (max-height: 780px) {
+@media (min-width: 1280px) and (max-height: 900px) {
   :is(.game, .novel):has(.is-mid, .is-many) {
     --tabs-item-height: 64px;
   }
 }
 
-@media (min-width: 1280px) and (max-height: 700px) {
+@media (min-width: 1280px) and (max-height: 720px) {
   .game,
   .novel {
     --tabs-item-height: 88px;
@@ -1276,7 +1276,7 @@ html:not(.js) .game-horizon {
   }
 }
 
-@media (min-width: 1280px) and (max-height: 620px) {
+@media (min-width: 1280px) and (max-height: 600px) {
   .game,
   .novel {
     --tabs-item-height: 80px;
@@ -1292,7 +1292,7 @@ html:not(.js) .game-horizon {
   }
 }
 
-@media (min-width: 720px) and (max-width: 1279px) and (max-height: 920px),
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 900px),
   (min-width: 720px) and (max-width: 1279px) and (min-aspect-ratio: 1/1) {
   /* 書名改成兩行，最長的一行約 7.5 個字 */
   .novel h3 {
@@ -1314,7 +1314,7 @@ html:not(.js) .game-horizon {
 
 /* 全螢幕、橫向和較矮的視窗：書名最多兩行，只留最後一個換行 */
 @media (min-width: 1280px),
-  (min-width: 720px) and (max-height: 920px),
+  (min-width: 720px) and (max-height: 900px),
   (min-width: 720px) and (min-aspect-ratio: 1/1) {
   .novel h3 br:not(:last-of-type) {
     display: none;
@@ -1322,7 +1322,7 @@ html:not(.js) .game-horizon {
 }
 
 /* 高的視窗（直式平板、直放的螢幕）：內文跟著高度放大一點 */
-@media (min-width: 720px) and (max-width: 1279px) and (max-aspect-ratio: 5/6) {
+@media (min-width: 720px) and (max-width: 1279px) and (max-aspect-ratio: 1/1) {
   .about-content,
   .contact-description {
     font-size: clamp(17px, 1.5svh, 28px);

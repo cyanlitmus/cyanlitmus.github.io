@@ -634,6 +634,16 @@ const checkSource = async () => {
       report("MOT-4", name, "腳本寫死動畫曲線，改用 site.js 的 EASING_*");
     }
   });
+  // Stylelint 查不到 @container 的條件，在這裡檢查
+  files.forEach(([name, text]) => {
+    for (const [, condition] of text.matchAll(/@container main ([^{]+)\{/g)) {
+      const isAllowed =
+        /^\((?:min-width: (?:600|840|1200|1600)|max-width: (?:599|839|1199|1599))px\)\s*$/;
+      if (!isAllowed.test(condition)) {
+        report("LAY-6", name, `容器的切換值只用 600、840、1200、1600：${condition.trim()}`);
+      }
+    }
+  });
   const all = files.map(([, text]) => text).join("\n");
   const tokens = await readFile("src/css/tokens.css", "utf8");
   new Set(tokens.match(/--[a-z0-9-]+(?=:)/g)).forEach((name) => {

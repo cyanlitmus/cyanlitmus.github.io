@@ -68,10 +68,12 @@
     ],
     "media-feature-name-value-allowed-list": [
       {
-        "/^(?:min|max)-width$/": ["720px", "719px", "1280px", "1279px"]
+        "/^(?:min|max)-width$/": ["720px", "719px", "1280px", "1279px"],
+        "/^(?:min|max)-height$/": ["480px", "600px", "720px", "900px"],
+        "/^(?:min|max)-aspect-ratio$/": ["1/1", "3/2", "2/1", "7/3"]
       },
       {
-        "message": "整頁的版面只在 720 與 1280 切換，元件內部用 @container main"
+        "message": "切換值只用固定的幾個，列在 CLAUDE.md「命名與寫法」的斷點；元件內部用 @container main"
       }
     ],
     "custom-property-pattern": [

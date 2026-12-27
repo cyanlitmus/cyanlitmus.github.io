@@ -142,7 +142,7 @@
 }
 
 /* 矮螢幕筆電 */
-@media (min-width: 1280px) and (max-height: 620px) {
+@media (min-width: 1280px) and (max-height: 600px) {
   :root {
     --section-min-height: max(560px, 100svh);
   }
