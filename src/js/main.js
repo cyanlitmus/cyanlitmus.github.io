@@ -2,40 +2,55 @@
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)"); // 訪客要求減少動態。其他腳本也用這一個
 const phone = matchMedia("(max-width: 719px)"); // 手機版面。和 CSS 的斷點相同
-const opensElsewhere = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey; // 按著這些鍵點連結是開新分頁或下載，這一頁不會動
+// 按著這些鍵點連結是開新分頁或下載，這一頁不會動
+const opensElsewhere = (e) => e.metaKey || e.ctrlKey || e.shiftKey || e.altKey;
 
 // ===== 目前段落（首頁、設計規範）：導覽列標出正在讀的那一段 =====
 // 點選單時以點的那項為準，直到訪客自己捲動：頁尾附近同時看得到好幾段，單看位置會標錯
 const navLinks = [...document.querySelectorAll('.nav-menu a[href^="#"]')];
 const navTargets = navLinks.map((a) => document.querySelector(a.getAttribute("href")));
 if (navLinks.length) {
-  let picked = -1,
-    marked = -1; // 點選的、目前標出的是第幾項。-1：沒有
+  let picked = -1;
+  let marked = -1; // 點選的、目前標出的是第幾項。-1：沒有
   const mark = () => {
     const line = innerHeight * 0.4; // 段落的上緣高過這條線，就算正在讀
     let now = picked;
-    if (now < 0)
+    if (now < 0) {
       navTargets.forEach((t, i) => {
-        if (t && t.getBoundingClientRect().top < line) now = i;
+        if (t && t.getBoundingClientRect().top < line) {
+          now = i;
+        }
       });
-    if (now === marked) return;
+    }
+
+    if (now === marked) {
+      return;
+    }
     navLinks[marked]?.removeAttribute("aria-current");
     navLinks[now]?.setAttribute("aria-current", "true");
     marked = now;
   };
+
   document.addEventListener("click", (e) => {
     const a = e.target.closest('a[href^="#"]');
-    if (!a || opensElsewhere(e)) return;
+    if (!a || opensElsewhere(e)) {
+      return;
+    }
     picked = navLinks.findIndex((n) => n.getAttribute("href") === a.getAttribute("href"));
     mark();
   });
+
   // pointerdown：拖捲軸時只有這個事件。Enter 是在點連結，不算捲動
   const release = (e) => {
-    if (e.key !== "Enter") picked = -1;
+    if (e.key !== "Enter") {
+      picked = -1;
+    }
   };
+
   ["wheel", "touchmove", "pointerdown", "keydown"].forEach((t) =>
     addEventListener(t, release, { passive: true }),
   );
+
   ["scroll", "resize"].forEach((t) => addEventListener(t, mark, { passive: true }));
   mark();
 }
@@ -46,22 +61,35 @@ if (navLinks.length) {
 // 直接貼上 …/#novels 依然有效：瀏覽器會先跳到該段，之後才清掉網址。
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]');
-  if (!a || e.defaultPrevented || e.button !== 0 || opensElsewhere(e)) return;
+  if (!a || e.defaultPrevented || e.button !== 0 || opensElsewhere(e)) {
+    return;
+  }
   const id = a.getAttribute("href").slice(1);
   const target = id && document.getElementById(id);
-  if (!target) return;
+  if (!target) {
+    return;
+  }
   e.preventDefault();
   const behavior = calm.matches ? "instant" : "smooth";
-  if (id === "top") scrollTo({ top: 0, behavior });
-  else target.scrollIntoView({ behavior, block: "start" });
+  if (id === "top") {
+    scrollTo({ top: 0, behavior });
+  } else {
+    target.scrollIntoView({ behavior, block: "start" });
+  }
+
   // 焦點跟著移過去，鍵盤與螢幕閱讀器使用者才不會留在原地
-  if (!target.matches("a, button, input, textarea, select, [tabindex]"))
+  if (!target.matches("a, button, input, textarea, select, [tabindex]")) {
     target.setAttribute("tabindex", "-1");
+  }
+
   target.focus({ preventScroll: true });
 });
 
 addEventListener("load", () => {
-  if (location.protocol === "file:") return; // 本機預覽不處理（資料夾路徑無法直接開）
+  // 本機預覽不處理（資料夾路徑無法直接開）
+  if (location.protocol === "file:") {
+    return;
+  }
   const path = location.pathname.replace(/index\.html$/, "");
   if (path !== location.pathname || location.hash) {
     setTimeout(() => history.replaceState(null, "", path + location.search), 0);
@@ -74,7 +102,9 @@ addEventListener("load", () => {
 const axisMenu = (() => {
   const button = document.querySelector(".nav-btn");
   const panel = document.getElementById("nav-menu");
-  if (!button || !panel) return null;
+  if (!button || !panel) {
+    return null;
+  }
   const nav = button.closest(".nav");
   const list = panel.querySelector("ul");
   const isOpen = () => button.getAttribute("aria-expanded") === "true";
@@ -82,8 +112,9 @@ const axisMenu = (() => {
   // 粉紅段的位置：對齊目前段落的文字。沒有目前段落時縮到最左邊
   const place = () => {
     const current = panel.querySelector("[aria-current]");
-    let x = 0,
-      width = 0;
+    let x = 0;
+    let width = 0;
+
     if (current) {
       const range = document.createRange();
       range.selectNodeContents(current);
@@ -91,9 +122,11 @@ const axisMenu = (() => {
       x = text.left - list.getBoundingClientRect().left;
       width = text.width;
     }
+
     list.style.setProperty("--x", `${x}px`);
     list.style.setProperty("--w", `${width}px`);
   };
+
   new MutationObserver(place).observe(list, { subtree: true, attributeFilter: ["aria-current"] });
   addEventListener("resize", place);
   place();
@@ -112,23 +145,28 @@ const axisMenu = (() => {
     const overlap = nav.clientHeight - panel.offsetTop; // 選單往上疊進標頭多少
     return {
       lineFull: "inset(0 0px 0 0px)",
-      lineShort: `inset(0 ${document.documentElement.clientWidth - right}px 0 ${left}px)`, // 和按鈕一樣長
-      lineRaised: `translateY(${overlap + LINE - panel.offsetHeight}px)`, // 軸線在選單的最下面，先抬回標頭的下緣
+      // 和按鈕一樣長
+      lineShort: `inset(0 ${document.documentElement.clientWidth - right}px 0 ${left}px)`,
+      // 軸線在選單的最下面，先抬回標頭的下緣
+      lineRaised: `translateY(${overlap + LINE - panel.offsetHeight}px)`,
       listTucked: `inset(0 0 calc(100% - ${overlap}px) 0)`, // 項目收在標頭的下緣以上，那一段沒有字
     };
   };
 
   const build = () => {
     const { lineFull, lineShort, lineRaised, listTucked } = spots();
+
     const run = (el, frames, pseudoElement) => {
       const move = el.animate(frames, {
         duration: TOTAL,
         fill: "both",
         ...(pseudoElement && { pseudoElement }),
       });
+
       move.pause();
       return move;
     };
+
     return [
       // 線縮短，再擴散
       run(panel, [
@@ -172,26 +210,36 @@ const axisMenu = (() => {
   // 讓選單現身，動畫停在還沒展開的那一格
   const show = () => {
     nav.classList.add("is-axis");
-    if (moves.length) return;
+    if (moves.length) {
+      return;
+    }
     moves = build();
     moves[0].onfinish = () => {
-      if (!isOpen()) hide();
+      if (!isOpen()) {
+        hide();
+      }
     };
   };
+
   // 選單消失，不留下任何動畫狀態
   const hide = () => {
     moves.forEach((move) => move.cancel());
     moves = [];
     nav.classList.remove("is-axis");
   };
+
   const toggle = (open) => {
-    if (open === isOpen()) return;
+    if (open === isOpen()) {
+      return;
+    }
     button.setAttribute("aria-expanded", String(open));
     show();
     moves.forEach((move) => {
       move.playbackRate = open ? 1 : -CLOSE_SPEED;
       move.play();
-      if (calm.matches) move.finish();
+      if (calm.matches) {
+        move.finish();
+      }
     });
   };
 
@@ -199,19 +247,29 @@ const axisMenu = (() => {
   button.addEventListener("click", () => toggle(!isOpen()));
   document.addEventListener("click", (e) => {
     clearTimeout(closing);
-    if (button.contains(e.target)) return;
-    if (!panel.contains(e.target)) toggle(false);
-    else if (e.target.closest("a")) closing = setTimeout(() => toggle(false), 350);
+    if (button.contains(e.target)) {
+      return;
+    }
+    if (!panel.contains(e.target)) {
+      toggle(false);
+    } else if (e.target.closest("a")) {
+      closing = setTimeout(() => toggle(false), 350);
+    }
   });
+
   addEventListener("keydown", (e) => {
-    if (e.key !== "Escape" || !isOpen()) return;
+    if (e.key !== "Escape" || !isOpen()) {
+      return;
+    }
     toggle(false);
     button.focus({ preventScroll: true });
   });
+
+  // 轉成導軌時收乾淨
   phone.addEventListener("change", () => {
     toggle(false);
     hide();
-  }); // 轉成導軌時收乾淨
+  });
 
   return {
     button,
@@ -228,11 +286,13 @@ const axisMenu = (() => {
 // 捲過約六成的畫面高後出現在右下角，回到頁首。手機往下讀時收到畫面外，往上捲才出現，不擋內容
 const fly = document.querySelector(".fly");
 if (fly) {
-  let lastY = scrollY,
-    hidden = false;
+  let lastY = scrollY;
+  let hidden = false;
   const place = (instant) => {
     const y = scrollY;
-    if (y !== lastY) hidden = phone.matches && y > lastY;
+    if (y !== lastY) {
+      hidden = phone.matches && y > lastY;
+    }
     lastY = y;
     const shown = !hidden && y > innerHeight * 0.6;
     const size = parseFloat(getComputedStyle(fly).width);
@@ -242,13 +302,16 @@ if (fly) {
       "--fx",
       `${Math.round(document.documentElement.clientWidth - size - edge)}px`,
     );
+
     fly.style.setProperty(
       "--fy",
       `${Math.round(shown ? innerHeight - size - edge : innerHeight + 8)}px`,
     );
+
     fly.inert = !shown;
     fly.classList.add("is-placed");
   };
+
   place(true);
   addEventListener("scroll", () => place(), { passive: true });
   addEventListener("resize", () => place(true));

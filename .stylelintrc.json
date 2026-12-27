@@ -1,15 +1,30 @@
 {
   "extends": "stylelint-config-standard",
-  "ignoreFiles": [
-    "src/design/**",
-    "_site/**"
-  ],
+  "ignoreFiles": ["src/design/**", "_site/**"],
   "rules": {
-    "at-rule-empty-line-before": null,
-    "comment-empty-line-before": null,
+    "at-rule-empty-line-before": [
+      "always",
+      {
+        "except": ["first-nested"],
+        "ignore": ["after-comment"]
+      }
+    ],
+    "comment-empty-line-before": [
+      "always",
+      {
+        "except": ["first-nested"],
+        "ignore": ["after-comment", "stylelint-commands"]
+      }
+    ],
     "custom-property-empty-line-before": null,
     "declaration-empty-line-before": null,
-    "rule-empty-line-before": null,
+    "rule-empty-line-before": [
+      "always-multi-line",
+      {
+        "except": ["first-nested"],
+        "ignore": ["after-comment"]
+      }
+    ],
     "no-descending-specificity": null,
     "color-hex-length": "long",
     "keyframe-selector-notation": null,

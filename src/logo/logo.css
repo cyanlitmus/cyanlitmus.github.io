@@ -9,11 +9,13 @@ header.top {
   border-bottom: 2px solid var(--ink);
   padding: clamp(2.5rem, 6vw, 4rem) 0 1.5rem;
 }
+
 .top h1 {
   font-weight: 900;
   font-size: var(--fs-title);
   line-height: 1.1;
 }
+
 .top h1 span {
   display: block;
   font-family: var(--en);
@@ -24,6 +26,7 @@ header.top {
   color: var(--steel);
   margin-top: 0.3rem;
 }
+
 .top p {
   margin-top: 1rem;
   max-width: var(--measure);
@@ -36,15 +39,19 @@ section {
   padding: 3rem 0;
   border-bottom: 1px solid var(--rule);
 }
+
+/* 最後一段下面接共用的回首頁區塊（自帶粗線） */
 section:last-of-type {
   border-bottom: 0;
-} /* 最後一段下面接共用的回首頁區塊（自帶粗線） */
+}
+
 .sec-title {
   display: flex;
   align-items: baseline;
   gap: 0.8rem;
   margin-bottom: 1.5rem;
 }
+
 .sec-title b {
   font-family: var(--en);
   font-weight: 800;
@@ -52,11 +59,13 @@ section:last-of-type {
   font-size: var(--fs-sub);
   color: var(--marker);
 }
+
 .sec-title h2 {
   font-weight: 900;
   font-size: var(--fs-lead);
   line-height: var(--lh-body);
 }
+
 .sec-title h2 span {
   font-family: var(--en);
   font-weight: 600;
@@ -65,6 +74,7 @@ section:last-of-type {
   font-size: 0.8em;
   margin-left: 0.4em;
 }
+
 .note {
   margin-top: 1rem;
   font-size: var(--fs-small);
@@ -78,22 +88,26 @@ section:last-of-type {
   gap: 1.25rem;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
 }
+
 .card {
   display: flex;
   flex-direction: column;
   border: 2px solid var(--ink);
   background: var(--white);
 }
+
 .card .stage {
   aspect-ratio: 1;
   display: grid;
   place-items: center;
   padding: 14%;
 }
+
 .card .stage.wide {
   aspect-ratio: 16 / 9;
   padding: 6% 8%;
 }
+
 .card figcaption {
   border-top: 2px solid var(--ink);
   padding: 0.7rem 0.85rem;
@@ -103,26 +117,31 @@ section:last-of-type {
   align-items: center;
   gap: 0.3rem 0.6rem;
 }
+
 .card figcaption strong {
   font-weight: 900;
 }
+
 .card figcaption .en {
   font-family: var(--en);
   font-weight: 600;
   font-variation-settings: "wdth" 88;
   color: var(--steel);
 }
+
 .card figcaption p {
   flex-basis: 100%;
   color: var(--steel);
   font-size: var(--fs-label);
   line-height: var(--lh-label);
 }
+
 .dl {
   margin-left: auto;
   display: flex;
   gap: 0.3rem;
 }
+
 .dl :is(button, a) {
   font: 600 var(--fs-label)/1 var(--en);
   font-variation-settings: "wdth" 88;
@@ -134,18 +153,23 @@ section:last-of-type {
   text-decoration: none;
   cursor: pointer;
 }
+
 .dl :is(button, a):hover {
   background: var(--ink);
   color: var(--paper);
 }
+
+/* 08 舊圖標：點陣圖，不放大超過原尺寸 */
 .legacy-icon {
   width: 100%;
   max-width: 180px;
   height: auto;
-} /* 08 舊圖標：點陣圖，不放大超過原尺寸 */
+}
+
 .span2 {
   grid-column: span 2;
 }
+
 @media (max-width: 620px) {
   .span2 {
     grid-column: auto;
@@ -155,33 +179,45 @@ section:last-of-type {
 .bg-paper {
   background: var(--paper);
 }
+
 .bg-plum {
   background: var(--signal);
   color: var(--paper);
 }
+
 .bg-ink {
   background: var(--ink);
   color: var(--paper);
 }
+
+/* 低可視度：全部細線灰 */
 .bg-lowvis {
   background: var(--paper);
   color: var(--rule);
   --wedge: var(--rule);
-} /* 低可視度：全部細線灰 */
+}
+
+/* 單色：楔形和圓環同色 */
 .mono-ink {
   --wedge: var(--ink);
-} /* 單色：楔形和圓環同色 */
+  color: var(--ink);
+}
+
 .mono-paper {
   --wedge: var(--paper);
 }
+
+/* 04 配色：一組三款排一列 */
 .grid.cols3 {
   grid-template-columns: repeat(3, 1fr);
-} /* 04 配色：一組三款排一列 */
+}
+
 @media (max-width: 860px) {
   .grid.cols3 {
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 }
+
 .grid + .ladder-label {
   margin-top: 2rem;
 }
@@ -191,16 +227,13 @@ svg.logo-mark {
   height: auto;
   display: block;
   overflow: visible;
-}
-/* 主案配色：圓環與平台鋼灰。有底色或單色的卡片改用底色設定的顏色 */
-svg.logo-mark {
+
+  /* 主案配色：圓環與平台鋼灰。有底色或單色的卡片改用底色設定的顏色 */
   color: var(--steel);
 }
+
 :is(.bg-plum, .bg-ink, .bg-lowvis, .mono-ink) svg.logo-mark {
   color: inherit;
-}
-.mono-ink {
-  color: var(--ink);
 }
 
 /* 組合標誌 */
@@ -210,19 +243,23 @@ svg.logo-mark {
   gap: 6%;
   width: 100%;
 }
+
 .lockup-h svg {
   width: 34%;
   flex: none;
 }
+
 .words {
   line-height: 1;
 }
+
 .zh-name {
   font-weight: 900;
   font-size: clamp(2.4rem, 6vw, 4.2rem);
   letter-spacing: 0.02em;
   display: block;
 }
+
 .en-name {
   font-family: var(--en);
   font-weight: 800;
@@ -233,6 +270,7 @@ svg.logo-mark {
   display: block;
   margin-top: 0.25em;
 }
+
 .en-sub {
   font-family: var(--en);
   font-weight: 600;
@@ -245,20 +283,25 @@ svg.logo-mark {
   border-top: 2px solid currentColor;
   padding-top: 0.6em;
 }
+
 .bg-plum .en-sub {
   color: var(--mist);
   border-color: var(--paper);
 }
+
 .lockup-v {
   width: 70%;
 }
+
 .lockup-v svg {
   width: 52%;
   margin-bottom: 9%;
 }
+
 .lockup-v .zh-name {
   font-size: clamp(2rem, 4.6vw, 3rem);
 }
+
 .lockup-v .en-name {
   font-size: clamp(1.8rem, 4.2vw, 2.7rem);
 }
@@ -273,6 +316,7 @@ svg.logo-mark {
   border: 2px solid var(--ink);
   background: var(--white);
 }
+
 .ladder figure {
   display: flex;
   flex-direction: column;
@@ -282,11 +326,13 @@ svg.logo-mark {
   font-variation-settings: "wdth" 88;
   color: var(--steel);
 }
+
 .ladder-label {
   font-size: var(--fs-small);
   font-weight: 900;
   margin: 1.2rem 0 0.5rem;
 }
+
 .ladder-label span {
   font-family: var(--en);
   font-weight: 600;
@@ -302,11 +348,13 @@ svg.logo-mark {
   gap: 2rem;
   align-items: center;
 }
+
 @media (max-width: 760px) {
   .construct {
     grid-template-columns: 1fr;
   }
 }
+
 .construct .stage {
   border: 2px solid var(--ink);
   background: var(--white);
@@ -322,26 +370,32 @@ svg.logo-mark {
   line-height: var(--lh-small);
   max-width: 52rem;
 }
+
 .concept dt {
   font-weight: 900;
 }
+
 .concept dd {
   margin: 0;
   color: var(--steel);
 }
+
 .concept dd b {
   color: var(--ink);
   font-weight: 500;
 }
+
 @media (max-width: 620px) {
   .concept dl {
     grid-template-columns: 1fr;
     gap: 0.2rem;
   }
+
   .concept dd {
     margin-bottom: 0.6rem;
   }
 }
+
 .steps {
   margin: 0;
   padding: 0;
@@ -353,11 +407,13 @@ svg.logo-mark {
   line-height: var(--lh-small);
   color: var(--steel);
 }
+
 .steps li {
   counter-increment: st;
   position: relative;
   padding-left: 1.8rem;
 }
+
 .steps li::before {
   content: counter(st);
   position: absolute;
@@ -367,13 +423,16 @@ svg.logo-mark {
   font-variation-settings: "wdth" 62;
   color: var(--marker);
 }
+
 .steps li b {
   color: var(--ink);
   font-weight: 900;
 }
+
 .steps li > b:first-child {
   margin-right: 0.6em;
 }
+
 code {
   font: 600 max(12px, 0.85em) var(--en);
   font-variation-settings: "wdth" 88;
@@ -382,6 +441,8 @@ code {
   padding: 0.05em 0.35em;
   white-space: nowrap;
 }
+
+/* 座標表在手機放不下，在這一塊裡橫向捲動 */
 .tables {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
@@ -389,10 +450,12 @@ code {
   margin-top: 2.5rem;
   align-items: start;
   overflow-x: auto;
-} /* 座標表在手機放不下，在這一塊裡橫向捲動 */
+}
+
 .tables thead ~ tbody td {
   white-space: nowrap;
 }
+
 .tables table {
   border-collapse: collapse;
   width: 100%;
@@ -400,12 +463,14 @@ code {
   background: var(--white);
   border: 2px solid var(--ink);
 }
+
 .tables caption {
   text-align: left;
   font-weight: 900;
   font-size: var(--fs-small);
   padding-bottom: 0.4rem;
 }
+
 .tables th,
 .tables td {
   padding: 0.45rem 0.6rem;
@@ -413,15 +478,18 @@ code {
   text-align: left;
   vertical-align: top;
 }
+
 .tables td {
   font-family: var(--en);
   font-variation-settings: "wdth" 88;
   color: var(--steel);
 }
+
 .tables tbody th {
   font-weight: 500;
   white-space: nowrap;
 }
+
 .tables thead th {
   font: 600 var(--fs-label) var(--en);
   font-variation-settings: "wdth" 88;
@@ -437,9 +505,11 @@ code {
   max-width: 640px;
   margin-bottom: 2rem;
 }
+
 .compare .card .stage {
   padding: 12%;
 }
+
 .compare .arrow {
   font: 800 var(--fs-title) var(--en);
   font-variation-settings: "wdth" 62;
@@ -452,17 +522,20 @@ code {
   margin-top: 1.5rem;
   flex-wrap: wrap;
 }
+
 .sw {
   width: 7.5rem;
   border: 2px solid var(--ink);
   font: 600 var(--fs-label)/var(--lh-label) var(--en);
   font-variation-settings: "wdth" 88;
 }
+
 .sw i {
   display: block;
   height: 3.5rem;
   border-bottom: 2px solid var(--ink);
 }
+
 .sw span {
   display: block;
   padding: 0.35rem 0.5rem;

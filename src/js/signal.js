@@ -20,6 +20,7 @@
   const reply = box.querySelector(".signal-reply");
   // 顏色讀 CSS 色票，不寫死
   const css = getComputedStyle(document.documentElement);
+
   const [PINK, PLUM, INK, PAPER, MIST, STEEL] = [
     "--marker",
     "--signal",
@@ -29,10 +30,10 @@
     "--steel",
   ].map((name) => css.getPropertyValue(name).trim());
   let pal = [PINK, PLUM, INK]; // 回答之後換成 [PINK, PAPER, INK]（深梅紫底上看得見）
-  let presses = 0,
-    combo = 0,
-    last = 0,
-    spin = null;
+  let presses = 0;
+  let combo = 0;
+  let last = 0;
+  let spin = null;
 
   // 標誌幾何（viewBox 座標）
   const VB = sig.viewBox.baseVal;
@@ -68,13 +69,14 @@
   const rad = (deg) => (deg * Math.PI) / 180;
   const out = (p) => 1 - (1 - p) ** 2.4;
   const diagonal = () => Math.hypot(innerWidth, innerHeight) / toViewport(TIP).k; // 畫面的對角線
+
   // 從天線頂端沿軸線到畫面邊緣有多遠。平常的電波以它為射程：小的留在畫面裡看得清楚，大的才衝出去
   const room = () => {
     const { x, y, k } = toViewport(TIP);
     return Math.max(150, Math.min(300, y / -AXIS[1] / k, (innerWidth - x) / AXIS[0] / k));
   };
-  let waves = [],
-    pad = null;
+  let waves = [];
+  let pad = null;
 
   // 光束：先射到底，再往中線收細。p 是進度 0～1
   const drawBeam = (c, v, p) => {
@@ -104,9 +106,11 @@
   const LOVE = [".-..", "---", "...-", "."].map((letter) =>
     [...letter].map((m) => (m === "-" ? 3 : 1)),
   ); // 劃 3 格、點 1 格
-  const ARC = 0,
-    CODE = 1,
-    RING = 2;
+
+  const ARC = 0;
+  const CODE = 1;
+  const RING = 2;
+
   const SHAPES = [
     // 圓弧
     (c, v, r) => {
@@ -120,9 +124,15 @@
       const gap = 8 + r * 0.12; // 列距
       c.lineWidth *= gap / 40;
       LOVE.forEach((marks, row) => {
-        if (v.row !== undefined && v.row !== row) return; // 連點時一次只送一個字母
+        // 連點時一次只送一個字母
+        if (v.row !== undefined && v.row !== row) {
+          return;
+        }
         const radius = v.row === undefined ? r - gap * row : r;
-        if (radius < 10) return; // 還沒從天線頂端出來
+        // 還沒從天線頂端出來
+        if (radius < 10) {
+          return;
+        }
         let at = (-unit * (marks.reduce((a, b) => a + b) + marks.length - 1)) / 2;
         marks.forEach((m) => {
           c.beginPath();
@@ -141,6 +151,7 @@
       c.stroke();
     },
   ];
+
   const drawOutward = (c, v, p) => {
     c.lineWidth = Math.max(0.01, v.w * (1 - p ** 3));
     SHAPES[v.shape](c, v, v.from + (v.to - v.from) * p);
@@ -154,17 +165,21 @@
       pad = null;
       return;
     }
+
     requestAnimationFrame(paint);
     const c = pad.getContext("2d");
     const ratio = Math.min(devicePixelRatio || 1, 2);
-    const W = Math.round(innerWidth * ratio),
-      H = Math.round(innerHeight * ratio);
+
+    const W = Math.round(innerWidth * ratio);
+    const H = Math.round(innerHeight * ratio);
+
     if (pad.width !== W || pad.height !== H) {
       // 剛建立，或視窗大小變了
       pad.width = W;
       pad.height = H;
       Object.assign(pad.style, { width: `${innerWidth}px`, height: `${innerHeight}px` });
     }
+
     const b = back.getBoundingClientRect();
     pad.style.transform = `translate(${-b.left}px, ${-b.top}px)`;
     const { x, y, k } = toViewport(TIP);
@@ -177,15 +192,20 @@
       .forEach((v) => {
         // 煙圈在最底下，光束在最上面
         const p = (now - v.t0) / v.dur;
-        if (p < 0) return;
+        if (p < 0) {
+          return;
+        }
         c.strokeStyle = c.fillStyle = v.color;
         v.draw(c, v, p);
       });
   };
+
   const wave = (...list) => {
     const now = performance.now();
     waves.push(...list.map(({ delay = 0, ...v }) => ({ z: 1, ...v, t0: now + delay })));
-    if (pad) return;
+    if (pad) {
+      return;
+    }
     pad = document.createElement("canvas");
     back.appendChild(pad);
     requestAnimationFrame(paint);
@@ -203,9 +223,11 @@
   // 發射一道電波。power 決定傳多遠、多粗，平常約 1；reach 是 power 為 1 時的射程；其餘欄位直接覆蓋。
   // 速度固定，和射程無關：先出發的永遠在前面，圓弧才不會互相穿過
   const SPEED = 0.32; // 每毫秒前進幾個單位
+
   const launch = (shape, { power = 1, reach = room(), speed = 1, ...rest } = {}) => {
-    const to = reach * power,
-      answered = box.classList.contains("is-answered");
+    const to = reach * power;
+    const answered = box.classList.contains("is-answered");
+
     wave({
       draw: drawOutward,
       shape,
@@ -216,18 +238,22 @@
       color: PINK,
       half: rad(Math.min(30 + 8 * power, 58)),
       ...(shape === ARC && { ...arcStyle(), half: rad(between(22, 58)) }),
+      // 煙圈是灰色的，飄得慢
       ...(shape === RING && {
         color: answered ? STEEL : MIST,
         dur: (3 * to) / SPEED / speed,
         z: 0,
-      }), // 煙圈是灰色的，飄得慢
+      }),
       ...rest,
     });
   };
+
   // 平常以圓弧為主，電碼很少出現，算是彩蛋
   const anyShape = () => {
     const r = Math.random();
-    if (r < 0.08) return CODE;
+    if (r < 0.08) {
+      return CODE;
+    }
     return r < 0.3 ? RING : ARC;
   };
 
@@ -258,28 +284,40 @@
       [1, 5],
     ],
   ];
-  let rhythm = RHYTHMS[0],
-    beat = 0,
-    letter = 4,
-    lastShot = 0; // letter：電碼送到第幾個字母，4 是沒有在送
+  let rhythm = RHYTHMS[0];
+  let beat = 0;
+  let letter = 4;
+  let lastShot = 0; // letter：電碼送到第幾個字母，4 是沒有在送
   const swell = () => rad(40 + 13 * Math.sin(combo * 0.55));
+
   const stream = (delay) => {
     const now = performance.now();
-    if (now - lastShot < 70) return; // 按住 Enter 之類的機器速度：照樣計數，但不畫，免得擠成一片
+    // 按住 Enter 之類的機器速度：照樣計數，但不畫，免得擠成一片
+    if (now - lastShot < 70) {
+      return;
+    }
     lastShot = now;
     let shape = anyShape();
-    if (shape === CODE && letter > 3) letter = 0;
+    if (shape === CODE && letter > 3) {
+      letter = 0;
+    }
     const look = { power: 1.5, delay, half: swell() };
+    // 接下來四下依序是 L、O、V、E
     if (letter < 4) {
       launch(CODE, { ...look, w: 30, row: letter });
       letter += 1;
       return;
-    } // 接下來四下依序是 L、O、V、E
-    if (shape === RING && waves.some((v) => v.shape === RING)) shape = ARC; // 煙圈慢，同時只留一個當背景
+    }
+
+    // 煙圈慢，同時只留一個當背景
+    if (shape === RING && waves.some((v) => v.shape === RING)) {
+      shape = ARC;
+    }
     if (shape === RING) {
       launch(RING, { delay });
       return;
     }
+
     const [color, w] = rhythm[beat % rhythm.length];
     beat += 1;
     launch(ARC, { ...look, color: pal[color], w });
@@ -290,13 +328,18 @@
     const big = { power: far, reach: 300, speed: 2 };
     if (combo || Math.random() < 0.85) {
       // 光束，後面跟著大圓弧
-      const core = box.classList.contains("is-answered") ? INK : PAPER; // 中心條和文字的顏色相反，字壓在上面才讀得到
+      // 中心條和文字的顏色相反，字壓在上面才讀得到
+      const core = box.classList.contains("is-answered") ? INK : PAPER;
       wave(
         { draw: drawBeam, to: far * 300, w: BEAM, color: PINK, delay, dur: 760, z: 2 },
         { draw: drawBeam, to: far * 300, w: 16, color: core, delay: delay + 60, dur: 620, z: 3 },
       );
-      if (combo) launch(ARC, { ...big, speed: 1, delay, color: PINK, w: 20, half: rad(56) });
-      else [0, 150].forEach((t) => launch(ARC, { ...big, delay: delay + t }));
+
+      if (combo) {
+        launch(ARC, { ...big, speed: 1, delay, color: PINK, w: 20, half: rad(56) });
+      } else {
+        [0, 150].forEach((t) => launch(ARC, { ...big, delay: delay + t }));
+      }
     } else {
       // 巨大的 LOVE，後面飄著兩個煙圈
       launch(CODE, { ...big, delay });
@@ -318,6 +361,7 @@
         dur: 800,
       });
     }
+
     return 800 + (amount - 1) * 120;
   };
 
@@ -326,8 +370,10 @@
   // 手機（3 倍螢幕）每道要配置約 100 MB 的貼圖，三道同時出現就會卡住
   const shockwave = (delay, amount = 3) => {
     const { x, y, k } = toViewport(CENTER);
-    const W = innerWidth,
-      H = innerHeight;
+
+    const W = innerWidth;
+    const H = innerHeight;
+
     const d = 2 * Math.hypot(Math.max(x, W - x), Math.max(y, H - y));
     const edge = Math.min(0.5, (2 * 156 * k) / d); // C 的外緣（半徑 148），加上圓環自己的粗細
     const ratio = Math.min(devicePixelRatio || 1, 2); // 粗圓環不需要 3 倍解析度
@@ -339,6 +385,7 @@
     layer.appendChild(cv);
     const c = cv.getContext("2d");
     c.scale(ratio, ratio);
+
     // 沒有對象的動畫，只用來計時：delay 和 easing 交給瀏覽器算
     const rings = Array.from({ length: amount }, (_, i) => {
       const a = new Animation(
@@ -348,17 +395,24 @@
           easing: "cubic-bezier(.2,.6,.3,1)",
         }),
       );
+
       a.play();
       return { a, color: pal[i % 3] };
     });
+
     const draw = () => {
       c.clearRect(0, 0, W, H);
       let alive = false;
       rings.forEach(({ a, color }) => {
-        if (a.playState !== "finished") alive = true;
+        if (a.playState !== "finished") {
+          alive = true;
+        }
         const p = a.effect.getComputedTiming().progress; // 還沒開始和播完都是 null，不畫
-        if (p === null) return;
-        const s = p < 0.6 ? edge + ((0.55 - edge) * p) / 0.6 : 0.55 + (0.45 * (p - 0.6)) / 0.4; // 大小：C 的外緣 → .55 → 1
+        if (p === null) {
+          return;
+        }
+        // 大小：C 的外緣 → .55 → 1
+        const s = p < 0.6 ? edge + ((0.55 - edge) * p) / 0.6 : 0.55 + (0.45 * (p - 0.6)) / 0.4;
         const line = d * 0.018 * s;
         c.globalAlpha = p < 0.6 ? 1 : (1 - p) / 0.4; // 後段淡出
         c.strokeStyle = color;
@@ -367,9 +421,14 @@
         c.arc(x, y, (d * s - line) / 2, 0, 2 * Math.PI);
         c.stroke();
       });
-      if (alive) requestAnimationFrame(draw);
-      else cv.remove();
+
+      if (alive) {
+        requestAnimationFrame(draw);
+      } else {
+        cv.remove();
+      }
     };
+
     draw();
   };
 
@@ -387,13 +446,17 @@
 
   // 充能：天線頂端外的 4 道同心訊號弧（像收訊格）。第一次充能時 4 道空槽一起出現
   const slots = [];
+
   const arcPath = (r) => {
     const span = (32 * Math.PI) / 180;
     const c = [TIP[0] + AXIS[0] * 6, TIP[1] + AXIS[1] * 6];
+
     const p = (a) =>
       `${(c[0] + r * Math.cos(a)).toFixed(1)} ${(c[1] + r * Math.sin(a)).toFixed(1)}`;
+
     return `M${p(HEAD - span)}A${r} ${r} 0 0 1 ${p(HEAD + span)}`;
   };
+
   const charge = (level, delay = 0) => {
     if (!slots.length) {
       // 最外圈比天線頂端高 29 個單位，home.css 的 --u 和說明文字的下緣都替它留了位置
@@ -402,19 +465,24 @@
         Object.entries({ d: arcPath(r), class: "bar", fill: "none", "stroke-width": 7 }).forEach(
           ([key, v]) => s.setAttribute(key, v),
         );
+
         sig.appendChild(s);
         slots.push(s);
-        if (!calm.matches)
+        if (!calm.matches) {
           s.animate([{ opacity: 0 }, { opacity: 1 }], {
             duration: 300,
             delay: delay + i * 60,
             fill: "backwards",
           });
+        }
       });
     }
+
     const s = slots[level - 1];
     s.classList.add("on");
-    if (calm.matches) return;
+    if (calm.matches) {
+      return;
+    }
     s.animate(
       [
         { transform: "scale(2.4)", opacity: 0, stroke: PINK },
@@ -437,12 +505,14 @@
       box.classList.add("is-answered");
       return;
     }
+
     flood.animate([{ clipPath: "inset(100% 0 0)" }, { clipPath: "inset(0)" }], {
       duration: 900,
       delay,
       easing: "cubic-bezier(.7,0,.2,1)",
       fill: "backwards",
     });
+
     setTimeout(() => box.classList.add("is-answered"), delay + 700); // 底色快蓋到上緣時，文字再轉白
     sig.animate(
       [
@@ -452,12 +522,15 @@
       ],
       { duration: 700, delay: delay + 500, easing: "cubic-bezier(.3,.7,.3,1)" },
     );
+
     // 持續發送：畫面上看得到標誌時，每 2.4 秒自己送一道，波形隨機
     setTimeout(
       () =>
         setInterval(() => {
           const r = sig.getBoundingClientRect();
-          if (document.hidden || r.bottom < 0 || r.top > innerHeight) return;
+          if (document.hidden || r.bottom < 0 || r.top > innerHeight) {
+            return;
+          }
           launch(anyShape());
         }, 2400),
       delay + 1600,
@@ -474,17 +547,24 @@
     450: ["宇宙有點害羞，所以它決定<wbr>用唱的。"],
     500: ["這是<wbr>宇宙的回答。", "https://www.youtube.com/watch?v=dQw4w9WgXcQ"],
   };
+
   const answer = (at100, [zh, song]) => {
     reply.innerHTML =
       `${zh}<span>──宇宙</span>` +
       (song
         ? ` <a class="signal-song" href="${song}" target="_blank" rel="noopener">▶ 收聽</a>`
         : "");
+
     if (calm.matches) {
-      if (at100) charge(at100);
-      if (song) finale(0);
+      if (at100) {
+        charge(at100);
+      }
+      if (song) {
+        finale(0);
+      }
       return;
     }
+
     const arrive = receive(song ? 6 : 3);
     let text = arrive;
     if (at100) {
@@ -502,12 +582,14 @@
           delay: arrive + i * 90,
         }),
       );
+
       shockwave(arrive + 300, 4);
       finale(arrive + 700);
       text = arrive + 1700;
     } else {
       jolt(arrive - 120);
     }
+
     reply.animate([{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }], {
       duration: 500,
       delay: text,
@@ -517,17 +599,21 @@
   };
 
   // 蓄力：按住超過 HOLD_MIN 才算，到 HOLD_MAX 蓄滿。放開時回傳 0～1
-  const HOLD_MIN = 250,
-    HOLD_MAX = 1100;
-  let hold = null,
-    firedAt = -Infinity;
-  let pose = "none",
-    recoil = null; // 天線放開那一刻的姿勢：下一個動作從這裡接，連點時才不會一格一格跳
+  const HOLD_MIN = 250;
+  const HOLD_MAX = 1100;
+  let hold = null;
+  let firedAt = -Infinity;
+  let pose = "none";
+  let recoil = null; // 天線放開那一刻的姿勢：下一個動作從這裡接，連點時才不會一格一格跳
   const holdStart = () => {
-    if (hold || calm.matches) return;
+    if (hold || calm.matches) {
+      return;
+    }
     const [ax, ay] = AXIS;
+
     const gather = () =>
       wave({ draw: drawInward, from: 150, to: 10, w: 8, half: rad(50), color: pal[0], dur: 320 });
+
     hold = {
       since: performance.now(),
       sink: wedge.animate(
@@ -544,8 +630,11 @@
       }, HOLD_MIN),
     };
   };
+
   const holdEnd = () => {
-    if (!hold) return 0;
+    if (!hold) {
+      return 0;
+    }
     const { since, sink, timer } = hold;
     hold = null;
     pose = getComputedStyle(wedge).transform;
@@ -559,17 +648,24 @@
     presses += 1;
     const now = performance.now();
     combo = !held && now - last < 450 ? combo + 1 : 0;
-    if (!combo) letter = 4;
+    if (!combo) {
+      letter = 4;
+    }
     last = now;
     const big = presses % 10 === 0;
     count.textContent = `×${presses}`;
     const line = REPLIES[presses];
     const at100 = presses % 100 === 0 && presses <= 400 ? presses / 100 : 0;
-    if (line) setTimeout(() => answer(at100, line), 600);
-    if (calm.matches) return;
+    if (line) {
+      setTimeout(() => answer(at100, line), 600);
+    }
+    if (calm.matches) {
+      return;
+    }
 
     const tone = getComputedStyle(count).color;
-    const huge = parseFloat(getComputedStyle(count).fontSize) > 50; // 計數器本身已經很大時（寬螢幕），放大的幅度收小
+    // 計數器本身已經很大時（寬螢幕），放大的幅度收小
+    const huge = parseFloat(getComputedStyle(count).fontSize) > 50;
     const [pop, tap] = huge ? [1.35, 1.12] : [1.6, 1.25];
     const popped = { transform: `scale(${pop})`, background: PINK, color: PAPER };
     count.animate(
@@ -587,12 +683,17 @@
     const [ax, ay] = AXIS;
     const slow = big && !combo; // 大招的蓄力。連點時不停頓，節奏才接得上
     const FIRE = slow ? 240 : 90;
-    const kick = 10 * (1 + held + (big ? 0.6 : 0)),
-      sink = slow ? 14 : 6 + 10 * held;
+
+    const kick = 10 * (1 + held + (big ? 0.6 : 0));
+    const sink = slow ? 14 : 6 + 10 * held;
+
     const low = {
       transform: `translate(${-ax * sink}px, ${-ay * sink}px) scale(${slow ? 0.7 : 0.84 - 0.22 * held})`,
     };
-    if (recoil) recoil.cancel();
+
+    if (recoil) {
+      recoil.cancel();
+    }
     recoil = wedge.animate(
       [
         { transform: pose },
@@ -611,9 +712,11 @@
       rhythm = pick(RHYTHMS);
       beat = 0;
     }
+
     if (!big) {
-      if (combo) stream(FIRE);
-      else {
+      if (combo) {
+        stream(FIRE);
+      } else {
         lastShot = now;
         launch(anyShape(), {
           power: between(0.75, 1.4) + held * 1.8,
@@ -621,11 +724,13 @@
           delay: FIRE,
         });
       }
+
       return;
     }
+
     lastShot = now;
     // 每 10 次：收攏 → 大招射出畫面，C 轉一整圈
-    if (slow)
+    if (slow) {
       [0, 70].forEach((delay) =>
         wave({
           draw: drawInward,
@@ -638,39 +743,63 @@
           dur: 200,
         }),
       );
+    }
+
     burst(FIRE, Math.max(3, diagonal() / 300));
     // 圓環轉過文字時，文字後面墊一塊底色，把圓環挖開（和標誌本身的留白同一個做法）
     box.classList.add("is-spinning");
+
     const turn = ring.animate([{ transform: "rotate(0)" }, { transform: "rotate(-360deg)" }], {
       duration: 900,
       delay: FIRE,
       easing: "cubic-bezier(.5,0,.2,1)",
     });
+
+    // 還沒轉完又滿 10 次時，由後一圈收尾
     turn.onfinish = () => {
-      if (turn === spin) box.classList.remove("is-spinning");
-    }; // 還沒轉完又滿 10 次時，由後一圈收尾
+      if (turn === spin) {
+        box.classList.remove("is-spinning");
+      }
+    };
+
     spin = turn;
   };
 
   // 滑鼠左鍵、觸控、空白鍵都能按住。有蓄力時在放開的當下就發射：觸控長按之後，有些瀏覽器不會再送出 click
   sigBtn.addEventListener("pointerdown", (e) => {
-    if (e.isPrimary && e.button === 0) holdStart();
+    if (e.isPrimary && e.button === 0) {
+      holdStart();
+    }
   });
+
   sigBtn.addEventListener("pointerup", () => {
     const held = holdEnd();
-    if (!held) return;
+    if (!held) {
+      return;
+    }
     firedAt = performance.now();
     press(held);
   });
+
   ["pointerleave", "pointercancel", "blur"].forEach((t) => sigBtn.addEventListener(t, holdEnd));
+  // 觸控長按不要跳出選單
   sigBtn.addEventListener("contextmenu", (e) => {
-    if (hold) e.preventDefault();
-  }); // 觸控長按不要跳出選單
-  sigBtn.addEventListener("keydown", (e) => {
-    if (e.key === " " && !e.repeat) holdStart();
+    if (hold) {
+      e.preventDefault();
+    }
   });
+
+  sigBtn.addEventListener("keydown", (e) => {
+    if (e.key === " " && !e.repeat) {
+      holdStart();
+    }
+  });
+
   sigBtn.addEventListener("click", () => {
-    if (performance.now() - firedAt < 100) return; // 同一次按壓，pointerup 已經發射過
+    // 同一次按壓，pointerup 已經發射過
+    if (performance.now() - firedAt < 100) {
+      return;
+    }
     press(holdEnd()); // 空白鍵的 click 在放開時才來，蓄力在這裡結算
   });
 }

@@ -7,21 +7,26 @@
 {
   const root = document.documentElement;
   const VISIBLE = 0.25; // 露出不到這個比例，就算離開畫面
+
   const watcher = new IntersectionObserver(
     (entries) => {
       root.classList.toggle("is-held", entries.at(-1).intersectionRatio < VISIBLE);
     },
     { threshold: VISIBLE },
   );
+
   watcher.observe(document.querySelector(".first"));
 
   const complete = (e) => {
-    if (e.type === "keydown" && e.key !== "Tab") return;
+    if (e.type === "keydown" && e.key !== "Tab") {
+      return;
+    }
     watcher.disconnect();
     root.classList.remove("is-held");
     root.classList.add("is-in");
     ["click", "keydown"].forEach((type) => removeEventListener(type, complete));
   };
+
   ["click", "keydown"].forEach((type) => addEventListener(type, complete));
 }
 
@@ -50,6 +55,7 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
 
   const playGuide = () => {
     const { lineFull, lineShort } = axisMenu.spots();
+
     const line = panel.animate(
       [
         { clipPath: lineFull, easing: EASE },
@@ -59,6 +65,7 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
       ],
       { duration: GUIDE, fill: "both" },
     );
+
     const glow = button.animate(
       [
         { color: "var(--marker)" },
@@ -67,6 +74,7 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
       ],
       { duration: GUIDE * (1 - ANSWER), delay: GUIDE * ANSWER },
     );
+
     // 三條線由下往上，依次往右縮一下再伸回來
     const bars = [...button.querySelectorAll("path")].reverse().map((bar, i) =>
       bar.animate(
@@ -78,6 +86,7 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
         { duration: 280, delay: GUIDE * ANSWER + i * 50 },
       ),
     );
+
     return [line, glow, ...bars];
   };
 
@@ -90,6 +99,7 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
   const lead = () => {
     axisMenu.show(); // 還沒展開的選單，看起來就是頁首的黑線，下面動的都是它
     const moves = [playSweep()];
+
     const timer = setTimeout(
       () => {
         moves.push(...playGuide());
@@ -107,9 +117,13 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
       drawLine();
       axisMenu.hide();
     };
+
     const interrupt = (e) => {
-      if (e.type === "click" || e.key === "Tab") end();
+      if (e.type === "click" || e.key === "Tab") {
+        end();
+      }
     };
+
     ["click", "keydown"].forEach((type) => addEventListener(type, interrupt, true));
     phone.addEventListener("change", end);
   };
@@ -119,59 +133,81 @@ if (axisMenu && document.documentElement.classList.contains("is-unlined")) {
   const cue = document.querySelector(".slim-role");
   let settled = false;
   const start = () => {
-    if (settled) return;
+    if (settled) {
+      return;
+    }
     settled = true;
     const undisturbed = !axisMenu.isShown() && !location.hash && scrollY < innerHeight / 2;
-    if (phone.matches && undisturbed) lead();
-    else drawLine();
+    if (phone.matches && undisturbed) {
+      lead();
+    } else {
+      drawLine();
+    }
   };
+
   const [motion] = cue.getAnimations();
   const waiting = motion && motion.currentTime < motion.effect.getTiming().delay;
+  // 這支程式載入得慢，地平線已經開始了
   if (waiting) {
     cue.addEventListener("animationstart", start, { once: true });
     phone.addEventListener("change", start, { once: true }); // 換成寬螢幕的封面後，它不會再開始
-  } else start(); // 這支程式載入得慢，地平線已經開始了
+  } else {
+    start();
+  }
 }
 
 // ===== 隱藏開關 =====
 // 人物連點五下，再連點「柯青」五下：打開（或收起）標誌和設計規範的入口。停三秒或點到別處就重來。
 // 目標標了 data-knock="figure" 或 "name"。上面可能疊著其他圖層，所以用點擊的座標找
 {
-  const KNOCKS = 5,
-    PATIENCE = 3000;
+  const KNOCKS = 5;
+  const PATIENCE = 3000;
+
   const keys = document.querySelector(".keys");
-  let figure = 0,
-    name = 0,
-    last = 0; // 人物、名字各點了幾下，上一下的時間
+  let figure = 0;
+  let name = 0;
+  let last = 0; // 人物、名字各點了幾下，上一下的時間
   const restart = () => {
     figure = name = 0;
   };
 
   document.addEventListener("click", (e) => {
-    if (e.timeStamp - last > PATIENCE) restart();
+    if (e.timeStamp - last > PATIENCE) {
+      restart();
+    }
     last = e.timeStamp;
 
     const onControl = e.target.closest("a, button");
+
     const target =
       !onControl && document.elementsFromPoint(e.clientX, e.clientY).find((el) => el.dataset.knock);
+
     if (!target) {
       restart();
       return;
     }
+
     if (target.dataset.knock === "figure") {
       figure += 1;
       name = 0;
       return;
     }
+
+    // 順序不對
     if (figure < KNOCKS) {
       restart();
       return;
-    } // 順序不對
+    }
+
     name += 1;
-    if (name < KNOCKS) return;
+    if (name < KNOCKS) {
+      return;
+    }
 
     restart();
     keys.hidden = !keys.hidden;
-    if (!keys.hidden) keys.scrollIntoView({ block: "nearest" });
+    if (!keys.hidden) {
+      keys.scrollIntoView({ block: "nearest" });
+    }
   });
 }

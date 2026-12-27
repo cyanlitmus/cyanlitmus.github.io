@@ -16,6 +16,7 @@
   --rule: #d3d1da; /* 細線灰：細線；低可視度標誌 */
   --mist: #b8b6c4; /* 霧灰（輔助色）：深底上的次要文字 */
   --white: #ffffff; /* 純白（輔助色）：導軌、卡片、表格；深底上的主要文字 */
+
   /* 特殊輔助色：各只有一種用途。分工與規則見 /design/，不要在程式裡現場混色 */
   --dim-signal: #5a4e66; /* 暗梅紫：梅紫底上未選中的字磚、黑底名冊的 hover 與 18+ 格 */
   --pigeon: #9b98a6; /* 鴿灰：鴿子彩蛋的身體 */
@@ -56,8 +57,10 @@
   --tile: 56px; /* 箭頭方塊：56｜64 */
   --one: calc(100svh - var(--bar-h)); /* 一屏：首頁每一段至少這麼高 */
   --ease: cubic-bezier(0.7, 0, 0.2, 1);
+
   /* 主斜線的斜率是 5:2（和 CL 標誌的天線相同）：高度 × .4 ＝ 水平位移，skewX(-21.8deg) */
 }
+
 @media (min-width: 720px) {
   :root {
     --fs-label: 0.875rem;
@@ -76,6 +79,7 @@
     --one: max(620px, 100svh);
   }
 }
+
 @media (min-width: 1280px) {
   :root {
     --fs-small: 1rem;
@@ -90,11 +94,13 @@
     --rail: 88px;
   }
 }
+
+/* 矮螢幕筆電 */
 @media (min-width: 1280px) and (max-height: 620px) {
   :root {
     --one: max(560px, 100svh);
   }
-} /* 矮螢幕筆電 */
+}
 
 /* ---------- Base ---------- */
 *,
@@ -102,17 +108,22 @@
 *::after {
   box-sizing: border-box;
 }
+
 html {
   scroll-padding-top: var(--bar-h);
-  overflow-x: clip; /* 和 body 一起設：只設 body 時，瀏覽器會把它轉給視窗，body 自己不裁切，手機版面會被撐寬，頁首也跟著被帶出畫面 */
+
+  /* 和 body 一起設：只設 body 時，瀏覽器會把它轉給視窗，body 自己不裁切，手機版面會被撐寬，頁首也跟著被帶出畫面 */
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
 }
+
 body {
   display: flex;
   flex-direction: column;
@@ -128,14 +139,17 @@ body {
   line-break: strict;
   -webkit-font-smoothing: antialiased;
 }
+
 [lang="en"] {
   font-family: var(--en);
 }
+
 img,
 svg {
   display: block;
   max-width: 100%;
 }
+
 h1,
 h2,
 h3,
@@ -148,6 +162,7 @@ figure,
 blockquote {
   margin: 0;
 }
+
 h1,
 h2,
 h3 {
@@ -155,14 +170,17 @@ h3 {
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
+
 p {
   text-wrap: pretty;
 }
+
 ul,
 ol {
   padding: 0;
   list-style: none;
 }
+
 button {
   padding: 0;
   border: 0;
@@ -178,17 +196,21 @@ a {
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
 }
+
 a:hover {
   color: var(--marker);
   text-decoration-thickness: 2px;
 }
+
 :focus-visible {
   outline: 3px solid var(--marker);
   outline-offset: 3px;
 }
+
+/* 頁內連結把焦點移到段落時，不畫外框 */
 [tabindex="-1"]:focus {
   outline: none;
-} /* 頁內連結把焦點移到段落時，不畫外框 */
+}
 
 .sr-only {
   position: absolute;
@@ -198,6 +220,7 @@ a:hover {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
 .skip-link {
   position: absolute;
   left: 1rem;
@@ -207,6 +230,7 @@ a:hover {
   background: var(--ink);
   color: var(--paper);
 }
+
 .skip-link:focus {
   top: 0.5rem;
 }
@@ -215,12 +239,16 @@ a:hover {
   width: min(100% - 2 * var(--pad), 1200px);
   margin-inline: auto;
 }
+
+/* 內容短的頁面（404），頁尾仍貼在視窗底部 */
 main {
   flex: 1 0 auto;
-} /* 內容短的頁面（404），頁尾仍貼在視窗底部 */
+}
+
 main:not(.wrap) {
   width: 100%;
 }
+
 .cl .wedge {
   fill: var(--marker);
 }
@@ -232,13 +260,16 @@ main:not(.wrap) {
 .nav {
   z-index: 50;
 }
+
 .nav a {
   text-decoration: none;
 }
+
 .nav-btn,
 .nav-brand {
   display: none;
 }
+
 .nav-menu a {
   position: relative;
   display: flex;
@@ -247,12 +278,14 @@ main:not(.wrap) {
   color: var(--ink);
   white-space: nowrap;
 }
+
 .nav-menu a::before {
   content: "";
   position: absolute;
   background: var(--marker);
   transition: transform 0.2s var(--ease);
 }
+
 @media (max-width: 719px) {
   .nav {
     position: sticky;
@@ -264,6 +297,7 @@ main:not(.wrap) {
     background: var(--paper);
     border-bottom: 2px solid var(--ink);
   }
+
   .nav-logo {
     flex: none;
     display: flex;
@@ -271,9 +305,11 @@ main:not(.wrap) {
     min-width: 44px;
     height: 56px;
   }
+
   .nav-logo .cl {
     display: none;
   }
+
   .nav-brand {
     display: block;
     font-weight: 900;
@@ -282,28 +318,35 @@ main:not(.wrap) {
     letter-spacing: 0.04em;
     white-space: nowrap;
   }
+
   .nav-brand span {
     margin-left: 0.3em;
     font-weight: 500;
     font-variation-settings: "wdth" 75;
     letter-spacing: 0;
   }
+
+  /* 沒有 JS：五個連結攤開，先讓出位置 */
   html:not(.js) .nav-brand span {
     display: none;
-  } /* 沒有 JS：五個連結攤開，先讓出位置 */
+  }
+
   .nav-menu {
     flex: 1;
     margin-left: clamp(8px, 4.6vw, 22px);
   }
+
   .nav-menu ul {
     display: flex;
     justify-content: space-between;
   }
+
   .nav-menu a {
     height: 56px;
     padding: 0 6px;
     font-size: var(--fs-small);
   }
+
   .nav-menu a::before {
     left: 6px;
     right: 6px;
@@ -312,28 +355,35 @@ main:not(.wrap) {
     transform: scaleX(0);
     transform-origin: left;
   }
+
   .nav-menu a[aria-current]::before {
     transform: none;
   }
+
   .nav-menu br,
   .nav .repos {
     display: none;
   }
+
   .js .nav {
     justify-content: space-between;
     padding-right: var(--pad);
   }
+
   .js .nav-btn {
     position: relative;
     display: block;
     width: 20px;
     height: 12px; /* 上下緣對齊左邊的「Climus」，線和它的筆畫一樣粗 */
   }
+
+  /* 看起來小，點按範圍有 56 × 44 */
   .js .nav-btn::after {
     content: "";
     position: absolute;
     inset: -16px -18px;
-  } /* 看起來小，點按範圍有 56 × 44 */
+  }
+
   /* 三條線，打開時變成叉 */
   .nav-btn svg {
     width: 100%;
@@ -342,6 +392,7 @@ main:not(.wrap) {
     stroke-width: 1.75;
     overflow: visible;
   }
+
   /* 分兩步：先併到中間，再轉開（關上時相反）。同時進行的話，途中會歪成箭頭 */
   .nav-btn path {
     transform-box: fill-box;
@@ -351,27 +402,33 @@ main:not(.wrap) {
       rotate 0.15s ease-in,
       opacity 0s 0.13s;
   }
+
   .nav-btn[aria-expanded="true"] path {
     transition:
       translate 0.12s ease-in,
       rotate 0.15s ease-out 0.12s,
       opacity 0s 0.12s;
   }
+
   .nav-btn[aria-expanded="true"] path:nth-child(1) {
     translate: 0 5.125px;
     rotate: 45deg;
   }
+
   .nav-btn[aria-expanded="true"] path:nth-child(2) {
     opacity: 0;
   }
+
   .nav-btn[aria-expanded="true"] path:nth-child(3) {
     translate: 0 -5.125px;
     rotate: -45deg;
   }
+
   /* 軸：和標頭共用一條線。展開時標頭的下緣線縮成按鈕那麼長，再擴散下移，落在最下面當軸線（動畫在 main.js） */
   .js .nav.is-axis {
     border-color: transparent;
   }
+
   /* 往上借用標頭下半部的 12px 空白：矮螢幕上，軸線才不會壓到封面的大名字 */
   .js .nav-menu {
     position: absolute;
@@ -382,9 +439,11 @@ main:not(.wrap) {
     overflow: hidden;
     visibility: hidden;
   }
+
   .js .is-axis .nav-menu {
     visibility: visible;
   }
+
   .js .nav-menu::after {
     content: "";
     position: absolute;
@@ -394,19 +453,23 @@ main:not(.wrap) {
     height: 2px;
     background: var(--ink);
   }
+
   .js .nav-menu ul {
     position: relative;
     padding-bottom: 2px;
     background: var(--paper);
   }
+
   /* 每一段的寬度＝文字＋同樣的間距；頭尾兩段延伸到畫面邊緣，文字對齊內文 */
   .js .nav-menu li {
     position: relative;
     flex: 2 0 auto;
   }
+
   .js .nav-menu li:is(:first-child, :last-child) {
     flex-grow: 1;
   }
+
   .js .nav-menu a {
     justify-content: center;
     height: 44px;
@@ -415,24 +478,30 @@ main:not(.wrap) {
     line-height: 1;
     color: var(--steel);
   }
+
   .js .nav-menu li:first-child a {
     justify-content: flex-start;
     padding-left: var(--pad);
   }
+
   .js .nav-menu li:last-child a {
     justify-content: flex-end;
     padding-right: var(--pad);
   }
+
   .js .nav-menu a[aria-current] {
     color: var(--ink);
     font-weight: 900;
   }
+
   .js .nav-menu a::before {
     display: none;
   }
+
   .js .nav-menu a:focus-visible {
     outline-offset: -3px;
   }
+
   /* 目前段落：軸線上的一段玫瑰粉，和文字等寬，換段時沿著軸滑過去（--x、--w 由 main.js 算） */
   .js .nav-menu ul::before {
     content: "";
@@ -448,6 +517,7 @@ main:not(.wrap) {
       width 0.25s var(--ease);
   }
 }
+
 @media (min-width: 720px) {
   .nav {
     position: fixed;
@@ -462,29 +532,35 @@ main:not(.wrap) {
     background: var(--white);
     border-right: 2px solid var(--ink);
   }
+
   .nav-logo {
     display: grid;
     place-items: center;
     width: 100%;
     height: 56px;
   }
+
   .nav-logo .cl {
     width: calc(var(--rail) - 34px);
   }
+
   .nav-menu {
     width: 100%;
     margin: auto 0;
   }
+
   .nav-menu a {
     min-height: 52px;
     padding-left: 15px;
     font-size: 14px;
     line-height: 1.35;
   }
+
   .nav-menu a:hover {
     background: var(--rule);
     color: var(--ink);
   }
+
   .nav-menu a::before {
     left: 0;
     top: 0;
@@ -493,20 +569,24 @@ main:not(.wrap) {
     transform: scaleX(0);
     transform-origin: left;
   }
+
   .nav-menu a[aria-current]::before {
     transform: none;
   }
+
   .nav .repos a {
     display: grid;
     place-items: center;
     width: var(--rail);
     height: 44px;
   }
+
   .nav .repos svg {
     width: 24px;
     height: 24px;
     fill: currentColor;
   }
+
   .nav .repos span {
     position: absolute;
     width: 1px;
@@ -515,27 +595,33 @@ main:not(.wrap) {
     clip-path: inset(50%);
   }
 }
+
 /* 極矮的視窗（手機橫放） */
 @media (min-width: 720px) and (max-height: 480px) {
   .nav {
     padding: 0;
   }
+
   .nav-menu a {
     min-height: 44px;
   }
+
   .nav .repos {
     display: none;
   }
 }
+
 @media (min-width: 1280px) {
   .nav-menu a {
     padding-left: 14px;
     font-size: 16px;
   }
+
   .nav-menu br {
     display: none;
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
   .nav-btn path,
   .nav-menu a::before,
@@ -560,26 +646,28 @@ main:not(.wrap) {
   overflow: hidden;
   transform: translate(var(--fx), var(--fy));
 }
+
 html:not(.js) .fly {
-  left: auto;
-  top: auto;
-  right: 0;
-  bottom: 0;
+  inset: auto 0 0 auto;
   transform: none;
 }
+
 .js .fly:not(.is-placed) {
   visibility: hidden;
 }
+
 .fly svg {
   width: 46%;
   fill: none;
   stroke: currentColor;
   stroke-width: 3;
 }
+
 .fly:hover {
   background: var(--marker);
   color: var(--ink);
 }
+
 @media (prefers-reduced-motion: no-preference) {
   .fly.is-moving {
     transition:
@@ -600,12 +688,14 @@ html:not(.js) .fly {
   font-size: var(--fs-label);
   line-height: var(--lh-small);
 }
+
 .foot a {
   display: block;
   padding: 10px 0;
   margin: -10px 0;
   color: var(--white);
 }
+
 .foot a:hover {
   color: var(--marker);
 }
@@ -622,9 +712,11 @@ html:not(.js) .fly {
   border-top: 2px solid var(--ink);
   padding: 1.4rem 0 clamp(4rem, 9vw, 7rem);
 }
+
 .sec-head {
   grid-column: 1 / 4;
 }
+
 /* 玫瑰粉分頁籤：壓在區塊黑線起點 */
 .sec-head::before {
   content: "";
@@ -634,6 +726,7 @@ html:not(.js) .fly {
   background: var(--marker);
   margin: -1.4rem 0 1.2rem;
 }
+
 /* 區段標題：左欄放得下兩個字，四字斷成兩行 */
 .sec-head h2 {
   position: sticky;
@@ -642,6 +735,7 @@ html:not(.js) .fly {
   line-height: 1.1;
   letter-spacing: -0.03em;
 }
+
 /* 規格標籤：英文副標放在巨字上方，全大寫、字距拉開，和巨字形成極端的大小反差 */
 .sec-head h2 span[lang="en"],
 .page-head h1 span[lang="en"] {
@@ -653,6 +747,7 @@ html:not(.js) .fly {
   text-transform: uppercase;
   letter-spacing: 0.28em;
 }
+
 /* 連接詞（學歷「與」經歷）：縮成半個字級、自成一行、靠左；字重和標題一樣，才撐得住巨字之間的重量 */
 .h-and {
   display: block;
@@ -661,6 +756,7 @@ html:not(.js) .fly {
   line-height: 1;
   letter-spacing: 0;
 }
+
 .sec-body {
   grid-column: 4 / 13;
   padding-top: 0.4rem;
@@ -672,21 +768,26 @@ html:not(.js) .fly {
     grid-template-columns: 1fr;
     padding-bottom: 3.2rem;
   }
+
   .sec-head,
   .sec-body {
     grid-column: 1;
   }
+
   .sec-head h2 {
     position: static;
     margin-bottom: 1.4rem;
   }
+
   .sec-head h2 span[lang="en"] {
     margin-bottom: 0.6rem;
   }
+
   /* 四字標題在左欄放不下才斷行；單欄滿寬放得下，取消斷行，「與」回到行內 */
   .sec-head h2 br {
     display: none;
   }
+
   .sec-head h2 .h-and {
     display: inline;
     margin: 0 0.04em;
@@ -704,9 +805,11 @@ html:not(.js) .fly {
 }
 
 /* ---------- Spec 表（工業規格表） ---------- */
+/* 表格與清單的上緣一律是結構線 2px */
 .spec {
   border-top: 2px solid var(--ink);
-} /* 表格與清單的上緣一律是結構線 2px */
+}
+
 .spec > div {
   display: grid;
   grid-template-columns: minmax(7rem, 1fr) 3fr;
@@ -715,6 +818,7 @@ html:not(.js) .fly {
   border-bottom: 1px solid var(--rule);
   align-items: baseline;
 }
+
 /* 規格表的欄名是標籤：標註字級、字距拉開、鋼灰，值才是主角 */
 .spec dt {
   font-weight: 500;
@@ -723,9 +827,11 @@ html:not(.js) .fly {
   letter-spacing: 0.2em;
   color: var(--steel);
 }
+
 .spec dd {
   font-weight: 700;
 }
+
 /* 窄螢幕：標籤與值仍左右並排，標籤欄固定寬 */
 @media (max-width: 520px) {
   .spec > div {
@@ -738,6 +844,7 @@ html:not(.js) .fly {
 .has-side {
   position: relative;
 }
+
 .side-circle,
 .head-circle {
   position: absolute;
@@ -745,21 +852,27 @@ html:not(.js) .fly {
   color: var(--rule);
   pointer-events: none;
 }
+
+/* 資訊工程標題下方 */
 .side-circle {
   left: -5rem;
   top: 14rem;
   width: clamp(200px, 21vw, 300px);
-} /* 資訊工程標題下方 */
+}
+
+/* 頁首右側 */
 .head-circle {
   right: -2rem;
   top: 1.5rem;
   width: clamp(240px, 38vw, 480px);
-} /* 頁首右側 */
+}
+
+/* 標題移到內容上方後，左欄不再空著，圓會壓到表格 */
 @media (max-width: 860px) {
   .side-circle {
     display: none;
   }
-} /* 標題移到內容上方後，左欄不再空著，圓會壓到表格 */
+}
 
 /* ---------- 時間軸（學歷與經歷） ---------- */
 .timeline li {
@@ -770,12 +883,16 @@ html:not(.js) .fly {
   border-top: 1px solid var(--ink);
   align-items: baseline;
 }
+
+/* 清單上緣：結構線 */
 .timeline li:first-child {
   border-top-width: 2px;
-} /* 清單上緣：結構線 */
+}
+
 .timeline li:last-child {
   border-bottom: 1px solid var(--rule);
 }
+
 /* 年份是每一項的標題：窄體大數字，和區段標題同一級，不能更大；等寬數字讓位數對齊 */
 .year {
   color: var(--marker);
@@ -786,9 +903,11 @@ html:not(.js) .fly {
   line-height: 0.9;
   letter-spacing: -0.02em;
 }
+
 .year-muted {
   color: var(--steel);
 }
+
 .year-tag {
   display: block;
   margin-top: 0.6rem;
@@ -800,20 +919,24 @@ html:not(.js) .fly {
   text-transform: uppercase;
   letter-spacing: 0.24em;
 }
+
 .timeline h3 {
   font-weight: 500;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
 }
+
 .timeline p {
   margin-top: 0.6rem;
 }
+
 /* 窄螢幕：年份放在上方當標籤，標題與說明用整行寬度 */
 @media (max-width: 520px) {
   .timeline li {
     grid-template-columns: 1fr;
     row-gap: 0.6rem;
   }
+
   .year-tag {
     display: inline;
     margin: 0 0 0 0.6em;
@@ -830,6 +953,7 @@ html:not(.js) .fly {
     grid-template-columns: calc(3 * var(--col) + 2 * var(--gutter)) 1fr;
   }
 }
+
 /* 技能表：類別 2 欄、技術 4 欄、程度 3 欄。
    表格欄寬不接受「百分比＋長度」的 calc，改用容器單位：100cqw = 內容區寬。
    欄寬太窄放不下時（1000px 以下）改用下方的直排清單 */
@@ -837,20 +961,25 @@ html:not(.js) .fly {
   .sec-body {
     container-type: inline-size;
   }
+
   .matrix {
     --col: calc((100cqw - 8 * var(--gutter)) / 9);
     table-layout: fixed;
   }
+
   .matrix th,
   .matrix td {
     padding-right: var(--gutter);
   }
+
   .matrix thead th:nth-child(1) {
     width: calc(2 * var(--col) + 2 * var(--gutter));
   }
+
   .matrix thead th:nth-child(2) {
     width: calc(4 * var(--col) + 4 * var(--gutter));
   }
+
   .matrix th:last-child,
   .matrix td:last-child {
     padding-right: 0;
@@ -863,6 +992,7 @@ html:not(.js) .fly {
   container-type: inline-size;
   padding: clamp(3rem, 8vw, 6rem) 0 clamp(2.5rem, 6vw, 4rem);
 }
+
 /* 次頁大標撐滿版心，而且是筆畫貼齊左右緣，不是字框：中文字框左右各有留白，字越大差越多。
    --ink-w 是整行筆畫的寬度、--ink-x 是第一個字左側的留白（都以 em 計，字距 -.04em）。換標題時要重量 */
 .page-head h1 {
@@ -874,9 +1004,12 @@ html:not(.js) .fly {
   line-height: 1;
   letter-spacing: -0.04em;
 }
+
+/* 英文標籤留在版心左緣 */
 .page-head h1 span[lang="en"] {
   margin-left: calc(var(--fs) * var(--ink-x));
-} /* 英文標籤留在版心左緣 */
+}
+
 .page-head p {
   margin-top: clamp(1.4rem, 3.4vw, 3rem);
   font-size: var(--fs-lead);
@@ -890,11 +1023,13 @@ html:not(.js) .fly {
   gap: 1rem 2.4rem;
   margin-top: 2rem;
 }
+
 .code-links dt {
   font-size: var(--fs-label);
   line-height: var(--lh-label);
   color: var(--steel);
 }
+
 .code-links dd {
   font-family: var(--en);
   font-weight: 500;
@@ -910,17 +1045,21 @@ html:not(.js) .fly {
   border-top: 2px solid var(--ink);
   font-family: var(--en);
 }
+
 .matrix th,
 .matrix td {
   text-align: left;
   vertical-align: baseline;
   padding: 0.85rem 1rem 0.85rem 0;
 }
+
+/* 表頭下緣的線由第一組的上緣畫：兩邊都設，Chrome 會疊成 2px */
 .matrix thead th {
   font-weight: 500;
   font-size: var(--fs-label);
   line-height: var(--lh-label);
-} /* 表頭下緣的線由第一組的上緣畫：兩邊都設，Chrome 會疊成 2px */
+}
+
 /* 英文是術語標註：斜體鋼灰，和中文主名分開。類別用「標籤」字級；技術項目是專業名詞，用「小字」才讀得清楚 */
 .matrix th span,
 .matrix td > span[lang="en"] {
@@ -929,30 +1068,37 @@ html:not(.js) .fly {
   font-weight: 400;
   font-style: italic;
 }
+
 .matrix th span {
   font-size: var(--fs-label);
   line-height: var(--lh-label);
 }
+
 .matrix td > span[lang="en"] {
   font-size: var(--fs-small);
   line-height: var(--lh-small);
 }
+
 /* 類別是分組標題：比項目大一級 */
 .matrix tbody th {
   font-weight: 900;
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
 }
+
 /* 線一律畫在列的上緣。合併邊框時，同寬的上下兩條線由上面那格勝出：畫在下緣的話，分列線會蓋掉下一組的分組線 */
 .matrix tbody tr > * {
   border-top: 1px solid var(--rule);
 }
+
 .matrix tbody tr.group-start > * {
   border-top-color: var(--ink);
 }
+
 .matrix tbody tr:last-child > * {
   border-bottom: 1px solid var(--rule);
 }
+
 /* 技能名稱：粗體，是每一列的主角。中英文同字重、同字級 */
 .matrix .tech {
   font-weight: 700;
@@ -960,6 +1106,7 @@ html:not(.js) .fly {
   line-height: var(--lh-small);
   font-variation-settings: "wdth" 92;
 }
+
 /* 技能備註：少數項目才有，接在名稱下方，不另開一欄 */
 .matrix .tech-note {
   display: block;
@@ -968,6 +1115,7 @@ html:not(.js) .fly {
   font-size: var(--fs-small);
   line-height: var(--lh-small);
 }
+
 /* 程度量表：三格 8px 的方塊，間隔 3px。第一格是 ::before 本身，第二、三格是往右偏移 11px、22px 的陰影。
    每格＝外層 --oN＋內縮 1.5px 的 --iN：實心格兩層都是黑；空格是鋼灰外框、紙白內裡 */
 .lv {
@@ -983,6 +1131,7 @@ html:not(.js) .fly {
   line-height: var(--lh-small);
   white-space: nowrap;
 }
+
 .lv::before {
   content: "";
   flex: none;
@@ -998,19 +1147,24 @@ html:not(.js) .fly {
     22px 0 0 -1.5px var(--i3),
     22px 0 0 0 var(--o3);
 }
+
+/* 最高程度的文字加粗，掃一眼就找得到強項 */
 .lv-3 {
   font-weight: 700;
-} /* 最高程度的文字加粗，掃一眼就找得到強項 */
+}
+
 .lv-2 {
   --o3: var(--steel);
   --i3: var(--paper);
 }
+
 .lv-1 {
   --o2: var(--steel);
   --o3: var(--steel);
   --i2: var(--paper);
   --i3: var(--paper);
 }
+
 .lv-0 {
   --o1: var(--steel);
   --o2: var(--steel);
@@ -1019,6 +1173,7 @@ html:not(.js) .fly {
   --i2: var(--paper);
   --i3: var(--paper);
 }
+
 /* 程度圖例：放在第一張表上方，先看懂方塊再讀表 */
 .lv-key {
   display: flex;
@@ -1026,6 +1181,7 @@ html:not(.js) .fly {
   gap: 0.4rem 1.6rem;
   margin-bottom: 1.2rem;
 }
+
 /* 窄螢幕與中等寬度：表格改成直排清單，不橫向捲動。
    類別獨立一行 → 技術與程度並排；欄名由內容自己說明，只留給讀屏器 */
 @media (max-width: 1000px) {
@@ -1033,6 +1189,7 @@ html:not(.js) .fly {
   .matrix tbody {
     display: block;
   }
+
   .matrix thead {
     position: absolute;
     width: 1px;
@@ -1040,6 +1197,7 @@ html:not(.js) .fly {
     overflow: hidden;
     clip-path: inset(50%);
   }
+
   /* 程度欄固定寬、靠左：每一列都是獨立的網格，欄寬固定，方塊才會上下對齊（最長是「■■□ 規劃中」：方塊 38px ＋ 三個字） */
   .matrix tr {
     display: grid;
@@ -1049,23 +1207,31 @@ html:not(.js) .fly {
     padding: 0.85rem 0;
     border-top: 1px solid var(--rule);
   }
+
   .matrix td {
     line-height: var(--lh-small);
   }
+
+  /* 線改畫在 tr 上；上面畫在格子上的線權重較高，要用 !important 蓋掉 */
   .matrix th,
   .matrix td {
     padding: 0;
     border: 0 !important;
-  } /* 線改畫在 tr 上；上面畫在格子上的線權重較高，要用 !important 蓋掉 */
+  }
+
   .matrix tr.group-start {
     border-top-color: var(--ink);
   }
+
+  /* 上面緊鄰整張表的結構線，只留較粗的那條 */
   .matrix tbody tr:first-child {
     border-top: 0;
-  } /* 上面緊鄰整張表的結構線，只留較粗的那條 */
+  }
+
   .matrix tbody tr:last-child {
     border-bottom: 1px solid var(--rule);
   }
+
   /* 類別獨立一行，組與組之間拉開 */
   .matrix tbody th {
     grid-column: 1 / -1;
@@ -1074,13 +1240,16 @@ html:not(.js) .fly {
     gap: 0.6rem;
     margin: 0.6rem 0 0.8rem;
   }
+
   .matrix tr.group-start:first-child th {
     margin-top: 0;
   }
+
   .matrix tbody th span {
     font-size: var(--fs-small);
     line-height: var(--lh-small);
   }
+
   .matrix td:last-child {
     justify-self: start;
   }
@@ -1093,14 +1262,17 @@ html:not(.js) .fly {
   margin-top: 2.6rem;
   border: 2px solid var(--ink);
 }
+
 .jump a {
   display: block;
   padding: 1.2rem 1.4rem 1.3rem;
   text-decoration: none;
 }
+
 .jump a + a {
   border-left: 2px solid var(--ink);
 }
+
 .jump-title {
   display: block;
   font-weight: 900;
@@ -1108,6 +1280,7 @@ html:not(.js) .fly {
   line-height: 1.25;
   letter-spacing: 0.02em;
 }
+
 .jump-en {
   display: block;
   margin-top: 0.2rem;
@@ -1117,6 +1290,7 @@ html:not(.js) .fly {
   font-size: var(--fs-lead);
   line-height: var(--lh-lead);
 }
+
 .jump-desc {
   display: block;
   margin-top: 0.8rem;
@@ -1124,22 +1298,27 @@ html:not(.js) .fly {
   font-size: var(--fs-small);
   line-height: var(--lh-small);
 }
+
 .jump a:hover {
   background: var(--ink);
   color: var(--paper);
 }
+
 .jump a:hover .jump-desc {
   color: var(--mist);
 }
+
 /* 開發技能頁窄螢幕：提高資訊量。頁首與連結收緊、跳轉卡維持並排、區段標題不斷行、技能列高收緊 */
 @media (max-width: 760px) {
   .page-head {
     padding: 2rem 0;
   }
+
   .page-head p {
     font-size: var(--fs-body);
     line-height: var(--lh-body);
   }
+
   /* 三個連結排成兩欄：GitHub｜GitGud，Email 滿寬 */
   .code-links {
     display: grid;
@@ -1147,57 +1326,71 @@ html:not(.js) .fly {
     gap: 0.8rem 1rem;
     margin-top: 1.4rem;
   }
+
   .code-links > div:last-child {
     grid-column: 1 / -1;
   }
+
   .code-links dd {
     font-size: var(--fs-body);
     line-height: var(--lh-small);
   }
+
   /* 跳轉卡：左右並排的索引卡 */
   .jump {
     margin-top: 1.6rem;
   }
+
   .jump a {
     padding: 0.8rem 0.9rem 0.9rem;
   }
+
   .jump-en {
     margin-top: 0.1rem;
     font-size: var(--fs-small);
     line-height: var(--lh-label);
   }
+
   .jump-desc {
     margin-top: 0.5rem;
     font-size: var(--fs-label);
     line-height: var(--lh-label);
   }
+
   /* 技能清單：列高收緊 */
   .matrix tr {
     padding: 0.55rem 0;
     row-gap: 0;
   }
+
   .matrix td > span[lang="en"],
   .matrix .tech-note {
     line-height: var(--lh-label);
   }
+
   .matrix tbody th {
     margin: 0.3rem 0 0.45rem;
   }
+
   .lv-key {
     gap: 0.2rem 1.2rem;
     margin-bottom: 0.9rem;
   }
 }
+
 @media (max-width: 719px) {
   .jump-desc {
     font-size: var(--fs-small);
     line-height: var(--lh-small);
   }
+
+  /* 四級排成兩欄，不會剩一個掉到下一行 */
   .lv-key {
     display: grid;
     grid-template-columns: max-content 1fr;
     column-gap: clamp(1rem, 6vw, 2rem);
-  } /* 四級排成兩欄，不會剩一個掉到下一行 */
+  }
+
   /* 三行以內的短文只在標點或空格換行，不會把詞拆開；一句超過一行時才從中間斷 */
   .page-head p,
   .jump-desc,
@@ -1212,6 +1405,7 @@ html:not(.js) .fly {
   border-top: 2px solid var(--ink);
   padding: 1.4rem 0 clamp(3rem, 6vw, 4.5rem);
 }
+
 .home-link {
   display: inline-flex;
   align-items: center;
@@ -1228,6 +1422,7 @@ html:not(.js) .fly {
     background 0.2s,
     border-color 0.2s;
 }
+
 .home-link .go {
   width: 14px;
   height: 14px;
@@ -1237,11 +1432,13 @@ html:not(.js) .fly {
     transform 0.2s,
     color 0.2s;
 }
+
 .home-link:hover {
   background: var(--marker);
   border-color: var(--marker);
   color: var(--ink);
 }
+
 .home-link:hover .go {
   color: var(--ink);
   transform: translateX(-2px);
@@ -1257,6 +1454,7 @@ html:not(.js) .fly {
   min-height: min(100svh - var(--bar-h) - 15rem, 640px); /* 15rem 留給下面的回首頁與頁尾 */
   padding: clamp(3rem, 6vw, 6rem) 0;
 }
+
 .nf-circle {
   position: absolute;
   z-index: -1;
@@ -1267,6 +1465,7 @@ html:not(.js) .fly {
   color: var(--rule);
   pointer-events: none;
 }
+
 .nf-code {
   grid-column: 1 / 7;
   color: var(--signal);
@@ -1275,29 +1474,35 @@ html:not(.js) .fly {
   font-size: clamp(7rem, 22vw, 17rem);
   line-height: 0.8;
 }
+
 .nf-body {
   grid-column: 7 / 13;
   border-top: 2px solid var(--ink);
   padding-top: 1.2rem;
 }
+
 .nf-body h1 {
   font-size: var(--fs-sub);
   line-height: 1.25;
   letter-spacing: 0.02em;
 }
+
 .nf-body p {
   margin-top: 1rem;
 }
+
 @media (max-width: 760px) {
   .nf {
     grid-template-columns: 1fr;
     align-items: start;
     min-height: 0;
   }
+
   .nf-code,
   .nf-body {
     grid-column: 1;
   }
+
   .nf-body {
     margin-top: 1.5rem;
   }

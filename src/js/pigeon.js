@@ -4,6 +4,7 @@
 // 點牠會「咕咕！」一聲飛走。（自介：和小動物相處良好，尤其是鴿子）
 {
   const avatar = document.querySelector(".about .avatar");
+
   const PIGEON = `
     <svg viewBox="0 0 120 96" aria-hidden="true">
       <polygon points="4,50 36,44 36,62" style="fill:var(--ink)"/>
@@ -24,9 +25,9 @@
         </g>
       </g>
     </svg>`;
-  let taps = 0,
-    tapTimer = 0,
-    pigeon = null;
+  let taps = 0;
+  let tapTimer = 0;
+  let pigeon = null;
 
   const coo = (el) => {
     const r = el.getBoundingClientRect();
@@ -53,16 +54,20 @@
     p.innerHTML = PIGEON;
     document.body.appendChild(p);
     pigeon = p;
+
     const leave = () => {
       p.remove();
       pigeon = null;
     };
+
     const W = innerWidth;
     let flying = false;
     const anims = []; // 被點到時全部取消
 
     p.addEventListener("click", () => {
-      if (flying) return;
+      if (flying) {
+        return;
+      }
       flying = true;
       coo(p);
       const x = p.getBoundingClientRect().left;
@@ -71,6 +76,7 @@
         [{ transform: "scaleY(1)" }, { transform: "scaleY(-1.3)" }, { transform: "scaleY(1)" }],
         { duration: 160, iterations: Infinity },
       );
+
       p.animate(
         [
           { transform: `translateX(${x}px)` },
@@ -84,14 +90,18 @@
       // 減少動態：只是出現在角落，過一會兒離開
       p.style.transform = "translateX(16px)";
       setTimeout(() => {
-        if (!flying) leave();
+        if (!flying) {
+          leave();
+        }
       }, 5000);
+
       return;
     }
 
     // 走路的動作：點頭、兩隻腳、身體起伏，一直重複
     const loop = (sel, frames, duration) =>
       p.querySelector(sel).animate(frames, { duration, iterations: Infinity });
+
     const gait = [
       loop(
         ".p-head",
@@ -131,6 +141,7 @@
         260,
       ),
     ];
+
     anims.push(...gait);
 
     const walk = (from, to) => {
@@ -138,13 +149,16 @@
         [{ transform: `translateX(${from}px)` }, { transform: `translateX(${to}px)` }],
         { duration: Math.abs(to - from) / 0.09, fill: "forwards" },
       ); // 約 90px/s
+
       anims.push(a);
       return a.finished;
     };
+
     const mid = Math.round(W * (0.35 + Math.random() * 0.3));
     try {
       await walk(-130, mid);
       gait.forEach((a) => a.pause()); // 停下來啄地
+
       const peck = p
         .querySelector(".p-head")
         .animate(
@@ -155,6 +169,7 @@
           ],
           { duration: 450, iterations: 2, delay: 250 },
         );
+
       anims.push(peck);
       await peck.finished;
       gait.forEach((a) => a.play());
@@ -171,6 +186,7 @@
     tapTimer = setTimeout(() => {
       taps = 0;
     }, 900);
+
     if (taps >= 3 && !pigeon) {
       taps = 0;
       release();

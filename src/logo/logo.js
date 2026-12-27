@@ -29,8 +29,11 @@ function symbolInner(id, { fg, wedge }) {
   clone.querySelectorAll("[style]").forEach((n) => {
     n.removeAttribute("style");
     n.setAttribute("fill", wedge);
-    if (n.hasAttribute("stroke-width")) n.setAttribute("stroke", wedge);
+    if (n.hasAttribute("stroke-width")) {
+      n.setAttribute("stroke", wedge);
+    }
   });
+
   return {
     body: clone.innerHTML.replaceAll("currentColor", fg),
     viewBox: sym.getAttribute("viewBox"),
@@ -44,14 +47,18 @@ function buildSVG(v, c) {
     const m = symbolInner("cl-bold", COLORS.mono); // 單色黑：網站 favicon 用的配色
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f4f3f6"/><svg x="6.25" y="3.865" width="87.5" height="87.5" viewBox="${m.viewBox}">${m.body}</svg></svg>`;
   }
+
   if (v === "avatar") {
     const m = symbolInner("cl", COLORS.primary);
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f4f3f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#000" stroke-width="3"/><svg x="21" y="21" width="58" height="58" viewBox="${m.viewBox}">${m.body}</svg></svg>`;
   }
+
   const col = COLORS[c];
   const m = symbolInner(v, col);
-  if (!col.bg)
+  if (!col.bg) {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${m.viewBox}">${m.body}</svg>`;
+  }
+
   // 有底色：外加 14% 留白
   const [x, y, w, h] = m.viewBox.split(" ").map(Number);
   const pad = w * 0.14;
@@ -76,6 +83,7 @@ document.querySelectorAll(".dl button").forEach((btn) => {
       download(new Blob([svg], { type: "image/svg+xml" }), `${name}.svg`);
       return;
     }
+
     const size = Number(png);
     const img = new Image();
     img.onload = () => {
@@ -84,6 +92,7 @@ document.querySelectorAll(".dl button").forEach((btn) => {
       cv.getContext("2d").drawImage(img, 0, 0, size, size);
       cv.toBlob((b) => download(b, `${name}-${size}.png`), "image/png");
     };
+
     // 有些瀏覽器不會把沒有寬高的 SVG 畫進 canvas，所以先補上
     const sized = svg.replace("<svg ", `<svg width="${size}" height="${size}" `);
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sized);
