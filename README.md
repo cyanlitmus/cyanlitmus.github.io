@@ -52,15 +52,17 @@ git checkout develop && git merge master && git push origin develop
 
 | 項目 | 位置 |
 | --- | --- |
-| 導覽選單、頁尾連結、社群分享預覽圖 | `src/_data/site.json` |
-| 遊戲與小說的作品資料 | `src/_data/works.js` |
-| 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊 | `src/_includes/` |
+| 導覽選單、聯絡連結、社群分享預覽圖 | `src/_data/site.json` |
+| 遊戲與小說的作品 | `src/_data/works.js` |
+| 稱號 | `src/_data/titles.js` |
+| 開發技能 | `src/_data/skills.js` |
+| 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊、技能表 | `src/_includes/` |
 | 全站樣式與腳本 | `src/css/site.css`、`src/js/site.js`；多頁共用的元件在 `src/css/components.css` |
 | 首頁首屏 | `src/home/hero.css`、`src/home/hero.js` |
 | 首頁其他段落 | `src/home/`：`home` 共用與進場、`works` 遊戲與小說、`about` 關於、`contact` 聯絡（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
 | 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/developer/developer.css`、`src/logo/logo.css` |
 | 圖片資源 | `src/assets/images/` |
-| 設計變數（色彩、字級、行高） | `src/css/tokens.css` |
+| 設計變數（色彩、字級、行高、版面尺寸） | `src/css/tokens.css` |
 
 ## 開發指南
 
@@ -93,6 +95,8 @@ description: "頁面描述（供搜尋引擎使用）"
 ### 開發規範
 
 - **格式**：CSS 與 JS 由 Prettier 統一格式，提交前執行 `npm run format` 與 `npm run lint`。HTML 模板與 `/design/` 不在範圍內。
+- **命名**：CSS 變數為 `--元件-部位-修飾-屬性`，class 為 `元件-部位-修飾`，狀態以 `is-` 開頭；JavaScript 使用 camelCase，固定常數使用 UPPER_SNAKE_CASE。
+- **顏色**：元件使用語意變數（`--color-*`），沒有對應用途時才直接使用色票（`--palette-*`）。
 - **路徑**：站內連結一律使用以 `/` 開頭的根目錄相對路徑，確保 404 頁面在任何層級的網址下皆能正確載入資源。
 - **快取**：靜態資源的版本參數（`?v=`）於建置時依檔案內容自動產生，請勿手動設定。
 - **設計**：樣式須遵循 `/design/` 的設計規範；該頁面會自動讀取設計變數的數值，但名稱、用途與規則變更時須手動更新。

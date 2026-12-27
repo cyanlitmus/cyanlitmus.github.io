@@ -1,0 +1,60 @@
+# 專案導覽
+
+柯青 Climus 的個人網站：Eleventy（Nunjucks）靜態網站，沒有前端框架，CSS 與 JavaScript 不經打包。
+專案說明、分支與部署見 `README.md`；設計規則見 `/design/`（`src/design/`）。
+
+## 指令
+
+```bash
+npm start        # 開發伺服器 http://localhost:8080
+npm run build    # 建置到 _site/
+npm run format   # Prettier
+npm run lint     # Prettier 與 Stylelint，提交前必須通過
+```
+
+推送到 `develop` 會直接部署到正式環境。
+
+## 修改目標與檔案
+
+| 要改什麼 | 檔案 |
+| --- | --- |
+| 作品、稱號、技能、導覽與聯絡連結 | `src/_data/`（欄位說明在各檔開頭） |
+| 顏色、字級、版面尺寸 | `src/css/tokens.css` |
+| 導覽、頁尾、回到頁首、404 | `src/css/site.css`、`src/js/site.js` |
+| 程度方塊 | `src/css/components.css` |
+| 首頁的 HTML | `src/index.html`、`src/_includes/partials/` |
+| 首屏與入場動畫 | `src/home/hero.css`、`hero.js`、`partials/hero-intro.njk` |
+| 遊戲、小說、作品名冊 | `src/home/works.css`、`works.js`、`partials/works.njk` |
+| 關於 | `src/home/about.css`、`about.js`、`pigeon.js` |
+| 聯絡 | `src/home/contact.css`、`contact.js`、`signal.js` |
+| 各段共用樣式、捲動進場的控制 | `src/home/home.css`、`home.js` |
+| 開發技能頁 | `src/developer/` |
+
+只有一頁使用的樣式與腳本放該頁的資料夾，兩頁以上使用才放 `src/css/`、`src/js/`。
+頁面專屬的檔案列在 front matter 的 `styles`、`scripts`，順序就是載入順序。
+
+## 命名與寫法
+
+- CSS 變數：`--元件-部位-修飾-屬性`，例如 `--tabs-item-left-skew-offset`。class：`元件-部位-修飾`，狀態用 `is-`。
+- 沿用現有的部位與屬性用詞，不要替同一件事另創說法。`-ratio` 是倍率，`-offset` 是位移的長度。
+- 顏色優先使用 `--color-*`；沒有對應用途時才用 `--palette-*`。不寫死色碼。
+- JavaScript：camelCase；固定常數 UPPER_SNAKE_CASE，單位寫在結尾（`HOLD_MIN_MS`）；`matchMedia` 的結果以 `Query` 結尾。
+- 註解用繁體中文，寫在程式碼上一行，說明原因而不是重複程式碼。
+- 動畫時間表（`/* prettier-ignore */` 的 `@media`）一個元件一行，欄位對齊。
+- 動態效果都要支援 `prefers-reduced-motion`。
+
+## 必須同步修改
+
+- 寬螢幕首屏的條件 `(min-width: 1280px) and (min-aspect-ratio: 29/20)`：共四處，列在 `hero.css` 的「切換」。
+- 手機斷點 719px：CSS 各檔與 `site.js` 的 `phoneQuery`。
+- `site.js` 的 `LINE_WIDTH`：與 `site.css` 選單軸線的粗細相同。
+- `home.js` 要在 `works.js`、`about.js` 之後載入：進場要等第一部作品選好。
+- `home.js` 的 `parts` 以 class 列出分批進場的部位，改 class 時要一起改。
+- `signal.js` 的訊號弧高度：`contact.css` 的 `--signal-logo-scale` 為它留了位置。
+- 遊戲標語固定三行，`works.css` 照三行排。
+- `src/design/design.css` 有幾個元件是手抄的樣式，不會跟著網站更新；`design.js` 以字串組出變數名，漏改不會報錯，只會顯示空白。
+
+## 驗證
+
+修改後執行 `npm run build` 與 `npm run lint`，再以開發伺服器確認 390、820、1280、1536 px 寬的畫面，
+並各看一次開啟與關閉「減少動態效果」的結果。只改結構時，建置後的 HTML 與畫面應與修改前相同。
