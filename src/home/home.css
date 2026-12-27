@@ -1,0 +1,264 @@
+/* =========================================================
+   首頁：各段共用
+   ---------------------------------------------------------
+   展開動畫、區段版面與欄名牌、進場的狀態、開發技能頁入口。
+   首屏在 hero.css，遊戲與小說在 works.css，關於在 about.css，聯絡在 contact.css。
+   寬度分三種：手機 719px 以下｜分頁視窗 720～1279px｜全螢幕 1280px 以上。
+   main 是容器：版面寬度用 cqw（扣掉導軌與捲軸後的內容寬），不用 vw。
+   主斜線的斜率是 5:2：高度 × .4 ＝ 水平位移
+   ========================================================= */
+
+main {
+  container: main / inline-size;
+}
+
+/* ---------- 展開、掃開 ----------
+   首屏（hero.css）和各段的進場共用 */
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 四周留 1em 餘裕：行高壓得很低、第二行左移，字形都會超出盒子，停在 inset(0) 會被裁掉 */
+@keyframes rise {
+  from {
+    clip-path: inset(100% -1em 0);
+  }
+
+  to {
+    clip-path: inset(-1em -1em 0);
+  }
+}
+
+@keyframes wipe-right {
+  from {
+    clip-path: inset(-1em 100% -1em 0);
+  }
+
+  to {
+    clip-path: inset(-1em -1em -1em 0);
+  }
+}
+
+@keyframes wipe-left {
+  from {
+    clip-path: inset(-1em 0 -1em 100%);
+  }
+
+  to {
+    clip-path: inset(-1em);
+  }
+}
+
+@keyframes wipe-down {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* ---------- 各段共用 ----------
+   每一段至少佔滿一屏（--one），下一段不會露出來。區段名是左上角的黑色欄名牌 */
+.games,
+.novels,
+.about,
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--one);
+  overflow: clip;
+}
+
+.plate {
+  position: relative;
+  z-index: 3;
+  flex: none;
+  width: max-content;
+  height: 64px;
+  padding: 0 24px 0 var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.plate h2 {
+  font-size: var(--fs-sub);
+  line-height: 1.3;
+}
+
+.plate span {
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 719px) {
+  .plate {
+    height: 46px;
+    padding-right: 16px;
+  }
+}
+
+/* 作品進場，和首屏同一套邏輯：作品名先到，斜線劈下，封面由上往下露出，其他文字由左掃開，前後重疊。
+     is-entering 第一次捲到這一段（完整版，再加上欄名牌和名冊）；is-swapping 從名冊換作品（順序和速度都一樣）
+     is-waiting 這一段不在畫面中間、或段落裡的這個部分還沒捲到，暫停（home.js）。時間都乘上 --s，寬螢幕稍慢 */
+:is(.is-entering, .is-swapping) {
+  --s: 0.7s;
+}
+
+@media (min-width: 1280px) and (min-aspect-ratio: 29/20) {
+  :is(.is-entering, .is-swapping) {
+    --s: 0.85s;
+  }
+}
+
+.is-waiting,
+.is-waiting *,
+.is-waiting ::before,
+.is-waiting ::after {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .is-entering .plate {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) both;
+  }
+}
+
+/* ---------- 開發技能頁入口：玫瑰粉色帶，右邊的黑塊用主斜線切開 ---------- */
+.dev-band {
+  position: relative;
+  padding: clamp(28px, 3vw, 56px) var(--pad);
+  overflow: clip;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 8px 24px;
+  background: var(--marker);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.dev-band::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -10%;
+  width: 34%;
+  background: var(--ink);
+  transform: skewX(-21.8deg);
+  transition: width 0.35s var(--ease);
+}
+
+.dev-band svg {
+  position: absolute;
+  z-index: 1;
+  right: max(7%, var(--tile) + 20px);
+  top: 50%;
+  translate: 0 -50%;
+  width: clamp(52px, 5.6vw, 104px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3;
+  transition: transform 0.35s var(--ease);
+}
+
+.dev-band h2 {
+  font-size: var(--fs-title);
+  line-height: 1.15;
+}
+
+.dev-band > span {
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.dev-band p {
+  grid-column: 1 / -1;
+}
+
+.dev-band:hover {
+  color: var(--ink);
+}
+
+.dev-band:is(:hover, :focus-visible)::after {
+  width: 42%;
+}
+
+.dev-band:is(:hover, :focus-visible) svg {
+  transform: translateX(12px);
+}
+
+.dev-band:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--ink);
+}
+
+@media (max-width: 719px) {
+  .dev-band {
+    grid-template-columns: 1fr;
+  }
+
+  .dev-band::after {
+    right: -14%;
+    width: 42%;
+  }
+
+  .dev-band svg {
+    right: 24px;
+    width: 48px;
+  }
+
+  .dev-band p {
+    max-width: 56vw;
+  }
+}
+
+@media (min-width: 1280px) and (max-height: 700px) {
+  .dev-band {
+    padding-block: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dev-band::after,
+  .dev-band svg {
+    transition: none;
+  }
+}

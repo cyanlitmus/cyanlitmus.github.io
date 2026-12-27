@@ -1,4 +1,4 @@
-// 聯絡區的電波玩具「平台上的天線」。calm 由 main.js 提供
+// 聯絡區的電波玩具「平台上的天線」。calm 由 site.js 提供
 //
 // 圖形是 CL 標誌（座標規則見 /logo/），viewBox 3.3 -49.2 408.9 408.9。
 // 每按一次：粉色天線壓進平台再彈起，沿 5:2 軸線送出一道電波。一次只送一道，變化放在波形上：
@@ -459,7 +459,7 @@
 
   const charge = (level, delay = 0) => {
     if (!slots.length) {
-      // 最外圈比天線頂端高 29 個單位，home.css 的 --u 和說明文字的下緣都替它留了位置
+      // 最外圈比天線頂端高 29 個單位，contact.css 的 --u 和說明文字的下緣都替它留了位置
       [20, 32, 44, 56].forEach((r, i) => {
         const s = document.createElementNS("http://www.w3.org/2000/svg", "path");
         Object.entries({ d: arcPath(r), class: "bar", fill: "none", "stroke-width": 7 }).forEach(

@@ -1,6 +1,6 @@
 /* =========================================================
    設計規範頁（/design/）專用樣式：疊在 /logo/logo.css 上面
-   色彩、字級、行高一律引用 style.css 的變數
+   色彩、字級、行高一律引用 tokens.css 的變數
    ========================================================= */
 
 .page-design code { font-size: max(var(--fs-label), .9em); }
@@ -184,7 +184,7 @@
 .x-page { display: block; width: 100%; }
 .dd-stage:has(.x-page) { padding: 0; }
 
-/* 12 標語、11 資訊塊：樣式和 home.css 的 .tagline、cover.css 的 .lock 相同，那邊改了這裡要跟著改 */
+/* 12 標語、11 資訊塊：樣式和 works.css 的 .tagline、hero.css 的 .lock 相同，那邊改了這裡要跟著改 */
 .dg.is-plum { background: var(--signal); color: var(--white); }
 .tag-demo { --row: 1.2em; --st: calc(var(--row) * .4); position: relative; width: max-content; margin: .5em .3em; font: 800 clamp(1.75rem, 9cqw, 5rem)/var(--row) var(--en); letter-spacing: -.02em; white-space: nowrap; }
 .tag-demo > span { display: block; padding-left: calc(var(--dx, 0em) + var(--n)); word-spacing: .03em; }
@@ -290,7 +290,7 @@
 .w-t.is-tag { font-family: var(--en); font-weight: 700; }
 .w-t.is-w { fill: var(--white); }
 
-/* 10 手機選單的三格：樣式和 style.css 的手機頁首相同，那邊改了這裡要跟著改 */
+/* 10 手機選單的三格：樣式和 site.css 的手機頁首相同，那邊改了這裡要跟著改 */
 #menu-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 #menu-steps figcaption { margin-top: .7rem; font-size: var(--fs-small); line-height: var(--lh-small); color: var(--steel); }
 #menu-steps figcaption b { margin-right: .6em; color: var(--ink); font-weight: 900; }

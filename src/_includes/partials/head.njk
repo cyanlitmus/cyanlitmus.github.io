@@ -31,9 +31,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add("js")</script>
 {%- if page.url == "/" %}
-{% include "partials/cover-start.njk" %}
+{% include "partials/hero-intro.njk" %}
 {%- endif %}
-  <link rel="stylesheet" href="{{ '/css/style.css' | v }}">
+  <link rel="stylesheet" href="{{ '/css/tokens.css' | v }}">
+  <link rel="stylesheet" href="{{ '/css/site.css' | v }}">
 {%- for href in styles %}
   <link rel="stylesheet" href="{{ href | v }}">
 {%- endfor %}

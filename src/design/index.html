@@ -12,7 +12,7 @@ menu:
   - { id: type, zh: 排版 }
   - { id: layout, zh: 版面 }
   - { id: interaction, zh: 互動 }
-styles: ["/logo/logo.css", "/design/design.css"]
+styles: ["/css/components.css", "/logo/logo.css", "/design/design.css"]
 scripts: ["/design/design.js"]
 ---
 {# 隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt。版面沿用 /logo/ 的樣式。
@@ -23,7 +23,7 @@ scripts: ["/design/design.js"]
   <header class="top">
     <div class="wrap">
       <h1>設計規範<span lang="en">CLIMUS — DESIGN SYSTEM</span></h1>
-      <p>本文件定義網站的配色、排版、版面與互動。數值以 <code>src/css/style.css</code> 的 <code>:root</code> 為準，首屏構圖的變數位於 <code>src/css/cover.css</code>。引用變數的規則見 02 與 04。</p>
+      <p>本文件定義網站的配色、排版、版面與互動。數值以 <code>src/css/tokens.css</code> 的 <code>:root</code> 為準，首屏構圖的變數位於 <code>src/home/hero.css</code>。引用變數的規則見 02 與 04。</p>
       <nav class="toc" aria-label="本頁分區">
         <a href="#colour"><b lang="en">A</b>配色<span lang="en">Colour</span></a>
         <a href="#type"><b lang="en">B</b>排版<span lang="en">Type</span></a>

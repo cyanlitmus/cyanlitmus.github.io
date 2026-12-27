@@ -55,12 +55,12 @@ git checkout develop && git merge master && git push origin develop
 | 導覽選單、頁尾連結、社群分享預覽圖 | `src/_data/site.json` |
 | 遊戲與小說的作品資料 | `src/_data/works.js` |
 | 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊 | `src/_includes/` |
-| 全站樣式與腳本 | `src/css/style.css`、`src/js/main.js` |
-| 首頁封面 | `src/css/cover.css`、`src/js/cover.js` |
-| 首頁其他段落 | `src/css/home.css`、`src/js/home.js`（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
-| 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/logo/logo.css` |
+| 全站樣式與腳本 | `src/css/site.css`、`src/js/site.js`；多頁共用的元件在 `src/css/components.css` |
+| 首頁首屏 | `src/home/hero.css`、`src/home/hero.js` |
+| 首頁其他段落 | `src/home/`：`home` 共用與進場、`works` 遊戲與小說、`about` 關於、`contact` 聯絡（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
+| 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/developer/developer.css`、`src/logo/logo.css` |
 | 圖片資源 | `src/assets/images/` |
-| 設計變數（色彩、字級、行高） | `src/css/style.css` 的 `:root` |
+| 設計變數（色彩、字級、行高） | `src/css/tokens.css` |
 
 ## 開發指南
 

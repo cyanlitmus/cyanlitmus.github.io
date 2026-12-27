@@ -1,7 +1,7 @@
 /* =========================================================
    首頁的封面（首屏）
    ---------------------------------------------------------
-   色彩、字級、導覽在 style.css；main 容器和共用的 @keyframes 在 home.css；行為在 cover.js。
+   變數在 tokens.css，導覽在 site.css；main 容器和共用的 @keyframes 在 home.css；行為在 hero.js。
    兩種封面同時只顯示一種，都在 .first 裡：
      .hero  寬螢幕：寬 1280px 以上，而且寬高比 29:20 以上。斜線把畫面切成兩面
      .slim  其他所有畫面：名字在上，左邊是入口、右邊是人物，留白包在外圍
@@ -39,7 +39,7 @@
   line-height: 0.74;
 }
 
-/* 可以連點的人物和「柯青」（隱藏開關，cover.js） */
+/* 可以連點的人物和「柯青」（隱藏開關，hero.js） */
 [data-knock] {
   pointer-events: auto;
   touch-action: manipulation;
@@ -1041,7 +1041,7 @@
    最後「開發中」亮一下玫瑰粉。
 
    --pace 是整段的快慢：窄螢幕 1（全長 2.1 秒）；寬螢幕畫面大，放慢成 1.3 倍（3.5 秒）
-   <html> 上的狀態（cover-start.njk、cover.js 加上）：
+   <html> 上的狀態（hero-intro.njk、hero.js 加上）：
      is-back     從別頁回來，播快版
      is-in       訪客點按或按 Tab，立刻完成
      is-held     封面不在畫面上，先暫停
@@ -1102,7 +1102,7 @@
 
   /* 窄螢幕：柯青 → 地平線 → 梅紫柱子升起 → Climus → 職稱 → 主視覺、入口逐一 → 記號 */
   .slim-zh                  { --at: 0;    --for: .5;  animation-name: wipe-down; }
-  .slim-info, .slim-role    { --at: .1;   --for: .5;  animation-name: wipe-right; }   /* 地平線。手機頁首的黑線和它同時畫出（cover.js） */
+  .slim-info, .slim-role    { --at: .1;   --for: .5;  animation-name: wipe-right; }   /* 地平線。手機頁首的黑線和它同時畫出（hero.js） */
   .slim-art::before         { --at: .3;   --for: .7;  animation-name: grow-y; transform-origin: bottom; }
   .slim-en                  { --at: .4;   --for: .5;  animation-name: rise; }
   .slim-role span           { --at: .6;   --for: .35; animation-name: wipe-right; }
@@ -1114,7 +1114,7 @@
   .slim-links a + a         { --at: 1.14; }
   .slim-art img             { --at: .75;  --for: .8;  animation-name: wipe-down; }
   .slim-art :is(svg, figcaption), .slim-art::after { --at: 1.5; --for: .4; animation-name: appear; animation-timing-function: ease-out; }
-  .slim .lock-state         { --at: 1.5;  --for: .6;  animation-name: state-on; }   /* 手機的按鈕引導接在它後面，太長訪客就先滑走了（cover.js） */
+  .slim .lock-state         { --at: 1.5;  --for: .6;  animation-name: state-on; }   /* 手機的按鈕引導接在它後面，太長訪客就先滑走了（hero.js） */
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1146,7 +1146,7 @@
   }
 }
 
-/* 手機的完整開場：頁首一開始沒有黑線，和地平線一起畫出來（cover.js）。封面捲走時頁首蓋在內文上，線先回來 */
+/* 手機的完整開場：頁首一開始沒有黑線，和地平線一起畫出來（hero.js）。封面捲走時頁首蓋在內文上，線先回來 */
 @media (max-width: 719px) {
   .is-unlined.is-held .nav {
     transition: border-color 0.2s;

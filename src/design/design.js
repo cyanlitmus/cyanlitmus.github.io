@@ -1,5 +1,5 @@
 // 設計規範頁：表格、色票、元件樣本與輔助圖都由這裡的資料產生
-// 色碼、字級、行高從 src/css/style.css 的 :root 即時讀出，這裡只寫名稱與用途
+// 色碼、字級、行高從 src/css/tokens.css 的 :root 即時讀出，這裡只寫名稱與用途
 
 const $ = id => document.getElementById(id);
 const raw = v => getComputedStyle(document.documentElement).getPropertyValue(`--${v}`).trim();
@@ -143,7 +143,7 @@ $("states").innerHTML = table(["元件", "預設", "hover／選中／焦點"], S
   `<tr><th>${name}</th>${stateCell("預設", idle, idleNote)}${stateCell("hover／選中／焦點", active, activeNote)}</tr>`));
 
 // ---------- 04 字級與行高 ----------
-// 三種畫面的值直接從 style.css 的三段 :root 讀出，改了那邊，這裡就跟著變。順序和 SIZES 相同
+// 三種畫面的值直接從 tokens.css 的三段 :root 讀出，改了那邊，這裡就跟著變。順序和 SIZES 相同
 const ROOTS = [{}, {}, {}];
 const readRoot = (rule, size) => {
   if (rule.selectorText !== ":root") return;
@@ -151,7 +151,7 @@ const readRoot = (rule, size) => {
     if (name.startsWith("--")) ROOTS[size][name] = rule.style.getPropertyValue(name).trim();
   }
 };
-const siteCss = [...document.styleSheets].find(sheet => (sheet.href || "").includes("/css/style.css"));
+const siteCss = [...document.styleSheets].find(sheet => (sheet.href || "").includes("/css/tokens.css"));
 for (const rule of siteCss ? siteCss.cssRules : []) {
   const media = rule.media && rule.media.mediaText;
   if (!media) readRoot(rule, 0);
@@ -190,7 +190,7 @@ $("scale").innerHTML = table(["變數", "名稱", ...SIZES, "適用範圍", "樣
   <td class="nt">${uses}</td>
   <td class="sample"><span style="font-size:var(--${font})">永<span class="latin"> Aa</span></span></td></tr>`));
 
-// 手機的五級：[名稱, 變數, 行高變數, 排列, 適用]。數值同樣讀自 style.css
+// 手機的五級：[名稱, 變數, 行高變數, 排列, 適用]。數值同樣讀自 tokens.css
 const PHONE_SCALE = [
   ["標籤", "fs-label", "lh-label", "單行", "欄名、欄名牌的英文、圖說、頁尾"],
   ["內文", "fs-body", "lh-body", "每行 26 字", "段落、小說內文、說明、技能名稱、作品類型、按鈕、選單、字磚"],
@@ -343,7 +343,7 @@ const drawNav = ({ vw, vh, rail, bar }) => {
     + `<path class="w-m" d="M35 2.35h2M35 2.86h2M35 3.37h2"/>`
     + hline([0, bar, vw]);
 };
-// 資訊塊：em 是整塊寬度的 1/16.4，尺寸和 cover.css 的 .lock 相同。colour：字與色塊的顏色，on：色塊上的字
+// 資訊塊：em 是整塊寬度的 1/16.4，尺寸和 hero.css 的 .lock 相同。colour：字與色塊的顏色，on：色塊上的字
 const drawLock = ([x, y, w], colour, on) => {
   const em = w / 16.4;
   const h = 2.114 * em;           // 第一行的高度，等於大寫字高
@@ -423,7 +423,7 @@ const clipped = (d, inner) => {
   return `<clipPath id="c${clips}"><path d="${d}"/></clipPath><g clip-path="url(#c${clips})">${inner}</g>`;
 };
 const photo = (src, [x, y, w, h], more = "") => `<image href="/assets/images/${src}.webp" x="${x}" y="${y}" width="${w}" height="${h}" ${more}/>`;
-const BRIGHTER = `style="filter:brightness(1.35) contrast(1.08)"`;   // 和 home.css 的遊戲封面相同
+const BRIGHTER = `style="filter:brightness(1.35) contrast(1.08)"`;   // 和 works.css 的遊戲封面相同
 // 內文：一條線代表一行。lines 直接給每行的長度，textLines 畫 n 行長短不一的
 const lines = ([x, y], lengths, c) => lengths.map((length, i) =>
   `<path d="M${x} ${y + i * 3.2}h${length}" stroke="var(--${c})" stroke-width=".7"/>`).join("");
@@ -560,7 +560,7 @@ const BREAKS = [
 ];
 $("breaks").innerHTML = table(["條件", "版面變化"], BREAKS.map(row));
 
-// 尺寸變數：和字級一樣，從 style.css 的三段 :root 讀出
+// 尺寸變數：和字級一樣，從 tokens.css 的三段 :root 讀出
 const SPACE = [
   ["pad", "內距", "內容區邊緣至版心的距離"],
   ["gutter", "欄距", "12 欄網格的欄間距"],
@@ -606,7 +606,7 @@ $("grids").innerHTML = GRIDS.map(gridFigure).join("")
   + `<figure><figcaption><b>手機</b>719px 以下</figcaption><div class="gd is-phone">${phoneStack}</div><p>不使用網格，單欄由上至下排列</p></figure>`;
 
 // ---------- 16 動態 ----------
-// 時間和 cover.css 的入場動畫一致（寬版構圖，已乘上 1.3 倍），那邊改了這裡要跟著改
+// 時間和 hero.css 的入場動畫一致（寬版構圖，已乘上 1.3 倍），那邊改了這裡要跟著改
 // [名稱, 延遲, 長度, 方式, 顏色, 看得到動作的起訖比例（省略時為 VISIBLE）]
 const MOTION = [
   ["柯青", 0, .65, "由上往下", "signal"],

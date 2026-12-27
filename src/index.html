@@ -6,11 +6,11 @@ description: "柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL �
 ogDescription: "遊戲程式／敘事設計 ｜ Game programming / Narrative design"
 ogType: website
 toTop: true
-styles: ["/css/cover.css", "/css/home.css"]
-scripts: ["/js/cover.js", "/js/home.js", "/js/signal.js", "/js/pigeon.js"]
+styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css", "/home/contact.css"]
+scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", "/home/contact.js", "/home/signal.js", "/home/pigeon.js"]
 ---
 {% from "partials/mark.njk" import mark %}
-{% from "partials/cover.njk" import thickArrow, thinArrow, lockText %}
+{% from "partials/hero.njk" import thickArrow, thinArrow, lockText %}
 {% from "partials/works.njk" import count, cover, roster %}
 {#- 稱號：新增時加一筆 [名稱, 說明]，超過一行會自動換行 -#}
 {%- set titles = [
@@ -18,7 +18,7 @@ scripts: ["/js/cover.js", "/js/home.js", "/js/signal.js", "/js/pigeon.js"]
   ["巨大機器人擁護者", "那可是巨大機器人耶。真的有人不喜歡巨大機器人電影嗎？"],
   ["遊戲阿宅", "如果要分手遊和主機的話，毫無疑問是主機派。順便一提，單機遊戲就是該用手把對吧！"]
 ] -%}
-{#- 用寬螢幕封面的條件：和 cover.css 的「切換」相同，改的時候兩邊要一起改 -#}
+{#- 用寬螢幕封面的條件：和 hero.css 的「切換」相同，改的時候兩邊要一起改 -#}
 {%- set wide = "(min-width: 1280px) and (min-aspect-ratio: 29/20)" -%}
 {#- 1×1 的透明圖：給沒顯示的那種封面用，瀏覽器才不會下載兩張主視覺 -#}
 {%- set blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" -%}
@@ -89,7 +89,7 @@ scripts: ["/js/cover.js", "/js/home.js", "/js/signal.js", "/js/pigeon.js"]
         </figure>
       </div>
 
-      <!-- 隱藏開關打開後才出現（cover.js）。連點的目標標了 data-knock -->
+      <!-- 隱藏開關打開後才出現（hero.js）。連點的目標標了 data-knock -->
       <nav class="keys black-links" aria-label="標誌與設計規範" hidden>
         <a href="/logo/"><b>標誌</b>{{ thinArrow("right") }}</a>
         <a href="/design/"><b>設計規範</b>{{ thinArrow("right") }}</a>

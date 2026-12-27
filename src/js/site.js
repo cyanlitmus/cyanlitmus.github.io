@@ -1,4 +1,4 @@
-// 全站共用：目前段落標示、乾淨網址、手機選單、箭頭方塊、頁尾年份。首頁專用的在 cover.js、home.js、signal.js、pigeon.js
+// 全站共用：目前段落標示、乾淨網址、手機選單、箭頭方塊、頁尾年份。首頁專用的在 home/
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)"); // 訪客要求減少動態。其他腳本也用這一個
 const phone = matchMedia("(max-width: 719px)"); // 手機版面。和 CSS 的斷點相同
@@ -98,7 +98,7 @@ addEventListener("load", () => {
 
 // ===== 手機頁首的選單：預設收起，點開後往下展開成軸 =====
 // 點選單外面或按 Esc 會收起。點連結時，等粉紅段在軸上滑到新的位置再收起。捲動不會收起，粉紅段跟著目前段落走
-// axisMenu：首頁的開場也要用到選單的部件和動畫（cover.js），所以留下這個名字。頁面上沒有選單時是 null
+// axisMenu：首頁的開場也要用到選單的部件和動畫（hero.js），所以留下這個名字。頁面上沒有選單時是 null
 const axisMenu = (() => {
   const button = document.querySelector(".nav-btn");
   const panel = document.getElementById("nav-menu");
@@ -135,7 +135,7 @@ const axisMenu = (() => {
   // 收起是同一組動畫倒著播，中途改變主意也能從當下的位置折返
   const TOTAL = 420; // 展開的長度（ms）
   const CLOSE_SPEED = 1.25; // 收起快一點
-  const LINE = 2; // 軸線的粗細（px），和 style.css 相同
+  const LINE = 2; // 軸線的粗細（px），和 site.css 相同
   const EASE = "cubic-bezier(.7, 0, .2, 1)";
   const EASE_SOFT = "cubic-bezier(.3, 0, .1, 1)";
 
