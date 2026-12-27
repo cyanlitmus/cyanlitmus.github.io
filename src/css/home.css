@@ -6,773 +6,2020 @@
    main 是容器：版面寬度用 cqw（扣掉導軌與捲軸後的內容寬），不用 vw。
    主斜線的斜率是 5:2：高度 × .4 ＝ 水平位移
    ========================================================= */
-main { container: main / inline-size; }
+main {
+  container: main / inline-size;
+}
 
 /* ---------- 展開、掃開 ----------
    封面（cover.css）和各段的進場共用 */
-@keyframes grow-x { from { transform: scaleX(0); } }
-@keyframes grow-y { from { transform: scaleY(0); } }
-@keyframes appear { from { opacity: 0; } }
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
 /* 四周留 1em 餘裕：行高壓得很低、第二行左移，字形都會超出盒子，停在 inset(0) 會被裁掉 */
-@keyframes rise { from { clip-path: inset(100% -1em 0); } to { clip-path: inset(-1em -1em 0); } }
-@keyframes wipe-right { from { clip-path: inset(-1em 100% -1em 0); } to { clip-path: inset(-1em -1em -1em 0); } }
-@keyframes wipe-left { from { clip-path: inset(-1em 0 -1em 100%); } to { clip-path: inset(-1em); } }
-@keyframes wipe-down { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
-@keyframes wipe-up { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes rise {
+  from {
+    clip-path: inset(100% -1em 0);
+  }
+  to {
+    clip-path: inset(-1em -1em 0);
+  }
+}
+@keyframes wipe-right {
+  from {
+    clip-path: inset(-1em 100% -1em 0);
+  }
+  to {
+    clip-path: inset(-1em -1em -1em 0);
+  }
+}
+@keyframes wipe-left {
+  from {
+    clip-path: inset(-1em 0 -1em 100%);
+  }
+  to {
+    clip-path: inset(-1em);
+  }
+}
+@keyframes wipe-down {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes wipe-up {
+  from {
+    clip-path: inset(100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
 
 /* ---------- 各段共用 ----------
    每一段至少佔滿一屏（--one），下一段不會露出來。區段名是左上角的黑色欄名牌 */
-.games, .novels, .about, .contact {
-  position: relative; display: flex; flex-direction: column; min-height: var(--one); overflow: clip;
+.games,
+.novels,
+.about,
+.contact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--one);
+  overflow: clip;
 }
 .plate {
-  position: relative; z-index: 3; flex: none; width: max-content; height: 64px; padding: 0 24px 0 var(--pad);
-  display: flex; align-items: center; gap: 12px;
-  background: var(--ink); color: var(--white);
+  position: relative;
+  z-index: 3;
+  flex: none;
+  width: max-content;
+  height: 64px;
+  padding: 0 24px 0 var(--pad);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--white);
 }
-.plate h2 { font-size: var(--fs-sub); line-height: 1.3; }
-.plate span { font-weight: 600; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; }
-@media (max-width: 719px) { .plate { height: 46px; padding-right: 16px; } }
+.plate h2 {
+  font-size: var(--fs-sub);
+  line-height: 1.3;
+}
+.plate span {
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+@media (max-width: 719px) {
+  .plate {
+    height: 46px;
+    padding-right: 16px;
+  }
+}
 
 /* ---------- 作品：舞台＋名冊 ----------
    舞台一次放一部，名冊列出全部；新增作品只會讓名冊變長。
      --count 作品數、--rows-N 排成 N 欄時的列數（works.njk 算好，寫在區段上）
      --cols 欄數   --cell 一格的高度   --bw 主斜線的寬 */
-.games, .novels { --cols: var(--count); --bw: clamp(28px, 2.6cqw, 56px); --plate: 64px; }
-.stage { position: relative; }
+.games,
+.novels {
+  --cols: var(--count);
+  --bw: clamp(28px, 2.6cqw, 56px);
+  --plate: 64px;
+}
+.stage {
+  position: relative;
+}
 /* 沒有 JS：作品依序列出 */
-html:not(.js) .work { padding: 32px var(--pad); }
-html:not(.js) .stage { margin-top: 0; }
-html:not(.js) .cover { width: 240px; margin: 20px 0; }
-html:not(.js) .cover img { width: 100%; height: auto; }
-html:not(.js) .games :is(h3, .info) { position: static; width: auto; height: auto; margin: 0; padding: 16px 0; }
-html:not(.js) .games h3 { font-size: 72px; white-space: normal; }
-html:not(.js) .ground { display: none; }
+html:not(.js) .work {
+  padding: 32px var(--pad);
+}
+html:not(.js) .stage {
+  margin-top: 0;
+}
+html:not(.js) .cover {
+  width: 240px;
+  margin: 20px 0;
+}
+html:not(.js) .cover img {
+  width: 100%;
+  height: auto;
+}
+html:not(.js) .games :is(h3, .info) {
+  position: static;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 16px 0;
+}
+html:not(.js) .games h3 {
+  font-size: 72px;
+  white-space: normal;
+}
+html:not(.js) .ground {
+  display: none;
+}
 
 /* 名冊：格子的左右緣是 5:2 斜線，相鄰兩格貼齊；每列頭尾的外側切直。
      --sk 斜線的水平位移   --l --r 這一格左、右緣的位移，切直時是 0 */
 .roster {
-  --sk: calc(var(--cell) * .4);
-  position: relative; z-index: 3; flex: none; overflow: clip;
-  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  --sk: calc(var(--cell) * 0.4);
+  position: relative;
+  z-index: 3;
+  flex: none;
+  overflow: clip;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
 }
 .cell {
-  --l: var(--sk); --r: var(--sk);
-  position: relative; height: var(--cell); color: var(--white); text-decoration: none;
+  --l: var(--sk);
+  --r: var(--sk);
+  position: relative;
+  height: var(--cell);
+  color: var(--white);
+  text-decoration: none;
   clip-path: polygon(var(--l) 0, 100% 0, calc(100% - var(--r)) 100%, 0 100%);
 }
-.cell-pic { overflow: hidden; }
+.cell-pic {
+  overflow: hidden;
+}
 /* 臉的中心對準格子的中央（--zoom、--face-x、--face-y 來自 works.js 的 face，沒寫就取整張封面的中央） */
 .cell-pic img {
-  position: absolute; left: 50%; top: 50%; width: var(--zoom, 100%); max-width: none; height: auto;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--zoom, 100%);
+  max-width: none;
+  height: auto;
   transform: translate(calc(var(--face-x, 50%) * -1), calc(var(--face-y, 50%) * -1));
 }
 .cell-pic b {
-  position: absolute; inset: 0; display: grid; place-content: center;
-  color: var(--white); font: 800 24px/1 var(--en);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  color: var(--white);
+  font: 800 24px/1 var(--en);
 }
 
 @media (max-width: 719px) {
-  .roster { background: var(--paper); }
-  .is-few { --cell: 88px; }
-  .is-mid { --cols: 5; --cell: 64px; }
-  .is-many { --cols: 6; --cell: 60px; }
-  .is-few .cell:first-child, .is-mid .cell:nth-child(5n + 1), .is-many .cell:nth-child(6n + 1) { --l: 0px; --pl: 0px; }
-  .is-few .cell:last-child, .is-mid .cell:nth-child(5n), .is-many .cell:nth-child(6n) { --r: 0px; --pr: 0px; }
+  .roster {
+    background: var(--paper);
+  }
+  .is-few {
+    --cell: 88px;
+  }
+  .is-mid {
+    --cols: 5;
+    --cell: 64px;
+  }
+  .is-many {
+    --cols: 6;
+    --cell: 60px;
+  }
+  .is-few .cell:first-child,
+  .is-mid .cell:nth-child(5n + 1),
+  .is-many .cell:nth-child(6n + 1) {
+    --l: 0px;
+    --pl: 0px;
+  }
+  .is-few .cell:last-child,
+  .is-mid .cell:nth-child(5n),
+  .is-many .cell:nth-child(6n) {
+    --r: 0px;
+    --pr: 0px;
+  }
   /* 圖比格子小一圈，露出來的底色就是框線。--p 框線粗細；--pl --pr 左、右框線，貼著畫面邊緣時是 0 */
-  .cell { --p: 2px; width: calc(100% + var(--sk)); margin-left: calc(var(--sk) / -2); }
+  .cell {
+    --p: 2px;
+    width: calc(100% + var(--sk));
+    margin-left: calc(var(--sk) / -2);
+  }
   .cell-pic {
-    position: absolute; inset: 0; background: var(--ink);
+    position: absolute;
+    inset: 0;
+    background: var(--ink);
     clip-path: polygon(
-      calc(var(--l) + var(--pl, var(--p))) var(--p), calc(100% - var(--pr, var(--p))) var(--p),
-      calc(100% - var(--r) - var(--pr, var(--p))) calc(100% - var(--p)), var(--pl, var(--p)) calc(100% - var(--p))
+      calc(var(--l) + var(--pl, var(--p))) var(--p),
+      calc(100% - var(--pr, var(--p))) var(--p),
+      calc(100% - var(--r) - var(--pr, var(--p))) calc(100% - var(--p)),
+      var(--pl, var(--p)) calc(100% - var(--p))
     );
   }
-  .cell-text { display: none; }
-  .cell img { filter: saturate(.55) brightness(.82); }
-  .cell[aria-selected="true"] { --p: 6px; background: var(--marker); }
-  .cell[aria-selected="true"] img { filter: none; }
-  .cell:focus-visible { --p: 6px; outline: 0; background: var(--ink); }
+  .cell-text {
+    display: none;
+  }
+  .cell img {
+    filter: saturate(0.55) brightness(0.82);
+  }
+  .cell[aria-selected="true"] {
+    --p: 6px;
+    background: var(--marker);
+  }
+  .cell[aria-selected="true"] img {
+    filter: none;
+  }
+  .cell:focus-visible {
+    --p: 6px;
+    outline: 0;
+    background: var(--ink);
+  }
 }
 @media (min-width: 720px) {
   /* --rows 列數；--rows-h 整個名冊的高度（每列上面有 3px 的線），舞台用一屏扣掉它。只有一部時沒有名冊 */
-  .games, .novels {
-    --cols: 4; --rows: var(--rows-4); --cell: clamp(68px, 7svh, 140px);
+  .games,
+  .novels {
+    --cols: 4;
+    --rows: var(--rows-4);
+    --cell: clamp(68px, 7svh, 140px);
     --rows-h: calc((var(--cell) + 3px) * var(--rows));
   }
-  :is(.games, .novels):not(:has(.roster)) { --rows-h: 0px; }
-  .roster { row-gap: 3px; padding: 3px calc(clamp(48px, var(--pad), 64px) + 3px) 0 0; background: var(--paper); }
+  :is(.games, .novels):not(:has(.roster)) {
+    --rows-h: 0px;
+  }
+  .roster {
+    row-gap: 3px;
+    padding: 3px calc(clamp(48px, var(--pad), 64px) + 3px) 0 0;
+    background: var(--paper);
+  }
   /* 留給箭頭方塊的位置 */
   .roster::after {
-    content: ""; position: absolute; right: 0; top: 3px; bottom: 0;
-    width: clamp(48px, var(--pad), 64px); background: var(--ink);
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 3px;
+    bottom: 0;
+    width: clamp(48px, var(--pad), 64px);
+    background: var(--ink);
   }
   .cell {
-    width: calc(100% + var(--sk) - 3px); margin-left: calc(var(--sk) / -2); background: var(--ink);
-    display: flex; align-items: center; gap: 14px;
+    width: calc(100% + var(--sk) - 3px);
+    margin-left: calc(var(--sk) / -2);
+    background: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 14px;
   }
   .cell-pic {
-    position: relative; flex: none; width: calc(var(--cell) * 1.42); height: 100%; background: var(--signal);
+    position: relative;
+    flex: none;
+    width: calc(var(--cell) * 1.42);
+    height: 100%;
+    background: var(--signal);
     clip-path: polygon(var(--l) 0, 100% 0, calc(100% - var(--sk)) 100%, 0 100%);
   }
-  .cell-pic b { background: var(--dim-signal); }
-  .cell-text { min-width: 0; padding-right: calc(var(--sk) - 2px); }
+  .cell-pic b {
+    background: var(--dim-signal);
+  }
+  .cell-text {
+    min-width: 0;
+    padding-right: calc(var(--sk) - 2px);
+  }
   .cell-text b {
-    display: block; font-weight: 900; font-size: clamp(17px, 1.7svh, 26px); line-height: 1.3;
-    word-break: keep-all; overflow-wrap: anywhere; text-wrap: balance;
+    display: block;
+    font-weight: 900;
+    font-size: clamp(17px, 1.7svh, 26px);
+    line-height: 1.3;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
   }
-  .cell-text small { display: block; margin-top: 3px; color: var(--mist); font-weight: 500; font-size: 14px; line-height: 1.4; }
-  .cell img { filter: saturate(.6) brightness(.85); }
-  .cell:hover { background: var(--dim-signal); color: var(--white); }
-  .cell:hover img, .cell[aria-selected="true"] img { filter: none; }
-  .cell[aria-selected="true"] { background: var(--marker); color: var(--ink); }
-  .cell[aria-selected="true"] small { color: var(--ink); }
-  .cell:focus-visible { outline: 0; background: var(--white); color: var(--ink); }
-  .cell:focus-visible small { color: var(--ink); }
-  :is(.games, .novels):has(.is-mid, .is-many) { --cell: 64px; }
-  :is(.is-mid, .is-many) .cell { gap: 8px; }
+  .cell-text small {
+    display: block;
+    margin-top: 3px;
+    color: var(--mist);
+    font-weight: 500;
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .cell img {
+    filter: saturate(0.6) brightness(0.85);
+  }
+  .cell:hover {
+    background: var(--dim-signal);
+    color: var(--white);
+  }
+  .cell:hover img,
+  .cell[aria-selected="true"] img {
+    filter: none;
+  }
+  .cell[aria-selected="true"] {
+    background: var(--marker);
+    color: var(--ink);
+  }
+  .cell[aria-selected="true"] small {
+    color: var(--ink);
+  }
+  .cell:focus-visible {
+    outline: 0;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .cell:focus-visible small {
+    color: var(--ink);
+  }
+  :is(.games, .novels):has(.is-mid, .is-many) {
+    --cell: 64px;
+  }
+  :is(.is-mid, .is-many) .cell {
+    gap: 8px;
+  }
   :is(.is-mid, .is-many) .cell-text b {
-    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-    font-size: 15px; word-break: normal;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    font-size: 15px;
+    word-break: normal;
   }
-  :is(.is-mid, .is-many) .cell-text small { display: none; }
+  :is(.is-mid, .is-many) .cell-text small {
+    display: none;
+  }
 }
 /* 欄數：四部以內兩欄（全螢幕和平板橫放一列），更多時三、四、六欄 */
-@media (min-width: 720px) and (max-width: 899px), (min-width: 900px) and (max-width: 1279px) and (min-height: 761px) {
-  :is(.games, .novels):has(.is-few) { --cols: 2; --rows: var(--rows-2); }
-  .is-few .cell:nth-child(2n + 1) { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
-  .is-few .cell:nth-child(2n) { --r: 0px; width: calc(100% + var(--sk) / 2); }
+@media (min-width: 720px) and (max-width: 899px),
+  (min-width: 900px) and (max-width: 1279px) and (min-height: 761px) {
+  :is(.games, .novels):has(.is-few) {
+    --cols: 2;
+    --rows: var(--rows-2);
+  }
+  .is-few .cell:nth-child(2n + 1) {
+    --l: 0px;
+    margin-left: 0;
+    width: calc(100% + var(--sk) / 2 - 3px);
+  }
+  .is-few .cell:nth-child(2n) {
+    --r: 0px;
+    width: calc(100% + var(--sk) / 2);
+  }
 }
 @media (min-width: 720px) and (max-width: 899px) {
-  :is(.games, .novels):has(.is-mid, .is-many) { --cols: 3; --rows: var(--rows-3); }
-  :is(.is-mid, .is-many) .cell:nth-child(3n + 1) { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
-  :is(.is-mid, .is-many) .cell:nth-child(3n) { --r: 0px; width: calc(100% + var(--sk) / 2); }
+  :is(.games, .novels):has(.is-mid, .is-many) {
+    --cols: 3;
+    --rows: var(--rows-3);
+  }
+  :is(.is-mid, .is-many) .cell:nth-child(3n + 1) {
+    --l: 0px;
+    margin-left: 0;
+    width: calc(100% + var(--sk) / 2 - 3px);
+  }
+  :is(.is-mid, .is-many) .cell:nth-child(3n) {
+    --r: 0px;
+    width: calc(100% + var(--sk) / 2);
+  }
 }
 @media (min-width: 900px) and (max-width: 1279px) {
-  :is(.is-mid, .is-many) .cell:nth-child(4n + 1) { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
-  :is(.is-mid, .is-many) .cell:nth-child(4n) { --r: 0px; width: calc(100% + var(--sk) / 2); }
+  :is(.is-mid, .is-many) .cell:nth-child(4n + 1) {
+    --l: 0px;
+    margin-left: 0;
+    width: calc(100% + var(--sk) / 2 - 3px);
+  }
+  :is(.is-mid, .is-many) .cell:nth-child(4n) {
+    --r: 0px;
+    width: calc(100% + var(--sk) / 2);
+  }
 }
 @media (min-width: 1280px), (min-width: 900px) and (max-height: 760px) {
-  :is(.games, .novels):has(.is-few) { --cols: var(--count); --rows: 1; }
-  .is-few .cell:first-child { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
-  .is-few .cell:last-child { --r: 0px; width: calc(100% + var(--sk) / 2); }
+  :is(.games, .novels):has(.is-few) {
+    --cols: var(--count);
+    --rows: 1;
+  }
+  .is-few .cell:first-child {
+    --l: 0px;
+    margin-left: 0;
+    width: calc(100% + var(--sk) / 2 - 3px);
+  }
+  .is-few .cell:last-child {
+    --r: 0px;
+    width: calc(100% + var(--sk) / 2);
+  }
 }
 @media (min-width: 900px) and (max-width: 1279px) and (max-height: 760px) {
-  .is-few .cell { gap: 8px; }
-  .is-few .cell-pic { width: var(--cell); }
-  .is-few .cell-text { padding-right: 16px; }
-  .is-few .cell-text b { font-size: 15px; word-break: normal; }
-  .is-few .cell-text small { display: none; }
+  .is-few .cell {
+    gap: 8px;
+  }
+  .is-few .cell-pic {
+    width: var(--cell);
+  }
+  .is-few .cell-text {
+    padding-right: 16px;
+  }
+  .is-few .cell-text b {
+    font-size: 15px;
+    word-break: normal;
+  }
+  .is-few .cell-text small {
+    display: none;
+  }
 }
 @media (min-width: 1280px) {
-  .games, .novels { --cols: 6; --rows: var(--rows-6); --cell: 112px; }
-  :is(.games, .novels):has(.is-mid, .is-many) { --cell: 80px; }
-  :is(.is-mid, .is-many) .cell:nth-child(6n + 1) { --l: 0px; margin-left: 0; width: calc(100% + var(--sk) / 2 - 3px); }
-  :is(.is-mid, .is-many) .cell:nth-child(6n) { --r: 0px; width: calc(100% + var(--sk) / 2); }
-  .is-few .cell-text { padding-right: calc(var(--sk) + 6px); }
-  .is-few .cell-text b { font-size: clamp(17px, 1.15cqw, 22px); }
+  .games,
+  .novels {
+    --cols: 6;
+    --rows: var(--rows-6);
+    --cell: 112px;
+  }
+  :is(.games, .novels):has(.is-mid, .is-many) {
+    --cell: 80px;
+  }
+  :is(.is-mid, .is-many) .cell:nth-child(6n + 1) {
+    --l: 0px;
+    margin-left: 0;
+    width: calc(100% + var(--sk) / 2 - 3px);
+  }
+  :is(.is-mid, .is-many) .cell:nth-child(6n) {
+    --r: 0px;
+    width: calc(100% + var(--sk) / 2);
+  }
+  .is-few .cell-text {
+    padding-right: calc(var(--sk) + 6px);
+  }
+  .is-few .cell-text b {
+    font-size: clamp(17px, 1.15cqw, 22px);
+  }
 }
-@media (min-width: 1280px) and (max-width: 1599px) { .is-few .cell-pic { width: calc(var(--cell) * 1.15); } }
+@media (min-width: 1280px) and (max-width: 1599px) {
+  .is-few .cell-pic {
+    width: calc(var(--cell) * 1.15);
+  }
+}
 
 /* ---------- 遊戲 ---------- */
-.games { background: var(--signal); color: var(--white); }
-.games.is-live .work:not(.is-on) { display: none; }
+.games {
+  background: var(--signal);
+  color: var(--white);
+}
+.games.is-live .work:not(.is-on) {
+  display: none;
+}
 /* 作品名：
      --big   eraTCL 剛好撐滿欄寬的字級。它的字寬是 3.42em，所以是欄寬 × .292
      --max   其他名稱依實際長度算出的上限（home.js）
      --tall  字佔的高度，以字級為 1 */
 .games h3 {
-  --tall: .74;
-  font-weight: 800; font-size: min(var(--big), var(--max, 100vw)); line-height: .74;
-  letter-spacing: -.035em; white-space: nowrap;
+  --tall: 0.74;
+  font-weight: 800;
+  font-size: min(var(--big), var(--max, 100vw));
+  line-height: 0.74;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
 }
-.games h3:not([lang="en"]) { --tall: 1.06; font-family: var(--zh); font-weight: 900; line-height: 1.06; letter-spacing: -.02em; }
-.games h3.is-two { --tall: 2.12; white-space: normal; word-break: normal; text-wrap: balance; }
-.ground { display: block; height: 2px; background: var(--white); }
+.games h3:not([lang="en"]) {
+  --tall: 1.06;
+  font-family: var(--zh);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+.games h3.is-two {
+  --tall: 2.12;
+  white-space: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+.ground {
+  display: block;
+  height: 2px;
+  background: var(--white);
+}
 /* 原圖很暗，提亮後才看得到臉 */
-.games .cover img { filter: brightness(1.35) contrast(1.08); }
-.games .roster { background: var(--signal); }
-.games .cell img { filter: saturate(.7) brightness(1.15); }
-.games .cell[aria-selected="true"] img { filter: brightness(1.35) contrast(1.08); }
-.info dl { display: grid; }
-.info dt { color: var(--mist); font-weight: 500; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .06em; }
-.info dd { font-weight: 900; font-size: var(--fs-sub); line-height: 1.4; }
+.games .cover img {
+  filter: brightness(1.35) contrast(1.08);
+}
+.games .roster {
+  background: var(--signal);
+}
+.games .cell img {
+  filter: saturate(0.7) brightness(1.15);
+}
+.games .cell[aria-selected="true"] img {
+  filter: brightness(1.35) contrast(1.08);
+}
+.info dl {
+  display: grid;
+}
+.info dt {
+  color: var(--mist);
+  font-weight: 500;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+.info dd {
+  font-weight: 900;
+  font-size: var(--fs-sub);
+  line-height: 1.4;
+}
 /* 標語：三行的開頭落在一條 5:2 斜線上，和主斜線平行；結尾落在另一條線上，每行往右多 .2em。
    字形、字距都維持正常，這三行的自然長度剛好等差；只微調行首（--n，寫在 works.js）。整組寬 6.4 × --q */
 .tagline {
-  --row: 1.2em; --st: calc(var(--row) * .4);
-  width: max-content; font: 800 var(--q)/var(--row) var(--en); letter-spacing: -.02em; white-space: nowrap;
+  --row: 1.2em;
+  --st: calc(var(--row) * 0.4);
+  width: max-content;
+  font: 800 var(--q)/var(--row) var(--en);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
-.tagline > span { display: block; padding-left: calc(var(--dx, 0em) + var(--n)); word-spacing: .03em; }
-.tagline > span:nth-last-child(2) { --dx: var(--st); }
-.tagline > span:nth-last-child(3) { --dx: calc(var(--st) * 2); }
+.tagline > span {
+  display: block;
+  padding-left: calc(var(--dx, 0em) + var(--n));
+  word-spacing: 0.03em;
+}
+.tagline > span:nth-last-child(2) {
+  --dx: var(--st);
+}
+.tagline > span:nth-last-child(3) {
+  --dx: calc(var(--st) * 2);
+}
 
 @media (max-width: 719px) {
   /* 手機：欄名牌、作品名、斜切封面（標語在左）、名冊、資料。封面吃掉剩下的高度 */
-  .games { --big: calc((100cqw - 2 * var(--pad)) * .292); --q: clamp(19px, 6.4cqw, 40px); }
-  .js .games { display: grid; grid-template: 46px 140px 2px minmax(176px, 1fr) auto auto / 100%; }
-  .js .games .stage, .js .games .work.is-on { display: contents; }
-  .games h3 {
-    grid-area: 2 / 1; align-self: end; margin: 0 var(--pad) 0 calc(var(--pad) - 4px);
-    font-size: min(var(--big), var(--max, 100vw), 126px / var(--tall));   /* 兩行也收在 140px 的標題列裡 */
+  .games {
+    --big: calc((100cqw - 2 * var(--pad)) * 0.292);
+    --q: clamp(19px, 6.4cqw, 40px);
   }
-  .games h3:not([lang="en"]) { margin-bottom: 6px; }
-  .games .ground { grid-area: 3 / 1; }
+  .js .games {
+    display: grid;
+    grid-template: 46px 140px 2px minmax(176px, 1fr) auto auto / 100%;
+  }
+  .js .games .stage,
+  .js .games .work.is-on {
+    display: contents;
+  }
+  .games h3 {
+    grid-area: 2 / 1;
+    align-self: end;
+    margin: 0 var(--pad) 0 calc(var(--pad) - 4px);
+    font-size: min(
+      var(--big),
+      var(--max, 100vw),
+      126px / var(--tall)
+    ); /* 兩行也收在 140px 的標題列裡 */
+  }
+  .games h3:not([lang="en"]) {
+    margin-bottom: 6px;
+  }
+  .games .ground {
+    grid-area: 3 / 1;
+  }
   /* 斜線：--x 底端的右緣，--d 上下端的水平位移，寬 16px */
   .js .games .cover {
-    --x: calc(57% - 20cqh); --d: 40cqh;
-    grid-area: 4 / 1; position: relative; overflow: clip; container-type: size;
+    --x: calc(57% - 20cqh);
+    --d: 40cqh;
+    grid-area: 4 / 1;
+    position: relative;
+    overflow: clip;
+    container-type: size;
   }
   .js .games .cover::before {
-    content: ""; position: absolute; inset: 0; z-index: 1; background: var(--marker);
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--marker);
     clip-path: polygon(
-      calc(var(--x) + var(--d) - 16px) 0, calc(var(--x) + var(--d)) 0,
-      var(--x) 100%, calc(var(--x) - 16px) 100%
+      calc(var(--x) + var(--d) - 16px) 0,
+      calc(var(--x) + var(--d)) 0,
+      var(--x) 100%,
+      calc(var(--x) - 16px) 100%
     );
   }
   .js .games .cover::after {
-    content: ""; position: absolute; inset: 0; background: var(--signal);
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--signal);
     clip-path: polygon(0 0, calc(var(--x) + var(--d)) 0, var(--x) 100%, 0 100%);
   }
   /* --iw 圖寬。圖上兩眼之間（離左緣 .49、離上緣 .409 倍圖寬）對準封面寬的 78.5%、高的 49% */
   .js .games .cover img {
     --iw: max(400px, 150cqh);
-    position: absolute; left: calc(78.5cqw - .49 * var(--iw)); top: calc(49cqh - .409 * var(--iw));
-    width: var(--iw); max-width: none; height: auto;
+    position: absolute;
+    left: calc(78.5cqw - 0.49 * var(--iw));
+    top: calc(49cqh - 0.409 * var(--iw));
+    width: var(--iw);
+    max-width: none;
+    height: auto;
   }
-  .js .games .tagline { grid-area: 4 / 1; z-index: 2; padding: 20px 0 0 var(--pad); }
-  .games .roster { grid-area: 5 / 1; }
-  .games .cell:focus-visible { background: var(--white); }
-  .info { grid-area: 6 / 1; padding: 20px var(--pad) 24px; }
-  .info dl { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 12px; }
-  .info dd { font-size: var(--fs-lead); line-height: var(--lh-lead); }   /* 高度是整數，封面底部才不會透出細縫 */
-  .info > p { margin-top: 14px; }
+  .js .games .tagline {
+    grid-area: 4 / 1;
+    z-index: 2;
+    padding: 20px 0 0 var(--pad);
+  }
+  .games .roster {
+    grid-area: 5 / 1;
+  }
+  .games .cell:focus-visible {
+    background: var(--white);
+  }
+  .info {
+    grid-area: 6 / 1;
+    padding: 20px var(--pad) 24px;
+  }
+  .info dl {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .info dd {
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+  } /* 高度是整數，封面底部才不會透出細縫 */
+  .info > p {
+    margin-top: 14px;
+  }
 }
 @media (min-width: 720px) {
-  .games .cell:hover img { filter: brightness(1.35) contrast(1.08); }
-  .games .stage { flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); margin-top: -64px; }
-  .js .games .cover { overflow: clip; }
-  .js .games .cover img { position: absolute; width: var(--iw); max-width: none; height: auto; }
+  .games .cell:hover img {
+    filter: brightness(1.35) contrast(1.08);
+  }
+  .games .stage {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: -64px;
+  }
+  .js .games .cover {
+    overflow: clip;
+  }
+  .js .games .cover img {
+    position: absolute;
+    width: var(--iw);
+    max-width: none;
+    height: auto;
+  }
   /* 主斜線：右邊的梅紫蓋住封面 */
   .js .games .cover::after {
-    content: ""; position: absolute; top: 0; bottom: 0; background: var(--signal); transform: skewX(-21.8deg);
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: var(--signal);
+    transform: skewX(-21.8deg);
   }
 }
 @media (min-width: 720px) and (max-width: 1279px) {
   /* 分頁視窗：標題在上，封面在斜線右邊、標語在左，資料在下 */
   .games {
-    --big: calc((100cqw - 2 * var(--pad)) * .292);
+    --big: calc((100cqw - 2 * var(--pad)) * 0.292);
     /* 封面的高：一屏扣掉名冊、其他各列和作品名（21.6cqw ＝ 29.2cqw × .74） */
     --pic: clamp(280px, calc(var(--one) - var(--rows-h) - 246px - 21.6cqw), 92cqw);
     /* 標語的字級：不碰到右邊的斜線 */
-    --q: min(clamp(40px, 4.4svh, 84px), (34cqw - var(--bw) - var(--pad) + var(--pic) * .4 - 28px) / 7.9);
+    --q: min(
+      clamp(40px, 4.4svh, 84px),
+      (34cqw - var(--bw) - var(--pad) + var(--pic) * 0.4 - 28px) / 7.9
+    );
   }
-  .js .games .work { display: grid; grid-template: 1fr 2px var(--pic) auto / 100%; padding-top: 64px; }
-  .games h3 { align-self: end; margin: 36px var(--pad) 0 calc(var(--pad) - .03em); }
-  .games h3:not([lang="en"]) { margin-bottom: 10px; }
-  .js .games .cover { --iw: max(88cqw, 1.3 * var(--pic)); grid-area: 3 / 1; position: relative; }
-  .js .games .cover img { left: calc(70cqw - .49 * var(--iw)); top: calc(.46 * var(--pic) - .409 * var(--iw)); }
+  .js .games .work {
+    display: grid;
+    grid-template: 1fr 2px var(--pic) auto / 100%;
+    padding-top: 64px;
+  }
+  .games h3 {
+    align-self: end;
+    margin: 36px var(--pad) 0 calc(var(--pad) - 0.03em);
+  }
+  .games h3:not([lang="en"]) {
+    margin-bottom: 10px;
+  }
+  .js .games .cover {
+    --iw: max(88cqw, 1.3 * var(--pic));
+    grid-area: 3 / 1;
+    position: relative;
+  }
+  .js .games .cover img {
+    left: calc(70cqw - 0.49 * var(--iw));
+    top: calc(0.46 * var(--pic) - 0.409 * var(--iw));
+  }
   .js .games .cover::after {
-    right: 66cqw; width: 120cqw; border-right: var(--bw) solid var(--marker); transform-origin: 100% 100%;
+    right: 66cqw;
+    width: 120cqw;
+    border-right: var(--bw) solid var(--marker);
+    transform-origin: 100% 100%;
   }
-  .js .games .tagline { grid-area: 3 / 1; z-index: 1; padding: 28px var(--pad); }
-  .info { padding: 22px var(--pad) 36px; }
-  .info dl { grid-template-columns: repeat(4, 1fr); }
-  .info > p { margin-top: 16px; }
+  .js .games .tagline {
+    grid-area: 3 / 1;
+    z-index: 1;
+    padding: 28px var(--pad);
+  }
+  .info {
+    padding: 22px var(--pad) 36px;
+  }
+  .info dl {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .info > p {
+    margin-top: 16px;
+  }
 }
 @media (min-width: 720px) and (max-width: 1279px) and (max-height: 760px) {
   /* 平板橫放：標題縮小一級，整段才收得進一屏 */
   .games {
-    --big: min((100cqw - 2 * var(--pad)) * .292, 25svh);
-    --pic: clamp(220px, calc(var(--one) - var(--rows-h) - 262px - var(--big) * .74), 92cqw);
+    --big: min((100cqw - 2 * var(--pad)) * 0.292, 25svh);
+    --pic: clamp(220px, calc(var(--one) - var(--rows-h) - 262px - var(--big) * 0.74), 92cqw);
   }
-  .games h3 { margin-top: 20px; }
-  .info { padding: 16px var(--pad) 20px; }
-  .info > p { margin-top: 8px; }
+  .games h3 {
+    margin-top: 20px;
+  }
+  .info {
+    padding: 16px var(--pad) 20px;
+  }
+  .info > p {
+    margin-top: 8px;
+  }
 }
 @media (min-width: 1280px) {
   /* 全螢幕：封面在左、斜線、作品名站在白色地平線上 */
   .games {
-    --X: 33cqw;                         /* 斜線底端的左緣 */
-    --yb: 212px;                        /* 地平線離底的高度，也是資料欄的高 */
-    --L: calc(var(--X) + var(--bw) + var(--yb) * .4 + 11cqw);   /* 作品名和資料欄的左緣 */
-    --tw: calc(100cqw - var(--pad) - var(--L));                 /* 作品名的欄寬 */
-    --big: calc(var(--tw) * .292);
-    --qt: clamp(40px, 7vh, 84px);       /* 標語的上緣 */
+    --X: 33cqw; /* 斜線底端的左緣 */
+    --yb: 212px; /* 地平線離底的高度，也是資料欄的高 */
+    --L: calc(var(--X) + var(--bw) + var(--yb) * 0.4 + 11cqw); /* 作品名和資料欄的左緣 */
+    --tw: calc(100cqw - var(--pad) - var(--L)); /* 作品名的欄寬 */
+    --big: calc(var(--tw) * 0.292);
+    --qt: clamp(40px, 7vh, 84px); /* 標語的上緣 */
     /* 標語的字級：視窗矮、名冊多列時先縮標語，留高度給作品名 */
-    --q: min(clamp(44px, 4.2cqw, 104px), (var(--one) - var(--rows-h) - var(--yb) - var(--qt) - 24px) * .175);
+    --q: min(
+      clamp(44px, 4.2cqw, 104px),
+      (var(--one) - var(--rows-h) - var(--yb) - var(--qt) - 24px) * 0.175
+    );
   }
-  .games .stage { --S: calc(var(--one) - var(--rows-h)); min-height: var(--S); }   /* --S 舞台的高 */
-  .js .games .cover { --iw: max(70cqw, 118svh); position: absolute; inset: 0 auto 0 0; width: calc(var(--X) + 42cqw); }
-  .js .games .cover img { left: calc(var(--iw) * -.057); top: calc(var(--iw) * -.1); }
+  .games .stage {
+    --S: calc(var(--one) - var(--rows-h));
+    min-height: var(--S);
+  } /* --S 舞台的高 */
+  .js .games .cover {
+    --iw: max(70cqw, 118svh);
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: calc(var(--X) + 42cqw);
+  }
+  .js .games .cover img {
+    left: calc(var(--iw) * -0.057);
+    top: calc(var(--iw) * -0.1);
+  }
   .js .games .cover::after {
-    left: var(--X); right: -100cqw; border-left: var(--bw) solid var(--marker); transform-origin: 0 100%;
+    left: var(--X);
+    right: -100cqw;
+    border-left: var(--bw) solid var(--marker);
+    transform-origin: 0 100%;
   }
-  .js .games :is(h3, .ground, .tagline, .info) { z-index: 1; }   /* 蓋在封面的梅紫斜面之上 */
+  .js .games :is(h3, .ground, .tagline, .info) {
+    z-index: 1;
+  } /* 蓋在封面的梅紫斜面之上 */
   /* 視窗矮、名冊多列時，作品名不撞到上面的標語（高 3.6 × --q：三行，行高 1.2） */
   .games h3 {
-    position: absolute; left: var(--L); bottom: var(--yb); width: var(--tw); margin: 0 0 -1px -.03em;
-    font-size: min(var(--big), var(--max, 100vw), (var(--S) - var(--yb) - var(--qt) - var(--q) * 3.6 - 24px) / var(--tall));
+    position: absolute;
+    left: var(--L);
+    bottom: var(--yb);
+    width: var(--tw);
+    margin: 0 0 -1px -0.03em;
+    font-size: min(
+      var(--big),
+      var(--max, 100vw),
+      (var(--S) - var(--yb) - var(--qt) - var(--q) * 3.6 - 24px) / var(--tall)
+    );
   }
-  .games h3:not([lang="en"]) { margin-bottom: 8px; }   /* 中文的筆畫比英文低 */
+  .games h3:not([lang="en"]) {
+    margin-bottom: 8px;
+  } /* 中文的筆畫比英文低 */
   .games .ground {
-    position: absolute; right: 0; bottom: calc(var(--yb) - 2px);
-    left: calc(var(--X) + var(--bw) + var(--yb) * .4);   /* 斜線在這個高度的右緣 */
+    position: absolute;
+    right: 0;
+    bottom: calc(var(--yb) - 2px);
+    left: calc(var(--X) + var(--bw) + var(--yb) * 0.4); /* 斜線在這個高度的右緣 */
   }
   /* 標語和主斜線平行：以最後一列的下緣算起點 */
   .js .games .tagline {
-    position: absolute; top: var(--qt);
-    left: calc(var(--X) + var(--bw) + (var(--S) - var(--qt) - var(--q) * 3.6) * .4 + var(--q) * .6);
+    position: absolute;
+    top: var(--qt);
+    left: calc(
+      var(--X) + var(--bw) + (var(--S) - var(--qt) - var(--q) * 3.6) * 0.4 + var(--q) * 0.6
+    );
   }
-  .info { position: absolute; left: var(--L); right: var(--pad); bottom: 0; height: var(--yb); padding-top: 24px; }
-  .info dl { grid-template-columns: repeat(4, auto); justify-content: space-between; }
-  .info > p { margin-top: 16px; }
+  .info {
+    position: absolute;
+    left: var(--L);
+    right: var(--pad);
+    bottom: 0;
+    height: var(--yb);
+    padding-top: 24px;
+  }
+  .info dl {
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+  }
+  .info > p {
+    margin-top: 16px;
+  }
 }
 
 /* ---------- 小說 ---------- */
-.novels .genre { font-weight: 700; font-size: var(--fs-sub); line-height: 1.4; }
-.synopsis span { display: block; }   /* 一個 span 是作者自己換的一行 */
-.synopsis p + p { margin-top: .8em; }
+.novels .genre {
+  font-weight: 700;
+  font-size: var(--fs-sub);
+  line-height: 1.4;
+}
+.synopsis span {
+  display: block;
+} /* 一個 span 是作者自己換的一行 */
+.synopsis p + p {
+  margin-top: 0.8em;
+}
 .js .stage-field {
-  position: absolute; left: var(--X); right: -60%; top: 0; bottom: 0;
-  background: var(--signal); border-left: var(--bw) solid var(--marker);
-  transform: skewX(-21.8deg); transform-origin: 0 100%;
+  position: absolute;
+  left: var(--X);
+  right: -60%;
+  top: 0;
+  bottom: 0;
+  background: var(--signal);
+  border-left: var(--bw) solid var(--marker);
+  transform: skewX(-21.8deg);
+  transform-origin: 0 100%;
 }
 .js .novels .stage {
-  flex: 1; margin-top: calc(var(--plate) * -1); padding-top: var(--plate); overflow: clip;
-  display: grid; grid-template-columns: minmax(0, 1fr);
+  flex: 1;
+  margin-top: calc(var(--plate) * -1);
+  padding-top: var(--plate);
+  overflow: clip;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
 }
 /* 全部疊在同一格，高度由最長的那部決定，切換時名冊不會跳動 */
-.js .novels .work { grid-area: 1 / 1; margin-left: var(--pad); }
-.js .novels .work:not(.is-on) { visibility: hidden; }
-.js .novels .cover { position: absolute; right: 0; }
-.js .novels .cover img { width: auto; max-width: none; height: 100%; }
-.novels h3 { line-height: 1.1; letter-spacing: -.02em; }
+.js .novels .work {
+  grid-area: 1 / 1;
+  margin-left: var(--pad);
+}
+.js .novels .work:not(.is-on) {
+  visibility: hidden;
+}
+.js .novels .cover {
+  position: absolute;
+  right: 0;
+}
+.js .novels .cover img {
+  width: auto;
+  max-width: none;
+  height: 100%;
+}
+.novels h3 {
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
 @media (max-width: 1279px) {
   /* 上下兩區：上面是書名和封面，封面貼齊右上角，主斜線從它後面露出左下一角；下面是內文，用整行的寬度。
        --top 書名的上緣   --ct 封面的上緣   --H --W 封面的高、寬
        --tail 斜線在封面底端露出的寬   --gap 文字離封面多遠   --left 封面左邊的欄寬   --col 內文的欄寬 */
   .novels {
     --S: calc(var(--one) - var(--rows-h));
-    --top: calc(var(--plate) + clamp(16px, 3svh, 40px)); --ct: 0px;
-    --H: min(70cqw, var(--S) * .47); --W: calc(var(--H) * .6264);
-    --tail: calc(var(--H) * .17); --X: calc(100cqw - var(--W) - var(--tail));
-    --gap: clamp(14px, 2.6cqw, 28px); --left: calc(100cqw - var(--W) - var(--pad) - var(--gap));
+    --top: calc(var(--plate) + clamp(16px, 3svh, 40px));
+    --ct: 0px;
+    --H: min(70cqw, var(--S) * 0.47);
+    --W: calc(var(--H) * 0.6264);
+    --tail: calc(var(--H) * 0.17);
+    --X: calc(100cqw - var(--W) - var(--tail));
+    --gap: clamp(14px, 2.6cqw, 28px);
+    --left: calc(100cqw - var(--W) - var(--pad) - var(--gap));
     --col: calc(100cqw - 2 * var(--pad));
   }
-  .js .stage-field { bottom: auto; height: calc(var(--ct) + var(--H)); }
-  .js .novels .cover { top: var(--ct); height: var(--H); }
-  .js .novels .work { margin-right: var(--pad); padding-top: calc(var(--top) - var(--plate)); }
-  .js .novels .head { width: var(--left); min-height: calc(var(--ct) + var(--H) - var(--top)); }
-  .novels h3 { font-size: clamp(24px, min(var(--left) / 5, var(--H) * .19), 84px); }   /* 一行五個字撐滿封面左邊，三行不超過封面的高 */
-  .novels .genre { margin-top: 10px; }
-  .synopsis {   /* 左右對齊；欄寬取整數個字，字距才不會被拉開；行首的「不留半格空白 */
-    max-width: var(--measure); max-width: round(down, min(100%, var(--measure)), 1em);
-    font-size: clamp(14px, min(var(--col) / 36.05, 1.65svh), 30px);   /* 一行 36 個字；視窗太矮時再小一點 */
-    line-height: 1.75; text-align: justify; text-spacing-trim: trim-start;
+  .js .stage-field {
+    bottom: auto;
+    height: calc(var(--ct) + var(--H));
   }
-  .js .synopsis { padding: 24px 0 28px; }
-  .synopsis span + span { margin-top: .4em; }
-  .synopsis p + p { margin-top: 1.1em; }
+  .js .novels .cover {
+    top: var(--ct);
+    height: var(--H);
+  }
+  .js .novels .work {
+    margin-right: var(--pad);
+    padding-top: calc(var(--top) - var(--plate));
+  }
+  .js .novels .head {
+    width: var(--left);
+    min-height: calc(var(--ct) + var(--H) - var(--top));
+  }
+  .novels h3 {
+    font-size: clamp(24px, min(var(--left) / 5, var(--H) * 0.19), 84px);
+  } /* 一行五個字撐滿封面左邊，三行不超過封面的高 */
+  .novels .genre {
+    margin-top: 10px;
+  }
+  .synopsis {
+    /* 左右對齊；欄寬取整數個字，字距才不會被拉開；行首的「不留半格空白 */
+    max-width: var(--measure);
+    max-width: round(down, min(100%, var(--measure)), 1em);
+    font-size: clamp(
+      14px,
+      min(var(--col) / 36.05, 1.65svh),
+      30px
+    ); /* 一行 36 個字；視窗太矮時再小一點 */
+    line-height: 1.75;
+    text-align: justify;
+    text-spacing-trim: trim-start;
+  }
+  .js .synopsis {
+    padding: 24px 0 28px;
+  }
+  .synopsis span + span {
+    margin-top: 0.4em;
+  }
+  .synopsis p + p {
+    margin-top: 1.1em;
+  }
 }
 @media (max-width: 719px) {
-  .novels { --plate: 46px; --bw: 16px; --rows-h: 88px; --H: min(66cqw, 47svh); }
-  .novels h3 { line-height: 1.16; }
-  .novels .genre { margin-top: 6px; color: var(--steel); font-weight: 500; font-size: var(--fs-small); }
-  .synopsis { font-size: var(--fs-body); }
-  .js .synopsis { padding-top: 18px; }
+  .novels {
+    --plate: 46px;
+    --bw: 16px;
+    --rows-h: 88px;
+    --H: min(66cqw, 47svh);
+  }
+  .novels h3 {
+    line-height: 1.16;
+  }
+  .novels .genre {
+    margin-top: 6px;
+    color: var(--steel);
+    font-weight: 500;
+    font-size: var(--fs-small);
+  }
+  .synopsis {
+    font-size: var(--fs-body);
+  }
+  .js .synopsis {
+    padding-top: 18px;
+  }
 }
 /* 橫式：高度不夠上下排，內文改放在封面左邊，仍然是固定寬度的一欄 */
 @media (min-width: 600px) and (max-width: 1279px) and (min-aspect-ratio: 1/1) {
   /* 寬度不小於高度：文字全部排在封面左邊的一欄 */
   .novels {
-    --ct: var(--top); --H: min(55.9cqw, var(--S) - var(--top));
-    --left: calc(100cqw - var(--W) - var(--tail) - var(--pad) - var(--gap)); --col: var(--left);
+    --ct: var(--top);
+    --H: min(55.9cqw, var(--S) - var(--top));
+    --left: calc(100cqw - var(--W) - var(--tail) - var(--pad) - var(--gap));
+    --col: var(--left);
   }
-  .js .novels .work { width: var(--left); margin-right: 0; }
-  .js .novels .head { width: auto; min-height: 0; }
-  .js .synopsis { padding: 14px 0 20px; }
+  .js .novels .work {
+    width: var(--left);
+    margin-right: 0;
+  }
+  .js .novels .head {
+    width: auto;
+    min-height: 0;
+  }
+  .js .synopsis {
+    padding: 14px 0 20px;
+  }
 }
 /* 手機的內文比畫面長時，名冊停在畫面底部，換作品不必捲動。最多露出兩列，橫放時不停，才不會擋掉太多內文 */
 @media (max-width: 719px) and (min-height: 480px) {
-  .novels .roster { position: sticky; bottom: 0; }
-  .novels .is-many { bottom: min(0px, (2 - var(--rows-6)) * var(--cell)); }
+  .novels .roster {
+    position: sticky;
+    bottom: 0;
+  }
+  .novels .is-many {
+    bottom: min(0px, (2 - var(--rows-6)) * var(--cell));
+  }
 }
 @media (min-width: 1280px) {
   .novels {
-    --S: calc(var(--one) - var(--rows-h));   /* 舞台的高 */
-    --hc: min(var(--S), 55.9cqw);            /* 封面的高：最寬 35cqw */
+    --S: calc(var(--one) - var(--rows-h)); /* 舞台的高 */
+    --hc: min(var(--S), 55.9cqw); /* 封面的高：最寬 35cqw */
     /* 斜線底端的左緣。1.0264 ＝ 封面寬（高 × .6264）＋ 斜線位移（高 × .4） */
     --X: min(48cqw, 100cqw - 1.0264 * var(--hc) - var(--bw) - 6px);
-    --pt: clamp(28px, 4.6vh, 56px); --pb: 24px;   /* 文字欄的上下內距 */
+    --pt: clamp(28px, 4.6vh, 56px);
+    --pb: 24px; /* 文字欄的上下內距 */
   }
-  .js .novels .cover { bottom: 0; height: min(100%, 55.9cqw); }
-  .js .novels .work { padding: var(--pt) 0 var(--pb); }
-  .novels h3 { font-size: clamp(60px, 5.3cqw, 120px); white-space: nowrap; }
-  .novels h3.is-long { white-space: normal; text-wrap: balance; }
-  .novels .genre { margin: 14px 0 18px; }
-  .synopsis { max-width: var(--measure); }
-  .js .synopsis { margin-bottom: calc(6px - var(--pb)); }   /* 內文太長時，先用掉下內距（留 6px），再撐高這一段 */
+  .js .novels .cover {
+    bottom: 0;
+    height: min(100%, 55.9cqw);
+  }
+  .js .novels .work {
+    padding: var(--pt) 0 var(--pb);
+  }
+  .novels h3 {
+    font-size: clamp(60px, 5.3cqw, 120px);
+    white-space: nowrap;
+  }
+  .novels h3.is-long {
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .novels .genre {
+    margin: 14px 0 18px;
+  }
+  .synopsis {
+    max-width: var(--measure);
+  }
+  .js .synopsis {
+    margin-bottom: calc(6px - var(--pb));
+  } /* 內文太長時，先用掉下內距（留 6px），再撐高這一段 */
   /* 行寬跟著主斜線走：一個看不見的浮動元素佔住斜線以右，越上面的行越寬。高度從底部算起，內文再長也對得上。
      --e 最後一行的右緣，離斜線 32px */
   .js .novels .work::before {
     --e: calc(var(--X) - var(--pad) - 32px);
-    content: ""; float: right; width: 100%; height: 100%;
-    min-height: calc(var(--S) - var(--plate) - var(--pt) - var(--pb));   /* 瀏覽器估算段落高度時不看百分比，沒有這行會估得太矮 */
+    content: "";
+    float: right;
+    width: 100%;
+    height: 100%;
+    min-height: calc(
+      var(--S) - var(--plate) - var(--pt) - var(--pb)
+    ); /* 瀏覽器估算段落高度時不看百分比，沒有這行會估得太矮 */
     shape-outside: polygon(
-      calc(var(--e) + var(--S) * .4) calc(100% - var(--S)), 100% calc(100% - var(--S)),
-      100% 100%, var(--e) 100%
+      calc(var(--e) + var(--S) * 0.4) calc(100% - var(--S)),
+      100% calc(100% - var(--S)),
+      100% 100%,
+      var(--e) 100%
     );
   }
 }
 @media (min-width: 1280px) and (max-height: 890px) {
-  .novels { --pt: 24px; --pb: 20px; }
-  .novels h3 { font-size: clamp(44px, 4cqw, 64px); }
-  .novels .genre { margin: 8px 0 10px; font-size: 22px; }
-  .synopsis { font-size: 16px; line-height: 1.65; }
+  .novels {
+    --pt: 24px;
+    --pb: 20px;
+  }
+  .novels h3 {
+    font-size: clamp(44px, 4cqw, 64px);
+  }
+  .novels .genre {
+    margin: 8px 0 10px;
+    font-size: 22px;
+  }
+  .synopsis {
+    font-size: 16px;
+    line-height: 1.65;
+  }
 }
-@media (min-width: 1280px) and (max-height: 780px) { :is(.games, .novels):has(.is-mid, .is-many) { --cell: 64px; } }
+@media (min-width: 1280px) and (max-height: 780px) {
+  :is(.games, .novels):has(.is-mid, .is-many) {
+    --cell: 64px;
+  }
+}
 @media (min-width: 1280px) and (max-height: 700px) {
-  .games, .novels { --cell: 88px; }
-  .novels { --pb: 14px; }
+  .games,
+  .novels {
+    --cell: 88px;
+  }
+  .novels {
+    --pb: 14px;
+  }
 }
 @media (min-width: 1280px) and (max-height: 620px) {
-  .games, .novels { --cell: 80px; }
-  .novels { --pt: 14px; --pb: 10px; }
-  .synopsis { line-height: 1.5; }
+  .games,
+  .novels {
+    --cell: 80px;
+  }
+  .novels {
+    --pt: 14px;
+    --pb: 10px;
+  }
+  .synopsis {
+    line-height: 1.5;
+  }
 }
-@media (min-width: 720px) and (max-width: 1279px) and (max-height: 920px), (min-width: 720px) and (max-width: 1279px) and (min-aspect-ratio: 1/1) {
-  .novels h3 { font-size: min(7svh, var(--left) / 7.6); }   /* 書名改成兩行，最長的一行約 7.5 個字 */
-  .synopsis { line-height: 1.6; }
-  .synopsis span + span { margin-top: .25em; }
-  .synopsis p + p { margin-top: .8em; }
+@media (min-width: 720px) and (max-width: 1279px) and (max-height: 920px),
+  (min-width: 720px) and (max-width: 1279px) and (min-aspect-ratio: 1/1) {
+  .novels h3 {
+    font-size: min(7svh, var(--left) / 7.6);
+  } /* 書名改成兩行，最長的一行約 7.5 個字 */
+  .synopsis {
+    line-height: 1.6;
+  }
+  .synopsis span + span {
+    margin-top: 0.25em;
+  }
+  .synopsis p + p {
+    margin-top: 0.8em;
+  }
 }
 
 /* 全螢幕、橫向和較矮的視窗：書名最多兩行，只留最後一個換行 */
-@media (min-width: 1280px), (min-width: 720px) and (max-height: 920px), (min-width: 720px) and (min-aspect-ratio: 1/1) { .novels h3 br:not(:last-of-type) { display: none; } }
+@media (min-width: 1280px),
+  (min-width: 720px) and (max-height: 920px),
+  (min-width: 720px) and (min-aspect-ratio: 1/1) {
+  .novels h3 br:not(:last-of-type) {
+    display: none;
+  }
+}
 
 /* 高的視窗（直式平板、直放的螢幕）：內文跟著高度放大一點 */
 @media (min-width: 720px) and (max-width: 1279px) and (max-aspect-ratio: 5/6) {
-  .status, .contact-note { font-size: clamp(17px, 1.5svh, 28px); line-height: 1.7; }
-  .info dt, .status dt { font-size: clamp(14px, 1.2svh, 21px); }
-  .info dd, .novels .genre { font-size: clamp(24px, 2.1svh, 38px); }
+  .status,
+  .contact-note {
+    font-size: clamp(17px, 1.5svh, 28px);
+    line-height: 1.7;
+  }
+  .info dt,
+  .status dt {
+    font-size: clamp(14px, 1.2svh, 21px);
+  }
+  .info dd,
+  .novels .genre {
+    font-size: clamp(24px, 2.1svh, 38px);
+  }
 }
 
 /* 作品進場，和首屏同一套邏輯：作品名先到，斜線劈下，封面由上往下露出，其他文字由左掃開，前後重疊。
      is-entering 第一次捲到這一段（完整版，再加上欄名牌和名冊）；is-swapping 從名冊換作品（順序和速度都一樣）
      is-waiting 這一段不在畫面中間、或段落裡的這個部分還沒捲到，暫停（home.js）。時間都乘上 --s，寬螢幕稍慢 */
-:is(.is-entering, .is-swapping) { --s: .7s; }
-@media (min-width: 1280px) and (min-aspect-ratio: 29/20) { :is(.is-entering, .is-swapping) { --s: .85s; } }
-.is-waiting, .is-waiting *, .is-waiting ::before, .is-waiting ::after { animation-play-state: paused !important; }
+:is(.is-entering, .is-swapping) {
+  --s: 0.7s;
+}
+@media (min-width: 1280px) and (min-aspect-ratio: 29/20) {
+  :is(.is-entering, .is-swapping) {
+    --s: 0.85s;
+  }
+}
+.is-waiting,
+.is-waiting *,
+.is-waiting ::before,
+.is-waiting ::after {
+  animation-play-state: paused !important;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .is-entering .plate { animation: wipe-right calc(0.4 * var(--s)) var(--ease) both; }
-  .games:is(.is-entering, .is-swapping) .is-on h3 { animation: rise calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
-  .games:is(.is-entering, .is-swapping) .is-on .ground { transform-origin: left; animation: grow-x calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
-  .games:is(.is-entering, .is-swapping) .is-on .cover::after { animation: wipe-down calc(0.6 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
-  .games:is(.is-entering, .is-swapping) .is-on .cover img { animation: wipe-down calc(0.8 * var(--s)) cubic-bezier(.6, 0, .3, 1) calc(0.5 * var(--s)) both; }
-  .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(1) { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.65 * var(--s)) both; }
-  .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(2) { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.73 * var(--s)) both; }
-  .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(3) { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.81 * var(--s)) both; }
-  .games:is(.is-entering, .is-swapping) .is-on .info { animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.9 * var(--s)) both; }
-  .novels:is(.is-entering, .is-swapping) .is-on h3 { animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
-  .novels:is(.is-entering, .is-swapping) .stage-field { animation: plane-open calc(0.8 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
-  .novels:is(.is-entering, .is-swapping) .is-on .genre { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.45 * var(--s)) both; }
-  .novels:is(.is-entering, .is-swapping) .is-on .cover { animation: wipe-down calc(0.8 * var(--s)) cubic-bezier(.6, 0, .3, 1) calc(0.7 * var(--s)) both; }
-  .novels:is(.is-entering, .is-swapping) .is-on .synopsis { animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.8 * var(--s)) both; }
-  .is-entering .roster { animation: wipe-right calc(0.6 * var(--s)) var(--ease) calc(1 * var(--s)) both; }
+  .is-entering .plate {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) both;
+  }
+  .games:is(.is-entering, .is-swapping) .is-on h3 {
+    animation: rise calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both;
+  }
+  .games:is(.is-entering, .is-swapping) .is-on .ground {
+    transform-origin: left;
+    animation: grow-x calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both;
+  }
+  .games:is(.is-entering, .is-swapping) .is-on .cover::after {
+    animation: wipe-down calc(0.6 * var(--s)) var(--ease) calc(0.2 * var(--s)) both;
+  }
+  .games:is(.is-entering, .is-swapping) .is-on .cover img {
+    animation: wipe-down calc(0.8 * var(--s)) cubic-bezier(0.6, 0, 0.3, 1) calc(0.5 * var(--s)) both;
+  }
+  .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(1) {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.65 * var(--s)) both;
+  }
+  .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(2) {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.73 * var(--s)) both;
+  }
+  .games:is(.is-entering, .is-swapping) .is-on .tagline > span:nth-child(3) {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.81 * var(--s)) both;
+  }
+  .games:is(.is-entering, .is-swapping) .is-on .info {
+    animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.9 * var(--s)) both;
+  }
+  .novels:is(.is-entering, .is-swapping) .is-on h3 {
+    animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both;
+  }
+  .novels:is(.is-entering, .is-swapping) .stage-field {
+    animation: plane-open calc(0.8 * var(--s)) var(--ease) calc(0.2 * var(--s)) both;
+  }
+  .novels:is(.is-entering, .is-swapping) .is-on .genre {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.45 * var(--s)) both;
+  }
+  .novels:is(.is-entering, .is-swapping) .is-on .cover {
+    animation: wipe-down calc(0.8 * var(--s)) cubic-bezier(0.6, 0, 0.3, 1) calc(0.7 * var(--s)) both;
+  }
+  .novels:is(.is-entering, .is-swapping) .is-on .synopsis {
+    animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.8 * var(--s)) both;
+  }
+  .is-entering .roster {
+    animation: wipe-right calc(0.6 * var(--s)) var(--ease) calc(1 * var(--s)) both;
+  }
 }
 /* 關於：柯青 → Lv. 從地平線長出、數字從 1 數到 23（home.js）→ 的村人A → 頭像 → 狀態欄往下展開 → 各欄依序掃開 */
 @media (prefers-reduced-motion: no-preference) {
-  .about.is-entering .level span:first-child { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
-  .about.is-entering .level b { animation: rise calc(0.5 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
-  .about.is-entering .level span:last-child { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(0.55 * var(--s)) both; }
-  .about.is-entering .avatar { animation: wipe-down calc(0.6 * var(--s)) var(--ease) calc(0.35 * var(--s)) both; }
-  .about.is-entering .status { animation: wipe-down calc(0.7 * var(--s)) var(--ease) calc(0.5 * var(--s)) both; }
-  .about.is-entering .bio { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(0.85 * var(--s)) both; }
-  .about.is-entering .titles dt { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.93 * var(--s)) both; }
+  .about.is-entering .level span:first-child {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.1 * var(--s)) both;
+  }
+  .about.is-entering .level b {
+    animation: rise calc(0.5 * var(--s)) var(--ease) calc(0.2 * var(--s)) both;
+  }
+  .about.is-entering .level span:last-child {
+    animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(0.55 * var(--s)) both;
+  }
+  .about.is-entering .avatar {
+    animation: wipe-down calc(0.6 * var(--s)) var(--ease) calc(0.35 * var(--s)) both;
+  }
+  .about.is-entering .status {
+    animation: wipe-down calc(0.7 * var(--s)) var(--ease) calc(0.5 * var(--s)) both;
+  }
+  .about.is-entering .bio {
+    animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(0.85 * var(--s)) both;
+  }
+  .about.is-entering .titles dt {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.93 * var(--s)) both;
+  }
   /* 字磚由左到右依序展開。--at 是它在整排裡的位置（0～1），所以不論幾個，都在 .36 秒內全部開始 */
-  .about.is-entering .chip { animation: chip-open calc(0.4 * var(--s)) var(--ease) calc((1 + .36 * var(--at)) * var(--s)) both; }
-  .about.is-entering .gear dt { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(1.01 * var(--s)) both; }
-  .about.is-entering .skills { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(1.17 * var(--s)) both; }
-  .about.is-entering .loot { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(1.25 * var(--s)) both; }
-  .about.is-entering .gear dd > span { animation: rise calc(0.5 * var(--s)) var(--ease) calc(1.05 * var(--s)) both; }
-  .about.is-entering .gear dd > span:nth-child(2) { animation-delay: calc(1.15 * var(--s)); }
-  .about.is-entering .gear dd::after { animation: wipe-down calc(0.45 * var(--s)) var(--ease) calc(1.05 * var(--s)) both; }
+  .about.is-entering .chip {
+    animation: chip-open calc(0.4 * var(--s)) var(--ease) calc((1 + 0.36 * var(--at)) * var(--s))
+      both;
+  }
+  .about.is-entering .gear dt {
+    animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(1.01 * var(--s)) both;
+  }
+  .about.is-entering .skills {
+    animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(1.17 * var(--s)) both;
+  }
+  .about.is-entering .loot {
+    animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(1.25 * var(--s)) both;
+  }
+  .about.is-entering .gear dd > span {
+    animation: rise calc(0.5 * var(--s)) var(--ease) calc(1.05 * var(--s)) both;
+  }
+  .about.is-entering .gear dd > span:nth-child(2) {
+    animation-delay: calc(1.15 * var(--s));
+  }
+  .about.is-entering .gear dd::after {
+    animation: wipe-down calc(0.45 * var(--s)) var(--ease) calc(1.05 * var(--s)) both;
+  }
 }
-@media (max-width: 719px) { .about.is-entering .bio { animation: none; } }   /* 手機的自介在白底上，跟著狀態欄一起展開 */
-@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {   /* 手機的斜線和色面是用裁切做的，從斜線的形狀展開 */
-  .games:is(.is-entering, .is-swapping) .is-on .cover::after { animation: none; }
-  .games:is(.is-entering, .is-swapping) .is-on .cover::before { animation: cover-slash calc(0.6 * var(--s)) var(--ease) calc(0.2 * var(--s)) both; }
+@media (max-width: 719px) {
+  .about.is-entering .bio {
+    animation: none;
+  }
+} /* 手機的自介在白底上，跟著狀態欄一起展開 */
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+  /* 手機的斜線和色面是用裁切做的，從斜線的形狀展開 */
+  .games:is(.is-entering, .is-swapping) .is-on .cover::after {
+    animation: none;
+  }
+  .games:is(.is-entering, .is-swapping) .is-on .cover::before {
+    animation: cover-slash calc(0.6 * var(--s)) var(--ease) calc(0.2 * var(--s)) both;
+  }
 }
 /* 斜線先劈到底，梅紫再往右展開 */
 @keyframes plane-open {
-  from { clip-path: inset(0 calc(100% - var(--bw)) 100% 0); }
-  45% { clip-path: inset(0 calc(100% - var(--bw)) 0 0); }
-  to { clip-path: inset(0); }
+  from {
+    clip-path: inset(0 calc(100% - var(--bw)) 100% 0);
+  }
+  45% {
+    clip-path: inset(0 calc(100% - var(--bw)) 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }
 @keyframes cover-slash {
   from {
     clip-path: polygon(
-      calc(var(--x) + var(--d) - 16px) 0, calc(var(--x) + var(--d)) 0,
-      calc(var(--x) + var(--d)) 0, calc(var(--x) + var(--d) - 16px) 0
+      calc(var(--x) + var(--d) - 16px) 0,
+      calc(var(--x) + var(--d)) 0,
+      calc(var(--x) + var(--d)) 0,
+      calc(var(--x) + var(--d) - 16px) 0
     );
   }
 }
 
 /* ---------- 關於：狀態畫面 ----------
    整句「柯青，Lv.23的村人A。」站在地平線上，下面是深紫的狀態欄 */
-.level b { font-weight: 800; line-height: .74; letter-spacing: -.045em; }
-.status { background: var(--signal); color: var(--white); }
-.status dt { color: var(--mist); font-weight: 500; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .06em; }
-.gear dd { position: relative; display: grid; grid-template-columns: 1fr 1fr; font-weight: 900; }
-.gear b { display: block; font-weight: 800; font-variation-settings: "wdth" 62; letter-spacing: -.03em; }
-.gear dd::after { content: ""; position: absolute; background: var(--marker); transform: skewX(-21.8deg); }
-.skills dd, .loot dd { font-weight: 900; }
-/* 稱號：斜切字磚，一次選一個。說明疊在同一格，先保留最長那則的高度 */
-.chips { display: flex; flex-wrap: wrap; gap: 6px 0; }
-.chip {
-  --h: 2.6em; --cut: calc(var(--h) * .4);   /* 高，和斜邊的水平位移 */
-  height: var(--h); padding: 0 calc(var(--cut) + .31em); margin-right: calc(.44em - var(--cut));
-  background: var(--dim-signal); color: var(--white);
-  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
-  font-weight: 900; font-size: 17px; line-height: 1; white-space: nowrap;
+.level b {
+  font-weight: 800;
+  line-height: 0.74;
+  letter-spacing: -0.045em;
 }
-.chip:hover, .chip:focus-visible { outline: 0; background: var(--white); color: var(--ink); }
-.chip[aria-pressed="true"] { background: var(--marker); color: var(--ink); }
-.title-desc { display: grid; margin-top: 14px; }
-.js .title-desc p { grid-area: 1 / 1; visibility: hidden; }
-.js .title-desc p.is-on { visibility: visible; }
-@keyframes chip-open {   /* 沿著自己的斜邊展開，終點就是字磚原本的裁切。寬度為 0 時的處理同 field-open */
-  from { clip-path: polygon(var(--cut) 0, var(--cut) 0, 0 100%, 0 100%); opacity: 0; }
-  .1% { opacity: 1; }
+.status {
+  background: var(--signal);
+  color: var(--white);
+}
+.status dt {
+  color: var(--mist);
+  font-weight: 500;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+}
+.gear dd {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  font-weight: 900;
+}
+.gear b {
+  display: block;
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.03em;
+}
+.gear dd::after {
+  content: "";
+  position: absolute;
+  background: var(--marker);
+  transform: skewX(-21.8deg);
+}
+.skills dd,
+.loot dd {
+  font-weight: 900;
+}
+/* 稱號：斜切字磚，一次選一個。說明疊在同一格，先保留最長那則的高度 */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+}
+.chip {
+  --h: 2.6em;
+  --cut: calc(var(--h) * 0.4); /* 高，和斜邊的水平位移 */
+  height: var(--h);
+  padding: 0 calc(var(--cut) + 0.31em);
+  margin-right: calc(0.44em - var(--cut));
+  background: var(--dim-signal);
+  color: var(--white);
+  clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  font-weight: 900;
+  font-size: 17px;
+  line-height: 1;
+  white-space: nowrap;
+}
+.chip:hover,
+.chip:focus-visible {
+  outline: 0;
+  background: var(--white);
+  color: var(--ink);
+}
+.chip[aria-pressed="true"] {
+  background: var(--marker);
+  color: var(--ink);
+}
+.title-desc {
+  display: grid;
+  margin-top: 14px;
+}
+.js .title-desc p {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.js .title-desc p.is-on {
+  visibility: visible;
+}
+@keyframes chip-open {
+  /* 沿著自己的斜邊展開，終點就是字磚原本的裁切。寬度為 0 時的處理同 field-open */
+  from {
+    clip-path: polygon(var(--cut) 0, var(--cut) 0, 0 100%, 0 100%);
+    opacity: 0;
+  }
+  .1% {
+    opacity: 1;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .title-desc p.is-on { animation: wipe-right .2s var(--ease) both; }
+  .title-desc p.is-on {
+    animation: wipe-right 0.2s var(--ease) both;
+  }
   /* 進場時是同一個動畫，只改時間：進場結束後才不會再播一次 */
-  .about.is-entering .title-desc p.is-on { animation-duration: calc(0.4 * var(--s)); animation-delay: calc(1.3 * var(--s)); }
+  .about.is-entering .title-desc p.is-on {
+    animation-duration: calc(0.4 * var(--s));
+    animation-delay: calc(1.3 * var(--s));
+  }
 }
 
 @media (max-width: 719px) {
-  .avatar { position: absolute; right: 0; top: 0; width: 116px; height: auto; }
-  .level { margin: 28px var(--pad) 0; font-size: var(--fs-title); line-height: 1.2; white-space: nowrap; }
-  .level span, .level b { display: block; }
-  .level b { margin: 26px 0 0 -5px; font-size: calc((100cqw - 2 * var(--pad)) * .414); }
-  .level b + span { margin-right: calc(var(--pad) * -1); padding-top: 12px; border-top: 2px solid var(--ink); }
-  /* 上緣墊紙白：梅紫才不會從自介後面透出細線 */
-  .status { flex: 1; padding-bottom: 30px; background: linear-gradient(var(--paper) 9px, var(--signal) 9px); }
-  .bio { padding: 12px var(--pad) 40px; margin-bottom: 22px; background: var(--paper); color: var(--ink); }
-  .status dt, .title-desc, .loot dd { padding: 0 var(--pad); }
-  .status dl > div + div { margin-top: 22px; }
-  .chips { margin-top: 8px; padding: 0 var(--pad) 0 8px; }
-  .chip { --h: 44px; font-size: var(--fs-body); }   /* 字縮小，點按的高度不變 */
-  .gear dd { margin-top: 4px; }
-  .gear dd > span { padding-left: var(--pad); font-size: var(--fs-lead); line-height: 1.3; }
-  .gear dd > span:nth-child(2n) { padding-left: 34px; }
-  .gear b { margin-bottom: 8px; font-size: 92px; line-height: .86; }
-  .gear dd::after { left: 50%; top: 4px; bottom: 0; width: 8px; }
-  .skills dd {
-    display: flex; flex-wrap: wrap; gap: 6px; padding: 4px calc(var(--pad) - 10px);
-    font-size: var(--fs-lead); line-height: 1.4; white-space: nowrap;
+  .avatar {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 116px;
+    height: auto;
   }
-  .loot dd { margin-top: 4px; font-size: var(--fs-lead); line-height: 1.4; }
+  .level {
+    margin: 28px var(--pad) 0;
+    font-size: var(--fs-title);
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  .level span,
+  .level b {
+    display: block;
+  }
+  .level b {
+    margin: 26px 0 0 -5px;
+    font-size: calc((100cqw - 2 * var(--pad)) * 0.414);
+  }
+  .level b + span {
+    margin-right: calc(var(--pad) * -1);
+    padding-top: 12px;
+    border-top: 2px solid var(--ink);
+  }
+  /* 上緣墊紙白：梅紫才不會從自介後面透出細線 */
+  .status {
+    flex: 1;
+    padding-bottom: 30px;
+    background: linear-gradient(var(--paper) 9px, var(--signal) 9px);
+  }
+  .bio {
+    padding: 12px var(--pad) 40px;
+    margin-bottom: 22px;
+    background: var(--paper);
+    color: var(--ink);
+  }
+  .status dt,
+  .title-desc,
+  .loot dd {
+    padding: 0 var(--pad);
+  }
+  .status dl > div + div {
+    margin-top: 22px;
+  }
+  .chips {
+    margin-top: 8px;
+    padding: 0 var(--pad) 0 8px;
+  }
+  .chip {
+    --h: 44px;
+    font-size: var(--fs-body);
+  } /* 字縮小，點按的高度不變 */
+  .gear dd {
+    margin-top: 4px;
+  }
+  .gear dd > span {
+    padding-left: var(--pad);
+    font-size: var(--fs-lead);
+    line-height: 1.3;
+  }
+  .gear dd > span:nth-child(2n) {
+    padding-left: 34px;
+  }
+  .gear b {
+    margin-bottom: 8px;
+    font-size: 92px;
+    line-height: 0.86;
+  }
+  .gear dd::after {
+    left: 50%;
+    top: 4px;
+    bottom: 0;
+    width: 8px;
+  }
+  .skills dd {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 4px calc(var(--pad) - 10px);
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+    white-space: nowrap;
+  }
+  .loot dd {
+    margin-top: 4px;
+    font-size: var(--fs-lead);
+    line-height: 1.4;
+  }
   /* 短文只在標點換行，不會把詞拆開；一句超過一行時才從中間斷 */
-  .bio, .title-desc p, .info > p, .contact-note, .dev-band p { word-break: keep-all; overflow-wrap: anywhere; }
+  .bio,
+  .title-desc p,
+  .info > p,
+  .contact-note,
+  .dev-band p {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
 }
 @media (min-width: 720px) {
-  .avatar { position: absolute; right: 0; top: 0; width: clamp(116px, min(24cqw, 20svh), 240px); height: auto; }
-  .level {
-    --l: calc((100cqw - 2 * var(--pad)) * .2335);   /* Lv.23 的字級：整句剛好撐滿一行 */
-    margin-top: auto; padding: 0 var(--pad); border-bottom: 2px solid var(--ink);
-    display: flex; align-items: flex-end; justify-content: space-between;
-    font-size: calc(var(--l) * .225); line-height: 1; white-space: nowrap;
+  .avatar {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: clamp(116px, min(24cqw, 20svh), 240px);
+    height: auto;
   }
-  .level span { padding-bottom: .14em; }
-  .level span:first-child { margin-right: -.42em; }
-  .level span:last-child { margin-right: -.5em; }
-  .level b { margin-bottom: -.028em; font-size: var(--l); }
+  .level {
+    --l: calc((100cqw - 2 * var(--pad)) * 0.2335); /* Lv.23 的字級：整句剛好撐滿一行 */
+    margin-top: auto;
+    padding: 0 var(--pad);
+    border-bottom: 2px solid var(--ink);
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    font-size: calc(var(--l) * 0.225);
+    line-height: 1;
+    white-space: nowrap;
+  }
+  .level span {
+    padding-bottom: 0.14em;
+  }
+  .level span:first-child {
+    margin-right: -0.42em;
+  }
+  .level span:last-child {
+    margin-right: -0.5em;
+  }
+  .level b {
+    margin-bottom: -0.028em;
+    font-size: var(--l);
+  }
   .status {
-    min-height: 56svh; padding: clamp(32px, 5svh, 72px) var(--pad);
-    display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto auto;
+    min-height: 56svh;
+    padding: clamp(32px, 5svh, 72px) var(--pad);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: 1fr auto auto;
     gap: 28px clamp(24px, 2vw, 40px);
   }
-  .status dl { display: contents; }
-  .bio { grid-area: 1 / 1 / 2 / 7; }
-  .titles { grid-area: 1 / 7 / 2 / -1; }
-  .gear { grid-area: 2 / 1 / 4 / 7; }
-  .skills { grid-area: 2 / 7 / 3 / -1; }
-  .loot { grid-area: 3 / 7 / 4 / -1; }
-  .chips { margin: 10px 0 0 -4px; }
-  .gear b { margin: 6px 0 6px -.04em; font-size: clamp(72px, min(13cqw, 13svh), 170px); line-height: .9; }
-  .gear dd::after { left: calc(50% - 40px); top: 10px; bottom: 36px; width: 5px; }
-  .skills dd, .loot dd { font-size: 1.2em; line-height: 1.5; }
-  .skills dd { margin-left: -.5em; }
-  .skills span { display: block; }
+  .status dl {
+    display: contents;
+  }
+  .bio {
+    grid-area: 1 / 1 / 2 / 7;
+  }
+  .titles {
+    grid-area: 1 / 7 / 2 / -1;
+  }
+  .gear {
+    grid-area: 2 / 1 / 4 / 7;
+  }
+  .skills {
+    grid-area: 2 / 7 / 3 / -1;
+  }
+  .loot {
+    grid-area: 3 / 7 / 4 / -1;
+  }
+  .chips {
+    margin: 10px 0 0 -4px;
+  }
+  .gear b {
+    margin: 6px 0 6px -0.04em;
+    font-size: clamp(72px, min(13cqw, 13svh), 170px);
+    line-height: 0.9;
+  }
+  .gear dd::after {
+    left: calc(50% - 40px);
+    top: 10px;
+    bottom: 36px;
+    width: 5px;
+  }
+  .skills dd,
+  .loot dd {
+    font-size: 1.2em;
+    line-height: 1.5;
+  }
+  .skills dd {
+    margin-left: -0.5em;
+  }
+  .skills span {
+    display: block;
+  }
 }
 @media (min-width: 1280px) {
-  .avatar { width: clamp(116px, min(14cqw, 23svh), 340px); }
-  .status { grid-template-rows: auto 1fr; padding: clamp(36px, 6.4svh, 96px) var(--pad); min-height: 36svh; row-gap: 20px; }
-  .bio { grid-area: 1 / 1 / 3 / 4; }
-  .titles { grid-area: 1 / 4 / 3 / 8; }
-  .gear { grid-area: 1 / 8 / 3 / 11; }
-  .skills { grid-area: 1 / 11 / 2 / -1; }
-  .loot { grid-area: 2 / 11 / 3 / -1; }
-  .loot dd { font-size: 1.1em; word-break: keep-all; }
-  .gear b { font-size: clamp(72px, min(8cqw, 17svh), 220px); }
-  .gear dd::after { left: calc(50% - 26px); width: 6px; }
+  .avatar {
+    width: clamp(116px, min(14cqw, 23svh), 340px);
+  }
+  .status {
+    grid-template-rows: auto 1fr;
+    padding: clamp(36px, 6.4svh, 96px) var(--pad);
+    min-height: 36svh;
+    row-gap: 20px;
+  }
+  .bio {
+    grid-area: 1 / 1 / 3 / 4;
+  }
+  .titles {
+    grid-area: 1 / 4 / 3 / 8;
+  }
+  .gear {
+    grid-area: 1 / 8 / 3 / 11;
+  }
+  .skills {
+    grid-area: 1 / 11 / 2 / -1;
+  }
+  .loot {
+    grid-area: 2 / 11 / 3 / -1;
+  }
+  .loot dd {
+    font-size: 1.1em;
+    word-break: keep-all;
+  }
+  .gear b {
+    font-size: clamp(72px, min(8cqw, 17svh), 220px);
+  }
+  .gear dd::after {
+    left: calc(50% - 26px);
+    width: 6px;
+  }
 }
 /* 超過四件裝備時改成一般字級的清單 */
-.gear dd:has(span:nth-child(5)) { gap: 4px 16px; }
-.gear dd:has(span:nth-child(5))::after { display: none; }
-.gear dd:has(span:nth-child(5)) > span {
-  display: flex; align-items: baseline; gap: 8px; padding-left: var(--g0, 0px); font-size: 16px;
+.gear dd:has(span:nth-child(5)) {
+  gap: 4px 16px;
 }
-.gear dd:has(span:nth-child(5)) b { margin: 0; font-size: 32px; line-height: 1.2; }
+.gear dd:has(span:nth-child(5))::after {
+  display: none;
+}
+.gear dd:has(span:nth-child(5)) > span {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-left: var(--g0, 0px);
+  font-size: 16px;
+}
+.gear dd:has(span:nth-child(5)) b {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.2;
+}
 @media (max-width: 719px) {
-  .gear dd { --g0: var(--pad); }
-  .skills dd:has(span:nth-child(5)) { gap: 2px 4px; }
+  .gear dd {
+    --g0: var(--pad);
+  }
+  .skills dd:has(span:nth-child(5)) {
+    gap: 2px 4px;
+  }
 }
 
 /* ---------- 聯絡：發射台 ----------
    標誌放大，平台（L 的橫畫）就是電波按鈕，座右銘放在 C 的開口裡。
    --u：標誌座標的 1 單位。發射台裡的位置和大小都是標誌座標，乘上 --u */
-.contact { z-index: 0; overflow: clip visible; }
+.contact {
+  z-index: 0;
+  overflow: clip visible;
+}
 .mail {
-  display: block; width: max-content; border-bottom: 6px solid var(--marker);
-  font-weight: 800; font-variation-settings: "wdth" 62; white-space: nowrap; text-decoration: none;
+  display: block;
+  width: max-content;
+  border-bottom: 6px solid var(--marker);
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  white-space: nowrap;
+  text-decoration: none;
 }
-.mail:hover { color: var(--ink); background: var(--marker); }
+.mail:hover {
+  color: var(--ink);
+  background: var(--marker);
+}
 /* 三個同樣大小的方塊，和封面的入口同一套：主要動作黑底，其餘黑框 */
-.contact-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.contact-acts > *, .contact .repos a { height: 52px; }
-.contact .repos li { display: grid; }
-.copy { background: var(--ink); color: var(--white); font-weight: 700; }
-.copy:hover, .copy.is-done { background: var(--marker); color: var(--ink); }
-.contact .repos { display: contents; }
-.contact .repos a {
-  display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: inset 0 0 0 2px currentColor;
-  font-weight: 700; text-decoration: none;
+.contact-acts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
 }
-.contact .repos a:hover { background: var(--marker); color: var(--ink); box-shadow: none; }
-.contact .repos svg { width: 24px; height: 24px; fill: currentColor; }
+.contact-acts > *,
+.contact .repos a {
+  height: 52px;
+}
+.contact .repos li {
+  display: grid;
+}
+.copy {
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 700;
+}
+.copy:hover,
+.copy.is-done {
+  background: var(--marker);
+  color: var(--ink);
+}
+.contact .repos {
+  display: contents;
+}
+.contact .repos a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: inset 0 0 0 2px currentColor;
+  font-weight: 700;
+  text-decoration: none;
+}
+.contact .repos a:hover {
+  background: var(--marker);
+  color: var(--ink);
+  box-shadow: none;
+}
+.contact .repos svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
 
 /* 發射台：左緣是標誌畫布的左緣，右緣是平台的右緣 */
-.launcher { position: relative; width: calc(360.2 * var(--u)); height: calc(372 * var(--u)); }
-.signal {
-  position: absolute; right: calc(-48.7 * var(--u)); bottom: calc(-37 * var(--u));
-  width: calc(408.9 * var(--u)); height: calc(408.9 * var(--u)); max-width: none;
-  overflow: visible; pointer-events: none;
+.launcher {
+  position: relative;
+  width: calc(360.2 * var(--u));
+  height: calc(372 * var(--u));
 }
-.signal .wedge { transform-box: fill-box; transform-origin: 8% 100%; }   /* 天線從平台上的根部伸縮 */
-.signal .ring { transform-box: view-box; transform-origin: 200px 190px; }   /* 繞 C 的圓心轉 */
-.signal .bar { stroke: var(--rule); transform-box: view-box; transform-origin: 300px -18.5px; }   /* 充能訊號弧：空槽是細線色 */
-.signal .bar.on { stroke: currentColor; }
+.signal {
+  position: absolute;
+  right: calc(-48.7 * var(--u));
+  bottom: calc(-37 * var(--u));
+  width: calc(408.9 * var(--u));
+  height: calc(408.9 * var(--u));
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+}
+.signal .wedge {
+  transform-box: fill-box;
+  transform-origin: 8% 100%;
+} /* 天線從平台上的根部伸縮 */
+.signal .ring {
+  transform-box: view-box;
+  transform-origin: 200px 190px;
+} /* 繞 C 的圓心轉 */
+.signal .bar {
+  stroke: var(--rule);
+  transform-box: view-box;
+  transform-origin: 300px -18.5px;
+} /* 充能訊號弧：空槽是細線色 */
+.signal .bar.on {
+  stroke: currentColor;
+}
 
 /* 透明的按鈕疊在平台上，中線對齊，比看得到的平台高，比較好按 */
 .signal-btn {
-  position: absolute; right: 0; bottom: calc(70.7 * var(--u) - max(26px, 17 * var(--u)));
-  width: calc(199.5 * var(--u)); height: max(52px, 34 * var(--u)); color: var(--white); touch-action: manipulation;
-  font-weight: 900; font-size: clamp(14px, 18 * var(--u), 30px); line-height: 1; white-space: nowrap;
-  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;   /* 可以長按蓄力，不要選到字 */
+  position: absolute;
+  right: 0;
+  bottom: calc(70.7 * var(--u) - max(26px, 17 * var(--u)));
+  width: calc(199.5 * var(--u));
+  height: max(52px, 34 * var(--u));
+  color: var(--white);
+  touch-action: manipulation;
+  font-weight: 900;
+  font-size: clamp(14px, 18 * var(--u), 30px);
+  line-height: 1;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none; /* 可以長按蓄力，不要選到字 */
 }
-.signal-btn:hover { color: var(--marker); }
-.signal-btn:active { transform: translateY(3px); }
+.signal-btn:hover {
+  color: var(--marker);
+}
+.signal-btn:active {
+  transform: translateY(3px);
+}
 /* 計數器在 C 的內緣和天線之間，和圓心同高，像儀表的讀數，不會碰到標誌外面的字 */
 .signal-count {
-  position: absolute; left: calc(130 * var(--u)); top: calc(241 * var(--u)); translate: -50% -50%;
-  font-weight: 800; font-variation-settings: "wdth" 62; font-size: calc(44 * var(--u)); line-height: 1;
-  letter-spacing: -.03em; font-variant-numeric: tabular-nums;
+  position: absolute;
+  left: calc(130 * var(--u));
+  top: calc(241 * var(--u));
+  translate: -50% -50%;
+  font-weight: 800;
+  font-variation-settings: "wdth" 62;
+  font-size: calc(44 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* 座右銘和宇宙的回話在同一個位置。左緣跟著天線的斜邊走：字越大、佔得越高，就越往右讓 */
-.motto, .signal-reply {
-  position: absolute; left: calc(229.6 * var(--u) + 2.32em); bottom: calc(103 * var(--u));
-  font-weight: 900; font-size: clamp(13px, 14.5 * var(--u), 30px); line-height: 1.45;
+.motto,
+.signal-reply {
+  position: absolute;
+  left: calc(229.6 * var(--u) + 2.32em);
+  bottom: calc(103 * var(--u));
+  font-weight: 900;
+  font-size: clamp(13px, 14.5 * var(--u), 30px);
+  line-height: 1.45;
 }
-.motto { white-space: nowrap; }
-.motto span { margin-left: -.5em; }   /* 上引號的左半邊是空白，往左收掉 */
-.signal-reply { right: calc(12px - var(--pad)); text-wrap: balance; word-break: keep-all; }
-.signal-reply span { display: inline-block; }   /* 署名不拆開 */
-.signal-song { display: inline-block; text-decoration: underline 2px var(--marker); }
-.launcher:has(.signal-reply:not(:empty)) .motto { visibility: hidden; }   /* 宇宙回話後取代座右銘 */
+.motto {
+  white-space: nowrap;
+}
+.motto span {
+  margin-left: -0.5em;
+} /* 上引號的左半邊是空白，往左收掉 */
+.signal-reply {
+  right: calc(12px - var(--pad));
+  text-wrap: balance;
+  word-break: keep-all;
+}
+.signal-reply span {
+  display: inline-block;
+} /* 署名不拆開 */
+.signal-song {
+  display: inline-block;
+  text-decoration: underline 2px var(--marker);
+}
+.launcher:has(.signal-reply:not(:empty)) .motto {
+  visibility: hidden;
+} /* 宇宙回話後取代座右銘 */
 /* 圓環轉過時，在文字後面挖開 */
-.is-spinning :is(.motto, .signal-reply) { isolation: isolate; }
-.is-spinning :is(.motto, .signal-reply:not(:empty))::before {
-  content: ""; position: absolute; z-index: -1; inset: -.4em -.7em -.4em 0; background: var(--paper);
+.is-spinning :is(.motto, .signal-reply) {
+  isolation: isolate;
 }
-.is-answered.is-spinning :is(.motto, .signal-reply)::before { background: var(--signal); }
+.is-spinning :is(.motto, .signal-reply:not(:empty))::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.4em -0.7em -0.4em 0;
+  background: var(--paper);
+}
+.is-answered.is-spinning :is(.motto, .signal-reply)::before {
+  background: var(--signal);
+}
 
 /* 宇宙的回答（第 500 次）：聯絡區換成深梅紫底，之後不會變回去 */
-.contact-flood { position: absolute; inset: 0; z-index: -1; background: var(--signal); pointer-events: none; }
-.contact.is-answered { color: var(--white); transition: color .4s; }
-.is-answered .signal-btn { color: var(--ink); }
-.is-answered .copy:not(.is-done, :hover) { background: var(--white); color: var(--ink); }
+.contact-flood {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--signal);
+  pointer-events: none;
+}
+.contact.is-answered {
+  color: var(--white);
+  transition: color 0.4s;
+}
+.is-answered .signal-btn {
+  color: var(--ink);
+}
+.is-answered .copy:not(.is-done, :hover) {
+  background: var(--white);
+  color: var(--ink);
+}
 
 /* 進場：信箱先到，平台由左展開，圓環從平台右端繞到天線，天線由平台往上伸出，再來是按鈕和文字 */
-@keyframes ring-draw { from { stroke-dasharray: 0 880; } to { stroke-dasharray: 880 0; } }   /* 880：圓周，2π × 140 */
+@keyframes ring-draw {
+  from {
+    stroke-dasharray: 0 880;
+  }
+  to {
+    stroke-dasharray: 880 0;
+  }
+} /* 880：圓周，2π × 140 */
 @media (prefers-reduced-motion: no-preference) {
-  .contact.is-entering .mail { animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both; }
-  .contact.is-entering .deck { animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(0.3 * var(--s)) both; }
-  .contact.is-entering .ring { animation: ring-draw calc(0.8 * var(--s)) var(--ease) calc(0.4 * var(--s)) both; }
-  .contact.is-entering .wedge { animation: wipe-up calc(0.5 * var(--s)) var(--ease) calc(0.75 * var(--s)) both; }
-  .contact.is-entering .signal-btn { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.7 * var(--s)) both; }
-  .contact.is-entering .motto { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(1 * var(--s)) both; }
-  .contact.is-entering .copy { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.55 * var(--s)) both; }
-  .contact.is-entering .repos li { animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.63 * var(--s)) both; }
-  .contact.is-entering .repos li + li { animation-delay: calc(.71 * var(--s)); }
-  .contact.is-entering .contact-note { animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.85 * var(--s)) both; }
+  .contact.is-entering .mail {
+    animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.1 * var(--s)) both;
+  }
+  .contact.is-entering .deck {
+    animation: wipe-right calc(0.45 * var(--s)) var(--ease) calc(0.3 * var(--s)) both;
+  }
+  .contact.is-entering .ring {
+    animation: ring-draw calc(0.8 * var(--s)) var(--ease) calc(0.4 * var(--s)) both;
+  }
+  .contact.is-entering .wedge {
+    animation: wipe-up calc(0.5 * var(--s)) var(--ease) calc(0.75 * var(--s)) both;
+  }
+  .contact.is-entering .signal-btn {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.7 * var(--s)) both;
+  }
+  .contact.is-entering .motto {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(1 * var(--s)) both;
+  }
+  .contact.is-entering .copy {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.55 * var(--s)) both;
+  }
+  .contact.is-entering .repos li {
+    animation: wipe-right calc(0.4 * var(--s)) var(--ease) calc(0.63 * var(--s)) both;
+  }
+  .contact.is-entering .repos li + li {
+    animation-delay: calc(0.71 * var(--s));
+  }
+  .contact.is-entering .contact-note {
+    animation: wipe-right calc(0.5 * var(--s)) var(--ease) calc(0.85 * var(--s)) both;
+  }
 }
 
 /* 衝擊波：蓋過整個畫面 */
-.fx-layer { position: fixed; inset: 0; z-index: 40; overflow: hidden; pointer-events: none; }
-.fx { position: absolute; }
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+.fx {
+  position: absolute;
+}
 /* 電波：在文字下面，往上可以飛出聯絡區，所以「關於」的文字也要在它上面 */
-.wave-layer { position: absolute; z-index: -1; inset: -100vh 0 0; overflow: clip; pointer-events: none; }
-.wave-layer canvas { position: absolute; left: 0; top: 0; }
-.about :is(.level, .bio, dl > div) { position: relative; z-index: 1; }
+.wave-layer {
+  position: absolute;
+  z-index: -1;
+  inset: -100vh 0 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.wave-layer canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.about :is(.level, .bio, dl > div) {
+  position: relative;
+  z-index: 1;
+}
 
 @media (max-width: 719px) {
   .mail {
-    margin: 34px var(--pad) 0; padding-bottom: 9px;
-    font-size: calc((100cqw - 2 * var(--pad)) * .1296); line-height: 1; letter-spacing: -.012em;   /* .1296：剛好撐滿一行 */
+    margin: 34px var(--pad) 0;
+    padding-bottom: 9px;
+    font-size: calc((100cqw - 2 * var(--pad)) * 0.1296);
+    line-height: 1;
+    letter-spacing: -0.012em; /* .1296：剛好撐滿一行 */
   }
-  .contact-acts { margin: 14px var(--pad) 0; }
-  .copy, .contact .repos a { font-size: var(--fs-body); }
-  .contact .repos a { gap: 6px; }
-  .contact .repos svg { width: 20px; height: 20px; }
+  .contact-acts {
+    margin: 14px var(--pad) 0;
+  }
+  .copy,
+  .contact .repos a {
+    font-size: var(--fs-body);
+  }
+  .contact .repos a {
+    gap: 6px;
+  }
+  .contact .repos svg {
+    width: 20px;
+    height: 20px;
+  }
   .contact-note {
-    order: 1; margin: 22px var(--pad) 0;
-    padding-bottom: calc(29 * var(--u) + 40px);   /* 充能的訊號弧會長到這裡 */
+    order: 1;
+    margin: 22px var(--pad) 0;
+    padding-bottom: calc(29 * var(--u) + 40px); /* 充能的訊號弧會長到這裡 */
   }
   /* 整個標誌放進畫面，再依螢幕高度收小。C 的左緣對齊內文，天線的上方和右邊留空間給電波 */
-  .contact { --u: min((100cqw - 2 * var(--pad)) / 360, max(.82px, 40svh / 372)); }
-  .launcher { order: 2; margin: auto 0 32px calc(var(--pad) - 48.5 * var(--u)); }
-  .signal-reply { right: calc(var(--pad) + 311.7 * var(--u) + 12px - 100cqw); }   /* 回話可以用到畫面右緣前 12px */
+  .contact {
+    --u: min((100cqw - 2 * var(--pad)) / 360, max(0.82px, 40svh / 372));
+  }
+  .launcher {
+    order: 2;
+    margin: auto 0 32px calc(var(--pad) - 48.5 * var(--u));
+  }
+  .signal-reply {
+    right: calc(var(--pad) + 311.7 * var(--u) + 12px - 100cqw);
+  } /* 回話可以用到畫面右緣前 12px */
 }
 @media (max-width: 350px) {
-  .motto, .signal-reply { font-size: 12px; }
-  .contact .repos a { gap: 4px; }
-  .contact .repos svg { width: 18px; height: 18px; }
+  .motto,
+  .signal-reply {
+    font-size: 12px;
+  }
+  .contact .repos a {
+    gap: 4px;
+  }
+  .contact .repos svg {
+    width: 18px;
+    height: 18px;
+  }
 }
 /* 平板和桌機：用格線排，玩具自己佔一格，任何尺寸都不會和文字、按鈕重疊。高度不夠時，這一段會變高 */
 @media (min-width: 720px) {
   .contact {
-    --S: calc(var(--one) - var(--tail, 272px));   /* 這一段的最小高度。--tail 是下面的色帶加頁尾，由 home.js 量 */
-    --lb: clamp(20px, 4vh, 44px);                 /* 標誌到底的距離 */
-    --arc-gap: 10px;                              /* 訊號弧上方至少留的距離 */
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; min-height: var(--S);
+    --S: calc(
+      var(--one) - var(--tail, 272px)
+    ); /* 這一段的最小高度。--tail 是下面的色帶加頁尾，由 home.js 量 */
+    --lb: clamp(20px, 4vh, 44px); /* 標誌到底的距離 */
+    --arc-gap: 10px; /* 訊號弧上方至少留的距離 */
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    min-height: var(--S);
   }
-  .contact .plate { grid-area: plate; }
+  .contact .plate {
+    grid-area: plate;
+  }
   .mail {
-    grid-area: mail; margin-left: calc(var(--pad) - .03em); border-bottom-width: clamp(6px, .5cqw, 10px);
-    line-height: 1.08; letter-spacing: -.02em;
+    grid-area: mail;
+    margin-left: calc(var(--pad) - 0.03em);
+    border-bottom-width: clamp(6px, 0.5cqw, 10px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
   }
   /* 右邊的 24px 是和玩具的最小距離。左欄放不下三個 144px 時，三個一起變窄 */
-  .contact-acts { grid-area: acts; grid-template-columns: repeat(3, minmax(0, 144px)); margin: 24px 24px 0 var(--pad); }
-  .copy, .contact .repos a { font-size: 17px; }
-  .contact-note { grid-area: note; margin: auto 24px var(--lb) var(--pad); }
+  .contact-acts {
+    grid-area: acts;
+    grid-template-columns: repeat(3, minmax(0, 144px));
+    margin: 24px 24px 0 var(--pad);
+  }
+  .copy,
+  .contact .repos a {
+    font-size: 17px;
+  }
+  .contact-note {
+    grid-area: note;
+    margin: auto 24px var(--lb) var(--pad);
+  }
   .launcher {
-    grid-area: toy; align-self: end;
-    margin: calc(29 * var(--u) + var(--arc-gap)) var(--pad) var(--lb) 0;   /* 29：充能的訊號弧比標誌高出的部分 */
+    grid-area: toy;
+    align-self: end;
+    margin: calc(29 * var(--u) + var(--arc-gap)) var(--pad) var(--lb) 0; /* 29：充能的訊號弧比標誌高出的部分 */
   }
 }
 /* 上下排：信箱撐滿一行，玩具在按鈕下面，大小由剩下的高度決定。
@@ -780,81 +2027,201 @@ html:not(.js) .ground { display: none; }
    .78px：和最小的手機一樣大，不再縮小，改成讓這一段變高 */
 @media (min-width: 720px) and (max-width: 1279px) {
   .contact {
-    --arc-gap: 16px;   /* 上面是按鈕 */
-    --u: clamp(.78px,
-      (var(--S) - var(--lb) - var(--arc-gap) - (100cqw - 2 * var(--pad)) * .14 - 178px) / 401,
-      min(1.12px, .128cqw));
+    --arc-gap: 16px; /* 上面是按鈕 */
+    --u: clamp(
+      0.78px,
+      (var(--S) - var(--lb) - var(--arc-gap) - (100cqw - 2 * var(--pad)) * 0.14 - 178px) / 401,
+      min(1.12px, 0.128cqw)
+    );
     grid-template-areas: "plate plate" "mail mail" "acts acts" "note toy";
     grid-template-rows: auto auto auto 1fr;
   }
-  .mail { margin-top: 32px; font-size: calc((100cqw - 2 * var(--pad)) * .1296); }
-  .contact-note { padding-top: 32px; }
+  .mail {
+    margin-top: 32px;
+    font-size: calc((100cqw - 2 * var(--pad)) * 0.1296);
+  }
+  .contact-note {
+    padding-top: 32px;
+  }
 }
 /* 高度不夠上下排：分成兩欄，信箱縮到左欄，玩具用右欄的整個高度。
    寬度不到 800px 時，左欄放不下三個按鈕，維持上下排 */
-@media (min-width: 800px) and (max-width: 1279px) and (max-height: 880px), (min-width: 1000px) and (max-width: 1279px) and (max-height: 940px) {
+@media (min-width: 800px) and (max-width: 1279px) and (max-height: 880px),
+  (min-width: 1000px) and (max-width: 1279px) and (max-height: 940px) {
   .contact {
-    --arc-gap: 10px;   /* 上面沒有東西 */
-    --u: min(.115cqw, (var(--S) - var(--lb) - var(--arc-gap)) / 401);
+    --arc-gap: 10px; /* 上面沒有東西 */
+    --u: min(0.115cqw, (var(--S) - var(--lb) - var(--arc-gap)) / 401);
     grid-template-areas: "plate toy" "mail toy" "acts toy" "note toy";
   }
-  .mail { margin-top: 24px; font-size: calc((100cqw - 2 * var(--pad) - 360 * var(--u) - 40px) * .1296); }
-  .contact-acts { margin-top: 16px; }
-  .contact-note { padding-top: 20px; }
+  .mail {
+    margin-top: 24px;
+    font-size: calc((100cqw - 2 * var(--pad) - 360 * var(--u) - 40px) * 0.1296);
+  }
+  .contact-acts {
+    margin-top: 16px;
+  }
+  .contact-note {
+    padding-top: 20px;
+  }
 }
 /* 桌機：文字靠底，玩具用右欄的整個高度 */
 @media (min-width: 1280px) {
   .contact {
-    --u: min((var(--S) - var(--lb) - var(--arc-gap)) / 401, 2.4px, .094cqw);
+    --u: min((var(--S) - var(--lb) - var(--arc-gap)) / 401, 2.4px, 0.094cqw);
     grid-template-areas: "plate toy" "note toy" "mail toy" "acts toy";
     grid-template-rows: auto 1fr auto auto;
   }
-  .contact-note { max-width: var(--measure); margin-bottom: clamp(20px, 3.4vh, 36px); padding-top: 40px; }
-  .mail { font-size: calc((100cqw - 2 * var(--pad)) * .0735); }
-  .contact-acts { margin-bottom: clamp(32px, 6vh, 64px); }
+  .contact-note {
+    max-width: var(--measure);
+    margin-bottom: clamp(20px, 3.4vh, 36px);
+    padding-top: 40px;
+  }
+  .mail {
+    font-size: calc((100cqw - 2 * var(--pad)) * 0.0735);
+  }
+  .contact-acts {
+    margin-bottom: clamp(32px, 6vh, 64px);
+  }
 }
-@media (max-width: 719px), (min-width: 1280px) { .contact-note span { display: inline-block; } }   /* 一行放不下時，整句換行 */
-@media (min-width: 1280px) and (max-height: 800px) { .contact-note { padding-top: 16px; } }
-@media (min-width: 1280px) and (max-height: 700px) { .contact-acts { margin-block: 16px 20px; } }
+@media (max-width: 719px), (min-width: 1280px) {
+  .contact-note span {
+    display: inline-block;
+  }
+} /* 一行放不下時，整句換行 */
+@media (min-width: 1280px) and (max-height: 800px) {
+  .contact-note {
+    padding-top: 16px;
+  }
+}
+@media (min-width: 1280px) and (max-height: 700px) {
+  .contact-acts {
+    margin-block: 16px 20px;
+  }
+}
 
 /* ---------- 開發技能頁入口：玫瑰粉色帶，右邊的黑塊用主斜線切開 ---------- */
 .dev-band {
-  position: relative; padding: clamp(28px, 3vw, 56px) var(--pad); overflow: clip;
-  display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 8px 24px;
-  background: var(--marker); color: var(--ink); text-decoration: none;
+  position: relative;
+  padding: clamp(28px, 3vw, 56px) var(--pad);
+  overflow: clip;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: 8px 24px;
+  background: var(--marker);
+  color: var(--ink);
+  text-decoration: none;
 }
 .dev-band::after {
-  content: ""; position: absolute; top: 0; bottom: 0; right: -10%; width: 34%;
-  background: var(--ink); transform: skewX(-21.8deg); transition: width .35s var(--ease);
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -10%;
+  width: 34%;
+  background: var(--ink);
+  transform: skewX(-21.8deg);
+  transition: width 0.35s var(--ease);
 }
 .dev-band svg {
-  position: absolute; z-index: 1; right: max(7%, var(--tile) + 20px); top: 50%; translate: 0 -50%;
-  width: clamp(52px, 5.6vw, 104px); overflow: visible;
-  fill: none; stroke: var(--white); stroke-width: 3; transition: transform .35s var(--ease);
+  position: absolute;
+  z-index: 1;
+  right: max(7%, var(--tile) + 20px);
+  top: 50%;
+  translate: 0 -50%;
+  width: clamp(52px, 5.6vw, 104px);
+  overflow: visible;
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 3;
+  transition: transform 0.35s var(--ease);
 }
-.dev-band h2 { font-size: var(--fs-title); line-height: 1.15; }
+.dev-band h2 {
+  font-size: var(--fs-title);
+  line-height: 1.15;
+}
 .dev-band > span {
-  font-weight: 600; font-size: var(--fs-label); line-height: 1.5; letter-spacing: .08em;
+  font-weight: 600;
+  font-size: var(--fs-label);
+  line-height: 1.5;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
-.dev-band p { grid-column: 1 / -1; }
-.dev-band:hover { color: var(--ink); }
-.dev-band:is(:hover, :focus-visible)::after { width: 42%; }
-.dev-band:is(:hover, :focus-visible) svg { transform: translateX(12px); }
-.dev-band:focus-visible { outline-offset: -6px; outline-color: var(--ink); }
-@media (max-width: 719px) {
-  .dev-band { grid-template-columns: 1fr; }
-  .dev-band::after { right: -14%; width: 42%; }
-  .dev-band svg { right: 24px; width: 48px; }
-  .dev-band p { max-width: 56vw; }
+.dev-band p {
+  grid-column: 1 / -1;
 }
-@media (min-width: 1280px) and (max-height: 700px) { .dev-band { padding-block: 20px; } }
-@media (prefers-reduced-motion: reduce) { .dev-band::after, .dev-band svg { transition: none; } }
+.dev-band:hover {
+  color: var(--ink);
+}
+.dev-band:is(:hover, :focus-visible)::after {
+  width: 42%;
+}
+.dev-band:is(:hover, :focus-visible) svg {
+  transform: translateX(12px);
+}
+.dev-band:focus-visible {
+  outline-offset: -6px;
+  outline-color: var(--ink);
+}
+@media (max-width: 719px) {
+  .dev-band {
+    grid-template-columns: 1fr;
+  }
+  .dev-band::after {
+    right: -14%;
+    width: 42%;
+  }
+  .dev-band svg {
+    right: 24px;
+    width: 48px;
+  }
+  .dev-band p {
+    max-width: 56vw;
+  }
+}
+@media (min-width: 1280px) and (max-height: 700px) {
+  .dev-band {
+    padding-block: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dev-band::after,
+  .dev-band svg {
+    transition: none;
+  }
+}
 
 /* ---------- 彩蛋：鴿子 ---------- */
-.pigeon { position: fixed; left: 0; bottom: 0; z-index: 60; width: 96px; transform: translateX(-130px); }
-.pigeon svg { width: 100%; height: auto; overflow: visible; }
-.pigeon .p-head, .pigeon .p-leg, .pigeon .p-wing { transform-box: fill-box; }
-.pigeon .p-head { transform-origin: 0% 100%; }
-.pigeon .p-leg, .pigeon .p-wing { transform-origin: 50% 0; }
-.pigeon-coo { position: fixed; z-index: 61; pointer-events: none; color: var(--marker); font-weight: 900; white-space: nowrap; }
+.pigeon {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 60;
+  width: 96px;
+  transform: translateX(-130px);
+}
+.pigeon svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.pigeon .p-head,
+.pigeon .p-leg,
+.pigeon .p-wing {
+  transform-box: fill-box;
+}
+.pigeon .p-head {
+  transform-origin: 0% 100%;
+}
+.pigeon .p-leg,
+.pigeon .p-wing {
+  transform-origin: 50% 0;
+}
+.pigeon-coo {
+  position: fixed;
+  z-index: 61;
+  pointer-events: none;
+  color: var(--marker);
+  font-weight: 900;
+  white-space: nowrap;
+}
