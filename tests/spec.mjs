@@ -109,10 +109,12 @@ const checkContrast = async (page) => {
     document.querySelectorAll(":is(a, button) svg").forEach((icon) => {
       const rect = icon.getBoundingClientRect();
       const { visibility } = getComputedStyle(icon);
+      const { stroke, fill } = getComputedStyle(icon.querySelector("path") ?? icon);
       if (rect.width && visibility !== "hidden" && !icon.closest(".hero-card, .logo")) {
         found.push({
           text: icon.closest("a, button").textContent.trim().slice(0, 12),
           box: [rect.x + scrollX, rect.y + scrollY, rect.width, rect.height],
+          color: (stroke === "none" ? fill : stroke).match(/[\d.]+/g).map(Number),
           isIcon: true,
         });
       }
@@ -154,7 +156,6 @@ const checkContrast = async (page) => {
         const front = withText.getImageData(...area).data;
         const { data } = withoutText.getImageData(...area);
         const counts = new Map();
-        const iconColors = new Map();
         let total = 0;
         for (let i = 0; i < data.length; i += 4) {
           const change = [0, 1, 2].reduce(
@@ -165,19 +166,13 @@ const checkContrast = async (page) => {
             const key = `${data[i]},${data[i + 1]},${data[i + 2]}`;
             counts.set(key, (counts.get(key) ?? 0) + 1);
             total += 1;
-            const iconColor = `${front[i]},${front[i + 1]},${front[i + 2]}`;
-            iconColors.set(iconColor, (iconColors.get(iconColor) ?? 0) + 1);
           }
         }
-        // 圖示的顏色取最多的那一色
-        const drawn = isIcon
-          ? ([...iconColors].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "0,0,0").split(",").map(Number)
-          : color;
         // 佔筆畫 5% 以上的底色才算，邊緣的反鋸齒不算
         const ratios = [...counts]
           .filter(([, count]) => count / total >= 0.05)
           .map(([key]) => {
-            const [a, b] = [luminance(drawn), luminance(key.split(",").map(Number))];
+            const [a, b] = [luminance(color), luminance(key.split(",").map(Number))];
             return [(Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05), key];
           })
           .sort((a, b) => a[0] - b[0]);
@@ -423,6 +418,31 @@ const run = async (path, viewport) => {
       isIcon ? "COL-2" : "COL-1",
       where,
       `「${text}」${isIcon ? "的圖示" : `${size.toFixed(1)}px`} 對比 ${ratio.toFixed(2)}（底色 ${ground}）`,
+    ),
+  );
+  await page.browserContext().close();
+};
+
+// ===== 滑鼠移上時的對比：所有連結和按鈕一起進入 hover 再量 =====
+const checkHover = async (path, viewport) => {
+  const page = await openPage(path, viewport);
+  const session = await page.createCDPSession();
+  await session.send("DOM.enable");
+  await session.send("CSS.enable");
+  const { root } = await session.send("DOM.getDocument");
+  const { nodeIds } = await session.send("DOM.querySelectorAll", {
+    nodeId: root.nodeId,
+    selector: "a, button",
+  });
+  for (const nodeId of nodeIds) {
+    await session.send("CSS.forcePseudoState", { nodeId, forcedPseudoClasses: ["hover"] });
+  }
+  await new Promise((resolve) => setTimeout(resolve, 500));
+  (await checkContrast(page)).forEach(({ text, ratio, ground, isIcon }) =>
+    report(
+      isIcon ? "COL-2" : "COL-1",
+      `${path} ${viewport[0]}px`,
+      `滑鼠移上時，「${text}」${isIcon ? "的圖示" : ""}對比 ${ratio.toFixed(2)}（底色 ${ground}）`,
     ),
   );
   await page.browserContext().close();
@@ -682,6 +702,12 @@ for (const path of PAGES) {
   for (const viewport of [VIEWPORTS[1], VIEWPORTS[2], VIEWPORTS[4]]) {
     jobs.push(() => checkTextSpacing(path, viewport));
   }
+}
+for (const path of PAGES) {
+  jobs.push(
+    () => checkHover(path, VIEWPORTS[2]),
+    () => checkHover(path, VIEWPORTS[4]),
+  );
 }
 jobs.push(checkWithoutScript, checkListSizes, checkPatterns, checkSource, checkExif);
 const count = jobs.length;
