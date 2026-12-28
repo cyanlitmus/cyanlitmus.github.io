@@ -1106,9 +1106,9 @@
 
 /* ---------- 入場動畫 ----------
    名字先落下，其他東西緊接著長出來，前後重疊。人物由上往下露出，頭先到。
-   最後寬螢幕的「開發中」亮一下玫瑰粉；窄螢幕的入口像霓虹燈開機，一盞一盞閃兩下再亮起。
+   窄螢幕的入口像霓虹燈開機，一盞一盞閃兩下再亮起。最後「開發中」亮一下玫瑰粉。
 
-   --animation-duration 是整段的快慢：窄螢幕 1（全長 2.3 秒）；寬螢幕畫面大，放慢成 1.3 倍（3.5 秒）
+   --animation-duration 是整段的快慢：窄螢幕 1（全長 2.9 秒）；寬螢幕畫面大，放慢成 1.3 倍（3.5 秒）
    <html> 上的狀態（hero-intro.njk、hero.js 加上）：
      is-back     從別頁回來，播快版
      is-in       訪客點按或按 Tab，立刻完成
@@ -1181,8 +1181,8 @@
   .hero-compact-secondary-links a + a                                  { --animation-delay-ratio: 1.14; }
   .hero-compact-image img                                              { --animation-delay-ratio: .75;  --animation-duration-ratio: .8;  animation-name: wipe-down; }
   .hero-compact-image :is(svg, figcaption), .hero-compact-image::after { --animation-delay-ratio: 1.5;  --animation-duration-ratio: .4;  animation-name: appear; animation-timing-function: ease-out; }
-  /* 霓虹燈：開發中 → 小說 → 聯絡 → 開發技能，各差 .1。開發中等其他燈都亮了才熄 */
-  .hero-compact .hero-card-badge                                       { --animation-delay-ratio: 1.5;  --animation-duration-ratio: .82; animation-name: lamp-badge; }
+  /* 霓虹燈：開發中 → 小說 → 聯絡 → 開發技能，各差 .1。全部亮了以後，開發中再亮 .6 的玫瑰粉收尾 */
+  .hero-compact .hero-card-badge                                       { --animation-delay-ratio: 1.5;  --animation-duration-ratio: 1.4; animation-name: lamp-badge; }
   .hero-compact-links a > svg                                          { --animation-delay-ratio: 1.6;  --animation-duration-ratio: .34; animation-name: lamp-arrow; }
   .hero-compact-secondary-links b                                      { --animation-delay-ratio: 1.7;  --animation-duration-ratio: .34; animation-name: lamp-text-inverse; }
   .hero-compact-secondary-links svg                                    { --animation-delay-ratio: 1.78; --animation-duration-ratio: .34; animation-name: lamp-arrow-inverse; }
@@ -1335,19 +1335,24 @@
   }
 }
 
-/* 節奏和上面相同，換算成較長的時間（.34 ÷ .82） */
+/* 前段的節奏和上面相同，換算成較長的時間（.34 ÷ 1.4）。57% 起是收尾的長亮 */
 @keyframes lamp-badge {
   0%,
-  12.5%,
-  25.5% {
+  7.3%,
+  15% {
     background: var(--color-background-inverse);
     color: var(--color-text-secondary);
   }
 
-  6%,
-  20%,
-  32.5% {
+  3.4%,
+  11.7%,
+  57% {
     background: var(--color-background-accent);
     color: var(--color-text-primary);
+  }
+
+  19% {
+    background: var(--color-background-inverse);
+    color: var(--color-text-inverse);
   }
 }
