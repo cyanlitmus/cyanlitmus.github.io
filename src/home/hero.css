@@ -1098,7 +1098,7 @@
 
 /* ---------- 入場動畫 ----------
    名字先落下，其他東西緊接著長出來，前後重疊。人物由上往下露出，頭先到。
-   窄螢幕的入口像霓虹燈開機，一盞一盞閃兩下再亮起。
+   入口像霓虹燈開機，一盞一盞閃兩下再亮起。
    「開發中」是主角（寬、窄都有）：先亮起，等全部的燈都亮了，只有它亮一下玫瑰粉，再回到黑底白字。
 
    --animation-duration 是整段的快慢：窄螢幕 1（入口在 2.2 秒全部亮起）；寬螢幕畫面大，放慢成 1.3 倍
@@ -1145,7 +1145,7 @@
 
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
-  /* 寬螢幕：柯青 → 地平線、斜線 → Climus → 梅紫從切口展開 → 職稱 → 主視覺、入口 → eraTCL */
+  /* 寬螢幕：柯青 → 地平線、斜線 → Climus → 梅紫從切口展開 → 職稱 → 主視覺、入口 → eraTCL → 霓虹燈 */
   .hero-title-cjk                                                      { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
   .hero-horizon                                                        { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: grow-x; transform-origin: left; }
   .hero-slash                                                          { --animation-delay-ratio: .27;  --animation-duration-ratio: .5;  animation-name: slash-down; }   /* 等地平線畫到這裡 */
@@ -1158,7 +1158,12 @@
   .hero-links a:nth-child(2)                                           { --animation-delay-ratio: 1.03; }
   .hero-links a:nth-child(3)                                           { --animation-delay-ratio: 1.11; }
   .hero-wide .hero-card                                                { --animation-delay-ratio: 1.25; --animation-duration-ratio: .45; animation-name: wipe-right; }
+  /* 霓虹燈：開發中 → 遊戲 → 小說 → 開發技能。實際秒數與窄螢幕相同，所以倍率要除以 1.3 */
   .hero-wide .hero-card-badge                                          { --animation-delay-ratio: 1.75; --animation-duration-ratio: 1.46; animation-name: lamp-badge; }
+  .hero-links b                                                        { --animation-delay-ratio: 1.94; --animation-duration-ratio: .26; animation-name: lamp-text-inverse; }
+  .hero-links svg                                                      { --animation-delay-ratio: 1.94; --animation-duration-ratio: .26; animation-name: lamp-arrow-inverse; }
+  .hero-links a + a :is(b, svg)                                        { --animation-delay-ratio: 2.02; --animation-duration-ratio: .26; animation-name: lamp-text; }
+  .hero-links a:nth-child(3) :is(b, svg)                               { --animation-delay-ratio: 2.1;  }
 
   /* 窄螢幕：柯青 → 地平線 → 梅紫柱子升起 → Climus → 職稱 → 主視覺、入口逐一 → 記號 */
   .hero-compact-title-cjk                                              { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
@@ -1197,6 +1202,7 @@
 
   /* 直接跳、不漸變，才像燈管。輪到之前是熄的；播完交還給滑過的顏色 */
   .hero .hero-card-badge,
+  .hero-links :is(b, svg),
   .hero-compact-links a > svg,
   .hero-compact-secondary-links :is(b, svg) {
     animation-timing-function: step-end;
@@ -1205,6 +1211,7 @@
 
   /* 從別頁回來不再開機一次 */
   .is-back .hero .hero-card-badge,
+  .is-back .hero-links a :is(b, svg),
   .is-back .hero-compact-links a > svg,
   .is-back .hero-compact-secondary-links :is(b, svg) {
     animation-name: none;
@@ -1270,6 +1277,20 @@
 }
 
 /* 霓虹燈：熄 → 亮 → 熄 → 亮 → 熄 → 亮，亮的顏色就是最後停留的顏色。每盞只閃兩下，一秒內不超過三次閃爍（WCAG 2.3.1） */
+@keyframes lamp-text {
+  0%,
+  30%,
+  62% {
+    color: var(--color-border-subtle);
+  }
+
+  14%,
+  48%,
+  78% {
+    color: var(--color-text-primary);
+  }
+}
+
 @keyframes lamp-text-inverse {
   0%,
   30%,
