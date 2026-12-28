@@ -397,6 +397,11 @@
   color: var(--color-text-primary);
 }
 
+/* 滑過時主要文字維持白色，只有底色變；說明和箭頭小，用對比較高的黑色 */
+.hero-links a:hover b {
+  color: var(--color-text-inverse);
+}
+
 .hero-links a:hover :is(small, svg) {
   color: var(--color-text-primary);
 }
@@ -475,6 +480,7 @@
 
 .hero-card:hover .hero-card-badge {
   background: var(--color-background-accent);
+  color: var(--color-text-inverse);
 }
 
 .hero-wide .hero-card {
@@ -651,7 +657,7 @@
 
 .hero-compact-links a:hover .hero-card-badge {
   background: var(--color-background-accent);
-  color: var(--color-text-primary);
+  color: var(--color-text-inverse);
 }
 
 /* 人物比梅紫柱子寬，從柱子的上緣和左緣走出來。柱子左緣退讓，左側的碎片落在紙白上才看得見 */
@@ -932,7 +938,7 @@
 
 .links-inverse a:hover {
   background: var(--color-background-accent);
-  color: var(--color-text-primary);
+  color: var(--color-text-inverse);
 }
 
 .links-inverse a:hover svg {
@@ -1288,7 +1294,7 @@
   0%,
   95% {
     background: var(--color-background-accent);
-    color: var(--color-text-primary);
+    color: var(--color-text-inverse);
   }
 }
 
@@ -1348,7 +1354,7 @@
   11.7%,
   57% {
     background: var(--color-background-accent);
-    color: var(--color-text-primary);
+    color: var(--color-text-inverse);
   }
 
   19% {
