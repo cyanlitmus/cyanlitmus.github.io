@@ -180,7 +180,8 @@ main {
 
 /* ---------- 手機選單的引導 ----------
    第一次離開首屏、段落演完進場、畫面靜下來後，頁首的黑線往右縮到按鈕下方，圖示亮起玫瑰粉，
-   三條線由下往上依次往右縮一下再伸回來，黑線再恢復。時機由 home.js 決定，is-guiding 加在 .nav 上 */
+   三條線由下往上依次往右縮一下再伸回來，黑線再恢復。時機由 home.js 決定，is-guiding 加在 .nav 上。
+   圖示的影格（menu-highlight、menu-bar）和點開時共用，在 site.css */
 @media (max-width: 719px) {
   /* 頁首的黑線是邊框，不能只縮一邊。播放時換成同樣位置的一條線 */
   .nav.is-guiding {
@@ -231,27 +232,6 @@ main {
   32%,
   66% {
     clip-path: inset(0 var(--page-padding-inline) 0 calc(100% - var(--page-padding-inline) - 20px));
-  }
-}
-
-@keyframes menu-highlight {
-  0%,
-  75% {
-    color: var(--color-text-accent);
-  }
-}
-
-@keyframes menu-bar {
-  0%,
-  100% {
-    transform-origin: right;
-    animation-timing-function: ease-in;
-  }
-
-  40% {
-    scale: 0.3 1;
-    transform-origin: right;
-    animation-timing-function: ease-out;
   }
 }
 

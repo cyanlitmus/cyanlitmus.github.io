@@ -85,7 +85,15 @@ function createMenuGuide(isAnySectionPlaying) {
     restTimer = setTimeout(play, REST_MS);
   };
 
-  button.addEventListener("click", stop, { once: true });
+  // 比 site.js 先執行。點開時的跳動用同一組影格，要先讓瀏覽器清掉引導，才會從頭播
+  button.addEventListener(
+    "click",
+    () => {
+      stop();
+      nav.getBoundingClientRect();
+    },
+    { once: true, capture: true },
+  );
   // 黑線是最後結束的
   ["animationend", "animationcancel"].forEach((type) =>
     nav.addEventListener(type, (event) => {

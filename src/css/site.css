@@ -306,7 +306,7 @@ main:not(.container) {
     inset: -16px -18px;
   }
 
-  /* 三條線，打開時變成叉 */
+  /* 三條線，打開時先跳一下，再變成叉 */
   .nav-button svg {
     width: 100%;
     fill: none;
@@ -327,9 +327,9 @@ main:not(.container) {
 
   .nav-button[aria-expanded="true"] path {
     transition:
-      translate 0.12s ease-in,
-      rotate 0.15s ease-out 0.12s,
-      opacity 0s 0.12s;
+      translate 0.12s ease-in 0.25s,
+      rotate 0.15s ease-out 0.37s,
+      opacity 0s 0.37s;
   }
 
   .nav-button[aria-expanded="true"] path:nth-child(1) {
@@ -536,8 +536,50 @@ main:not(.container) {
   }
 }
 
+/* 點開時的跳動，和首頁的引導同一個動作：圖示亮起玫瑰粉，三條線由下往上依次往右縮一下再伸回來。
+   跳完（.27 秒）才變成叉。收起時不跳 */
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+  .nav-button[aria-expanded="true"] {
+    animation: menu-highlight 0.56s;
+  }
+
+  .nav-button[aria-expanded="true"] path {
+    animation: menu-bar 0.2s;
+  }
+
+  .nav-button[aria-expanded="true"] path:nth-child(2) {
+    animation-delay: 0.035s;
+  }
+
+  .nav-button[aria-expanded="true"] path:nth-child(1) {
+    animation-delay: 0.07s;
+  }
+}
+
+@keyframes menu-highlight {
+  0%,
+  75% {
+    color: var(--color-text-accent);
+  }
+}
+
+@keyframes menu-bar {
+  0%,
+  100% {
+    transform-origin: right;
+    animation-timing-function: ease-in;
+  }
+
+  40% {
+    scale: 0.3 1;
+    transform-origin: right;
+    animation-timing-function: ease-out;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .nav-button path,
+  .nav-button[aria-expanded="true"] path,
   .nav-menu a::before,
   .js .nav-menu ul::before {
     transition: none;
