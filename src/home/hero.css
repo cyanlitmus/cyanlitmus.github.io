@@ -1336,12 +1336,12 @@
 }
 
 /* 前段的節奏和上面相同，換算成較長的時間（.34 ÷ 2.4）。
-   11% 起是收尾：和其他燈一起靜止一拍 → 37.5% 先熄 → 42.5% 瞬間亮起、停住 → 71% 起慢慢暗下來 */
+   11% 起是收尾：和其他燈一起靜止一拍 → 42.5% 瞬間亮起、停住 → 71% 起慢慢暗下來。
+   亮的時候字也是白的：收尾只有底色在變，不會花 */
 @keyframes lamp-badge {
   0%,
   4.3%,
-  8.8%,
-  37.5% {
+  8.8% {
     background: var(--color-background-inverse);
     color: var(--color-text-secondary);
   }
@@ -1350,7 +1350,7 @@
   6.8%,
   42.5% {
     background: var(--color-background-accent);
-    color: var(--color-text-primary);
+    color: var(--color-text-inverse);
   }
 
   11% {
@@ -1360,12 +1360,7 @@
 
   71% {
     background: var(--color-background-accent);
-    color: var(--color-text-primary);
-    animation-timing-function: ease-in-out; /* 影格裡不能用變數 */
-  }
-
-  /* 底色還亮時字就先轉白，暗下來的途中才看得清楚 */
-  78% {
     color: var(--color-text-inverse);
+    animation-timing-function: ease-in-out; /* 影格裡不能用變數 */
   }
 }
