@@ -145,9 +145,10 @@ addEventListener("load", () => {
   updateIndicator();
 
   // 展開：標頭的下緣線縮成按鈕那麼長 → 往兩側擴散 → 往下移，選單在線的上方露出來 → 粉紅段沿著軸長出來。
-  // 收起是同一組動畫倒著播，中途改變主意也能從當下的位置折返
-  const OPEN_DURATION_MS = 420; // 展開的長度（ms）
-  const CLOSE_PLAYBACK_RATE = 1.25; // 收起快一點
+  // 收起是展開的倒放：粉紅段縮回 → 線把選單帶回標頭 → 縮成按鈕那麼長 → 擴散回整條。
+  // 另外寫一組而不直接倒著播：展開時擴散和下移是重疊的，倒過來會在選單收完以前就切掉文字。
+  // 還沒播完就反悔，從當下的位置折返
+  const DURATION_MS = 420; // 展開、收起一樣長
   const LINE_WIDTH = 2; // 軸線的粗細（px），和 site.css 相同
 
   // 動畫會停留的幾個位置，依當下的版面計算
@@ -164,12 +165,12 @@ addEventListener("load", () => {
     };
   };
 
-  const createAnimations = () => {
+  const createAnimations = (isOpening) => {
     const { lineFull, lineShort, lineRaised, listTucked } = getKeyframeStops();
 
     const createAnimation = (element, keyframes, pseudoElement) => {
       const animation = element.animate(keyframes, {
-        duration: OPEN_DURATION_MS,
+        duration: DURATION_MS,
         fill: "both",
         ...(pseudoElement && { pseudoElement }),
       });
@@ -177,6 +178,45 @@ addEventListener("load", () => {
       animation.pause();
       return animation;
     };
+
+    if (!isOpening) {
+      return [
+        // 選單收完，線才縮短，再擴散
+        createAnimation(panel, [
+          { clipPath: lineFull },
+          { clipPath: lineFull, offset: 0.5, easing: EASING_STANDARD },
+          { clipPath: lineShort, offset: 0.74 },
+          { clipPath: lineShort, offset: 0.8, easing: EASING_STANDARD },
+          { clipPath: lineFull },
+        ]),
+        // 線和選單的下緣用同樣的時間與曲線，才會一起走
+        createAnimation(
+          panel,
+          [
+            { transform: "none" },
+            { transform: "none", offset: 0.12, easing: EASING_STANDARD },
+            { transform: lineRaised, offset: 0.5 },
+            { transform: lineRaised },
+          ],
+          "::after",
+        ),
+        createAnimation(list, [
+          { clipPath: "inset(0)" },
+          { clipPath: "inset(0)", offset: 0.12, easing: EASING_STANDARD },
+          { clipPath: listTucked, offset: 0.5 },
+          { clipPath: listTucked },
+        ]),
+        createAnimation(
+          list,
+          [
+            { clipPath: "inset(0)", easing: EASING_ACCELERATE },
+            { clipPath: "inset(0 100% 0 0)", offset: 0.18 },
+            { clipPath: "inset(0 100% 0 0)" },
+          ],
+          "::before",
+        ),
+      ];
+    }
 
     return [
       // 線縮短，再擴散
@@ -218,13 +258,16 @@ addEventListener("load", () => {
   };
 
   let animations = [];
-  // 讓選單現身，動畫停在還沒展開的那一格
-  const show = () => {
+  let isOpeningSet = true; // 目前這一組是展開的，還是收起的
+  // 讓選單現身，換上這個方向的動畫。還在播的不換，直接折返
+  const prepare = (shouldOpen) => {
     nav.classList.add("is-open");
-    if (animations.length) {
+    if (animations.some((animation) => animation.playState === "running")) {
       return;
     }
-    animations = createAnimations();
+    animations.forEach((animation) => animation.cancel());
+    isOpeningSet = shouldOpen;
+    animations = createAnimations(shouldOpen);
     animations[0].onfinish = () => {
       if (!isOpen()) {
         hide();
@@ -244,9 +287,9 @@ addEventListener("load", () => {
       return;
     }
     button.setAttribute("aria-expanded", String(shouldOpen));
-    show();
+    prepare(shouldOpen);
     animations.forEach((animation) => {
-      animation.playbackRate = shouldOpen ? 1 : -CLOSE_PLAYBACK_RATE;
+      animation.playbackRate = shouldOpen === isOpeningSet ? 1 : -1;
       animation.play();
       if (reducedMotionQuery.matches) {
         animation.finish();

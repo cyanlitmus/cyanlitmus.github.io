@@ -143,6 +143,11 @@ main {
 
 /* 兩個字剛好撐滿左欄。手機的標題字級太小，撐不起方塊 */
 @media (max-width: 719px) {
+  /* 跳到這一段時，上緣的黑線收進標頭的黑線，不會疊成兩倍粗 */
+  .section {
+    scroll-margin-top: -2px;
+  }
+
   .section-header h2 {
     font-size: 2.25rem;
   }
