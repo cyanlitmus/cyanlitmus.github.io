@@ -509,7 +509,7 @@
   }
 }
 
-/* 一行放不下時，整句換行 */
+/* 一行放不下時，span 裡的後半句整段換行 */
 @media (max-width: 719px), (min-width: 1280px) {
   .contact-description span {
     display: inline-block;
