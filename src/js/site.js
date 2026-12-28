@@ -107,8 +107,8 @@ addEventListener("load", () => {
   }
 });
 
-// ===== 手機頁首的選單：預設收起，點開後按鈕往左拉長成一條黑鍵，不超出頁首 =====
-// 點選單外面或按 Esc 會收起。點連結時，等粉紅色塊滑到新的位置再收起。捲動不會收起，色塊跟著目前段落走
+// ===== 手機頁首的選單：預設收起，點開後往下展開成軸 =====
+// 點選單外面或按 Esc 會收起。點連結時，等粉紅段在軸上滑到新的位置再收起。捲動不會收起，粉紅段跟著目前段落走
 (() => {
   const button = document.querySelector(".nav-button");
   const panel = document.getElementById("nav-menu");
@@ -119,16 +119,18 @@ addEventListener("load", () => {
   const list = panel.querySelector("ul");
   const isOpen = () => button.getAttribute("aria-expanded") === "true";
 
-  // 粉紅色塊的位置：填滿目前段落那一格。沒有目前段落時寬度是 0
+  // 粉紅段的位置：對齊目前段落的文字。沒有目前段落時縮到最左邊
   const updateIndicator = () => {
     const current = panel.querySelector("[aria-current]");
     let x = 0;
     let width = 0;
 
     if (current) {
-      const cell = current.parentElement.getBoundingClientRect();
-      x = cell.left - list.getBoundingClientRect().left;
-      width = cell.width;
+      const range = document.createRange();
+      range.selectNodeContents(current);
+      const text = range.getBoundingClientRect();
+      x = text.left - list.getBoundingClientRect().left;
+      width = text.width;
     }
 
     list.style.setProperty("--nav-indicator-position-x", `${x}px`);
@@ -139,36 +141,31 @@ addEventListener("load", () => {
     subtree: true,
     attributeFilter: ["aria-current"],
   });
-  // 視窗改變、字體載入後名字變寬，格子都會移動
-  new ResizeObserver(updateIndicator).observe(list);
+  addEventListener("resize", updateIndicator);
+  updateIndicator();
 
-  // 展開：圖示亮玫瑰粉，頁首的黑線縮到它下方 → 圖示中間打開成黑色方塊 → 往左拉長，黑線一起畫回來
-  // → 每一項從右到左升起 → 玫瑰粉掃進目前段落。
-  // 收起是同一組動畫倒著播，中途改變主意也能從當下的位置折返。所以第一格要和收起時的畫面完全相同
-  const OPEN_DURATION_MS = 640; // 展開的長度（ms）
-  const CLOSE_PLAYBACK_RATE = 1.7; // 收起快一點
-  const ITEM_OFFSETS = [0.51, 0.53, 0.56, 0.59, 0.64]; // 黑鍵的左緣經過每一格的時間，從右邊數起
-  const ITEM_DURATION = 0.24;
+  // 展開：標頭的下緣線縮成按鈕那麼長 → 往兩側擴散 → 往下移，選單在線的上方露出來 → 粉紅段沿著軸長出來。
+  // 收起是同一組動畫倒著播，中途改變主意也能從當下的位置折返
+  const OPEN_DURATION_MS = 420; // 展開的長度（ms）
+  const CLOSE_PLAYBACK_RATE = 1.25; // 收起快一點
+  const LINE_WIDTH = 2; // 軸線的粗細（px），和 site.css 相同
+
+  // 動畫會停留的幾個位置，依當下的版面計算
+  const getKeyframeStops = () => {
+    const { left, right } = button.getBoundingClientRect();
+    const overlap = nav.clientHeight - panel.offsetTop; // 選單往上疊進標頭多少
+    return {
+      lineFull: "inset(0 0px 0 0px)",
+      // 和按鈕一樣長
+      lineShort: `inset(0 ${document.documentElement.clientWidth - right}px 0 ${left}px)`,
+      // 軸線在選單的最下面，先抬回標頭的下緣
+      lineRaised: `translateY(${overlap + LINE_WIDTH - panel.offsetHeight}px)`,
+      listTucked: `inset(0 0 calc(100% - ${overlap}px) 0)`, // 項目收在標頭的下緣以上，那一段沒有字
+    };
+  };
 
   const createAnimations = () => {
-    const { left, right } = button.getBoundingClientRect();
-    const barStyle = getComputedStyle(panel, "::before");
-    const barSize = parseFloat(barStyle.height);
-    const barWidth = parseFloat(barStyle.width);
-
-    const lineFull = "inset(0 0px 0 0px)";
-    // 和叉號那一格一樣寬
-    const lineShort = `inset(0 ${document.documentElement.clientWidth - right}px 0 ${right - barSize}px)`;
-    const barClosed = `inset(49% 0 49% ${barWidth - barSize}px)`;
-    const barSquare = `inset(0 0 0 ${barWidth - barSize}px)`;
-    const barFull = "inset(0 0 0 0px)";
-    const iconShift = `${right - barSize / 2 - (left + right) / 2}px`; // 圖示移到那一格的正中間
-    const itemHidden = "inset(100% 0 0)";
-    const itemShown = "inset(-14px 0)"; // 往外留 14px，不要裁掉點按範圍
-
-    const primary = "var(--color-text-primary)";
-    const accent = "var(--color-text-accent)";
-    const inverse = "var(--color-text-inverse)";
+    const { lineFull, lineShort, lineRaised, listTucked } = getKeyframeStops();
 
     const createAnimation = (element, keyframes, pseudoElement) => {
       const animation = element.animate(keyframes, {
@@ -181,76 +178,42 @@ addEventListener("load", () => {
       return animation;
     };
 
-    const current = panel.querySelector("[aria-current]");
-
     return [
-      // 頁首的黑線
-      createAnimation(
-        nav,
-        [
-          { clipPath: lineFull, easing: EASING_STANDARD },
-          { clipPath: lineShort, offset: 0.26 },
-          { clipPath: lineShort, offset: 0.34, easing: EASING_STANDARD },
-          { clipPath: lineFull, offset: 0.8 },
-          { clipPath: lineFull },
-        ],
-        "::after",
-      ),
-      // 黑鍵
+      // 線縮短，再擴散
+      createAnimation(panel, [
+        { clipPath: lineFull, easing: EASING_STANDARD },
+        { clipPath: lineShort, offset: 0.2 },
+        { clipPath: lineShort, offset: 0.28, easing: EASING_STANDARD },
+        { clipPath: lineFull, offset: 0.7 },
+        { clipPath: lineFull },
+      ]),
+      // 線往下移，項目跟著露出來
       createAnimation(
         panel,
         [
-          { clipPath: barClosed, opacity: 0, easing: "step-end" },
-          { clipPath: barClosed, opacity: 1, offset: 0.1, easing: EASING_DECELERATE },
-          { clipPath: barSquare, opacity: 1, offset: 0.32, easing: EASING_STANDARD },
-          { clipPath: barFull, opacity: 1, offset: 0.8 },
-          { clipPath: barFull, opacity: 1 },
+          { transform: lineRaised },
+          { transform: lineRaised, offset: 0.38, easing: EASING_STANDARD },
+          { transform: "none", offset: 0.84 },
+          { transform: "none" },
         ],
-        "::before",
+        "::after",
       ),
-      // 圖示
-      createAnimation(button, [
-        { color: primary },
-        { color: accent, offset: 0.08 },
-        { color: accent, offset: 0.5 },
-        { color: inverse, offset: 0.7 },
-        { color: inverse },
+      createAnimation(list, [
+        { clipPath: listTucked },
+        { clipPath: listTucked, offset: 0.38, easing: EASING_STANDARD },
+        { clipPath: "inset(0)", offset: 0.84 },
+        { clipPath: "inset(0)" },
       ]),
-      createAnimation(button.querySelector("svg"), [
-        { translate: "0px", easing: EASING_STANDARD },
-        { translate: iconShift, offset: 0.3 },
-        { translate: iconShift },
-      ]),
-      // 選單的項目
-      ...[...list.children].reverse().map((item, i) => {
-        const offset = ITEM_OFFSETS[Math.min(i, ITEM_OFFSETS.length - 1)];
-        return createAnimation(item, [
-          { clipPath: itemHidden },
-          { clipPath: itemHidden, offset, easing: EASING_DECELERATE },
-          { clipPath: itemShown, offset: offset + ITEM_DURATION },
-          { clipPath: itemShown },
-        ]);
-      }),
-      // 目前段落的色塊
+      // 粉紅段
       createAnimation(
         list,
         [
-          { clipPath: "inset(0 0 0 100%)" },
-          { clipPath: "inset(0 0 0 100%)", offset: 0.68, easing: EASING_DECELERATE },
+          { clipPath: "inset(0 100% 0 0)" },
+          { clipPath: "inset(0 100% 0 0)", offset: 0.74, easing: EASING_DECELERATE },
           { clipPath: "inset(0)" },
         ],
         "::before",
       ),
-      // 色塊掃到之前，字在黑底上要是白的。最後一格不寫顏色，之後換段落時才會跟著樣式變
-      ...(current
-        ? [
-            createAnimation(current, [
-              { color: inverse },
-              { color: inverse, offset: 0.76, easing: "step-start" },
-              {},
-            ]),
-          ]
-        : []),
     ];
   };
 

@@ -52,15 +52,15 @@ if (!reducedMotionQuery.matches) {
   addEventListener("scrollend", resumeSections);
 }
 
-// 手機選單的引導：讓訪客注意到右上角的按鈕。等開場動畫全部播完、畫面靜下來才播，不和開場搶視線，只播一次。
-// 還沒播就往下捲的，等捲動停下、沒有段落在進場時補播。訪客已經用過選單，或從別頁回來，就不播。
-// 傳回的函式在段落演完時呼叫
+// 手機選單的引導：讓訪客注意到右上角的按鈕。首屏自己有入口，離開之後才用得到選單，
+// 所以等第一次跳轉（或自己捲）到段落、看得見的部分演完、畫面靜下來才播，只播一次。
+// 訪客已經用過選單，或從別頁回來，就不播。傳回的函式在段落演完時呼叫
 function createMenuGuide(isAnySectionPlaying) {
   const REST_MS = 400; // 畫面靜止這麼久才播
 
   const nav = document.querySelector(".nav");
   const button = nav.querySelector(".nav-button");
-  let isIntroDone = false;
+  const hero = document.querySelector(".hero");
   let isDone = document.documentElement.classList.contains("is-back");
   let restTimer = 0;
 
@@ -73,7 +73,8 @@ function createMenuGuide(isAnySectionPlaying) {
 
   // 條件還沒到就不播，等下一次捲動停下，或下一個段落演完
   const play = () => {
-    if (isIntroDone && phoneQuery.matches && !isAnySectionPlaying()) {
+    const isHeroGone = hero.getBoundingClientRect().bottom < innerHeight / 4;
+    if (phoneQuery.matches && isHeroGone && !isAnySectionPlaying()) {
       removeEventListener("scroll", waitForRest);
       nav.classList.add("is-guiding");
     }
@@ -94,24 +95,16 @@ function createMenuGuide(isAnySectionPlaying) {
     }),
   );
 
-  const requestGuide = () => {
+  return () => {
     if (isDone) {
       return;
     }
     addEventListener("scroll", waitForRest, { passive: true });
     waitForRest();
   };
-
-  const introAnimations = document.querySelector(".hero").getAnimations({ subtree: true });
-  Promise.allSettled(introAnimations.map((animation) => animation.finished)).then(() => {
-    isIntroDone = true;
-    requestGuide();
-  });
-
-  return requestGuide;
 }
 
-// onComplete：動畫自然演完時呼叫。訪客點按而提早完成的不算
+// onComplete：看得見的部分演完時呼叫，段落比畫面高時會呼叫好幾次
 function enterOnScroll(section, onComplete) {
   const coverImage = section.querySelector(".is-active .work-image img");
   const levelElement = section.querySelector(".about-title b"); // 只有「關於」有
@@ -156,13 +149,20 @@ function enterOnScroll(section, onComplete) {
       Promise.allSettled(completions).then(() => {
         if (!isFinished) {
           finish();
-          onComplete();
         }
       });
     }
 
     startVisibleParts();
+    Promise.allSettled(getRunningAnimations().map((animation) => animation.finished)).then(
+      onComplete,
+    );
   };
+
+  const getRunningAnimations = () =>
+    section
+      .getAnimations({ subtree: true })
+      .filter((animation) => animation.playState === "running");
 
   // 剛捲到的部分開播：還沒輪到它，就跟上整段的時間；已經過了，就從它的第一個動作播起。同時捲到的維持先後順序。
   // 位置自己量：IntersectionObserver 會扣掉裁切的範圍，進場前被遮罩藏住的部分對它來說永遠看不到
@@ -252,7 +252,7 @@ function enterOnScroll(section, onComplete) {
   section.addEventListener("click", finish, true);
   section.addEventListener("focusin", handleFocus);
   return {
-    isPlaying: () => isPlaying && !isFinished,
+    isPlaying: () => isPlaying && !isFinished && getRunningAnimations().length > 0,
     setPaused: (isPaused) => {
       isHeld = isPaused;
       updatePlayback();

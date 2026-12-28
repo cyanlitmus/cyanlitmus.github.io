@@ -179,10 +179,22 @@ main {
 }
 
 /* ---------- 手機選單的引導 ----------
-   開場動畫播完、畫面靜下來後，頁首的黑線往右縮到按鈕下方，圖示亮起玫瑰粉，三條線由下往上依次往右縮一下再伸回來，
-   黑線再恢復。時機由 home.js 決定，is-guiding 加在 .nav 上 */
+   第一次離開首屏、段落演完進場、畫面靜下來後，頁首的黑線往右縮到按鈕下方，圖示亮起玫瑰粉，
+   三條線由下往上依次往右縮一下再伸回來，黑線再恢復。時機由 home.js 決定，is-guiding 加在 .nav 上 */
 @media (max-width: 719px) {
+  /* 頁首的黑線是邊框，不能只縮一邊。播放時換成同樣位置的一條線 */
+  .nav.is-guiding {
+    border-color: transparent;
+  }
+
   .nav.is-guiding::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    height: 2px;
+    background: var(--color-border-strong);
     animation-name: menu-line;
     animation-duration: 1.3s;
     animation-timing-function: var(--easing-standard);
