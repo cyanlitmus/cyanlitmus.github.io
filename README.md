@@ -26,7 +26,7 @@ npm test        # 以 Chrome 檢查對比、點按範圍、鍵盤焦點等設計
 
 部署時只執行建置，建置成功就會發布。`npm test` 於提交前在本機執行，不影響部署。
 
-發布新版本時，以 squash merge 將 `develop` 合併至 `master`：
+累積足夠的變更後才發布新版本，合併前須經網站作者確認。發布時以 squash merge 將 `develop` 合併至 `master`：
 
 ```bash
 git checkout master && git merge --squash develop
