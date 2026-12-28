@@ -29,7 +29,8 @@ html {
 /* 網頁字型下載完成前的替代字型：上下留白調成和正式字型相同，換字型時版面才不會跳動 */
 @font-face {
   font-family: "Noto Sans TC Fallback";
-  src: local("Noto Sans CJK TC"), local("Microsoft JhengHei"), local("PingFang TC"), local("Arial");
+  src:
+    local("Noto Sans CJK TC"), local("Microsoft JhengHei"), local("PingFang TC"), local("Arial");
   ascent-override: 116%;
   descent-override: 28.8%;
   line-gap-override: 0%;
@@ -655,7 +656,7 @@ html:not(.js) .back-to-top {
 .home-link:hover {
   background: var(--color-background-accent);
   border-color: var(--color-border-accent);
-  color: var(--color-text-inverse);
+  color: var(--color-text-primary);
 }
 
 .home-link:hover .home-link-icon {

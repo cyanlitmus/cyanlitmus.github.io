@@ -49,12 +49,7 @@
   font-weight: 700;
 }
 
-.contact-copy-button:hover {
-  background: var(--color-background-accent);
-  color: var(--color-text-inverse);
-}
-
-/* 複製完成會停留一段時間，用對比較高的黑字 */
+.contact-copy-button:hover,
 .contact-copy-button.is-done {
   background: var(--color-background-accent);
   color: var(--color-text-primary);
