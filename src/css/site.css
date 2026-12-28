@@ -208,6 +208,20 @@ main:not(.container) {
   transition: transform var(--duration-fast) var(--easing-standard);
 }
 
+/* 離開這一頁的連結：黑線隔開，加上箭頭 */
+.nav-menu-page a {
+  gap: var(--space-4);
+}
+
+.nav-menu-page svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
 @media (max-width: 719px) {
   .nav {
     position: sticky;
@@ -411,6 +425,27 @@ main:not(.container) {
     padding-right: var(--page-padding-inline);
   }
 
+  /* 隔線立在軸上，上緣不進入標頭：收合時那裡要是空的 */
+  .js .nav-menu .nav-menu-page {
+    flex-grow: 0;
+    margin-left: var(--space-12);
+  }
+
+  .js .nav-menu .nav-menu-page::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-border-strong);
+  }
+
+  .js .nav-menu .nav-menu-page a {
+    padding-left: var(--space-12);
+    color: var(--color-text-primary);
+  }
+
   .js .nav-menu a[aria-current] {
     color: var(--color-text-primary);
     font-weight: 900;
@@ -496,6 +531,22 @@ main:not(.container) {
     transform: none;
   }
 
+  .nav-menu-page {
+    margin-top: var(--space-12);
+    padding-top: var(--space-12);
+    border-top: 2px solid var(--color-border-strong);
+  }
+
+  /* 導軌最窄 64px，箭頭縮小才不會貼到邊 */
+  .nav-menu-page a {
+    gap: 3px;
+  }
+
+  .nav-menu-page svg {
+    width: 10px;
+    height: 10px;
+  }
+
   .nav .repository-links a {
     display: grid;
     place-items: center;
@@ -531,7 +582,8 @@ main:not(.container) {
     font-size: var(--font-size-body-small);
   }
 
-  .nav-menu br {
+  /* 換頁的連結維持兩行，右邊才放得下箭頭 */
+  .nav-menu li:not(.nav-menu-page) br {
     display: none;
   }
 }

@@ -484,7 +484,7 @@ const checkTextSpacing = async (path, viewport) => {
           getComputedStyle(element).visibility === "hidden" ||
           // 首屏的名字視同標誌；inert 是設計規範的展示品，在首頁已經檢查過
           element.closest(
-            ".visually-hidden, .table thead, .hero-card, .hero-title, .hero-compact-title, svg, [aria-hidden], [inert]",
+            ".visually-hidden, .hero-card, .hero-title, .hero-compact-title, svg, [aria-hidden], [inert]",
           )
         ) {
           continue;
