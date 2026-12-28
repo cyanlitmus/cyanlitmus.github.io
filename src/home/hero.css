@@ -456,8 +456,8 @@
   display: grid;
   place-items: center;
   padding-left: 0.5em;
-  background: var(--color-layer);
-  color: var(--color-text-primary);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
   clip-path: polygon(0.77em 0, 100% 0, 100% 100%, 0 100%);
   font: 900 1.1em/1 var(--font-family-cjk);
   letter-spacing: 0.02em;
@@ -473,8 +473,10 @@
   color: var(--color-text-inverse);
 }
 
-.hero-card:hover .hero-card-badge {
+.hero-card:hover .hero-card-badge,
+.hero-compact-links a:hover .hero-card-badge {
   background: var(--color-background-accent);
+  color: var(--color-text-primary);
 }
 
 .hero-wide .hero-card {
@@ -641,16 +643,6 @@
 .hero-compact-card .hero-card {
   --hero-card-font-size: min(15px, 100cqi / 16.45);
   display: block;
-  color: var(--color-text-primary);
-}
-
-.hero-compact-card .hero-card-badge {
-  background: var(--color-background-inverse);
-  color: var(--color-text-inverse);
-}
-
-.hero-compact-links a:hover .hero-card-badge {
-  background: var(--color-background-accent);
   color: var(--color-text-primary);
 }
 
@@ -1106,9 +1098,10 @@
 
 /* ---------- 入場動畫 ----------
    名字先落下，其他東西緊接著長出來，前後重疊。人物由上往下露出，頭先到。
-   窄螢幕的入口像霓虹燈開機，一盞一盞閃兩下再亮起。最後「開發中」亮一下玫瑰粉。
+   窄螢幕的入口像霓虹燈開機，一盞一盞閃兩下再亮起。
+   「開發中」是主角（寬、窄都有）：先亮起，全部的燈都亮著時只有它熄掉，再重新亮起。
 
-   --animation-duration 是整段的快慢：窄螢幕 1（全長 3.3 秒，入口在 2.2 秒全部亮起）；寬螢幕畫面大，放慢成 1.3 倍（3.5 秒）
+   --animation-duration 是整段的快慢：窄螢幕 1（入口在 2.2 秒全部亮起）；寬螢幕畫面大，放慢成 1.3 倍
    <html> 上的狀態（hero-intro.njk、hero.js 加上）：
      is-back     從別頁回來，播快版
      is-in       訪客點按或按 Tab，立刻完成
@@ -1155,7 +1148,7 @@
   /* 寬螢幕：柯青 → 地平線、斜線 → Climus → 梅紫從切口展開 → 職稱 → 主視覺、入口 → eraTCL */
   .hero-title-cjk                                                      { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
   .hero-horizon                                                        { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: grow-x; transform-origin: left; }
-  .hero-slash                                                          { --animation-delay-ratio: .15;  --animation-duration-ratio: .6;  animation-name: slash-down; }
+  .hero-slash                                                          { --animation-delay-ratio: .27;  --animation-duration-ratio: .5;  animation-name: slash-down; }   /* 等地平線畫到這裡 */
   .hero-title-latin > span                                             { --animation-delay-ratio: .4;   --animation-duration-ratio: .5;  animation-name: rise; }
   .hero-panel                                                          { --animation-delay-ratio: .62;  --animation-duration-ratio: .7;  animation-name: field-open; }
   .hero-subtitle-left                                                  { --animation-delay-ratio: .7;   --animation-duration-ratio: .4;  animation-name: wipe-left; }
@@ -1165,7 +1158,7 @@
   .hero-links a:nth-child(2)                                           { --animation-delay-ratio: 1.03; }
   .hero-links a:nth-child(3)                                           { --animation-delay-ratio: 1.11; }
   .hero-wide .hero-card                                                { --animation-delay-ratio: 1.25; --animation-duration-ratio: .45; animation-name: wipe-right; }
-  .hero-wide .hero-card-badge                                          { --animation-delay-ratio: 1.8;  --animation-duration-ratio: .9;  animation-name: state-on; }
+  .hero-wide .hero-card-badge                                          { --animation-delay-ratio: 1.75; --animation-duration-ratio: 1.31; animation-name: lamp-badge; }
 
   /* 窄螢幕：柯青 → 地平線 → 梅紫柱子升起 → Climus → 職稱 → 主視覺、入口逐一 → 記號 */
   .hero-compact-title-cjk                                              { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
@@ -1180,14 +1173,13 @@
   .hero-compact-secondary-links a                                      { --animation-delay-ratio: 1.06; --animation-duration-ratio: .4;  animation-name: wipe-right; }
   .hero-compact-secondary-links a + a                                  { --animation-delay-ratio: 1.14; }
   .hero-compact-image img                                              { --animation-delay-ratio: .75;  --animation-duration-ratio: .8;  animation-name: wipe-down; }
-  .hero-compact-image :is(svg, figcaption), .hero-compact-image::after { --animation-delay-ratio: 1.5;  --animation-duration-ratio: .4;  animation-name: appear; animation-timing-function: ease-out; }
-  /* 霓虹燈：開發中 → 小說 → 聯絡 → 開發技能，各差 .1。全部亮了以後，開發中再亮 1 的玫瑰粉收尾 */
-  .hero-compact .hero-card-badge                                       { --animation-delay-ratio: 1.5;  --animation-duration-ratio: 1.8; animation-name: lamp-badge; }
-  .hero-compact-links a > svg                                          { --animation-delay-ratio: 1.6;  --animation-duration-ratio: .34; animation-name: lamp-arrow; }
-  .hero-compact-secondary-links b                                      { --animation-delay-ratio: 1.7;  --animation-duration-ratio: .34; animation-name: lamp-text-inverse; }
-  .hero-compact-secondary-links svg                                    { --animation-delay-ratio: 1.78; --animation-duration-ratio: .34; animation-name: lamp-arrow-inverse; }
-  .hero-compact-secondary-links a + a b                                { --animation-delay-ratio: 1.8; }
-  .hero-compact-secondary-links a + a svg                              { --animation-delay-ratio: 1.88; }
+  .hero-compact-image :is(svg, figcaption), .hero-compact-image::after { --animation-delay-ratio: 1.3;  --animation-duration-ratio: .3;  animation-name: appear; animation-timing-function: ease-out; }
+  /* 霓虹燈：開發中 → 小說 → 聯絡 → 開發技能，各差 .1，同一個入口的文字和箭頭一起閃 */
+  .hero-compact .hero-card-badge                                       { --animation-delay-ratio: 1.5;  --animation-duration-ratio: 1.7; animation-name: lamp-badge; }
+  .hero-compact-links a > svg                                          { --animation-delay-ratio: 1.75; --animation-duration-ratio: .34; animation-name: lamp-arrow; }
+  .hero-compact-secondary-links b                                      { --animation-delay-ratio: 1.85; --animation-duration-ratio: .34; animation-name: lamp-text-inverse; }
+  .hero-compact-secondary-links svg                                    { --animation-delay-ratio: 1.85; --animation-duration-ratio: .34; animation-name: lamp-arrow-inverse; }
+  .hero-compact-secondary-links a + a :is(b, svg)                      { --animation-delay-ratio: 1.95; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -1203,14 +1195,8 @@
     animation-fill-mode: backwards;
   }
 
-  /* 輪到時才亮；播完交還給滑過的顏色 */
-  .hero .hero-card-badge {
-    animation-timing-function: linear;
-    animation-fill-mode: none;
-  }
-
   /* 直接跳、不漸變，才像燈管。輪到之前是熄的；播完交還給滑過的顏色 */
-  .hero-compact .hero-card-badge,
+  .hero .hero-card-badge,
   .hero-compact-links a > svg,
   .hero-compact-secondary-links :is(b, svg) {
     animation-timing-function: step-end;
@@ -1218,7 +1204,7 @@
   }
 
   /* 從別頁回來不再開機一次 */
-  .is-back .hero-compact .hero-card-badge,
+  .is-back .hero .hero-card-badge,
   .is-back .hero-compact-links a > svg,
   .is-back .hero-compact-secondary-links :is(b, svg) {
     animation-name: none;
@@ -1283,16 +1269,7 @@
   }
 }
 
-/* 不用 steps(1)：進度的小數誤差會讓它停在粉色 */
-@keyframes state-on {
-  0%,
-  95% {
-    background: var(--color-background-accent);
-    color: var(--color-text-primary);
-  }
-}
-
-/* 霓虹燈：熄 → 亮 → 熄 → 亮 → 熄 → 亮。每盞只閃兩下，一秒內不超過三次閃爍（WCAG 2.3.1） */
+/* 霓虹燈：熄 → 亮 → 熄 → 亮 → 熄 → 亮，亮的顏色就是最後停留的顏色。每盞只閃兩下，一秒內不超過三次閃爍（WCAG 2.3.1） */
 @keyframes lamp-text-inverse {
   0%,
   30%,
@@ -1331,28 +1308,21 @@
   14%,
   48%,
   78% {
-    color: var(--color-text-accent);
+    color: var(--color-text-secondary);
   }
 }
 
-/* 前段的節奏和上面相同，換算成較長的時間（.34 ÷ 1.8）。44.4% 起是收尾的長亮 */
+/* 開發中：閃一下 → 亮 1.03 秒 → 熄掉 .5 秒（70.6%）→ 播完就是平常亮著的樣子。
+   只有字在明滅，底色不動；玫瑰粉留給 hover。寬、窄螢幕都是 1.7 秒 */
 @keyframes lamp-badge {
   0%,
-  5.7%,
-  11.7% {
-    background: var(--color-background-inverse);
+  6.5%,
+  70.6% {
     color: var(--color-text-secondary);
   }
 
-  2.6%,
-  9.1%,
-  44.4% {
-    background: var(--color-background-accent);
-    color: var(--color-text-primary);
-  }
-
-  14.7% {
-    background: var(--color-background-inverse);
+  2.9%,
+  10% {
     color: var(--color-text-inverse);
   }
 }
