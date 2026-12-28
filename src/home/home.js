@@ -22,10 +22,17 @@ if (!reducedMotionQuery.matches) {
     setSectionsPaused(false);
   };
 
+  // 從連結過來的段落播得慢而完整（home.css）。從別頁帶 # 進來的也算
+  const markNavigated = (hash) =>
+    document.getElementById(hash.slice(1))?.classList.add("is-navigated");
+  markNavigated(location.hash);
+
   document.addEventListener("click", (event) => {
-    if (!event.target.closest('a[href^="#"]:not([role="tab"])')) {
+    const link = event.target.closest('a[href^="#"]:not([role="tab"])');
+    if (!link) {
       return;
     }
+    markNavigated(link.hash);
     setSectionsPaused(true);
     let y = scrollY;
     const checkScrollEnd = () => {
@@ -45,15 +52,15 @@ if (!reducedMotionQuery.matches) {
   addEventListener("scrollend", resumeSections);
 }
 
-// 手機選單的引導：讓訪客注意到右上角的按鈕。首屏自己有入口，捲離之後才用得到選單，
-// 所以等第一個段落演完進場、畫面靜下來才播，只播一次。訪客已經用過選單，或從別頁回來，就不播。
+// 手機選單的引導：讓訪客注意到右上角的按鈕。等開場動畫全部播完、畫面靜下來才播，不和開場搶視線，只播一次。
+// 還沒播就往下捲的，等捲動停下、沒有段落在進場時補播。訪客已經用過選單，或從別頁回來，就不播。
 // 傳回的函式在段落演完時呼叫
 function createMenuGuide(isAnySectionPlaying) {
   const REST_MS = 400; // 畫面靜止這麼久才播
 
   const nav = document.querySelector(".nav");
   const button = nav.querySelector(".nav-button");
-  const hero = document.querySelector(".hero");
+  let isIntroDone = false;
   let isDone = document.documentElement.classList.contains("is-back");
   let restTimer = 0;
 
@@ -66,8 +73,7 @@ function createMenuGuide(isAnySectionPlaying) {
 
   // 條件還沒到就不播，等下一次捲動停下，或下一個段落演完
   const play = () => {
-    const isHeroGone = hero.getBoundingClientRect().bottom < innerHeight / 4;
-    if (phoneQuery.matches && isHeroGone && !isAnySectionPlaying()) {
+    if (isIntroDone && phoneQuery.matches && !isAnySectionPlaying()) {
       removeEventListener("scroll", waitForRest);
       nav.classList.add("is-guiding");
     }
@@ -79,22 +85,30 @@ function createMenuGuide(isAnySectionPlaying) {
   };
 
   button.addEventListener("click", stop, { once: true });
-  // 三條線的動畫也會傳到按鈕，圖示的顏色是最後結束的
+  // 黑線是最後結束的
   ["animationend", "animationcancel"].forEach((type) =>
-    button.addEventListener(type, (event) => {
-      if (event.animationName === "menu-highlight") {
+    nav.addEventListener(type, (event) => {
+      if (event.animationName === "menu-line") {
         stop();
       }
     }),
   );
 
-  return () => {
+  const requestGuide = () => {
     if (isDone) {
       return;
     }
     addEventListener("scroll", waitForRest, { passive: true });
     waitForRest();
   };
+
+  const introAnimations = document.querySelector(".hero").getAnimations({ subtree: true });
+  Promise.allSettled(introAnimations.map((animation) => animation.finished)).then(() => {
+    isIntroDone = true;
+    requestGuide();
+  });
+
+  return requestGuide;
 }
 
 // onComplete：動畫自然演完時呼叫。訪客點按而提早完成的不算
@@ -248,8 +262,9 @@ function enterOnScroll(section, onComplete) {
 
 // 關於的等級從 1 數到 Lv. 後面的數字。慢、快、慢：開頭和最後幾級看得清楚，中間連跳
 function countUp(element, clock, isCancelled) {
-  const DELAY_MS = 200;
-  const DURATION_MS = 1100; // 字先長出來，再開始數
+  const scale = element.closest(".is-navigated") ? 1.25 : 1; // 和這一段的進場一樣放慢
+  const DELAY_MS = 240 * scale;
+  const DURATION_MS = 1360 * scale; // 字先長出來，再開始數
 
   const text = element.textContent;
   const maxLevel = parseInt(text.replace(/\D/g, ""), 10);

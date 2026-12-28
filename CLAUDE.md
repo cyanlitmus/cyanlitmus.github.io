@@ -54,7 +54,7 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 
 - 寬螢幕首屏的條件 `(min-width: 1280px) and (min-aspect-ratio: 3/2)`：共四處，列在 `hero.css` 的「切換」。
 - 手機斷點 719px：CSS 各檔與 `site.js` 的 `phoneQuery`。
-- `site.js` 的 `LINE_WIDTH`：與 `site.css` 選單軸線的粗細相同。
+- 手機選單按鈕的寬度 20px：`site.css` 的 `.nav-button` 與 `.nav-menu` 的右邊距、`home.css` 的 `menu-line`。
 - `home.js` 要在 `works.js`、`about.js` 之後載入：進場要等第一部作品選好。
 - `home.js` 的 `parts` 以 class 列出分批進場的部位，改 class 時要一起改。
 - `signal.js` 的訊號弧高度：`contact.css` 的 `--signal-logo-scale` 為它留了位置。

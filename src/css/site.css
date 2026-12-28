@@ -29,8 +29,7 @@ html {
 /* 網頁字型下載完成前的替代字型：上下留白調成和正式字型相同，換字型時版面才不會跳動 */
 @font-face {
   font-family: "Noto Sans TC Fallback";
-  src:
-    local("Noto Sans CJK TC"), local("Microsoft JhengHei"), local("PingFang TC"), local("Arial");
+  src: local("Noto Sans CJK TC"), local("Microsoft JhengHei"), local("PingFang TC"), local("Arial");
   ascent-override: 116%;
   descent-override: 28.8%;
   line-gap-override: 0%;
@@ -177,8 +176,8 @@ main:not(.container) {
 
 /* ---------- 導覽 ----------
    720px 以上：固定在左側的導軌；手機：黏在頂端的一列，左邊是名字，選單預設收起。
-   點開後標頭往下展開，下緣的黑線移下去變成軸線，每一段立在軸上。
-   目前位置用玫瑰粉標示：導軌是左緣的記號，手機是軸線上的一段 */
+   點開後按鈕往左拉長成一條黑鍵，五項等寬，不超出頁首。
+   目前位置用玫瑰粉標示：導軌是左緣的記號，手機是填滿那一格的色塊 */
 .nav {
   z-index: var(--z-index-nav);
 }
@@ -294,6 +293,8 @@ main:not(.container) {
 
   .js .nav-button {
     position: relative;
+    flex: none;
+    order: 1; /* 排在選單右邊。HTML 裡先按鈕後選單，鍵盤才會先走到按鈕 */
     display: block;
     width: 20px;
     height: 12px; /* 上下緣對齊左邊的「Climus」，線和它的筆畫一樣粗 */
@@ -313,6 +314,10 @@ main:not(.container) {
     stroke: currentColor;
     stroke-width: 1.75;
     overflow: visible;
+  }
+
+  .js .is-open .nav-button {
+    color: var(--color-text-inverse);
   }
 
   /* 分兩步：先併到中間，再轉開（關上時相反）。同時進行的話，途中會歪成箭頭 */
@@ -346,27 +351,16 @@ main:not(.container) {
     rotate: -45deg;
   }
 
-  /* 軸：和標頭共用一條線。展開時標頭的下緣線縮成按鈕那麼長，再擴散下移，落在最下面當軸線（動畫在 site.js） */
-  .js .nav.is-open {
-    border-color: transparent;
+  /* 下緣的黑線獨立成一個元素，才能從兩端縮短（點開選單、home.css 的引導） */
+  .js .nav {
+    --nav-bar-size: 40px; /* 黑鍵的高度，也是叉號那一格的寬度 */
+    --nav-bar-padding: var(--space-4);
+
+    padding-bottom: 2px;
+    border-bottom: 0;
   }
 
-  /* 往上借用標頭下半部的 12px 空白：矮螢幕上，軸線才不會壓到封面的大名字 */
-  .js .nav-menu {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% - 12px);
-    margin: 0;
-    overflow: hidden;
-    visibility: hidden;
-  }
-
-  .js .is-open .nav-menu {
-    visibility: visible;
-  }
-
-  .js .nav-menu::after {
+  .js .nav::after {
     content: "";
     position: absolute;
     left: 0;
@@ -376,62 +370,103 @@ main:not(.container) {
     background: var(--color-border-strong);
   }
 
+  /* 黑鍵：從名字旁邊到叉號，不超出頁首。動畫在 site.js */
+  .js .nav-menu {
+    position: relative;
+    margin: 0 calc(var(--nav-bar-size) - 20px) 0 calc(var(--space-8) + var(--nav-bar-padding));
+    visibility: hidden;
+  }
+
+  .js .is-open .nav-menu {
+    visibility: visible;
+  }
+
+  .js .nav-menu::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    bottom: 0;
+    left: calc(-1 * var(--nav-bar-padding));
+    right: calc(-1 * var(--nav-bar-size));
+    background: var(--color-background-inverse);
+  }
+
   .js .nav-menu ul {
     position: relative;
-    padding-bottom: 2px;
-    background: var(--color-background);
+    padding: var(--nav-bar-padding) 0;
   }
 
-  /* 每一段的寬度＝文字＋同樣的間距；頭尾兩段延伸到畫面邊緣，文字對齊內文 */
   .js .nav-menu li {
     position: relative;
-    flex: 2 0 auto;
+    flex: 1 1 0;
   }
 
-  .js .nav-menu li:is(:first-child, :last-child) {
-    flex-grow: 1;
+  /* 分隔線。目前段落的色塊兩側不畫 */
+  .js .nav-menu li + li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    width: 1px;
+    height: 12px;
+    background: var(--color-border-default);
+  }
+
+  .js .nav-menu li:has([aria-current])::before,
+  .js .nav-menu li:has([aria-current]) + li::before {
+    visibility: hidden;
   }
 
   .js .nav-menu a {
     justify-content: center;
-    height: 44px;
-    padding: 0 0 var(--space-4);
-    font-size: var(--font-size-body-small);
+    height: calc(var(--nav-bar-size) - 2 * var(--nav-bar-padding));
+    padding: 0;
+    font-size: clamp(12px, 3.6vw, 13px);
     line-height: 1;
-    color: var(--color-text-secondary);
-  }
-
-  .js .nav-menu li:first-child a {
-    justify-content: flex-start;
-    padding-left: var(--page-padding-inline);
-  }
-
-  .js .nav-menu li:last-child a {
-    justify-content: flex-end;
-    padding-right: var(--page-padding-inline);
-  }
-
-  .js .nav-menu a[aria-current] {
-    color: var(--color-text-primary);
-    font-weight: 900;
+    text-align: center;
+    color: var(--color-text-inverse);
+    transition: color var(--duration-fast);
   }
 
   .js .nav-menu a::before {
     display: none;
   }
 
+  /* 點按範圍補到整個頁首的高度 */
+  .js .nav-menu a::after {
+    content: "";
+    position: absolute;
+    inset: -12px 0;
+  }
+
+  /* 「開發技能」分兩行 */
+  .js .nav-menu a:has(br) {
+    font-size: var(--font-size-label);
+    line-height: 1.15;
+  }
+
+  .js .nav-menu br {
+    display: inline;
+  }
+
+  .js .nav-menu a[aria-current] {
+    font-weight: 900;
+    color: var(--color-text-primary);
+  }
+
   .js .nav-menu a:focus-visible {
     outline-offset: -3px;
   }
 
-  /* 目前段落：軸線上的一段玫瑰粉，和文字等寬，換段時沿著軸滑過去（--nav-indicator-position-x、--nav-indicator-width 由 site.js 算） */
+  /* 目前段落：玫瑰粉的色塊填滿那一格，換段時滑過去（--nav-indicator-position-x、--nav-indicator-width 由 site.js 算） */
   .js .nav-menu ul::before {
     content: "";
     position: absolute;
     left: 0;
-    bottom: 2px;
+    top: var(--nav-bar-padding);
+    bottom: var(--nav-bar-padding);
     width: var(--nav-indicator-width, 0);
-    height: 4px;
     background: var(--color-background-accent);
     translate: var(--nav-indicator-position-x, 0);
     transition:
