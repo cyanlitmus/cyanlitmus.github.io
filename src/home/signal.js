@@ -1,11 +1,12 @@
 // 聯絡區的電波玩具「平台上的天線」。reducedMotionQuery、EASING_* 由 site.js 提供
 //
 // 圖形是 CL 標誌（座標規則見 /logo/），viewBox 3.3 -49.2 408.9 408.9。
-// 每按一次：粉色天線壓進平台再彈起，沿 5:2 軸線送出一道電波。一次只送一道，變化放在波形上：
-//   三種波形（SHAPE_DRAWERS）：圓弧、電碼、煙圈。波形、大小、圓弧的顏色和粗細都是隨機的，圓弧最常見，電碼是少見的彩蛋。
-//   連點時改成有秩序的一串：等速前進、張角一起起伏、粗細和顏色照節奏排，所以不會互相穿過（見 launchStreamWave）。
+// 每按一次：粉色天線壓進平台再彈起，沿 5:2 軸線送出一道圓弧。一次只送一道。
+//   十下是一輪，第十下是大招。每一輪抽一次扇面的走法（FAN_PATHS），所以整串的輪廓是整齊的；
+//   每一下抽一次顏色（pickWaveColor）和粗細，細的快、粗的慢（launchWave）。
+//   連點時照手速等距送出。圓弧都同心，快的追過慢的也不會交叉。
 //   按住不放可以蓄力：天線慢慢沉下去、電波往頂端收攏，放開時射得更遠。
-// 每 10 次的大招（launchBurst）：多半是光束，偶爾是巨大的 LOVE 電碼；C 轉一整圈、計數器反白。
+// 每 10 次的大招（launchBurst）：光束，後面跟著一道大圓弧；C 轉一整圈、計數器反白。
 // 50～450 宇宙回話：波前反方向收回來被 C 接住，標誌一震，台詞才出現。
 // 每 100 次（充能）：接住訊號的瞬間，衝擊波從 C 掃過整個畫面，天線頂端多亮一道訊號弧（4 道滿格）。
 // 第 500 次宇宙給出回答：一首歌（Never Gonna Give You Up，訪客自己點開，新分頁）；
@@ -122,60 +123,18 @@
     context.stroke();
   };
 
-  // 往外的三種波形。distance：前進到哪裡；線寬已設好，不淡出，越遠越細直到消失
-  const LOVE_MORSE = [".-..", "---", "...-", "."].map((letter) =>
-    [...letter].map((symbol) => (symbol === "-" ? 3 : 1)),
-  ); // 劃 3 格、點 1 格
-
-  const SHAPE_ARC = 0;
-  const SHAPE_MORSE = 1;
-  const SHAPE_RING = 2;
-
-  const SHAPE_DRAWERS = [
-    // 圓弧
-    (context, wave, distance) => {
-      context.beginPath();
-      context.arc(0, 0, distance, -wave.halfAngle, wave.halfAngle);
-      context.stroke();
-    },
-    // 電碼：四列圓弧切成點和劃，由外到內是 L、O、V、E，一道就是完整的 LOVE
-    (context, wave, distance) => {
-      const unitAngle = (wave.halfAngle * 2) / 11; // 最長的 O 是 11 格，點和劃之間隔 1 格
-      const rowGap = 8 + distance * 0.12; // 列距
-      context.lineWidth *= rowGap / 40;
-      LOVE_MORSE.forEach((marks, letterIndex) => {
-        // 連點時一次只送一個字母
-        if (wave.letterIndex !== undefined && wave.letterIndex !== letterIndex) {
-          return;
-        }
-        const radius = wave.letterIndex === undefined ? distance - rowGap * letterIndex : distance;
-        // 還沒從天線頂端出來
-        if (radius < 10) {
-          return;
-        }
-        let startAngle =
-          (-unitAngle * (marks.reduce((sum, length) => sum + length) + marks.length - 1)) / 2;
-        marks.forEach((length) => {
-          context.beginPath();
-          context.arc(0, 0, radius, startAngle, startAngle + unitAngle * length);
-          context.stroke();
-          startAngle += unitAngle * (length + 1);
-        });
-      });
-    },
-    // 煙圈：側著看的圓環，越飛越大
-    (context, wave, distance) => {
-      const ringRadius = 14 + distance * 0.32;
-      context.lineWidth = Math.min(context.lineWidth * 0.75, ringRadius * 0.24); // 還小的時候線也細，中間才不會糊住
-      context.beginPath();
-      context.ellipse(distance, 0, ringRadius * 0.36, ringRadius, 0, 0, 2 * Math.PI);
-      context.stroke();
-    },
-  ];
-
-  const drawOutward = (context, wave, progress) => {
+  // 往外的圓弧。不淡出，越遠越細直到消失
+  const drawArc = (context, wave, progress) => {
     context.lineWidth = Math.max(0.01, wave.lineWidth * (1 - progress ** 3));
-    SHAPE_DRAWERS[wave.shape](context, wave, wave.from + (wave.to - wave.from) * progress);
+    context.beginPath();
+    context.arc(
+      0,
+      0,
+      wave.from + (wave.to - wave.from) * progress,
+      -wave.halfAngle,
+      wave.halfAngle,
+    );
+    context.stroke();
   };
 
   const drawFrame = () => {
@@ -218,7 +177,7 @@
     waves
       .sort((a, b) => a.zIndex - b.zIndex)
       .forEach((wave) => {
-        // 煙圈在最底下，光束在最上面
+        // 光束在最上面
         const progress = (now - wave.startTime) / wave.duration;
         if (progress < 0) {
           return;
@@ -241,170 +200,116 @@
     requestAnimationFrame(drawFrame);
   };
 
-  const randomBetween = (min, max) => min + Math.random() * (max - min);
+  const mix = (from, to, ratio) => from + (to - from) * ratio;
   const pickRandom = (list) => list[Math.floor(Math.random() * list.length)];
 
-  // 圓弧的顏色和粗細。文字會壓在電波上面，所以只有玫瑰粉可以粗，和文字同明暗的顏色只用細線
-  const getArcStyle = () => {
-    const color = pickRandom(palette);
-    return { color, lineWidth: color === ROSE_50 ? randomBetween(6, 30) : randomBetween(3, 8) };
+  // 扇面的走法：第 step 下（1～9）的半張角（度）。每一輪（十下）抽一次，不會連續兩輪相同
+  const FAN_PATHS = [
+    (step) => 14 + step * 4.6, // 由窄到寬
+    (step) => 60 - step * 4.6, // 由寬到窄，像把能量收攏
+    (step) => 55 - Math.abs(5 - step) * 9, // 先開再收
+  ];
+  let fanPath = pickRandom(FAN_PATHS);
+
+  const changeFanPath = () => {
+    fanPath = pickRandom(FAN_PATHS.filter((path) => path !== fanPath));
   };
 
-  // 發射一道電波。power 決定傳多遠、多粗，平常約 1；reach 是 power 為 1 時的射程；其餘欄位直接覆蓋。
-  // 速度固定，和射程無關：先出發的永遠在前面，圓弧才不會互相穿過
-  const UNITS_PER_MS = 0.32; // 每毫秒前進幾個單位
+  // 每一下抽一次顏色：粉、黑、灰，最多連續兩下同色。
+  // 文字會壓在電波上面，和文字同明暗的顏色只抽細線（maxWeight）。回答之後底色是深梅紫，黑換成紙白、灰換成深一點的
+  let recentColorIndexes = []; // 最近兩下
 
-  const launchWave = (
-    shape,
-    { power = 1, reach = getMaxRange(), speed = 1, ...overrides } = {},
-  ) => {
-    const to = reach * power;
+  const pickWaveColor = () => {
+    const [previous, last] = recentColorIndexes;
+    const colorIndex = pickRandom(
+      [0, 1, 2].filter((index) => index !== previous || index !== last),
+    );
+    recentColorIndexes = [last, colorIndex];
     const isAnswered = contactSection.classList.contains("is-answered");
+    return [
+      { color: ROSE_50, maxWeight: 1 },
+      { color: isAnswered ? GRAY_10 : BLACK, maxWeight: 0.3 },
+      { color: isAnswered ? GRAY_60 : GRAY_40, maxWeight: 1 },
+    ][colorIndex];
+  };
 
+  // 電波的速度：每毫秒前進幾個單位。寬螢幕的標誌大、天線上方的空間小，放慢到和手機差不多的實際速度，才看得到
+  const UNITS_PER_MS = 0.32;
+  const getSpeedRatio = () => Math.min(1, 0.85 / toViewport(ANTENNA_TIP).pixelsPerUnit);
+
+  // power：傳多遠，1 是到畫面邊緣；speed：速度的倍率
+  const launchArc = ({ power, speed, ...wave }) => {
+    const to = getMaxRange() * power;
     addWaves({
-      draw: drawOutward,
-      shape,
-      from: 14,
+      draw: drawArc,
+      from: 10,
       to,
-      duration: to / UNITS_PER_MS / speed,
-      lineWidth: 12 + 6 * Math.min(power, 3.5),
-      color: ROSE_50,
-      halfAngle: toRadians(Math.min(30 + 8 * power, 58)),
-      ...(shape === SHAPE_ARC && { ...getArcStyle(), halfAngle: toRadians(randomBetween(22, 58)) }),
-      // 煙圈是灰色的，飄得慢
-      ...(shape === SHAPE_RING && {
-        color: isAnswered ? GRAY_60 : GRAY_40,
-        duration: (3 * to) / UNITS_PER_MS / speed,
-        zIndex: 0,
-      }),
-      ...overrides,
+      duration: to / (UNITS_PER_MS * speed * getSpeedRatio()),
+      ...wave,
     });
   };
 
-  // 平常以圓弧為主，電碼很少出現，算是彩蛋
-  const pickShape = () => {
-    const roll = Math.random();
-    if (roll < 0.08) {
-      return SHAPE_MORSE;
-    }
-    return roll < 0.3 ? SHAPE_RING : SHAPE_ARC;
+  // 一般的電波。step：這一輪的第幾下（1～9）；holdRatio：蓄力 0～1
+  const launchWave = (step, delay, holdRatio = 0) => {
+    const { color, maxWeight } = pickWaveColor();
+    const weight = Math.random() * maxWeight; // 0 是最細最快，1 是最粗最慢
+    launchArc({
+      color,
+      lineWidth: mix(5, 26, weight) + holdRatio * 8 * maxWeight,
+      halfAngle: toRadians(fanPath(step) + holdRatio * 9),
+      power: 1.3 + holdRatio * 1.8,
+      speed: mix(1.35, 0.7, weight) + holdRatio * 0.5,
+      delay,
+    });
   };
 
-  // 連點：一串同心的電波。張角跟著次數起伏，整串的輪廓像波浪；粗細和顏色照 RHYTHMS 的節奏重複，每次連點和每次大招後換一種
-  // [顏色在 palette 的位置, 粗細]。前後兩道最快隔 70 ms（約 22 單位），所以粗細不超過 16
-  const RHYTHMS = [
-    [
-      [0, 16],
-      [1, 4],
-    ],
-    [
-      [0, 16],
-      [0, 5],
-      [2, 4],
-      [0, 5],
-    ],
-    [
-      [0, 4],
-      [0, 8],
-      [0, 12],
-      [0, 16],
-      [0, 12],
-      [0, 8],
-    ],
-    [
-      [0, 14],
-      [0, 14],
-      [1, 5],
-    ],
-  ];
-  let rhythm = RHYTHMS[0];
-  let rhythmIndex = 0;
-  let morseLetterIndex = 4;
-  let lastLaunchTime = 0; // morseLetterIndex：電碼送到第幾個字母，4 是沒有在送
-  const getStreamHalfAngle = () => toRadians(40 + 13 * Math.sin(comboCount * 0.55));
+  // 連點：間隔取最近幾下的平均，忽快忽慢會被抹平，才會等距送出。
+  // 傳回要等多久才發射；按住 Enter 之類的機器速度會擠成一片，傳回 null：照樣計數，但不畫
+  const MIN_LAUNCH_INTERVAL_MS = 85;
+  const MAX_EXTRA_DELAY_MS = 110;
+  let lastLaunchTime = 0;
+  let averageInterval = 0;
 
-  const launchStreamWave = (delay) => {
+  const getLaunchDelay = (delay) => {
     const now = performance.now();
-    // 按住 Enter 之類的機器速度：照樣計數，但不畫，免得擠成一片
-    if (now - lastLaunchTime < 70) {
-      return;
-    }
-    lastLaunchTime = now;
-    let shape = pickShape();
-    if (shape === SHAPE_MORSE && morseLetterIndex > 3) {
-      morseLetterIndex = 0;
-    }
-    const streamOptions = { power: 1.5, delay, halfAngle: getStreamHalfAngle() };
-    // 接下來四下依序是 L、O、V、E
-    if (morseLetterIndex < 4) {
-      launchWave(SHAPE_MORSE, { ...streamOptions, lineWidth: 30, letterIndex: morseLetterIndex });
-      morseLetterIndex += 1;
-      return;
-    }
+    const interval = now + delay - lastLaunchTime;
+    let launchTime = now + delay;
 
-    // 煙圈慢，同時只留一個當背景
-    if (shape === SHAPE_RING && waves.some((wave) => wave.shape === SHAPE_RING)) {
-      shape = SHAPE_ARC;
-    }
-    if (shape === SHAPE_RING) {
-      launchWave(SHAPE_RING, { delay });
-      return;
-    }
-
-    const [paletteIndex, lineWidth] = rhythm[rhythmIndex % rhythm.length];
-    rhythmIndex += 1;
-    launchWave(SHAPE_ARC, { ...streamOptions, color: palette[paletteIndex], lineWidth });
-  };
-
-  // 每 10 次的大招，都會射出畫面。以光束為主，偶爾是 LOVE；連點時一律是光束，後面的圓弧接著排
-  const launchBurst = (delay, burstPower) => {
-    const burstOptions = { power: burstPower, reach: 300, speed: 2 };
-    if (comboCount || Math.random() < 0.85) {
-      // 光束，後面跟著大圓弧
-      // 中心條和文字的顏色相反，字壓在上面才讀得到
-      const coreColor = contactSection.classList.contains("is-answered") ? BLACK : GRAY_10;
-      addWaves(
-        {
-          draw: drawBeam,
-          to: burstPower * 300,
-          lineWidth: BEAM_WIDTH,
-          color: ROSE_50,
-          delay,
-          duration: 760,
-          zIndex: 2,
-        },
-        {
-          draw: drawBeam,
-          to: burstPower * 300,
-          lineWidth: 16,
-          color: coreColor,
-          delay: delay + 60,
-          duration: 620,
-          zIndex: 3,
-        },
+    if (comboCount) {
+      averageInterval = averageInterval ? mix(averageInterval, interval, 0.25) : interval;
+      launchTime = Math.min(
+        Math.max(lastLaunchTime + averageInterval, now + 40),
+        now + delay + MAX_EXTRA_DELAY_MS,
       );
-
-      if (comboCount) {
-        launchWave(SHAPE_ARC, {
-          ...burstOptions,
-          speed: 1,
-          delay,
-          color: ROSE_50,
-          lineWidth: 20,
-          halfAngle: toRadians(56),
-        });
-      } else {
-        [0, 150].forEach((offsetMs) =>
-          launchWave(SHAPE_ARC, { ...burstOptions, delay: delay + offsetMs }),
-        );
+      if (launchTime - lastLaunchTime < MIN_LAUNCH_INTERVAL_MS) {
+        return null;
       }
     } else {
-      // 巨大的 LOVE，後面飄著兩個煙圈
-      launchWave(SHAPE_MORSE, { ...burstOptions, delay });
-      [80, 400].forEach((offsetMs) =>
-        launchWave(SHAPE_RING, { ...burstOptions, delay: delay + offsetMs }),
-      );
+      averageInterval = 0;
     }
+    lastLaunchTime = launchTime;
+    return launchTime - now;
+  };
+
+  // 每 10 次的大招，會射出畫面：光束，後面跟著一道大圓弧
+  const launchBurst = (delay, power) => {
+    // 中心條和文字的顏色相反，字壓在上面才讀得到
+    const coreColor = contactSection.classList.contains("is-answered") ? BLACK : GRAY_10;
+    const beam = { draw: drawBeam, to: power * 300 };
+    addWaves(
+      { ...beam, lineWidth: BEAM_WIDTH, color: ROSE_50, delay, duration: 760, zIndex: 2 },
+      { ...beam, lineWidth: 16, color: coreColor, delay: delay + 60, duration: 620, zIndex: 3 },
+    );
+
+    launchArc({
+      color: ROSE_50,
+      lineWidth: 24,
+      halfAngle: toRadians(56),
+      power,
+      speed: 1.4,
+      delay,
+    });
+    lastLaunchTime = performance.now() + delay;
   };
 
   // 接收：波前從遠處收回天線頂端，回傳最後一道到達的時間（ms）
@@ -594,16 +499,21 @@
     setTimeout(startAutoSend, delay + 1600);
   };
 
-  // 持續發送：畫面上看得到標誌時，每 2.4 秒自己送一道，波形隨機。會一直動的東西要能停（MOT-2），所以按鈕暫時變成停止鈕
+  // 持續發送：畫面上看得到標誌時，每 2.4 秒自己送一道，九道是一輪。會一直動的東西要能停（MOT-2），所以按鈕暫時變成停止鈕
   const launchLabel = signalButton.textContent;
   const startAutoSend = () => {
+    let step = 0;
     signalButton.textContent = "停止發射";
     autoSendTimer = setInterval(() => {
       const rect = signalLogo.getBoundingClientRect();
       if (document.hidden || rect.bottom < 0 || rect.top > innerHeight) {
         return;
       }
-      launchWave(pickShape());
+      step = (step % 9) + 1;
+      if (step === 1) {
+        changeFanPath();
+      }
+      launchWave(step, 0);
     }, 2400);
   };
 
@@ -743,11 +653,9 @@
     pressCount += 1;
     const now = performance.now();
     comboCount = !holdRatio && now - lastPressTime < COMBO_INTERVAL_MS ? comboCount + 1 : 0;
-    if (!comboCount) {
-      morseLetterIndex = 4;
-    }
     lastPressTime = now;
-    const isBurst = pressCount % 10 === 0;
+    const step = pressCount % 10; // 這一輪的第幾下，0 是大招
+    const isBurst = step === 0;
     signalCount.textContent = `×${pressCount}`;
     const replyContent = REPLIES[pressCount];
     const chargeLevel = pressCount % 100 === 0 && pressCount <= 400 ? pressCount / 100 : 0;
@@ -803,27 +711,18 @@
     );
 
     wedgeTransform = "none";
-    if (isBurst || !comboCount) {
-      rhythm = pickRandom(RHYTHMS);
-      rhythmIndex = 0;
+    if (step === 1) {
+      changeFanPath();
     }
 
     if (!isBurst) {
-      if (comboCount) {
-        launchStreamWave(launchDelay);
-      } else {
-        lastLaunchTime = now;
-        launchWave(pickShape(), {
-          power: randomBetween(0.75, 1.4) + holdRatio * 1.8,
-          speed: 1 + holdRatio,
-          delay: launchDelay,
-        });
+      const delay = getLaunchDelay(launchDelay);
+      if (delay !== null) {
+        launchWave(step, delay, holdRatio);
       }
-
       return;
     }
 
-    lastLaunchTime = now;
     // 每 10 次：收攏 → 大招射出畫面，C 轉一整圈
     if (hasWindUp) {
       [0, 70].forEach((delay) =>
