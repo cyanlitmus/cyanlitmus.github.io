@@ -221,7 +221,8 @@
 
 /* ---------- 失焦 ----------
    模糊的半徑不做過渡：半徑每跨過一個級距，瀏覽器就要當場編譯一次著色器，第一次對焦會停頓。
-   失焦與清楚各一層疊在一起，清楚的在上，只過渡它的 opacity。完全清楚之後才收起失焦的一層，中途不會透出桌面 */
+   失焦與清楚各一層疊在一起，清楚的在上，只過渡它的 opacity。完全清楚之後才收起失焦的一層，中途不會透出桌面。
+   小說的印樣也是兩層：灰階在下，彩色在上 */
 .hero-figure-blurred {
   opacity: 0;
   transition: opacity 0s var(--duration-moderate);
@@ -244,12 +245,11 @@
   transition: opacity var(--duration-moderate) linear;
 }
 
-.hero-print-sheet-blurred {
-  filter: blur(var(--hero-print-blur));
-  transition: opacity 0s;
+.hero-print-gray {
+  filter: grayscale(1);
 }
 
-.hero-print-sheet-sharp {
+.hero-print-color {
   opacity: 0;
   transition: opacity var(--duration-moderate) linear;
 }
@@ -314,12 +314,7 @@
   height: 8em;
 }
 
-/* 網點版是遮罩，顏色由底色決定 */
-.hero-print i {
-  mask: var(--hero-print-image) 0 0 / 100% 100%;
-}
-
-/* 小說：四周留白邊。平時是灰色網點，對焦時換成彩色封面 */
+/* 小說：四周留白邊。平時是灰階的封面，對焦時轉為彩色 */
 .hero-print-novel {
   width: 44em;
   height: 68.3em;
@@ -329,26 +324,19 @@
   inset: 0;
 }
 
-.hero-print-novel :is(i, img) {
+.hero-print-sheet img {
   inset: 1.6em;
   width: calc(100% - 3.2em);
   height: calc(100% - 3.2em);
 }
 
-.hero-print-novel i {
-  background: var(--palette-gray-60);
-}
-
-/* 主打的遊戲。失焦時正在快速移開，在移動最快的中點直接切換，不另外疊一層 */
+/* 主打的遊戲 */
 .hero-print-game {
   --hero-print-position-x: 22;
   --hero-print-position-y: 3;
   --hero-print-elevation: 1em;
   width: 54em;
   height: 76em;
-  transition:
-    transform var(--duration-moderate) var(--easing-standard),
-    filter 0s calc(var(--duration-moderate) / 2);
 }
 
 .hero-print-field {
@@ -358,13 +346,14 @@
   transition: background var(--duration-fast);
 }
 
+/* 網點版是遮罩，顏色由底色決定 */
 .hero-print-field i {
-  --hero-print-image: url("/assets/images/eraTCL-hero-print.webp");
   left: 5em;
   top: -2em;
   width: 40em;
   height: 85.5em;
   background: var(--palette-graphite);
+  mask: url("/assets/images/eraTCL-hero-print.webp") 0 0 / 100% 100%;
 }
 
 .hero-print-game b {
@@ -390,14 +379,12 @@
   --hero-print-position-y: -26;
   --hero-print-rotation: 8deg;
   --hero-print-scale: 1.05;
-  --hero-print-blur: 0.3em;
 }
 
 .hero-print-novel-2 {
   --hero-print-position-x: 42;
   --hero-print-position-y: -35;
   --hero-print-rotation: -3deg;
-  --hero-print-blur: 0.36em;
 }
 
 .hero-print-novel-3 {
@@ -405,7 +392,6 @@
   --hero-print-position-y: 22;
   --hero-print-rotation: 13deg;
   --hero-print-scale: 0.95;
-  --hero-print-blur: 0.16em;
 }
 
 /* 對焦遊戲：人物和印樣移到中央，小說往兩側讓開。直式的人物原本就在中間，只有橫式需要 */
@@ -481,25 +467,16 @@
   --hero-print-elevation: 3em;
 }
 
-.is-novels-focused :is(.hero-print-sheet-sharp, .hero-figure-blurred) {
+.is-novels-focused :is(.hero-print-color, .hero-figure-blurred) {
   opacity: 1;
 }
 
-.is-novels-focused :is(.hero-print-sheet-blurred, .hero-figure-sharp) {
+.is-novels-focused .hero-figure-sharp {
   opacity: 0;
-}
-
-.is-novels-focused .hero-print-sheet-blurred {
-  transition-delay: var(--duration-moderate);
 }
 
 .is-novels-focused .hero-figure-blurred {
   transition-delay: 0s;
-}
-
-/* 半徑和平時的小說印樣相同，可以共用著色器。灰階另外套在色塊上，和模糊合在一起就會是新的一種 */
-.is-novels-focused .hero-print-game {
-  filter: blur(0.3em);
 }
 
 .is-novels-focused .hero-print-field {

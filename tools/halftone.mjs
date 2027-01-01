@@ -1,6 +1,6 @@
 // 把圖片翻印成單色網點。輸出只有「有墨」與「透明」兩種像素，顏色由 CSS 的 mask 決定
 //
-// npm run halftone   由首屏的人物圖產生網點版和兩張失焦版，會覆蓋同名的檔案。小說封面的網點版由 npm run cover 產生
+// npm run halftone   由首屏的人物圖產生網點版和兩張失焦版，會覆蓋同名的檔案
 import { writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
@@ -21,7 +21,7 @@ const FIGURE_BLURS = [
 const GRAYSCALE = Array(3).fill([0.2126, 0.7152, 0.0722]);
 
 // 網線 45 度，全站一致。cellSize 是網點的間距（px），gain 是墨量的倍率
-export const makeHalftone = async (source, { width, cellSize, gain }) => {
+const makeHalftone = async (source, { width, cellSize, gain }) => {
   const { data, info } = await sharp(source)
     .rotate()
     .resize({ width, withoutEnlargement: false })

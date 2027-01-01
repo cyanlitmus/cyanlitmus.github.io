@@ -4,7 +4,7 @@ import { readFileSync, statSync } from "node:fs";
 import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
-import { checkArt, checkCovers, checkData, hasPrint } from "../tools/check-data.mjs";
+import { checkArt, checkCovers, checkData, getTableNovels } from "../tools/check-data.mjs";
 import { findMissingCharacters } from "../tools/fonts.mjs";
 
 // 加上修改時間：預覽時改了資料，才不會讀到 Node 記住的舊版本
@@ -58,10 +58,7 @@ export default function (eleventyConfig) {
     JSON.stringify({ imports: Object.fromEntries(urls.map((url) => [url, addVersion(url)])) }),
   );
 
-  // 首屏桌面上的小說：名冊的前三部，不含成人作品。桌面有三個位置（src/home/hero.css）
-  eleventyConfig.addFilter("onTable", (novels) =>
-    novels.filter((novel) => hasPrint("novels", novel)).slice(0, 3),
-  );
+  eleventyConfig.addFilter("onTable", getTableNovels);
 
   // 預覽時改了 CSS/JS 要重算
   // 設計規範頁的內容來自這些檔案，預覽時改了要重新產生

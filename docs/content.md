@@ -18,7 +18,7 @@
 
 1. 在 `src/_data/works.js` 對應的陣列加一筆。`id` 使用小寫英文，成人作品排在最後。
 2. 將原圖存成 `resources/originals/{games 或 novels}/{id}-cover.png`。此目錄不納入版本控制。
-3. 執行 `npm run cover -- novels {id}`，產生三種尺寸的封面並移除中繼資料。小說另外產生首屏桌面使用的網點版，成人作品除外。
+3. 執行 `npm run cover -- novels {id}`，產生三種尺寸的封面並移除中繼資料。
    - 首屏的桌面放置名冊上的前三部小說，不含成人作品。要更換時調整陣列的順序。
 4. 在 `src/_data/art.js` 的封面章節加一筆解說，以 `work` 對應作品的 `id`。
 5. 執行 `npm run build` 確認資料與圖片。
