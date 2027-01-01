@@ -54,8 +54,9 @@ export default function (eleventyConfig) {
   );
 
   // 預覽時改了 CSS/JS 要重算
-  // 設計規範頁的數值表來自 tokens.css，預覽時改了要重新產生
+  // 設計規範頁的內容來自這兩個檔案，預覽時改了要重新產生
   eleventyConfig.addWatchTarget("src/css/tokens.css");
+  eleventyConfig.addWatchTarget("docs/DESIGN.md");
 
   eleventyConfig.on("eleventy.before", () => hashes.clear());
 

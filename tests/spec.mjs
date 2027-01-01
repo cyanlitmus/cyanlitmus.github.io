@@ -1,5 +1,5 @@
 // 設計規範的自動檢查。先執行 npm run build，再執行 npm test
-// 每一項對應 /design/「基本要求」的編號。視窗大小取自實際使用的手機、平板與筆電
+// 每一項對應 docs/DESIGN.md「基本要求」的編號。視窗大小取自實際使用的手機、平板與筆電
 import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
@@ -83,6 +83,14 @@ const checkContrast = async (page) => {
       image.loading = "eager";
     });
     await Promise.all(images.map((image) => image.decode().catch(() => {})));
+  });
+
+  // 整頁截圖會拍到停在畫面外的「回到頁首」，蓋住同一位置的文字。先移到頁尾下方的空白處。
+  // 截圖會觸發 resize，頁面會重設位置，所以用 !important 固定
+  const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.addStyleTag({
+    content: `body { padding-bottom: 80px !important }
+      .back-to-top[inert] { transform: translateY(${pageHeight + 8}px) !important; transition: none !important }`,
   });
 
   const texts = await page.evaluate(() => {

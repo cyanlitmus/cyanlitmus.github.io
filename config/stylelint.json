@@ -74,7 +74,7 @@
         "/^(?:min|max)-aspect-ratio$/": ["1/1", "3/2", "2/1", "7/3"]
       },
       {
-        "message": "Breakpoint 只用 /design/「切換版面」列出的數值；元件內部用 @container main"
+        "message": "Breakpoint 只用 docs/DESIGN.md「切換版面」列出的數值；元件內部用 @container main"
       }
     ],
     "custom-property-pattern": [
