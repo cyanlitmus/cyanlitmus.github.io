@@ -1,4 +1,4 @@
-// 首屏的桌面：把傾斜的網點與網格預先算成平面的圖。
+// 首屏的桌面與電波：把傾斜的網點與網格預先算成平面的圖，電波畫成圓。
 // 即時繪製的話，桌面是一張邊長上萬像素的圖層，手機的圖像記憶體放不下，會反覆丟棄與重畫
 //
 // npm run desk   產生下列圖檔，會覆蓋同名的檔案
@@ -41,20 +41,16 @@ const SAMPLES = 4; // 每個像素在兩個方向各取樣幾次
 const ALPHA_STEP = 8; // 透明度的級距，減少檔案大小
 
 const wrap = (value, size) => ((value % size) + size) % size;
-const getFade = (radius, [start, end]) =>
-  Math.min(Math.max((end - radius) / (end - start), 0), 1);
+const getFade = (radius, [start, end]) => Math.min(Math.max((end - radius) / (end - start), 0), 1);
 
 const isOnDot = (x, y) => {
   const { spacing, offset, radius } = DOTS;
   return (
-    Math.hypot(
-      wrap(x + offset, spacing) - spacing / 2,
-      wrap(y + offset, spacing) - spacing / 2,
-    ) < radius
+    Math.hypot(wrap(x + offset, spacing) - spacing / 2, wrap(y + offset, spacing) - spacing / 2) <
+    radius
   );
 };
-const isOnGrid = (x, y) =>
-  wrap(x, GRID.spacing) < GRID.width || wrap(y, GRID.spacing) < GRID.width;
+const isOnGrid = (x, y) => wrap(x, GRID.spacing) < GRID.width || wrap(y, GRID.spacing) < GRID.width;
 
 // 由畫面上的位置反推桌面上的位置（透視的反函數），再判斷那裡有沒有墨
 const drawDesk = ({ left, right, top, bottom, scale }) => {
@@ -101,12 +97,36 @@ const drawDesk = ({ left, right, top, bottom, scale }) => {
     .toBuffer();
 };
 
+// 電波的一圈。圖是 300 單位見方，顏色是 tokens.css 的 --palette-gray-50 與 --palette-cyan-40
+const WAVE_SIZE = 1200;
+const WAVES = [
+  { path: "src/assets/images/hero-wave.webp", color: "#9b98a6", lineWidth: 0.35 },
+  { path: "src/assets/images/hero-wave-signal.webp", color: "#1cc4dc", lineWidth: 1.1 },
+];
+
+// 透視讓圓的線條遠處細、近處粗。圖只有一張，取最常看到的大小（半徑 80em）當作粗細：
+// 遠端是原本的 0.5 倍，近端 2.1 倍。做法是內圈往上偏，兩圈之間就是線條
+const drawWave = ({ color, lineWidth }) => {
+  const outer = 149 + lineWidth * 0.65;
+  const inner = 149 - lineWidth * 0.65;
+  const circle = (radius, centerY) =>
+    `M${150 - radius} ${centerY}a${radius} ${radius} 0 1 0 ${radius * 2} 0a${radius} ${radius} 0 1 0 ${-radius * 2} 0z`;
+  return sharp(
+    Buffer.from(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="${WAVE_SIZE}" height="${WAVE_SIZE}" viewBox="0 0 300 300"><path fill="${color}" fill-rule="evenodd" d="${circle(outer, 150)}${circle(inner, 150 - lineWidth * 0.8)}"/></svg>`,
+    ),
+  )
+    .webp({ lossless: true, effort: 6 })
+    .toBuffer();
+};
+
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await Promise.all(
-    DESKS.map(async ({ path, ...options }) => {
-      const desk = await drawDesk(options);
-      await writeFile(path, desk);
-      console.log(`${path}  ${Math.round(desk.length / 1024)} KB`);
-    }),
-  );
+  const save = async (path, image) => {
+    await writeFile(path, image);
+    console.log(`${path}  ${Math.round(image.length / 1024)} KB`);
+  };
+  await Promise.all([
+    ...DESKS.map(async ({ path, ...options }) => save(path, await drawDesk(options))),
+    ...WAVES.map(async ({ path, ...options }) => save(path, await drawWave(options))),
+  ]);
 }
