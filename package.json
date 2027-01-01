@@ -14,7 +14,8 @@
     "format": "prettier --write \"src/**/*.{css,js}\" \"{config,tools,tests}/*.{js,mjs}\"",
     "lint": "prettier --check \"src/**/*.{css,js}\" \"{config,tools,tests}/*.{js,mjs}\" && stylelint \"src/**/*.css\"",
     "test:legacy": "node --test tests/legacy/data.mjs && node tests/legacy/spec.mjs",
-    "cover": "node tools/cover.mjs"
+    "cover": "node tools/cover.mjs",
+    "halftone": "node tools/halftone.mjs"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.2.0",
