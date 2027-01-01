@@ -6,8 +6,10 @@
 {%- macro thinArrow(direction) -%}
 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="{{ 'M8 2v11M3 8.5l5 5 5-5' if direction == 'down' else 'M2 8h11M8.5 3l5 5-5 5' }}"/></svg>
 {%- endmacro -%}
-{#- eraTCL 資訊塊的內容。外框的 .hero-card 由使用的地方寫：寬螢幕是連結，窄螢幕是文字 -#}
-{%- macro cardContent() -%}
-<span class="hero-card-header"><b lang="en">eraTCL</b><span class="hero-card-badge">開發中</span></span>
-<span class="hero-card-tagline" lang="en">#And this, they called making love.</span>
+{#- 遊戲資訊塊的內容，w 是 _data/works.js 的一筆遊戲。外框的 .hero-card 由使用的地方寫：寬螢幕是連結，窄螢幕是文字 -#}
+{%- macro cardContent(w) -%}
+<span class="hero-card-header"><b{% if w.lang %} lang="{{ w.lang }}"{% endif %}>{{ w.title }}</b><span class="hero-card-badge">{{ w.status }}</span></span>
+{%- if w.taglineInline %}
+<span class="hero-card-tagline" lang="en">{{ w.taglineInline }}</span>
+{%- endif %}
 {%- endmacro -%}

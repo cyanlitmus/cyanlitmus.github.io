@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import puppeteer from "puppeteer-core";
+import sharp from "sharp";
 
 const SITE = "_site";
 const PAGES = ["/", "/developer/", "/design/", "/logo/", "/404.html"];
@@ -711,13 +712,14 @@ const checkListSizes = async () => {
   }
 };
 
-// ===== 圖片不含 EXIF =====
-const checkExif = async () => {
+// ===== 圖片不含作者資訊：EXIF、XMP、IPTC =====
+const checkMetadata = async () => {
   for (const name of await readdir(join(SITE, "assets"), { recursive: true })) {
     if (/\.(webp|jpe?g|png)$/.test(name)) {
-      const body = await readFile(join(SITE, "assets", name));
-      if (body.includes("EXIF") || body.includes("Exif\0") || body.includes("eXIf")) {
-        report("CON-4", name, "含有 EXIF");
+      const metadata = await sharp(join(SITE, "assets", name)).metadata();
+      const found = ["exif", "xmp", "iptc"].filter((type) => metadata[type]);
+      if (found.length) {
+        report("CON-4", name, `含有 ${found.join("、").toUpperCase()}`);
       }
     }
   }
@@ -736,7 +738,7 @@ for (const path of PAGES) {
     () => checkHover(path, VIEWPORTS[4]),
   );
 }
-jobs.push(checkWithoutScript, checkListSizes, checkPatterns, checkSource, checkExif);
+jobs.push(checkWithoutScript, checkListSizes, checkPatterns, checkSource, checkMetadata);
 const count = jobs.length;
 await Promise.all(
   Array.from({ length: 4 }, async () => {

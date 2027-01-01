@@ -8,9 +8,10 @@
 ```bash
 npm start        # 開發伺服器 http://localhost:8080
 npm run build    # 建置到 _site/
+npm run cover    # 由原圖產生封面：npm run cover -- novels qunqing
 npm run format   # Prettier
 npm run lint     # Prettier 與 Stylelint，只在使用者要求時執行
-npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），提交前必須通過
+npm test         # 資料檢查的測試，再以 Chrome 檢查設計規範（tests/），須先建置，提交前必須通過
 ```
 
 推送到 `develop` 會直接部署到正式環境。
@@ -22,7 +23,9 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 
 | 要改什麼 | 檔案 |
 | --- | --- |
-| 作品、稱號、技能、導覽與聯絡連結 | `src/_data/`（欄位說明在各檔開頭） |
+| 作品、個人資料、技能、導覽與聯絡連結 | `src/_data/`（欄位說明在各檔開頭） |
+| 資料的欄位與檢查規則 | `tools/check-data.mjs`，測試在 `tests/data.mjs` |
+| Eleventy、Stylelint 的設定 | `config/`（Prettier 在 `package.json`） |
 | 顏色、字級、間距、動畫時間、版面尺寸 | `src/css/tokens.css` |
 | 導覽、頁尾、回到頁首、404 | `src/css/site.css`、`src/js/site.js` |
 | 程度方塊 | `src/css/components.css` |
@@ -36,6 +39,8 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 | 設計規範頁 | `src/design/`、圖例 `partials/design-concepts.njk`、數值表 `src/_data/tokens.js` |
 | 設計規範與標誌頁的共用樣式 | `src/css/docs.css` |
 
+根目錄只放工具規定要在那裡的檔案，其他設定放 `config/`、腳本放 `tools/`。
+出現兩次以上、或成串的內容放 `_data`，只用一次的句子留在 HTML。
 只有一頁使用的樣式與腳本放該頁的資料夾，兩頁以上使用才放 `src/css/`、`src/js/`。
 頁面專屬的檔案列在 front matter 的 `styles`、`scripts`，順序就是載入順序。
 
@@ -55,6 +60,7 @@ npm test         # 建置後以 Chrome 檢查設計規範（tests/spec.mjs），
 
 ## 必須同步修改
 
+- `_data` 增減欄位時，同時改 `tools/check-data.mjs`：沒列出的欄位會讓建置失敗。
 - 寬螢幕首屏的條件 `(min-width: 1280px) and (min-aspect-ratio: 3/2)`：共四處，列在 `hero.css` 的「切換」。
 - 手機斷點 719px：CSS 各檔與 `site.js` 的 `phoneQuery`。
 - `site.js` 的 `LINE_WIDTH`：與 `site.css` 選單軸線的粗細相同。

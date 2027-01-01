@@ -1,0 +1,6 @@
+# 換行一律存成 LF，圖片不做任何轉換
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.webp binary
+*.ico binary

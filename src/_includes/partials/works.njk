@@ -8,10 +8,10 @@
 {%- endmacro -%}
 
 {%- macro workImage(w, folder, sizes) -%}
-{%- set base = "/assets/images/" + folder + "/" + w.file -%}
-<img src="{{ base }}-{{ w.width }}.webp"
-            srcset="{{ base }}-340.webp 340w, {{ base }}-{{ w.width }}.webp {{ w.width }}w, {{ base }}-{{ w.large }}.webp {{ w.large }}w"
-            sizes="{{ sizes }}" width="{{ w.width }}" height="{{ w.height }}" alt="{{ w.alt }}" loading="lazy" decoding="async">
+{%- set base = "/assets/images/" + folder + "/" + w.id -%}
+<img src="{{ base }}-{{ w.cover.width }}.webp"
+            srcset="{{ base }}-340.webp 340w, {{ base }}-{{ w.cover.width }}.webp {{ w.cover.width }}w, {{ base }}-{{ w.cover.large }}.webp {{ w.cover.large }}w"
+            sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{{ w.cover.alt }}" loading="lazy" decoding="async">
 {%- endmacro -%}
 
 {#- 名冊：沒有 JS 時是跳到各作品的目錄；有 JS 時變成切換面板。只有一項時不輸出。
@@ -21,15 +21,15 @@
 {%- if n > 1 %}
       <nav class="tabs {{ 'is-few' if n <= 4 else ('is-mid' if n <= 10 else 'is-many') }}" aria-label="{{ label }}">
 {%- for w in list %}
-        <a class="tabs-item" href="#{{ prefix }}-{{ w.file }}" aria-label="{{ w.title }}{% if w.adult %}（成人向 18+）{% endif %}">
+        <a class="tabs-item" href="#{{ prefix }}-{{ w.id }}" aria-label="{{ w.title }}{% if w.adult %}（成人向 18+）{% endif %}">
 {%- if w.adult %}
           <span class="tabs-image"><b lang="en">18+</b></span>
 {%- else %}
-          <span class="tabs-image"{% if w.face %} style="--tabs-image-scale: {{ w.face.zoom }}; --tabs-image-position-x: {{ w.face.x }}; --tabs-image-position-y: {{ w.face.y }}"{% endif %}>
-            <img src="/assets/images/{{ folder }}/{{ w.file }}-{{ w.width }}.webp" width="{{ w.width }}" height="{{ w.height }}" alt="" loading="lazy" decoding="async">
+          <span class="tabs-image"{% if w.cover.face %} style="--tabs-image-scale: {{ w.cover.face.zoom }}; --tabs-image-position-x: {{ w.cover.face.x }}; --tabs-image-position-y: {{ w.cover.face.y }}"{% endif %}>
+            <img src="/assets/images/{{ folder }}/{{ w.id }}-{{ w.cover.width }}.webp" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="" loading="lazy" decoding="async">
           </span>
 {%- endif %}
-          <span class="tabs-text"><b>{{ w.lines | join("<wbr>") | safe }}</b><small>{{ w.genre }}</small></span>
+          <span class="tabs-text"><b>{{ w.lines | join("<wbr>") | safe }}</b><small>{{ w.genre or w.status }}</small></span>
         </a>
 {%- endfor %}
       </nav>

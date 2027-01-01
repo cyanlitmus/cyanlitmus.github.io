@@ -36,11 +36,11 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
         </p>
         <!-- eraTCL 資訊塊：整塊用一個變數縮放，任何尺寸形狀都一樣 -->
         <a class="hero-card" href="#games">
-          {{ cardContent() }}
+          {{ cardContent(works.games[0]) }}
         </a>
         <nav class="hero-links" aria-label="作品與技能">
           <a href="#games">
-            <b>遊戲</b><small>開發中的<wbr>獨立遊戲</small>
+            <b>遊戲</b><small>{{ works.games[0].status }}的<wbr>獨立遊戲</small>
             {{ thickArrow("down") }}
           </a>
           <a href="#novels">
@@ -61,7 +61,7 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
           <p class="hero-compact-subtitle"><span>遊戲程式</span><i aria-hidden="true">／</i><span>敘事設計</span></p>
           <nav class="hero-compact-links" aria-label="作品">
             <a href="#games">
-              <span class="hero-compact-card"><span class="hero-card">{{ cardContent() }}</span></span>
+              <span class="hero-compact-card"><span class="hero-card">{{ cardContent(works.games[0]) }}</span></span>
             </a>
             <a href="#novels">
               <small>小說</small><b>戀愛、喜劇、<br>實驗性小說</b>
@@ -96,7 +96,7 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
       <header class="section-heading"><h2>遊戲</h2><span lang="en">Games</span></header>
       <div class="work-container">
 {%- for w in works.games %}
-        <article class="work" id="game-{{ w.file }}">
+        <article class="work" id="game-{{ w.id }}">
           <h3 lang="{{ w.lang or 'zh-Hant' }}">{{ w.title }}</h3>
           <i class="game-horizon" aria-hidden="true"></i>
           <div class="work-image">{{ workImage(w, "games", "(min-width: 1280px) 75vw, (min-width: 720px) 95vw, 420px") }}</div>
@@ -104,7 +104,7 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
           <p class="game-tagline" lang="en">{% for line in w.tagline %}<span style="--game-tagline-line-offset:{{ line[1] }}em">{{ line[0] }}</span> {% endfor %}</p>
 {%- endif %}
           <div class="game-content">
-            <dl>{% for row in w.spec %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
+            <dl>{% for row in [["引擎", w.engine], ["狀態", w.status], ["Demo", w.demo], ["開始", w.started]] %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
 {%- for p in w.synopsis %}
             <p>{{ p | safe }}</p>
 {%- endfor %}
@@ -121,7 +121,7 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
       <div class="work-container">
         <span class="work-panel" aria-hidden="true"></span>
 {%- for w in works.novels %}
-        <article class="work" id="novel-{{ w.file }}">
+        <article class="work" id="novel-{{ w.id }}">
           <div class="work-image">{{ workImage(w, "novels", "(min-width: 1280px) 45vw, 47vw") }}</div>
           <div class="novel-header">
             <h3{% if w.lines | length == 1 and w.title | length > 6 %} class="is-long"{% endif %}>{{ w.lines | join("<br>") | safe }}</h3>
@@ -142,32 +142,32 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
     <section class="about" id="about">
       <header class="section-heading"><h2>關於</h2><span lang="en">About</span></header>
       <img class="about-image" src="/assets/images/avatar-mark.png" width="220" height="220" alt="柯青的標誌：深梅紫底上的白色「青」字 ／ Climus's monogram" loading="lazy" decoding="async">
-      <h3 class="about-title"><span>柯青，</span><b lang="en">Lv.23</b><span>的村人A。</span></h3>
+      <h3 class="about-title"><span>柯青，</span><b lang="en">Lv.{{ profile.level }}</b><span>的村人A。</span></h3>
       <div class="about-content">
         <p class="about-description">
-          寫程式也寫小說，最近則在研究怎麼把小說寫進程式裡。<br>
-          筆名的由來是喜歡的咖啡廳（倒了）。<br>
-          和小動物相處良好，尤其是鴿子。
+{%- for line in profile.bio %}
+          {{ line }}{% if not loop.last %}<br>{% endif %}
+{%- endfor %}
         </p>
         <dl>
           <div class="about-titles">
             <dt>稱號</dt>
             <dd>
               <ul class="badge-list">
-{%- for t in titles %}
+{%- for t in profile.titles %}
                 <li style="--badge-animation-delay-ratio: {{ (loop.index0 / loop.length) | round(2) }}"><button class="badge" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-controls="title-{{ loop.index }}">{{ t.name }}</button></li>
 {%- endfor %}
               </ul>
               <div class="badge-description" aria-live="polite">
-{%- for t in titles %}
+{%- for t in profile.titles %}
                 <p id="title-{{ loop.index }}"{% if loop.first %} class="is-active"{% endif %}>{{ t.description }}</p>
 {%- endfor %}
               </div>
             </dd>
           </div>
-          <div class="about-equipment"><dt>裝備</dt><dd><span><b lang="en">+5</b>宅宅眼鏡</span><span><b lang="en">+3</b>宅宅鍵盤</span></dd></div>
-          <div class="about-skills"><dt>技能</dt><dd><span>〈垃圾話〉</span><span>〈雜談上手〉</span></dd></div>
-          <div class="about-drops"><dt>掉落物</dt><dd>擊敗後不會<wbr>掉落任何道具。</dd></div>
+          <div class="about-equipment"><dt>裝備</dt><dd>{% for item in profile.equipment %}<span><b lang="en">+{{ item.plus }}</b>{{ item.name }}</span>{% endfor %}</dd></div>
+          <div class="about-skills"><dt>技能</dt><dd>{% for skill in profile.skills %}<span>〈{{ skill }}〉</span>{% endfor %}</dd></div>
+          <div class="about-drops"><dt>掉落物</dt><dd>{{ profile.drops | safe }}</dd></div>
         </dl>
       </div>
     </section>

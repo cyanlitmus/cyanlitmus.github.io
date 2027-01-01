@@ -1,6 +1,15 @@
-// Eleventy 設定：把 src/ 的頁面套上共用的頁首、頁尾，輸出到 _site/
+// Eleventy 設定：把 src/ 的頁面套上共用的頁首、頁尾，輸出到 _site/。路徑都從專案根目錄算起
 import { createHash } from "node:crypto";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
+import { pathToFileURL } from "node:url";
+import { checkCovers, checkData } from "../tools/check-data.mjs";
+
+// 加上修改時間：預覽時改了資料，才不會讀到 Node 記住的舊版本
+const readData = async (name) => {
+  const path = `src/_data/${name}.js`;
+  const url = `${pathToFileURL(path)}?v=${statSync(path).mtimeMs}`;
+  return (await import(url)).default;
+};
 
 export default function (eleventyConfig) {
   // 不需要處理的靜態檔案，原樣複製，網址就是 src/ 底下的路徑，例如 src/logo/logo.css → /logo/logo.css
@@ -27,6 +36,20 @@ export default function (eleventyConfig) {
   eleventyConfig.addWatchTarget("src/css/tokens.css");
 
   eleventyConfig.on("eleventy.before", () => hashes.clear());
+
+  // 資料寫錯就讓建置失敗，不會部署
+  eleventyConfig.on("eleventy.before", async () => {
+    const [works, profile, skills] = await Promise.all(
+      ["works", "profile", "skills"].map(readData),
+    );
+    const problems = checkData({ works, profile, skills });
+    if (!problems.length) {
+      problems.push(...(await checkCovers(works)));
+    }
+    if (problems.length) {
+      throw new Error(`資料有 ${problems.length} 個問題：\n  ${problems.join("\n  ")}`);
+    }
+  });
 
   return {
     dir: { input: "src", output: "_site", includes: "_includes", data: "_data" },

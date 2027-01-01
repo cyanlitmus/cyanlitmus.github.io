@@ -10,9 +10,10 @@
 npm install     # 安裝相依套件
 npm start       # 啟動開發伺服器：http://localhost:8080（支援即時重新載入）
 npm run build   # 建置並輸出至 _site/
+npm run cover   # 由原圖產生作品封面：npm run cover -- novels qunqing
 npm run format  # 以 Prettier 整理 CSS 與 JS 的格式
 npm run lint    # 檢查格式（Prettier）與 CSS 寫法（Stylelint）
-npm test        # 以 Chrome 檢查對比、點按範圍、鍵盤焦點等設計規範，須先建置
+npm test        # 測試資料檢查，再以 Chrome 檢查對比、點按範圍、鍵盤焦點等設計規範，須先建置
 ```
 
 `src/` 內的 HTML 為模板原始檔，不含共用的頁首與頁尾，請透過開發伺服器預覽。
@@ -24,7 +25,7 @@ npm test        # 以 Chrome 檢查對比、點按範圍、鍵盤焦點等設計
 | `develop` | 開發與部署分支。**推送後自動部署至正式環境**，未完成的功能請於其他分支開發 |
 | `master` | 預設分支，保存版本紀錄，每個 commit 對應一個版本。不觸發部署 |
 
-部署時只執行建置，建置成功就會發布。`npm test` 於提交前在本機執行，不影響部署。
+部署時只執行建置，建置成功就會發布。作品與個人資料有誤時，建置會失敗，不會發布。`npm test` 於提交前在本機執行，不影響部署。
 
 累積足夠的變更後才發布新版本，合併前須經網站作者確認。發布時以 squash merge 將 `develop` 合併至 `master`：
 
@@ -57,17 +58,26 @@ git checkout develop && git merge master && git push origin develop
 | --- | --- |
 | 導覽選單、聯絡連結、社群分享預覽圖 | `src/_data/site.json` |
 | 遊戲與小說的作品 | `src/_data/works.js` |
-| 稱號 | `src/_data/titles.js` |
+| 等級、自介、稱號、裝備、語言、學歷與經歷 | `src/_data/profile.js` |
 | 開發技能 | `src/_data/skills.js` |
 | 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊、技能表 | `src/_includes/` |
 | 全站樣式與腳本 | `src/css/site.css`、`src/js/site.js`；多頁共用的元件在 `src/css/components.css`，設計規範與標誌頁共用的樣式在 `src/css/docs.css` |
 | 首頁首屏 | `src/home/hero.css`、`src/home/hero.js` |
 | 首頁其他段落 | `src/home/`：`home` 共用與進場、`works` 遊戲與小說、`about` 關於、`contact` 聯絡（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
 | 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/developer/developer.css`、`src/logo/logo.css` |
-| 圖片資源 | `src/assets/images/` |
+| 圖片資源 | `src/assets/images/`，作品封面依類型放在 `games/`、`novels/` |
 | 設計變數（色彩、字級、行高、間距、圖層、動態、版面尺寸） | `src/css/tokens.css` |
+| 建置與 CSS 檢查的設定 | `config/` |
+| 資料檢查、封面工具 | `tools/` |
 
 ## 開發指南
+
+### 新增作品
+
+1. 在 `src/_data/works.js` 對應的陣列加一筆，欄位說明在檔案開頭。`id` 用小寫英文，不加序號；成人作品排在最後。
+2. 將原圖存成 `resources/originals/{games 或 novels}/{id}-cover.png`。這個資料夾不會上傳。
+3. 執行 `npm run cover -- novels {id}`，產生三種尺寸的封面並清除作者資訊。
+4. 執行 `npm run build`。欄位拼錯、`id` 重複或缺少封面時，會列出是哪一筆。
 
 ### 新增頁面
 
@@ -114,4 +124,4 @@ description: "頁面描述（供搜尋引擎使用）"
 
 ## 授權
 
-程式碼採用 MIT License。文字內容與圖片之著作權為柯青 Climus 所有，保留一切權利。
+程式碼採用 [MIT License](LICENSE)。文字內容與圖片之著作權為柯青 Climus 所有，保留一切權利。範圍與第三方資源見 [NOTICE.md](NOTICE.md)。

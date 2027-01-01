@@ -122,12 +122,12 @@
         <p>先決定訪客第一眼要看到什麼，其他元素退後。空間變小時，先減少元素，而不是把全部縮小。留白是構圖的一部分，不需要填滿。</p>
         <div class="diagram is-pairs">
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="封面最大，標題、內文與名冊都比它小">{{ stage(69, works.novels[0].file) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="封面最大，標題、內文與名冊都比它小">{{ stage(69, works.novels[0].id) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
             <figcaption><b>建議</b>封面是主角，文字與名冊退後</figcaption>
           </figure>
           <figure>
             <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="三張封面一樣大，各有一樣大的標題與內文">
-              {%- for i in range(0, 3) %}<image href="/assets/images/novels/{{ works.novels[i].file }}-340.webp" x="{{ 12 + i * 43 }}" y="6" width="34" height="46" preserveAspectRatio="xMidYMin slice"/><path class="diagram-ink" d="M{{ 12 + i * 43 }} 56h34v6h-34z"/><path class="diagram-text" d="M{{ 12 + i * 43 }} 66h34v2h-34zM{{ 12 + i * 43 }} 71h28v2h-28z"/>{% endfor -%}
+              {%- for i in range(0, 3) %}<image href="/assets/images/novels/{{ works.novels[i].id }}-340.webp" x="{{ 12 + i * 43 }}" y="6" width="34" height="46" preserveAspectRatio="xMidYMin slice"/><path class="diagram-ink" d="M{{ 12 + i * 43 }} 56h34v6h-34z"/><path class="diagram-text" d="M{{ 12 + i * 43 }} 66h34v2h-34zM{{ 12 + i * 43 }} 71h28v2h-28z"/>{% endfor -%}
             </svg>
             <figcaption><b>避免</b>每樣一樣大，不知道先看哪裡</figcaption>
           </figure>
@@ -196,15 +196,15 @@
         <p>設計清單時，同時想像只有一項和有十幾項的樣子。作品變多時，由名冊調整，舞台上的封面仍是主角。</p>
         <div class="diagram is-three">
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="一部作品：沒有名冊，封面使用整個高度">{{ stage(81, works.novels[0].file) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="一部作品：沒有名冊，封面使用整個高度">{{ stage(81, works.novels[0].id) }}</svg>
             <figcaption><b>1 部</b>不需要名冊</figcaption>
           </figure>
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="四部作品：名冊排成一列，寫出名稱與類型">{{ stage(69, works.novels[0].file) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="四部作品：名冊排成一列，寫出名稱與類型">{{ stage(69, works.novels[0].id) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
             <figcaption><b>4 部</b>排成一列，寫出名稱與類型</figcaption>
           </figure>
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="十二部作品：名冊排成兩列，只留名稱">{{ stage(63.8, works.novels[0].file) }}<path class="diagram-ink" d="M134 64.4h10V81h-10z"/>{{ rosterRow(6, 64.4, 8, 0, false) }}{{ rosterRow(6, 73, 8, -1, false) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="十二部作品：名冊排成兩列，只留名稱">{{ stage(63.8, works.novels[0].id) }}<path class="diagram-ink" d="M134 64.4h10V81h-10z"/>{{ rosterRow(6, 64.4, 8, 0, false) }}{{ rosterRow(6, 73, 8, -1, false) }}</svg>
             <figcaption><b>12 部</b>排成兩列，只留名稱</figcaption>
           </figure>
         </div>
