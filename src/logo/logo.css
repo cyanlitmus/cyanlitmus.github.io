@@ -110,13 +110,13 @@
   background: var(--palette-gray-10);
 }
 
-.bg-plum {
-  background: var(--palette-plum-80);
+.bg-indigo {
+  background: var(--palette-indigo-80);
   color: var(--palette-gray-10);
 }
 
 .bg-ink {
-  background: var(--palette-black);
+  background: var(--palette-graphite);
   color: var(--palette-gray-10);
 }
 
@@ -129,8 +129,8 @@
 
 /* 單色：楔形和圓環同色 */
 .mono-ink {
-  --logo-wedge-color: var(--palette-black);
-  color: var(--palette-black);
+  --logo-wedge-color: var(--palette-graphite);
+  color: var(--palette-graphite);
 }
 
 .mono-paper {
@@ -156,7 +156,7 @@ svg.logo-mark {
   color: var(--palette-gray-60);
 }
 
-:is(.bg-plum, .bg-ink, .bg-lowvis, .mono-ink) svg.logo-mark {
+:is(.bg-indigo, .bg-ink, .bg-lowvis, .mono-ink) svg.logo-mark {
   color: inherit;
 }
 
@@ -208,7 +208,7 @@ svg.logo-mark {
   padding-top: 0.6em;
 }
 
-.bg-plum .en-sub {
+.bg-indigo .en-sub {
   color: var(--palette-gray-40);
   border-color: var(--palette-gray-10);
 }

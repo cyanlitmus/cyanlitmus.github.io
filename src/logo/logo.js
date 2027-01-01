@@ -12,20 +12,20 @@ document.querySelectorAll(".ladder").forEach((element) => {
 
 // 匯出：組出獨立的 SVG（顏色寫死，不依賴本頁 CSS）
 const COLORS = {
-  // 彩色：粉色楔形固定
-  primary: { background: null, foreground: "#66646f", wedge: "#d4517e" }, // 主案：鋼灰
-  plum: { background: "#3d3249", foreground: "#f4f3f6", wedge: "#d4517e" }, // 深梅紫底
+  // 彩色：紅色楔形固定
+  primary: { background: null, foreground: "#66646f", wedge: "#f0416f" }, // 主案：鋼灰
+  indigo: { background: "#18325f", foreground: "#f3f5f6", wedge: "#f0416f" }, // 群青底
   // 單色：三個元素同色
-  mono: { background: null, foreground: "#000000", wedge: "#000000" }, // 單色黑
-  black: { background: "#000000", foreground: "#f4f3f6", wedge: "#f4f3f6" }, // 反白
-  lowvis: { background: "#f4f3f6", foreground: "#d3d1da", wedge: "#d3d1da" }, // 低可視度
+  mono: { background: null, foreground: "#14171a", wedge: "#14171a" }, // 單色黑
+  black: { background: "#14171a", foreground: "#f3f5f6", wedge: "#f3f5f6" }, // 反白
+  lowvis: { background: "#f3f5f6", foreground: "#d3d1da", wedge: "#d3d1da" }, // 低可視度
 };
 
 // 取出標誌的圖形，把 CSS 變數與 currentColor 換成指定的顏色
 const getSymbolMarkup = (id, { foreground, wedge }) => {
   const symbolElement = document.getElementById("m-" + id);
   const clone = symbolElement.cloneNode(true);
-  // 用 style 掛 --logo-wedge-color 的元素：粉色楔形（填色；有描邊寬度的也一起描邊，圓角靠描邊做出來）
+  // 用 style 掛 --logo-wedge-color 的元素：紅色楔形（填色；有描邊寬度的也一起描邊，圓角靠描邊做出來）
   clone.querySelectorAll("[style]").forEach((node) => {
     node.removeAttribute("style");
     node.setAttribute("fill", wedge);
@@ -45,12 +45,12 @@ const buildSVG = (variant, colorway) => {
   if (variant === "icon") {
     // 小尺寸版；位置對齊 16px 像素格（平台上緣第 10 像素、圓環左緣第 1 像素）
     const symbol = getSymbolMarkup("cl-bold", COLORS.mono); // 單色黑：網站 favicon 用的配色
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f4f3f6"/><svg x="6.25" y="3.865" width="87.5" height="87.5" viewBox="${symbol.viewBox}">${symbol.body}</svg></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f3f5f6"/><svg x="6.25" y="3.865" width="87.5" height="87.5" viewBox="${symbol.viewBox}">${symbol.body}</svg></svg>`;
   }
 
   if (variant === "avatar") {
     const symbol = getSymbolMarkup("cl", COLORS.primary);
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f4f3f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#000" stroke-width="3"/><svg x="21" y="21" width="58" height="58" viewBox="${symbol.viewBox}">${symbol.body}</svg></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f3f5f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#14171a" stroke-width="3"/><svg x="21" y="21" width="58" height="58" viewBox="${symbol.viewBox}">${symbol.body}</svg></svg>`;
   }
 
   const colors = COLORS[colorway];
