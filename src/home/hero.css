@@ -14,9 +14,11 @@
 
 /* ---------- 版面 ---------- */
 .hero {
-  /* 入口的大小由高度決定，寬度、字級、切角都跟著它。尺寸表在 docs/typography.md「首屏的入口」，要一起改 */
+  /* 入口的大小由高度決定，字級、圖像、切角都跟著它，寬度是文字加圖像。尺寸表在 docs/typography.md「首屏的入口」，要一起改 */
   --hero-button-height: clamp(76px, min(9cqw, 14svh), 132px);
-  --hero-column-width: clamp(17rem, min(20cqw + 100px, var(--hero-button-height) * 3.4), 27rem);
+
+  /* 名字與入口佔用的寬度，桌面從這裡往右讓開 */
+  --hero-column-width: max(20rem, var(--hero-button-height) * 2.75);
   position: relative;
   display: grid;
   grid-template-rows: 1fr auto auto 1.1fr;
@@ -46,8 +48,7 @@
   font-size: min(
     1svh,
     0.66cqw,
-    (100cqw - var(--page-padding-inline) - max(var(--hero-column-width), 20rem) - var(--space-16)) /
-      92
+    (100cqw - var(--page-padding-inline) - var(--hero-column-width) - var(--space-16)) / 92
   );
 }
 
@@ -62,7 +63,7 @@
   /* 平時在構圖的位置。視窗窄到印樣會碰到名字和入口時，整張桌面往右讓 */
   left: max(
     50% + 22em,
-    var(--page-padding-inline) + max(var(--hero-column-width), 20rem) + var(--space-16) +
+    var(--page-padding-inline) + var(--hero-column-width) + var(--space-16) +
       var(--hero-table-clearance)
   );
   top: 57%;
@@ -460,13 +461,14 @@
 }
 
 /* ---------- 入口 ----------
-   文字一欄、圖像一欄，圖像的左緣是 5:2 斜邊（高度 × .4 ＝ 水平位移），右下角切角 */
+   文字一欄、圖像一欄，圖像的左緣是 5:2 斜邊（高度 × .4 ＝ 水平位移），右下角切角。
+   圖像的寬度固定為高度的倍數，臉才完整。入口的寬度由內容決定，兩個入口取較寬的 */
 .hero-buttons {
   --hero-button-secondary-height: calc(var(--hero-button-height) * 0.72);
   grid-row: 3;
   display: grid;
   gap: var(--space-8);
-  width: var(--hero-column-width);
+  width: max-content;
   margin: clamp(18px, 3.6svh, 36px) var(--page-padding-inline) 0;
 }
 
@@ -487,7 +489,7 @@
 
 .hero-button-face {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-columns: auto 1fr;
   height: var(--hero-button-height);
   overflow: clip;
   clip-path: polygon(
@@ -551,6 +553,7 @@
 
 .hero-button-image {
   grid-area: 1 / 2;
+  justify-self: end;
   position: relative;
 }
 
@@ -560,26 +563,33 @@
   color: var(--color-text-inverse);
 }
 
+.hero-button-game .hero-button-text {
+  gap: calc(var(--hero-button-height) * 0.13);
+}
+
+.hero-button-game small {
+  font-size: clamp(0.75rem, var(--hero-button-height) * 0.135, 0.9375rem);
+}
+
 .hero-button-game strong {
-  font-size: clamp(1.75rem, var(--hero-button-height) * 0.37, 3rem);
+  font-size: clamp(1.625rem, var(--hero-button-height) * 0.36, 3rem);
   font-family: var(--font-family-latin);
   line-height: 0.8;
   letter-spacing: -0.025em;
 }
 
-.hero-button-game .hero-button-note {
-  font-weight: 600;
-  font-size: clamp(0.75rem, var(--hero-button-height) * 0.105, 0.8125rem);
-}
-
+/* 箭頭在第一行的右端，對齊作品名的右緣。上下的負邊距讓它不撐高這一行 */
 .hero-button-game svg {
+  width: calc(var(--hero-button-height) * 0.2);
+  margin-block: -0.25em;
+  margin-left: auto;
   color: var(--color-background-signal);
 }
 
+/* 1.06 倍時，人物的臉剛好填滿斜窗 */
 .hero-button-game .hero-button-image {
-  margin-left: calc(
-    22px - var(--hero-button-height) * 0.22
-  ); /* 大的入口靠近文字，小的入口留出間距，標語不碰到斜窗 */
+  width: calc(var(--hero-button-height) * 1.06);
+  margin-left: var(--space-8);
 }
 
 /* 斜窗的底色往左多留 40rem，對焦時往左染滿整個入口 */
@@ -603,9 +613,11 @@
   position: absolute;
   right: 0;
   top: 0;
-  width: min(var(--hero-button-height) * 1.42, 130%); /* 斜窗窄時跟著縮小，不蓋到標語 */
+  width: calc(var(--hero-button-height) * 1.42);
   aspect-ratio: 543 / 1160;
-  clip-path: inset(0 0 0 17%); /* 去掉人物左側的碎片，不靠近文字 */
+
+  /* 左緣沿著斜窗的斜邊，染滿底色時才不會露出直邊 */
+  clip-path: polygon(53.5% 0, 100% 0, 100% 100%, 0 100%, 0 62.7%);
   background: var(--palette-graphite);
   mask: url("/assets/images/eraTCL-hero-print.webp") 0 0 / 100% 100%;
   transition: translate var(--duration-moderate) var(--easing-standard);
@@ -614,9 +626,9 @@
 
 /* 小說：每部封面一個斜窗，取景和名冊相同（works.js 的 face） */
 .hero-button-novels .hero-button-image {
-  justify-self: end;
   display: flex;
-  width: min(100%, var(--hero-button-height) * 2.1);
+  width: calc(var(--hero-button-height) * 1.85);
+  margin-left: var(--space-8);
 }
 
 .hero-button-novels .hero-button-image span {
@@ -732,7 +744,7 @@ html:not(.js) .hero-pause-button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-width: 0;
+  gap: var(--space-8);
   height: 44px;
   padding-inline: var(--space-12);
   color: var(--color-text-primary);
@@ -792,9 +804,8 @@ html:not(.js) .hero-pause-button {
   grid-row: 4;
   align-self: start;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(2, 1fr);
   gap: var(--space-8);
-  width: var(--hero-column-width);
   margin: var(--space-8) var(--page-padding-inline) var(--space-16);
 }
 
@@ -1073,9 +1084,8 @@ html:not(.js) .hero-pause-button {
 /* 直式：名字在上、桌面在中、入口在下 */
 @media (max-aspect-ratio: 1/1) {
   .hero {
-    --hero-button-height: clamp(80px, 13svh, 120px);
-    --hero-column-width: calc(100cqw - 2 * var(--page-padding-inline));
-    grid-template: auto minmax(12rem, 1fr) auto auto / 100%;
+    --hero-button-height: clamp(72px, min(10.5svh, 20cqw), 112px);
+    grid-template: auto minmax(11rem, 1fr) auto auto / 100%;
   }
 
   .hero-scene {
@@ -1114,6 +1124,7 @@ html:not(.js) .hero-pause-button {
   }
 
   .hero-buttons {
+    grid-column: 1; /* 隱藏的入口也在這一格，不指定會被推到畫面外 */
     margin-block: 0 clamp(14px, 2svh, 28px);
   }
 
@@ -1231,72 +1242,53 @@ html:not(.js) .hero-pause-button {
   }
 }
 
-/* 直式但夠寬：兩個入口並排，不拉成長條 */
-@media (max-aspect-ratio: 1/1) {
-  @container main (min-width: 540px) {
-    .hero-buttons {
-      --hero-button-secondary-height: var(--hero-button-height);
-      grid-template-columns: 1.35fr 1fr;
-    }
-  }
-}
-
-/* 手機打開隱藏的入口：作品的入口並排成一列，隱藏的入口是下面較矮的一列，桌面的範圍不會變小 */
+/* 手機打開隱藏的入口：疊在作品入口右側的空白，入口與桌面都不動 */
 @media (max-aspect-ratio: 1/1) and (max-width: 719px) {
   .hero-hidden-links {
-    grid-template-columns: 1.6fr 1fr; /* 和上面一列對齊 */
+    grid-area: 3 / 1;
+    place-self: end;
+    grid-template-columns: auto;
+    margin-block: 0 clamp(14px, 2svh, 28px);
   }
 
   .hero-hidden-links a {
-    padding-inline: var(--space-12) var(--space-8);
+    gap: var(--space-4);
+    padding-inline: var(--space-8);
   }
 
-  .hero:has(> .hero-hidden-links:not([hidden])) {
-    .hero-buttons {
-      --hero-button-secondary-height: var(--hero-button-height);
-      grid-template-columns: 1.6fr 1fr;
+  .hero-hidden-links b {
+    font-size: 0.8125rem;
+  }
+
+  .hero-hidden-links svg {
+    width: 12px;
+  }
+
+  /* 右側放不下時，改接在入口下面 */
+  @container main (max-width: 359px) {
+    .hero-hidden-links {
+      grid-row: 4;
+      place-self: start;
+      grid-template-columns: repeat(2, auto);
+    }
+
+    .hero:has(> .hero-hidden-links:not([hidden])) .hero-buttons {
       margin-bottom: var(--space-8);
-    }
-
-    .hero-button-text {
-      gap: var(--space-4);
-      padding-left: var(--space-12);
-    }
-
-    /* 遊戲：標語折成兩行，圖像才留得下來 */
-    .hero-button-game strong {
-      font-size: 1.75rem;
-    }
-
-    .hero-button-game .hero-button-note {
-      width: 9em;
-      font-size: 0.75rem;
-      line-height: 1.25;
-      white-space: normal;
-    }
-
-    /* 小說：寬度放不下左右並排，改成名稱在上、封面在下 */
-    .hero-button-novels .hero-button-face {
-      grid-template: auto 1fr / 100%;
-    }
-
-    .hero-button-novels .hero-button-text {
-      padding-block: var(--space-12) var(--space-8);
-    }
-
-    .hero-button-novels .hero-button-note {
-      display: none;
-    }
-
-    .hero-button-novels .hero-button-image {
-      --hero-button-height: calc(var(--hero-button-secondary-height) - 3.25rem);
-      grid-area: 2 / 1;
     }
   }
 }
 
-/* 平板：人物放大，移到名字的右邊 */
+/* 平板：人物放大，移到名字的右邊。兩個入口並排 */
 @media (max-aspect-ratio: 1/1) and (min-width: 720px) {
+  .hero {
+    --hero-button-height: clamp(72px, min(10.5svh, 14cqw), 112px);
+  }
+
+  .hero-buttons {
+    --hero-button-secondary-height: var(--hero-button-height);
+    grid-template-columns: auto auto;
+  }
+
   .hero-scene {
     grid-area: 1 / 1 / 3 / 2;
   }
