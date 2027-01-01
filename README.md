@@ -1,6 +1,6 @@
 # 柯青 Climus ｜ CyanLitmus
 
-柯青（遊戲程式／敘事設計）的個人網站與作品集：<https://cyanlitmus.github.io>
+柯青（程式設計／敘事設計）的個人網站與作品集：<https://cyanlitmus.github.io>
 
 本站為靜態網站，以 [Eleventy](https://www.11ty.dev/) 建置，透過 GitHub Actions 部署至 GitHub Pages。
 

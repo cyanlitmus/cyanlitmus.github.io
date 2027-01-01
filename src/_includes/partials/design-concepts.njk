@@ -27,7 +27,7 @@
 {%- if "reprint" in layers -%}{{ figureImage(79, 8, 78, true) }}{%- endif -%}
 {%- if "subject" in layers -%}{{ figureImage(88, 6, 78) }}{%- endif -%}
 {%- if "front" in layers -%}<path class="diagram-ink" filter="url(#diagram-blur)" d="M142 50h14v36h-28.4z"/>{%- endif -%}
-{%- if "name" in layers -%}{{ word("柯青", 7, 38, 16) }}{{ word("遊戲程式　敘事設計", 7, 45, 3.4) }}{%- endif -%}
+{%- if "name" in layers -%}{{ word("柯青", 7, 38, 16) }}{{ word("程式設計　敘事設計", 7, 45, 3.4) }}{%- endif -%}
 {%- if "action" in layers -%}{{ action(7, 50, 17, 7, "diagram-signal") }}{{ word("eraTCL", 9, 54.6, 3) }}{{ arrow(21.3, 55, 3) }}{{ action(25.5, 50, 11, 7, "diagram-ink") }}{{ word("小說", 28, 54.6, 3, "is-inverse") }}<path class="diagram-line" d="M7 72h55"/>{{ word("eraTCL　2026–　Emuera", 7, 75.6, 2.2, "is-tiny") }}{%- endif -%}
 {%- endmacro -%}
 
@@ -35,12 +35,12 @@
 
 {#- 手機的畫面，39×78 -#}
 {%- macro scenePhone() -%}
-<path fill="url(#diagram-paper-dots)" d="M0 0h39v78H0z"/><circle class="diagram-signal" cx="25" cy="46" r="15"/><path class="diagram-indigo" d="M5.2 62H39v16H-1.2z"/>{{ figureImage(8, 28.5, 50, true) }}{{ figureImage(13, 27.5, 50) }}{{ word("柯青", 2, 13, 9.4) }}{{ word("遊戲程式　敘事設計", 2, 17, 1.9) }}{{ action(2, 20, 12, 4.6, "diagram-signal") }}{{ word("eraTCL", 3.4, 23, 2) }}{{ arrow(12, 23.3, 2) }}
+<path fill="url(#diagram-paper-dots)" d="M0 0h39v78H0z"/><circle class="diagram-signal" cx="25" cy="46" r="15"/><path class="diagram-indigo" d="M5.2 62H39v16H-1.2z"/>{{ figureImage(8, 28.5, 50, true) }}{{ figureImage(13, 27.5, 50) }}{{ word("柯青", 2, 13, 9.4) }}{{ word("程式設計　敘事設計", 2, 17, 1.9) }}{{ action(2, 20, 12, 4.6, "diagram-signal") }}{{ word("eraTCL", 3.4, 23, 2) }}{{ arrow(12, 23.3, 2) }}
 {%- endmacro -%}
 
 {#- 平板的畫面，102.4×69 -#}
 {%- macro sceneTablet() -%}
-<path fill="url(#diagram-paper-dots)" d="M0 0h102.4v69H0z"/><circle class="diagram-signal" cx="72" cy="33" r="22"/><path class="diagram-indigo" d="M52 46h50.4v23H42.8z"/>{{ figureImage(51, 7, 66, true) }}{{ figureImage(58, 5, 66) }}{{ word("柯青", 5, 32, 14) }}{{ word("遊戲程式　敘事設計", 5, 38, 2.9) }}{{ action(5, 43, 15, 6.4, "diagram-signal") }}{{ word("eraTCL", 6.8, 47.2, 2.7) }}{{ arrow(17.6, 47.6, 2.7) }}
+<path fill="url(#diagram-paper-dots)" d="M0 0h102.4v69H0z"/><circle class="diagram-signal" cx="72" cy="33" r="22"/><path class="diagram-indigo" d="M52 46h50.4v23H42.8z"/>{{ figureImage(51, 7, 66, true) }}{{ figureImage(58, 5, 66) }}{{ word("柯青", 5, 32, 14) }}{{ word("程式設計　敘事設計", 5, 38, 2.9) }}{{ action(5, 43, 15, 6.4, "diagram-signal") }}{{ word("eraTCL", 6.8, 47.2, 2.7) }}{{ arrow(17.6, 47.6, 2.7) }}
 {%- endmacro -%}
 
 {#- 作品的一段：左邊文字，右邊是錯位疊起的印樣，下面名冊。height：舞台的高度，cover：封面的檔名 -#}
