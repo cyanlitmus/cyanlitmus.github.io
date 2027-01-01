@@ -4,6 +4,7 @@ import { readFileSync, statSync } from "node:fs";
 import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
 import { checkArt, checkCovers, checkData, hasPrint } from "../tools/check-data.mjs";
+import { findMissingCharacters } from "../tools/fonts.mjs";
 
 // 加上修改時間：預覽時改了資料，才不會讀到 Node 記住的舊版本
 const readData = async (name) => {
@@ -77,6 +78,14 @@ export default function (eleventyConfig) {
     }
     if (problems.length) {
       throw new Error(`資料有 ${problems.length} 個問題：\n  ${problems.join("\n  ")}`);
+    }
+  });
+
+  // 字型缺字只提醒：缺的字會由 Google Fonts 補上，只是載入較慢
+  eleventyConfig.on("eleventy.before", async () => {
+    const missing = await findMissingCharacters();
+    if (missing.length) {
+      console.warn(`字型檔缺少 ${missing.length} 個字：${missing.join("")}。請執行 npm run fonts`);
     }
   });
 

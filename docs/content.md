@@ -23,6 +23,10 @@
 4. 在 `src/_data/art.js` 的封面章節加一筆解說，以 `work` 對應作品的 `id`。
 5. 執行 `npm run build` 確認資料與圖片。
 
+## 字型缺字
+
+網站的字型檔收錄全站用到的字與 1000 個常用字。新文字用到其他字時，`npm run build` 會列出缺少的字，執行 `npm run fonts` 補上，並將 `tools/font-characters.txt` 與 `src/assets/fonts/` 一起提交。未補上時由 Google Fonts 提供，畫面相同，載入較慢。
+
 ## 新增美術資產
 
 標誌、主視覺與圖形加入網站後，在[美術資產集](../src/_data/art.js)登記，頁面為 `/art/`。

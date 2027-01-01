@@ -26,6 +26,44 @@ html {
   }
 }
 
+/* 自己的字型檔，由 npm run fonts 產生。Core 是全站用到的字加上常用字，其餘的罕用字由 Google Fonts 的 Noto Sans TC 補上。
+   檔案的字重可以連續變化，但只宣告四種，和 Google Fonts 提供的相同：宣告整個範圍時，600、800 的中文會變細 */
+@font-face {
+  font-family: "Noto Sans TC Core";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-tc-core.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans TC Core";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-tc-core.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans TC Core";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-tc-core.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans TC Core";
+  font-weight: 900;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-tc-core.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-weight: 300 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/assets/fonts/archivo.woff2") format("woff2");
+}
+
 /* 網頁字型下載完成前的替代字型：上下留白調成和正式字型相同，換字型時版面才不會跳動 */
 @font-face {
   font-family: "Noto Sans TC Fallback";

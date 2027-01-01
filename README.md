@@ -16,6 +16,7 @@ npm run lint    # 檢查格式與樣式寫法
 npm run format  # 整理格式
 npm run cover   # 由原圖產生作品封面與網點版
 npm run halftone  # 由人物圖產生首屏的網點版
+npm run fonts   # 產生網站的字型檔
 ```
 
 | 目的 | 文件 |

@@ -51,8 +51,10 @@
   --color-focus-inverse: var(--palette-cyan-40); /* 深色面上的鍵盤焦點 */
 
   /* ---------- 字體 ---------- */
-  --font-family-cjk: "Noto Sans TC", "Archivo", "Noto Sans TC Fallback", system-ui, sans-serif;
-  --font-family-latin: "Archivo", "Noto Sans TC", "Archivo Fallback", system-ui, sans-serif;
+  --font-family-cjk:
+    "Noto Sans TC Core", "Noto Sans TC", "Archivo", "Noto Sans TC Fallback", system-ui, sans-serif;
+  --font-family-latin:
+    "Archivo", "Noto Sans TC Core", "Noto Sans TC", "Archivo Fallback", system-ui, sans-serif;
 
   /* ---------- 字級：三種畫面各一組，元件只引用變數 ----------
      手機（719px 以下）｜平板（720～1279px）｜桌機（1280px 以上）
