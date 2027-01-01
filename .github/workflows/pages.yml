@@ -1,5 +1,5 @@
 # 推上 develop 時，用 Eleventy 建置網站並發布到 GitHub Pages。
-# 對 develop 發 pull request 時只建置，不發布。設計規範的檢查（npm test）在本機執行，不擋部署
+# 對 develop 發 pull request 時只建置，不發布。測試不在這裡執行
 # 需要先在 repo 的 Settings → Pages → Source 選「GitHub Actions」
 name: Deploy to GitHub Pages
 

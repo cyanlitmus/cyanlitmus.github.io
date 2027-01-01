@@ -6,13 +6,12 @@
 
 ## 快速開始
 
-需要 Node.js 24 以上版本。執行 `npm test` 另需安裝 Chrome。
+需要 Node.js 24 以上版本。
 
 ```bash
 npm install     # 安裝相依套件
 npm start       # 啟動開發伺服器：http://localhost:8080
 npm run build   # 建置並輸出至 _site/
-npm test        # 檢查資料與設計規範，須先建置
 npm run lint    # 檢查格式與樣式寫法
 npm run format  # 整理格式
 npm run cover   # 由原圖產生作品封面
@@ -31,7 +30,7 @@ npm run cover   # 由原圖產生作品封面
 | `develop` | 開發與部署分支。**推送後自動部署至正式環境**，未完成的功能請於其他分支開發 |
 | `master` | 預設分支，保存版本紀錄，每個 commit 對應一個版本。不觸發部署 |
 
-部署時只執行建置，建置成功就會發布。作品與個人資料有誤時，建置會失敗，不會發布。`npm test` 於提交前在本機執行，不影響部署。
+部署時只執行建置，建置成功就會發布。作品與個人資料有誤時，建置會失敗，不會發布。測試即將重寫，現有測試保留於 `tests/legacy/`，以 `npm run test:legacy` 執行，須先建置並安裝 Chrome。
 
 累積足夠的變更後才發布新版本，合併前須經網站作者確認。發布時以 squash merge 將 `develop` 合併至 `master`：
 

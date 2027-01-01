@@ -1,10 +1,11 @@
+// Legacy：測試將全部重寫，不再新增或維護。
 // 資料檢查的測試：現有資料要通過，寫錯的要擋下。不開瀏覽器
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import profile from "../src/_data/profile.js";
-import skills from "../src/_data/skills.js";
-import works from "../src/_data/works.js";
-import { checkCovers, checkData } from "../tools/check-data.mjs";
+import profile from "../../src/_data/profile.js";
+import skills from "../../src/_data/skills.js";
+import works from "../../src/_data/works.js";
+import { checkCovers, checkData } from "../../tools/check-data.mjs";
 
 const data = { works, profile, skills };
 

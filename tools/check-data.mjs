@@ -1,5 +1,5 @@
 // 檢查 src/_data 的作品、個人資料、技能，以及封面圖檔。有問題時建置會失敗，錯的資料不會上線。
-// 建置時由 config/eleventy.config.js 執行；測試在 tests/data.mjs
+// 建置時由 config/eleventy.config.js 執行
 import { readdir } from "node:fs/promises";
 import sharp from "sharp";
 

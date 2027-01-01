@@ -100,7 +100,7 @@
 
 ## 7. 基本要求
 
-標準採用 [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA、[WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) 與 [Core Web Vitals](https://web.dev/articles/vitals)，標示「本站」的由本站自訂。所有項目皆為強制要求。編號是 `npm test` 回報時使用的代號，樣式表的寫法與切換寬度另由 `npm run lint` 檢查。
+標準採用 [WCAG 2.2](https://www.w3.org/TR/WCAG22/) AA、[WAI-ARIA APG](https://www.w3.org/WAI/ARIA/apg/) 與 [Core Web Vitals](https://web.dev/articles/vitals)，標示「本站」的由本站自訂。所有項目皆為強制要求。編號是檢查項目的代號。樣式表的寫法與切換寬度由 `npm run lint` 檢查。
 
 | 項目 | 要求 | 編號 |
 | --- | --- | --- |
@@ -121,6 +121,6 @@
 1. 先修改本文件，確認新的準則適用於整個網站。
 2. 修改 `src/css/tokens.css` 的數值與用途說明。
 3. 修改元件，並更新 `src/design/` 的圖例與展示。
-4. 檢查項目有變動時，同步修改 `tests/spec.mjs`。
+4. 基本要求有變動時，同步修改對應的測試。
 
 「設計概念」的文字與「基本要求」的表格在建置時輸出至 `/design/`，不需另外修改頁面。新增概念時，須在 `src/_includes/partials/design-concepts.njk` 加入對應的段落。

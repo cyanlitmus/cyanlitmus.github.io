@@ -1,4 +1,5 @@
-// 設計規範的自動檢查。先執行 npm run build，再執行 npm test
+// Legacy：測試將全部重寫，不再新增或維護。
+// 設計規範的自動檢查。先執行 npm run build，再執行 npm run test:legacy
 // 每一項對應 docs/DESIGN.md「基本要求」的編號。視窗大小取自實際使用的手機、平板與筆電
 import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
