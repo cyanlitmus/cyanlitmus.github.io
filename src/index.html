@@ -20,15 +20,14 @@ scripts: ["/home/home.js"]
       <!-- 印樣攤在傾斜的桌面上，人物立在前方。印樣是入口的捷徑，只給滑鼠與觸控；鍵盤與讀屏器使用下面的入口 -->
       <div class="hero-scene">
         <div class="hero-table">
+          <div class="hero-desk" aria-hidden="true"></div>
+          <div class="hero-waves" aria-hidden="true"><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg></div>
           <div class="hero-plane" aria-hidden="true">
-            <div class="hero-desk"></div>
-            <svg class="hero-waves" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/><circle cx="150" cy="150" r="149"/><circle cx="150" cy="150" r="149"/><circle cx="150" cy="150" r="149"/></svg>
             <div class="hero-giant" lang="en">Climus</div>
             <svg class="hero-mark" viewBox="0 0 98 98"><defs><pattern id="hero-mark-dots" width="1.7" height="1.7" patternUnits="userSpaceOnUse"><circle cx=".85" cy=".85" r=".63"/></pattern><clipPath id="hero-mark-shape">{{ logoShapes() }}</clipPath></defs><rect width="98" height="98" fill="url(#hero-mark-dots)" clip-path="url(#hero-mark-shape)"/></svg>
 {%- for w in tableNovels %}
             <div class="hero-print hero-print-novel hero-print-novel-{{ loop.index }}" data-focus="novels">
-              <span class="hero-print-sheet hero-print-sheet-blurred"><i style="--hero-print-image: url('/assets/images/novels/{{ w.id }}-print.webp')"></i></span>
-              <span class="hero-print-sheet hero-print-sheet-sharp"><img src="/assets/images/novels/{{ w.id }}-{{ w.cover.width }}.webp" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="" decoding="async" fetchpriority="low"></span>
+              <span class="hero-print-sheet"><img class="hero-print-gray" src="/assets/images/novels/{{ w.id }}-{{ w.cover.width }}.webp" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="" decoding="async"><img class="hero-print-color" src="/assets/images/novels/{{ w.id }}-{{ w.cover.width }}.webp" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="" decoding="async"></span>
             </div>
 {%- endfor %}
             <div class="hero-print hero-print-game" data-focus="games">
@@ -38,7 +37,8 @@ scripts: ["/home/home.js"]
             </div>
           </div>
           <div class="hero-figure">
-            <img class="hero-figure-blurred" src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="" decoding="async">
+            <img class="hero-figure-blurred" src="/assets/images/eraTCL-hero-blurred.webp" alt="" decoding="async">
+            <img class="hero-figure-entering" src="/assets/images/eraTCL-hero-entering.webp" alt="" decoding="async" fetchpriority="high">
             <img class="hero-figure-sharp" src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-click-target="image">
           </div>
         </div>

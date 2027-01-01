@@ -29,10 +29,11 @@ const initIntro = (hero) => {
 // 入口和印樣標了 data-focus="games" 或 "novels"。滑鼠移上、鍵盤焦點、觸控點按都寫入同一個狀態，
 // 由 CSS 決定桌面的樣子。觸控沒有「移上」，所以點按後先對焦，再前往段落
 const initFocus = (hero) => {
-  const FOCUS_DELAY_MS = 350; // 和 tokens.css 的 --duration-moderate 相同，對焦完成才離開
+  const FOCUS_DURATION_MS = 350; // 和 tokens.css 的 --duration-moderate 相同
   const PRINT_HOVER_DELAY_MS = 180; // 滑鼠在印樣上停留這麼久才對焦，路過不算
   const HOVER_TOLERANCE_PX = 120; // 印樣對焦後會移開，滑鼠離開原處這麼遠才算離開
   const buttons = [...hero.querySelectorAll(".hero-button")];
+  let focusName = null;
   let isTouch = false;
   let departureTimer = 0;
   let hoverTimer = 0;
@@ -40,6 +41,10 @@ const initFocus = (hero) => {
   let hover = null; // 滑鼠造成的對焦：{ name, target, isButton, x, y }，target、x、y 是對焦時指到的元件和滑鼠的位置
 
   const setFocus = (name) => {
+    if (name === focusName) {
+      return;
+    }
+    focusName = name;
     buttons.forEach(({ dataset: { focus } }) =>
       hero.classList.toggle(`is-${focus}-focused`, focus === name),
     );
@@ -143,7 +148,7 @@ const initFocus = (hero) => {
       departureTimer = setTimeout(() => {
         isTouch = false;
         button.click();
-      }, FOCUS_DELAY_MS);
+      }, FOCUS_DURATION_MS); // 對焦完成才離開
     });
   });
 

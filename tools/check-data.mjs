@@ -182,8 +182,8 @@ export const checkData = ({ works, profile, skills, art }) => {
 // 封面的三種寬度。tools/cover.mjs 也用這一組
 export const getCoverWidths = ({ cover }) => [SMALL_WIDTH, cover.width, cover.large];
 
-// 首屏的桌面只放小說的印樣，成人作品不放
-export const hasPrint = (type, { adult }) => type === "novels" && !adult;
+// 首屏桌面上的小說：名冊的前三部，不含成人作品。桌面有三個位置（src/home/hero.css）
+export const getTableNovels = (novels) => novels.filter(({ adult }) => !adult).slice(0, 3);
 
 // 封面都在、尺寸和資料相符，資料夾裡也沒有多餘的圖
 export const checkCovers = async (works) => {
@@ -203,12 +203,6 @@ export const checkCovers = async (works) => {
         if (size.width !== width || (width === cover.width && size.height !== cover.height)) {
           problems.push(`${folder}/${name} 實際是 ${size.width}×${size.height}，和 cover 不符`);
         }
-      }
-    }
-    for (const work of list.filter((item) => hasPrint(type, item))) {
-      const name = `${work.id}-print.webp`;
-      if (!files.delete(name)) {
-        problems.push(`${folder}/${name} 不存在，用 npm run cover 產生`);
       }
     }
     files.forEach((name) => problems.push(`${folder}/${name} 沒有作品使用`));

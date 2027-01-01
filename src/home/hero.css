@@ -76,18 +76,26 @@
   transform-style: preserve-3d;
 }
 
+/* 桌面：近處是網點；遠方的點會擠成一片，改用網格一路延伸到接近地平線。網格在網點的上面，間距是點的五倍。
+   兩層都用由透明到底色的漸層淡出。用 mask 的話，每一格都要各多畫一張暫存圖。
+   桌面、電波、印樣各在自己的平面，依 HTML 的順序疊放。放進同一個立體空間的話，瀏覽器每一格都要重新排序 */
 .hero-desk {
+  transform: rotateX(50deg) rotateZ(-24deg);
+}
+
+.hero-desk::before {
+  content: "";
+  position: absolute;
   left: -190em;
   top: -210em;
   width: 380em;
   height: 380em;
-  background: radial-gradient(circle, var(--palette-gray-40) 0.22em, transparent 0.27em) 0 0 / 2.6em
-    2.6em;
-  mask: radial-gradient(closest-side, var(--palette-graphite) 42%, transparent 70%);
+  background:
+    radial-gradient(closest-side, transparent 42%, var(--color-background) 70%),
+    radial-gradient(circle, var(--palette-gray-40) 0.22em, transparent 0.27em) 0 0 / 2.6em 2.6em;
 }
 
-/* 遠方：點在遠處會擠成一片，改用網格一路延伸到接近地平線。間距是點的五倍，近處和點疊在一起 */
-.hero-plane::before {
+.hero-desk::after {
   content: "";
   position: absolute;
   left: -650em;
@@ -95,10 +103,35 @@
   width: 1300em;
   height: 1300em;
   background:
+    radial-gradient(closest-side, transparent 28%, var(--color-background) 66%),
     linear-gradient(90deg, var(--palette-gray-30) max(1px, 0.14em), transparent 0) 0 0 / 13em 13em,
     linear-gradient(var(--palette-gray-30) max(1px, 0.14em), transparent 0) 0 0 / 13em 13em;
-  mask: radial-gradient(closest-side, var(--palette-graphite) 28%, transparent 66%);
-  pointer-events: none;
+}
+
+/* 手機與平板的圖像記憶體放不下這麼大的平面，改用事先算好的圖（npm run desk）。
+   範圍和 tools/desk.mjs 相同，要一起改 */
+@media (max-aspect-ratio: 1/1), (pointer: coarse) {
+  .hero-desk {
+    left: -130em;
+    top: -95em;
+    width: 210em;
+    height: 160em;
+    transform: none;
+    background: url("/assets/images/hero-desk.webp") 0 0 / 100% 100%;
+  }
+
+  .hero-desk::before,
+  .hero-desk::after {
+    content: none;
+  }
+}
+
+@media (max-aspect-ratio: 3/4) and (max-width: 719px) {
+  .hero-desk {
+    left: -80em;
+    width: 115em;
+    background-image: url("/assets/images/hero-desk-phone.webp");
+  }
 }
 
 /* 裝飾不攔截點按 */
@@ -135,22 +168,37 @@
   fill: var(--palette-gray-40);
 }
 
+/* 電波：每一圈各是一張圖層，只畫一次，之後由 GPU 放大與淡出。
+   縮放寫成 transform：寫成 scale 屬性時，Chrome 每一格都要回到主執行緒計算。
+   最大直徑 300em。圖層只做到 --hero-wave-size，其餘靠放大，--hero-wave-scale 是兩者的比 */
 .hero-waves {
-  left: -150em;
-  top: -150em;
-  width: 300em;
-  height: 300em;
-  overflow: visible;
+  --hero-wave-size: 150em;
+  --hero-wave-scale: 2;
+  transform: rotateX(50deg);
 }
 
-.hero-waves circle {
+@media (max-aspect-ratio: 1/1), (pointer: coarse) {
+  .hero-waves {
+    --hero-wave-size: 75em;
+    --hero-wave-scale: 4;
+  }
+}
+
+.hero-wave {
+  left: calc(var(--hero-wave-size) / -2);
+  top: calc(var(--hero-wave-size) / -2);
+  width: var(--hero-wave-size);
+  height: var(--hero-wave-size);
+  will-change: transform, opacity;
+}
+
+.hero-wave circle {
   fill: none;
   stroke: var(--palette-gray-50);
   stroke-width: 0.35;
-  transform-origin: center;
 }
 
-.hero-waves circle:nth-child(2) {
+.hero-wave:nth-child(2) circle {
   stroke: var(--color-border-signal);
   stroke-width: 1.1;
 }
@@ -173,23 +221,35 @@
 
 /* ---------- 失焦 ----------
    模糊的半徑不做過渡：半徑每跨過一個級距，瀏覽器就要當場編譯一次著色器，第一次對焦會停頓。
-   失焦與清楚各一層疊在一起，清楚的在上，只過渡它的 opacity。完全清楚之後才收起失焦的一層，中途不會透出桌面 */
+   失焦與清楚各一層疊在一起，清楚的在上，只過渡它的 opacity。完全清楚之後才收起失焦的一層，中途不會透出桌面。
+   小說的印樣也是兩層：灰階在下，彩色在上 */
 .hero-figure-blurred {
   opacity: 0;
-  filter: blur(0.3em) grayscale(1);
   transition: opacity 0s var(--duration-moderate);
+}
+
+/* 開場用的彩色失焦版，播完就不再出現 */
+.hero-figure-entering {
+  opacity: 0;
+}
+
+/* 兩張失焦版由 npm run halftone 產生，四周各多 2em 給暈開的邊緣 */
+.hero-figure :is(.hero-figure-blurred, .hero-figure-entering) {
+  inset: -2em;
+  width: calc(100% + 4em);
+  height: calc(100% + 4em);
+  pointer-events: none;
 }
 
 .hero-figure-sharp {
   transition: opacity var(--duration-moderate) linear;
 }
 
-.hero-print-sheet-blurred {
-  filter: blur(var(--hero-print-blur));
-  transition: opacity 0s;
+.hero-print-gray {
+  filter: grayscale(1);
 }
 
-.hero-print-sheet-sharp {
+.hero-print-color {
   opacity: 0;
   transition: opacity var(--duration-moderate) linear;
 }
@@ -254,12 +314,7 @@
   height: 8em;
 }
 
-/* 網點版是遮罩，顏色由底色決定 */
-.hero-print i {
-  mask: var(--hero-print-image) 0 0 / 100% 100%;
-}
-
-/* 小說：四周留白邊。平時是灰色網點，對焦時換成彩色封面 */
+/* 小說：四周留白邊。平時是灰階的封面，對焦時轉為彩色 */
 .hero-print-novel {
   width: 44em;
   height: 68.3em;
@@ -269,26 +324,19 @@
   inset: 0;
 }
 
-.hero-print-novel :is(i, img) {
+.hero-print-sheet img {
   inset: 1.6em;
   width: calc(100% - 3.2em);
   height: calc(100% - 3.2em);
 }
 
-.hero-print-novel i {
-  background: var(--palette-gray-60);
-}
-
-/* 主打的遊戲。失焦時正在快速移開，在移動最快的中點直接切換，不另外疊一層 */
+/* 主打的遊戲 */
 .hero-print-game {
   --hero-print-position-x: 22;
   --hero-print-position-y: 3;
   --hero-print-elevation: 1em;
   width: 54em;
   height: 76em;
-  transition:
-    transform var(--duration-moderate) var(--easing-standard),
-    filter 0s calc(var(--duration-moderate) / 2);
 }
 
 .hero-print-field {
@@ -298,13 +346,14 @@
   transition: background var(--duration-fast);
 }
 
+/* 網點版是遮罩，顏色由底色決定 */
 .hero-print-field i {
-  --hero-print-image: url("/assets/images/eraTCL-hero-print.webp");
   left: 5em;
   top: -2em;
   width: 40em;
   height: 85.5em;
   background: var(--palette-graphite);
+  mask: url("/assets/images/eraTCL-hero-print.webp") 0 0 / 100% 100%;
 }
 
 .hero-print-game b {
@@ -330,14 +379,12 @@
   --hero-print-position-y: -26;
   --hero-print-rotation: 8deg;
   --hero-print-scale: 1.05;
-  --hero-print-blur: 0.3em;
 }
 
 .hero-print-novel-2 {
   --hero-print-position-x: 42;
   --hero-print-position-y: -35;
   --hero-print-rotation: -3deg;
-  --hero-print-blur: 0.36em;
 }
 
 .hero-print-novel-3 {
@@ -345,7 +392,6 @@
   --hero-print-position-y: 22;
   --hero-print-rotation: 13deg;
   --hero-print-scale: 0.95;
-  --hero-print-blur: 0.16em;
 }
 
 /* 對焦遊戲：人物和印樣移到中央，小說往兩側讓開。直式的人物原本就在中間，只有橫式需要 */
@@ -421,24 +467,20 @@
   --hero-print-elevation: 3em;
 }
 
-.is-novels-focused :is(.hero-print-sheet-sharp, .hero-figure-blurred) {
+.is-novels-focused :is(.hero-print-color, .hero-figure-blurred) {
   opacity: 1;
 }
 
-.is-novels-focused :is(.hero-print-sheet-blurred, .hero-figure-sharp) {
+.is-novels-focused .hero-figure-sharp {
   opacity: 0;
-}
-
-.is-novels-focused .hero-print-sheet-blurred {
-  transition-delay: var(--duration-moderate);
 }
 
 .is-novels-focused .hero-figure-blurred {
   transition-delay: 0s;
 }
 
-.is-novels-focused .hero-print-game {
-  filter: blur(0.3em) grayscale(1);
+.is-novels-focused .hero-print-field {
+  filter: grayscale(1);
 }
 
 /* ---------- 名字 ---------- */
@@ -1698,7 +1740,7 @@ html:not(.js) .hero-pause-button {
 }
 
 .is-held .hero *,
-.is-paused .hero-waves circle {
+.is-paused .hero-wave {
   animation-play-state: paused !important;
 }
 
@@ -1723,7 +1765,7 @@ html:not(.js) .hero-pause-button {
   .hero-print-novel-3    { --animation-delay-ratio: .56; }
   .hero-print-game       { --animation-delay-ratio: .69; }
   .hero-figure           { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-rise; animation-timing-function: var(--easing-decelerate); }
-  .hero-figure-blurred   { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-blur; }
+  .hero-figure-entering  { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-blur; }
   .hero-figure-sharp     { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-focus; animation-timing-function: var(--easing-decelerate); }
   .hero-buttons a        { --animation-delay-ratio: .95;  --animation-duration-ratio: .45; animation-name: wipe-right; }
   .hero-buttons a + a    { --animation-delay-ratio: 1.07; }
@@ -1733,19 +1775,19 @@ html:not(.js) .hero-pause-button {
 
 @media (prefers-reduced-motion: no-preference) {
   /* 電波持續播放，不跟著開場的快慢 */
-  .hero-waves circle {
+  .hero-wave {
     animation: hero-wave 18s linear infinite;
   }
 
-  .hero-waves circle:nth-child(2) {
+  .hero-wave:nth-child(2) {
     animation-delay: -4.5s;
   }
 
-  .hero-waves circle:nth-child(3) {
+  .hero-wave:nth-child(3) {
     animation-delay: -9s;
   }
 
-  .hero-waves circle:nth-child(4) {
+  .hero-wave:nth-child(4) {
     animation-delay: -13.5s;
   }
 }
@@ -1760,21 +1802,21 @@ html:not(.js) .hero-pause-button {
   }
 
   /* 電波停成同心圓 */
-  .hero-waves circle {
+  .hero-wave {
     opacity: 0.5;
-    scale: 0.25;
+    transform: scale(calc(0.25 * var(--hero-wave-scale)));
   }
 
-  .hero-waves circle:nth-child(2) {
-    scale: 0.45;
+  .hero-wave:nth-child(2) {
+    transform: scale(calc(0.45 * var(--hero-wave-scale)));
   }
 
-  .hero-waves circle:nth-child(3) {
-    scale: 0.65;
+  .hero-wave:nth-child(3) {
+    transform: scale(calc(0.65 * var(--hero-wave-scale)));
   }
 
-  .hero-waves circle:nth-child(4) {
-    scale: 0.85;
+  .hero-wave:nth-child(4) {
+    transform: scale(calc(0.85 * var(--hero-wave-scale)));
   }
 }
 
@@ -1801,17 +1843,11 @@ html:not(.js) .hero-pause-button {
   }
 }
 
-/* 人物對焦：失焦的一層先出現，清楚的一層蓋上來。模糊的半徑全程不變 */
+/* 人物對焦：失焦的一層先出現，清楚的一層蓋上來 */
 @keyframes hero-figure-blur {
   from,
   99% {
     opacity: 1;
-    filter: blur(0.6em);
-  }
-
-  to {
-    opacity: 0;
-    filter: blur(0.6em);
   }
 }
 
@@ -1824,7 +1860,7 @@ html:not(.js) .hero-pause-button {
 @keyframes hero-wave {
   0% {
     opacity: 0;
-    scale: 0.2;
+    transform: scale(calc(0.2 * var(--hero-wave-scale)));
   }
 
   8% {
@@ -1833,6 +1869,6 @@ html:not(.js) .hero-pause-button {
 
   100% {
     opacity: 0;
-    scale: 1;
+    transform: scale(var(--hero-wave-scale));
   }
 }
