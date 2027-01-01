@@ -17,3 +17,13 @@ export const [EASING_STANDARD, EASING_GRADUAL, EASING_DECELERATE, EASING_ACCELER
 // 按著這些鍵點連結是開新分頁或下載，這一頁不會動
 export const hasModifierKey = (event) =>
   event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+
+// 依序啟動各項功能。一項出錯時回報到主控台，其他照常執行
+export const startFeatures = (features) =>
+  features.forEach((startFeature) => {
+    try {
+      startFeature();
+    } catch (error) {
+      reportError(error);
+    }
+  });
