@@ -200,20 +200,26 @@
   height: 100%;
 }
 
-/* ---------- 灰階 ----------
-   灰階與彩色各一層疊在一起，只過渡上面一層的 opacity，不過渡濾鏡：濾鏡每一格都要重算。
-   印樣不透明，彩色在上。人物的邊緣半透明，兩層同時出現會突然變深，所以灰階在上，從透明慢慢蓋過去。
-   濾鏡套在裡面的圖片，外層才能只算一次就重複使用 */
-.hero-figure-gray {
-  inset: 0;
+/* ---------- 失焦 ----------
+   清楚與失焦各一層疊在一起，只過渡 opacity。模糊的半徑不做過渡：瀏覽器每一格都要重算，第一次對焦會停頓。
+   兩層都半透明時會透出後面的印樣，所以出現的一層先快後慢，消失的一層先慢後快，隨時有一層接近不透明。
+   小說的印樣也是兩層：灰階在下，彩色在上 */
+.hero-figure-sharp {
+  transition: opacity var(--duration-moderate) var(--easing-decelerate);
+}
+
+.hero-figure-blurred {
   opacity: 0;
   pointer-events: none;
-  transition: opacity var(--duration-moderate) linear;
+  transition: opacity var(--duration-moderate) var(--easing-accelerate);
   will-change: opacity;
 }
 
-.hero-figure-gray img {
-  filter: grayscale(1);
+/* 由 npm run halftone 產生，四周各多 2em 給暈開的邊緣 */
+.hero-figure .hero-figure-blurred {
+  inset: -2em;
+  width: calc(100% + 4em);
+  height: calc(100% + 4em);
 }
 
 .hero-print-gray {
@@ -438,8 +444,17 @@
   --hero-print-elevation: 3em;
 }
 
-.is-novels-focused :is(.hero-print-color, .hero-figure-gray) {
+.is-novels-focused :is(.hero-print-color, .hero-figure-blurred) {
   opacity: 1;
+}
+
+.is-novels-focused .hero-figure-sharp {
+  opacity: 0;
+  transition-timing-function: var(--easing-accelerate);
+}
+
+.is-novels-focused .hero-figure-blurred {
+  transition-timing-function: var(--easing-decelerate);
 }
 
 .is-novels-focused .hero-print-field {
