@@ -59,6 +59,7 @@
 
 .hero-table {
   --hero-table-clearance: 51em; /* 桌面的原點到最左邊的印樣，三種狀態取最遠的 */
+  --hero-figure-bottom: 30.4em; /* 桌面的原點到人物的下緣，不含圖檔的留白 */
 
   /* 平時在構圖的位置。視窗窄到印樣會碰到名字和入口時，整張桌面往右讓 */
   left: max(
@@ -82,6 +83,22 @@
   height: 380em;
   background: radial-gradient(circle, var(--palette-gray-40) 0.22em, transparent 0.27em) 0 0 / 2.6em
     2.6em;
+  mask: radial-gradient(closest-side, var(--palette-graphite) 42%, transparent 70%);
+}
+
+/* 遠方：點在遠處會擠成一片，改用網格一路延伸到接近地平線。間距是點的五倍，近處和點疊在一起 */
+.hero-plane::before {
+  content: "";
+  position: absolute;
+  left: -650em;
+  top: -650em;
+  width: 1300em;
+  height: 1300em;
+  background:
+    linear-gradient(90deg, var(--palette-gray-30) max(1px, 0.14em), transparent 0) 0 0 / 13em 13em,
+    linear-gradient(var(--palette-gray-30) max(1px, 0.14em), transparent 0) 0 0 / 13em 13em;
+  mask: radial-gradient(closest-side, var(--palette-graphite) 28%, transparent 66%);
+  pointer-events: none;
 }
 
 /* 裝飾不攔截點按 */
@@ -997,16 +1014,118 @@ html:not(.js) .hero-pause-button {
   }
 }
 
+/* 寬 1279px 以下的橫式：人物的下緣對齊入口的下緣，大小由導覽到入口的高度決定。
+   場景是名字與入口佔用的那幾列，底部就是入口的下緣 */
+@media (min-aspect-ratio: 1/1) and (max-width: 1279px) {
+  .hero {
+    grid-template-columns: 100%;
+  }
+
+  /* 和場景疊在同一欄，不指定會被推到畫面外 */
+  :is(.hero-title, .hero-buttons, .hero-hidden-links) {
+    grid-column: 1;
+  }
+
+  .hero-scene {
+    grid-area: 1 / 1 / 4 / 2;
+    container-type: size;
+    position: relative;
+    inset: auto;
+    width: 100%;
+    font-size: 1rem;
+  }
+
+  .hero-table {
+    --hero-table-width: 84; /* 名字右側至少要放得下的寬度（em）：印樣的左端到人物的右端 */
+    top: calc(100% - var(--hero-figure-bottom));
+    font-size: min(
+      100cqh / 78,
+      (100cqw - var(--page-padding-inline) - var(--hero-column-width) - var(--space-16)) /
+        var(--hero-table-width)
+    );
+  }
+}
+
+@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) and (max-width: 1279px) {
+  .hero-table {
+    --hero-table-width: 74;
+  }
+
+  /* 名字右側很窄：只保證人物放得下，小說的印樣收到人物後面，互相交疊 */
+  @container main (max-width: 839px) {
+    .hero-table {
+      --hero-table-clearance: 9em;
+      --hero-table-width: 39;
+    }
+
+    .hero-print-novel-1 {
+      --hero-print-position-x: -13;
+      --hero-print-position-y: -41;
+    }
+
+    .hero-print-novel-2 {
+      --hero-print-position-x: 32;
+      --hero-print-position-y: -36;
+    }
+
+    .hero-print-novel-3 {
+      --hero-print-position-x: 4;
+      --hero-print-position-y: 32;
+    }
+
+    .hero-print-game {
+      --hero-print-position-x: 22;
+    }
+
+    .is-games-focused .hero-print-novel-1 {
+      --hero-print-position-x: -15;
+      --hero-print-position-y: -43;
+    }
+
+    .is-games-focused .hero-print-novel-3 {
+      --hero-print-position-x: 2;
+      --hero-print-position-y: 36;
+    }
+
+    .is-games-focused .hero-figure {
+      translate: 10em -2em;
+    }
+
+    .is-games-focused .hero-print-game {
+      --hero-print-position-x: 18;
+    }
+
+    .is-novels-focused .hero-print-novel {
+      --hero-print-scale: 0.78;
+    }
+
+    .is-novels-focused .hero-print-novel-1 {
+      --hero-print-position-x: -15;
+      --hero-print-position-y: -39;
+    }
+
+    .is-novels-focused .hero-print-novel-2 {
+      --hero-print-position-x: 17;
+      --hero-print-position-y: -37;
+    }
+
+    .is-novels-focused .hero-print-novel-3 {
+      --hero-print-position-x: 11;
+      --hero-print-position-y: -3;
+    }
+  }
+}
+
 /* 橫拿的手機：縮小名字與留白，入口維持可以按的大小 */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .hero {
-    grid-template-rows: 4px auto auto 1fr;
+    grid-template-rows: 1fr auto auto auto;
     min-height: max(340px, 100svh);
   }
 
   .hero-table {
     --hero-table-clearance: 37em;
-    top: 60%;
+    --hero-table-width: 76;
   }
 
   .hero-figure {
@@ -1059,7 +1178,7 @@ html:not(.js) .hero-pause-button {
 
   .hero-buttons {
     gap: var(--space-4);
-    margin-top: var(--space-8);
+    margin-block: var(--space-8) var(--space-16);
   }
 
   .is-novels-focused .hero-print-novel-1 {
@@ -1098,9 +1217,10 @@ html:not(.js) .hero-pause-button {
     font-size: 1rem;
   }
 
+  /* 場景的底部就是入口的上緣，人物的下緣站在上面 */
   .hero-table {
     left: 56%;
-    top: 50em;
+    top: calc(100% - var(--hero-figure-bottom));
     font-size: min(1.3cqw, 100cqh / 92);
   }
 
@@ -1218,63 +1338,153 @@ html:not(.js) .hero-pause-button {
   }
 }
 
-/* 手機對焦遊戲：人物移到中央，小說往兩側讓開 */
+/* 手機：人物的上緣接在標籤下方，下緣站在入口上，右緣對齊頁面邊距（入口的右端）。
+   小說的印樣在左側互相交疊，都留在畫面內。兩個入口並排成一列 */
 @media (max-aspect-ratio: 1/1) and (max-width: 719px) {
+  .hero {
+    --hero-button-height: clamp(52px, min(9.5svh, 17.5cqw), 88px);
+  }
+
+  .hero-table {
+    left: calc(100% - var(--page-padding-inline) - 23em); /* 23em 是桌面的原點到人物的右緣 */
+    font-size: min(1.9cqw, 100cqh / 79);
+  }
+
+  .hero-figure {
+    --hero-figure-offset-x: 9em;
+  }
+
+  .hero-giant {
+    left: -0.58em;
+    top: -7.69em;
+    font-size: 14em;
+  }
+
+  .hero-mark {
+    left: -37em;
+    top: 5em;
+    width: 24em;
+  }
+
+  .hero-print-novel-1 {
+    --hero-print-position-x: -24;
+    --hero-print-position-y: -25;
+    --hero-print-scale: 0.78;
+  }
+
+  .hero-print-novel-2 {
+    --hero-print-position-x: 35;
+    --hero-print-position-y: -38;
+    --hero-print-scale: 0.9;
+  }
+
+  .hero-print-novel-3 {
+    --hero-print-position-x: -22;
+    --hero-print-position-y: -3;
+    --hero-print-scale: 0.72;
+  }
+
+  .hero-print-game {
+    --hero-print-position-x: 12;
+    --hero-print-position-y: 1;
+    --hero-print-scale: 0.9;
+  }
+
+  /* 對焦遊戲：人物移到中央，小說往兩側讓開 */
   .is-games-focused .hero-print-novel-1 {
-    --hero-print-position-x: -33;
-    --hero-print-position-y: -31;
-    --hero-print-scale: 0.95;
+    --hero-print-position-x: -36;
+    --hero-print-position-y: -29;
   }
 
   .is-games-focused .hero-print-novel-2 {
-    --hero-print-position-x: 23;
-    --hero-print-position-y: -36;
+    --hero-print-position-x: 27;
+    --hero-print-position-y: -38;
   }
 
   .is-games-focused .hero-print-novel-3 {
-    --hero-print-position-x: -34;
-    --hero-print-position-y: 13;
-    --hero-print-scale: 0.85;
+    --hero-print-position-x: -32;
+    --hero-print-position-y: -4;
   }
 
   .is-games-focused .hero-print-game {
-    --hero-print-position-x: 6;
-  }
-}
-
-/* 手機打開隱藏的入口：疊在作品入口右側的空白，入口與桌面都不動 */
-@media (max-aspect-ratio: 1/1) and (max-width: 719px) {
-  .hero-hidden-links {
-    grid-area: 3 / 1;
-    place-self: end;
-    grid-template-columns: auto;
-    margin-block: 0 clamp(14px, 2svh, 28px);
+    --hero-print-position-x: 5;
   }
 
-  .hero-hidden-links a {
-    gap: var(--space-4);
-    padding-inline: var(--space-8);
+  /* 對焦小說：兩張在後、一張在前，三個書名都露出來 */
+  .is-novels-focused .hero-print-novel {
+    --hero-print-scale: 0.8;
   }
 
-  .hero-hidden-links b {
-    font-size: 0.8125rem;
+  .is-novels-focused .hero-print-novel-1 {
+    --hero-print-position-x: -19;
+    --hero-print-position-y: -28;
   }
 
-  .hero-hidden-links svg {
-    width: 12px;
+  .is-novels-focused .hero-print-novel-2 {
+    --hero-print-position-x: 16;
+    --hero-print-position-y: -31;
   }
 
-  /* 右側放不下時，改接在入口下面 */
-  @container main (max-width: 359px) {
-    .hero-hidden-links {
-      grid-row: 4;
-      place-self: start;
-      grid-template-columns: repeat(2, auto);
-    }
+  .is-novels-focused .hero-print-novel-3 {
+    --hero-print-position-x: -1;
+    --hero-print-position-y: 3;
+  }
 
-    .hero:has(> .hero-hidden-links:not([hidden])) .hero-buttons {
-      margin-bottom: var(--space-8);
-    }
+  .is-novels-focused .hero-print-game {
+    --hero-print-position-y: 60;
+  }
+
+  .is-novels-focused .hero-figure {
+    translate: 0 66em;
+  }
+
+  /* 一列的寬度和內文相同 */
+  .hero-buttons {
+    --hero-button-secondary-height: var(--hero-button-height);
+    grid-template-columns: 5fr 4fr;
+    width: calc(100% - 2 * var(--page-padding-inline));
+  }
+
+  .hero-button-text {
+    padding-left: calc(var(--hero-button-height) * 0.18);
+  }
+
+  .hero-button-game strong {
+    font-size: calc(var(--hero-button-height) * 0.35);
+  }
+
+  .hero-button-novels strong {
+    font-size: calc(var(--hero-button-height) * 0.3);
+  }
+
+  .hero-button-novels svg {
+    width: calc(var(--hero-button-height) * 0.24);
+  }
+
+  .hero-button-note {
+    display: none;
+  }
+
+  .hero-button .hero-button-image {
+    margin-left: 0;
+  }
+
+  /* 只放得下一張臉 */
+  .hero-button-novels .hero-button-image {
+    width: calc(var(--hero-button-height) * 1.06);
+  }
+
+  .hero-button-novels .hero-button-image span:first-child {
+    clip-path: polygon(calc(var(--hero-button-height) * 0.4) 0, 100% 0, 100% 100%, 0 100%);
+  }
+
+  .hero-button-novels .hero-button-image span + span {
+    display: none;
+  }
+
+  /* 打開隱藏的入口時，接在作品入口下面 */
+  .hero:has(> .hero-hidden-links:not([hidden])) .hero-buttons {
+    margin-bottom: var(--space-8);
   }
 }
 
@@ -1295,7 +1505,6 @@ html:not(.js) .hero-pause-button {
 
   .hero-table {
     left: 76%;
-    top: max(50em, 50cqh + 8em); /* 高的畫面往下移，封面不碰到名字旁的標籤 */
     font-size: min(1.3cqw, 100cqh / 88);
   }
 
@@ -1342,7 +1551,7 @@ html:not(.js) .hero-pause-button {
 
   .hero-print-game {
     --hero-print-position-x: -8;
-    --hero-print-position-y: 9;
+    --hero-print-position-y: 4;
     --hero-print-scale: 0.86;
   }
 
