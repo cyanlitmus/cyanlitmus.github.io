@@ -5,6 +5,7 @@
   "nav": [
     { "id": "games", "zh": "遊戲" },
     { "id": "novels", "zh": "小說" },
+    { "id": "plugins", "zh": "插件" },
     { "id": "about", "zh": "關於" },
     { "id": "contact", "zh": "聯絡" }
   ],

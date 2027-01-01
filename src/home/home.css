@@ -87,6 +87,7 @@ main {
    每一段至少佔滿一屏（--section-min-height），下一段不會露出來。區段名是左上角的黑色欄名牌 */
 .game,
 .novel,
+.plugins,
 .about,
 .contact {
   position: relative;
@@ -121,6 +122,19 @@ main {
   line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+/* 插件：還沒有內容，先不佔滿一屏 */
+.plugins {
+  min-height: clamp(15rem, 40svh, 24rem);
+}
+
+.plugins-description {
+  margin: auto 0;
+  padding: var(--space-32) var(--page-padding-inline);
+  font-weight: 700;
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
 }
 
 @media (max-width: 719px) {
