@@ -1,0 +1,621 @@
+/* =========================================================
+   首頁：遊戲
+   ---------------------------------------------------------
+   封面畫的是推開門的人。門換成兩片 5:2 的門板：左門是 era 遊戲的文字畫面，右門放作品資料，
+   門縫透出首屏印樣的石蕊青。舞台與名冊的共用樣式在 works.css，指令的行為在 game.js
+   ========================================================= */
+
+.game {
+  --color-focus: var(--color-focus-inverse);
+  background: var(--color-background-game);
+  color: var(--color-text-inverse);
+}
+
+.game.is-live .work:not(.is-active) {
+  display: none;
+}
+
+.game .work-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.game .work {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.game .tabs {
+  background: var(--color-background-game);
+}
+
+/* 原圖很暗，提亮後才看得到臉 */
+.game-figure,
+.game-cover,
+.game .tabs-item[aria-selected="true"] img {
+  filter: brightness(1.4) contrast(1.08);
+}
+
+.game .tabs-item img {
+  filter: saturate(0.7) brightness(1.15);
+}
+
+/* ---------- 門 ----------
+   人物沿用封面的座標，以封面的寬為 1（高 1.4615）：兩眼之間 x .49，頭頂 y .02，下巴 y .56。
+     --game-figure-width、--game-figure-left、--game-figure-top 封面的寬與左上角
+     --game-door-left、--game-door-right 左、右門的邊在舞台頂端的位置，往下每 1 往左 .4
+     --game-door-edge-width 門邊的寬   --game-push-distance 推開的距離
+   手扶在左門的邊上：拇指在門前，其他手指從門邊後面繞出來，中間的缺口在封面的 (.1502, .9231)。
+   左門的邊必須通過這一點，所以位置由人物推算。人物與左門一起移動，手才不會離開門邊。
+   右門要蓋住去背時切斷的手臂（封面 x .8、y 1.03 附近）。
+   手的下緣在封面的 .993，人物的寬度以舞台的高度為上限，手才會留在畫面裡 */
+.game-scene {
+  position: relative;
+  flex: 1;
+}
+
+.game-stage {
+  --game-door-skew-offset: 40cqh;
+  --game-door-edge-width: max(8px, 1cqw);
+  --game-figure-top: calc(var(--game-figure-width) * 0.03);
+  --game-door-left: calc(
+    var(--game-figure-left) + var(--game-figure-width) * 0.5194 + var(--game-figure-top) * 0.4
+  );
+  --game-push-distance: 0px;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  container-type: size;
+  pointer-events: none;
+}
+
+.game-stage.is-open {
+  --game-push-distance: calc(var(--game-figure-width) * 0.08);
+}
+
+.game-gap,
+.game-door {
+  position: absolute;
+  inset: 0;
+}
+
+.game-gap {
+  background: var(--color-background-signal);
+  transition: background-color var(--duration-moderate);
+}
+
+.is-open .game-gap {
+  background: var(--color-background-accent);
+}
+
+.game-figure,
+.game-print,
+.game-cover {
+  position: absolute;
+  max-width: none;
+  height: auto;
+}
+
+/* --game-look-x、--game-look-y 指標的位置，-1～1（game.js）。只移動遠處的翻印 */
+.game-print {
+  left: calc(var(--game-figure-left) + var(--game-figure-width) * 0.03);
+  top: calc(var(--game-figure-width) * -0.08);
+  width: calc(var(--game-figure-width) * 1.24);
+  transform: translate(calc(var(--game-look-x, 0) * 0.9%), calc(var(--game-look-y, 0) * 0.5%));
+}
+
+.game-figure {
+  left: var(--game-figure-left);
+  top: var(--game-figure-top);
+  width: var(--game-figure-width);
+}
+
+.game-figure,
+.game-door.is-left {
+  transform: translateX(calc(var(--game-push-distance) * -1));
+  transition: transform var(--duration-moderate) var(--easing-standard);
+}
+
+/* 沒有去背圖：整張封面放在門縫裡 */
+.game-cover {
+  left: var(--game-figure-left);
+  top: 0;
+  width: var(--game-figure-width);
+}
+
+/* 門板：外層是門邊，內層是門面 */
+.game-door {
+  background: var(--color-border-inverse);
+}
+
+.game-door > div {
+  position: absolute;
+  inset: 0;
+  background: var(--color-background-game);
+}
+
+/* 進場時門由右邊滑開，左側接一段同色的門板，才不會露出後面的門縫 */
+.game-door.is-left {
+  clip-path: polygon(
+    -100cqw 0,
+    var(--game-door-left) 0,
+    calc(var(--game-door-left) - var(--game-door-skew-offset)) 100%,
+    -100cqw 100%
+  );
+}
+
+.game-door.is-left::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(100% - 2px) 0 -100cqw;
+  background: var(--color-background-game);
+}
+
+.game-door.is-left > div {
+  clip-path: polygon(
+    0 0,
+    calc(var(--game-door-left) - var(--game-door-edge-width)) 0,
+    calc(var(--game-door-left) - var(--game-door-edge-width) - var(--game-door-skew-offset)) 100%,
+    0 100%
+  );
+  perspective: 90cqw;
+  perspective-origin: 45cqw 40cqh;
+}
+
+.game-door.is-right {
+  clip-path: polygon(
+    var(--game-door-right) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--game-door-right) - var(--game-door-skew-offset)) 100%
+  );
+}
+
+.game-door.is-right > div {
+  clip-path: polygon(
+    calc(var(--game-door-right) + var(--game-door-edge-width)) 0,
+    100% 0,
+    100% 100%,
+    calc(var(--game-door-right) + var(--game-door-edge-width) - var(--game-door-skew-offset)) 100%
+  );
+}
+
+/* 右門的邊是遊戲裡的一天：24 格，由下往上填到現在的時刻。--game-hour 由 game.js 更新 */
+.game-door.is-right::before {
+  --game-hour-height: calc(100cqh / 24);
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 calc(var(--game-hour-height) - 4px),
+      var(--color-background-game) 0 var(--game-hour-height)
+    ),
+    linear-gradient(
+      0deg,
+      var(--color-border-inverse) calc(var(--game-hour-height) * var(--game-hour, 6)),
+      var(--color-background-game-subtle) 0
+    );
+}
+
+/* ---------- 文字牆 ----------
+   era 遊戲的畫面：視窗標題與選單、狀態、印象、指令、紀錄，各區以 ▼ 與虛線分開。
+   整面牆往門縫退後，是圖像，不是要讀的內文 */
+.game-wall {
+  position: absolute;
+  left: 0;
+  top: var(--section-heading-height);
+  width: 64em;
+  font-weight: 700;
+  font-size: max(12px, 3.15cqh);
+  line-height: 1.5;
+  color: var(--color-text-inverse-secondary);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transform-origin: 0 30cqh;
+  transform: rotateY(46deg);
+}
+
+.game-wall > * {
+  padding-left: 0.6em;
+}
+
+.game-wall-title {
+  background: var(--color-text-inverse-secondary);
+  color: var(--color-background-game);
+}
+
+.game-wall-menu {
+  display: flex;
+  gap: 1.5em;
+}
+
+.game-wall-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.game-wall-heading::after,
+.game-wall-rule {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(90deg, currentColor 0 0.32em, transparent 0 0.5em);
+}
+
+.game-wall-rule {
+  margin: 0.5em 0;
+}
+
+.game-wall b {
+  color: var(--color-text-inverse);
+  font-weight: 900;
+}
+
+.game-wall-row {
+  display: grid;
+  grid-template-columns: repeat(3, 7.2em);
+}
+
+.game-wall-gauge {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+}
+
+.game-wall-gauge i {
+  width: 7em;
+  height: 0.5em;
+  border: 1px solid var(--color-text-inverse-secondary);
+  background: linear-gradient(
+    90deg,
+    var(--color-text-inverse) calc(var(--game-gauge-value, 1) * 100%),
+    transparent 0
+  );
+}
+
+.game-wall-gauge.is-time i {
+  --game-gauge-value: calc(var(--game-minutes, 360) / 1440);
+}
+
+.game-wall-gauge.is-empty i {
+  --game-gauge-value: 0;
+}
+
+/* 上一個指令，和遊戲一樣標出來 */
+.game-wall .is-current {
+  color: var(--color-background-signal);
+}
+
+/* ---------- 資料 ----------
+   作品名：
+     --game-title-font-size   eraTCL 剛好撐滿欄寬的字級。它的字寬是 3.42em，所以是欄寬 × .292
+     --game-title-max-font-size   其他名稱依實際長度算出的上限（works.js） */
+.game h3 {
+  font-weight: 800;
+  font-size: min(var(--game-title-font-size), var(--game-title-max-font-size, 100vw));
+  line-height: 0.76;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.game h3:not([lang="en"]) {
+  font-family: var(--font-family-cjk);
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+
+.game h3.is-two-line {
+  white-space: normal;
+  word-break: normal;
+  text-wrap: balance;
+}
+
+.game-horizon {
+  display: block;
+  height: 2px;
+  background: var(--color-border-inverse);
+}
+
+.game-content dl {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding-top: var(--space-12);
+  white-space: nowrap;
+}
+
+.game-content dt {
+  color: var(--color-text-inverse-secondary);
+  font-weight: 500;
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+
+.game-content dd {
+  font-weight: 900;
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
+}
+
+.game-content > p {
+  margin-top: var(--space-8);
+  text-wrap: balance;
+}
+
+/* 標語：三行的開頭落在一條 5:2 斜線上，和門邊平行；結尾落在另一條線上，每行往右多 .2em。
+   字形、字距都維持正常，這三行的自然長度剛好等差；只微調行首（--game-tagline-line-offset，寫在 works.js）。
+   整組寬 6.4 × --game-tagline-font-size */
+.game-tagline {
+  --game-tagline-line-height: 1.2em;
+  --game-tagline-skew-offset: calc(var(--game-tagline-line-height) * 0.4);
+  width: max-content;
+  font: 800 var(--game-tagline-font-size)/var(--game-tagline-line-height) var(--font-family-latin);
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+/* ---------- 指令 ----------
+   era 的「[編號] 名稱」。主要的指令編號帶石蕊青的色塊 */
+.game-console {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-24);
+  margin-top: var(--space-12);
+  padding-top: var(--space-8);
+  background: repeating-linear-gradient(
+      90deg,
+      var(--color-text-inverse-secondary) 0 7px,
+      transparent 0 11px
+    )
+    0 0/100% 2px no-repeat;
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.game-console[hidden] {
+  display: none;
+}
+
+/* 【 的字形靠右，往左收半個字才會對齊 */
+.game-console p {
+  margin-left: -0.5em;
+  font-weight: 900;
+}
+
+.game-command {
+  min-height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: color var(--duration-fast);
+}
+
+.game-command b {
+  font-weight: 900;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 0.3em;
+}
+
+.game-command.is-primary span {
+  padding: 0 0.35em;
+  background: var(--color-background-signal);
+  color: var(--color-text-primary);
+  font-weight: 900;
+  transition: background-color var(--duration-fast);
+}
+
+@media (hover: hover) {
+  .game-command:hover {
+    color: var(--color-text-accent);
+  }
+
+  .game-command:hover b {
+    text-decoration-color: currentColor;
+  }
+
+  .game-command.is-primary:hover span {
+    background: var(--color-background-accent);
+  }
+}
+
+.game-command:active {
+  color: var(--color-text-accent);
+}
+
+/* ---------- 橫式：資料放在右門上 ---------- */
+@media (min-width: 720px) {
+  .game .work-container {
+    margin-top: calc(var(--section-heading-height) * -1);
+  }
+}
+
+@media (min-width: 720px) and (min-aspect-ratio: 1/1) {
+  /* --game-info-left 資料欄的左緣   --game-info-height 資料由標題上緣到底的高度，標題以下固定是 212px。
+     右門的邊從標題的左上角旁邊通過，其餘位置都由它推算 */
+  .game .work {
+    --game-info-left: 58.6cqw;
+    --game-title-font-size: min(
+      (100cqw - var(--page-padding-inline) - var(--game-info-left)) * 0.292,
+      21cqh
+    );
+    --game-info-height: calc(var(--game-title-font-size) * 0.76 + 212px);
+    flex: none;
+    height: calc(var(--section-min-height) - var(--tabs-height));
+    container-type: size;
+  }
+
+  .game-scene {
+    position: absolute;
+    inset: 0;
+  }
+
+  .game-stage {
+    --game-door-right: calc(
+      var(--game-info-left) - 2.4cqw - var(--game-door-edge-width) +
+        (100cqh - var(--game-info-height)) * 0.4
+    );
+    --game-figure-width: 93cqh;
+    --game-figure-left: calc(var(--game-door-right) - var(--game-figure-width) * 1.1);
+  }
+
+  .game-info {
+    --game-tagline-top: 8cqh;
+    --game-tagline-font-size: min(3.9cqw, 7.2cqh);
+    position: absolute;
+    inset: 0 var(--page-padding-inline) max(20px, 4cqh) var(--game-info-left);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  /* 標語的底端離門邊 1.6cqw：三行高 3.6em */
+  .game-tagline {
+    position: absolute;
+    top: var(--game-tagline-top);
+    left: calc(
+      (
+          100cqh - var(--game-info-height) - var(--game-tagline-top) -
+            var(--game-tagline-font-size) * 3.6
+        ) *
+        0.4 - 0.8cqw + 0.35em
+    );
+  }
+
+  .game-tagline > span {
+    display: block;
+    padding-left: calc(var(--game-tagline-line-skew-offset, 0em) + var(--game-tagline-line-offset));
+    word-spacing: 0.03em;
+  }
+
+  .game-tagline > span:nth-last-child(2) {
+    --game-tagline-line-skew-offset: var(--game-tagline-skew-offset);
+  }
+
+  .game-tagline > span:nth-last-child(3) {
+    --game-tagline-line-skew-offset: calc(var(--game-tagline-skew-offset) * 2);
+  }
+}
+
+@media (max-width: 1279px) {
+  .game-console {
+    gap: 0 var(--space-16);
+  }
+}
+
+@media (min-width: 720px) and (max-width: 1279px) and (min-aspect-ratio: 1/1) {
+  .game-content dd {
+    font-size: var(--font-size-body);
+  }
+
+  .game-console {
+    gap: 0 var(--space-12);
+    font-size: var(--font-size-body-small);
+  }
+
+  /* 放不下時省略時刻，文字牆上還看得到 */
+  @container main (max-width: 839px) {
+    .game-console p {
+      display: none;
+    }
+  }
+}
+
+/* ---------- 直式：門在上面，資料獨佔下面的底板 ---------- */
+@media (max-width: 719px), (max-aspect-ratio: 1/1) {
+  .game .work-container {
+    margin-top: calc(var(--section-heading-height) * -1);
+  }
+
+  .game-scene {
+    min-height: 62cqw;
+  }
+
+  .game-stage {
+    --game-figure-width: min(106cqw, 96cqh);
+    --game-figure-left: calc(49cqw - var(--game-figure-width) * 0.49);
+    --game-door-right: calc(var(--game-figure-left) + var(--game-figure-width) * 1.1);
+  }
+
+  .game-stage.is-open {
+    --game-push-distance: calc(var(--game-figure-width) * 0.05);
+  }
+
+  .game-info {
+    --game-title-font-size: min((100cqw - 2 * var(--page-padding-inline)) * 0.292, 150px);
+    --game-tagline-font-size: min(4.9cqw, 40px);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-16) var(--page-padding-inline);
+    border-top: 2px solid var(--color-border-inverse);
+  }
+
+  .game-tagline {
+    order: -1;
+    margin-bottom: var(--space-16);
+  }
+}
+
+@media (max-width: 719px) {
+  .game {
+    --section-heading-height: 46px;
+  }
+
+  .game-scene {
+    min-height: min(96cqw, 60svh);
+  }
+
+  .game h3[lang="en"] {
+    line-height: 0.8;
+  }
+
+  .game-console {
+    gap: 0 var(--space-12);
+    font-size: var(--font-size-body);
+  }
+}
+
+/* ---------- 進場與切換作品 ----------
+   作品名先到，門由關上滑開，門縫露出翻印，人物最後站到門前 */
+@keyframes game-door-open {
+  from {
+    translate: 70cqw 0;
+  }
+}
+
+/* prettier-ignore */
+@media (prefers-reduced-motion: no-preference) {
+  .game:is(.is-entering, .is-swapping) .is-active h3                                { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: rise; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-horizon                     { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: grow-x; transform-origin: left; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-door.is-left                { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: game-door-open; }
+  .game:is(.is-entering, .is-swapping) .is-active :is(.game-figure, .game-cover)    { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
+  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(1) { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(2) { --animation-delay-ratio: .73; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(3) { --animation-delay-ratio: .81; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-content                     { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .game:is(.is-entering, .is-swapping) .is-active .game-console                     { --animation-delay-ratio: 1;   --animation-duration-ratio: .5; animation-name: wipe-right; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-gap,
+  .game-figure,
+  .game-door.is-left {
+    transition: none;
+  }
+}

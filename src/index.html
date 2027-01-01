@@ -6,13 +6,13 @@ description: "柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL �
 ogDescription: "程式設計／敘事設計 ｜ Programming / Narrative design"
 ogType: website
 toTop: true
-styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css", "/home/contact.css"]
+styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/game.css", "/home/about.css", "/home/contact.css"]
 scripts: ["/home/home.js"]
 ---
 {% from "partials/hero.njk" import thinArrow, gameButton, novelsButton %}
 {% from "partials/logo.njk" import logoShapes %}
 {% from "partials/signal-logo.njk" import signalLogo %}
-{% from "partials/works.njk" import tabsCount, workImage, tabs %}
+{% from "partials/works.njk" import tabsCount, workImage, gameScene, gameConsole, tabs %}
 {%- set tableNovels = works.novels | onTable %}
   <main id="main">
     <!-- ===== 首屏 ===== -->
@@ -72,17 +72,22 @@ scripts: ["/home/home.js"]
       <div class="work-container">
 {%- for w in works.games %}
         <article class="work" id="game-{{ w.id }}">
-          <h3 lang="{{ w.lang or 'zh-Hant' }}">{{ w.title }}</h3>
-          <i class="game-horizon" aria-hidden="true"></i>
-          <div class="work-image">{{ workImage(w, "games", "(min-width: 1280px) 75vw, (min-width: 720px) 95vw, 420px") }}</div>
+          {{ gameScene(w) }}
+          <div class="game-info">
+            <h3 lang="{{ w.lang or 'zh-Hant' }}">{{ w.title }}</h3>
+            <i class="game-horizon" aria-hidden="true"></i>
 {%- if w.tagline %}
-          <p class="game-tagline" lang="en">{% for line in w.tagline %}<span style="--game-tagline-line-offset:{{ line[1] }}em">{{ line[0] }}</span> {% endfor %}</p>
+            <p class="game-tagline" lang="en">{% for line in w.tagline %}<span style="--game-tagline-line-offset:{{ line[1] }}em">{{ line[0] }}</span> {% endfor %}</p>
 {%- endif %}
-          <div class="game-content">
-            <dl>{% for row in [["引擎", w.engine], ["狀態", w.status], ["Demo", w.demo], ["開始", w.started]] %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
+            <div class="game-content">
+              <dl>{% for row in [["引擎", w.engine], ["狀態", w.status], ["Demo", w.demo], ["開始", w.started]] %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
 {%- for p in w.synopsis %}
-            <p>{{ p | safe }}</p>
+              <p>{{ p | safe }}</p>
 {%- endfor %}
+            </div>
+{%- if w.screen %}
+            {{ gameConsole() }}
+{%- endif %}
           </div>
         </article>
 {%- endfor %}

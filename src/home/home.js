@@ -3,6 +3,7 @@ import { startFeatures } from "../js/runtime.js";
 import { initBadges } from "./about.js";
 import { initContact } from "./contact.js";
 import { initEntrance } from "./entrance.js";
+import { initGame } from "./game.js";
 import { initHero } from "./hero.js";
 import { initPigeon } from "./pigeon.js";
 import { initSignal } from "./signal.js";
@@ -11,6 +12,7 @@ import { initWorks } from "./works.js";
 startFeatures([
   initHero,
   initWorks,
+  initGame,
   initBadges,
   // 進場要等第一部作品選好，才知道要播哪些動畫
   initEntrance,

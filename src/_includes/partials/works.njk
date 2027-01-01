@@ -14,6 +14,60 @@
             sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{{ w.cover.alt }}" loading="lazy" decoding="async">
 {%- endmacro -%}
 
+{#- 遊戲的門：門縫、左門（文字牆）、人物、右門，由後往前。沒有去背圖時，封面放在門縫裡（home/game.css） -#}
+{%- macro gameScene(w) -%}
+{%- set base = "/assets/images/games/" + w.id -%}
+{%- set sizes = "(min-width: 720px) 93svh, 106vw" -%}
+<div class="game-scene"><div class="game-stage">
+            <div class="game-gap">
+{%- if w.cover.cutout %}
+              <img class="game-print" src="{{ base }}-print.webp" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="" loading="lazy" decoding="async">
+{%- else %}
+              <img class="game-cover" src="{{ base }}-{{ w.cover.width }}.webp" srcset="{{ base }}-340.webp 340w, {{ base }}-{{ w.cover.width }}.webp {{ w.cover.width }}w, {{ base }}-{{ w.cover.large }}.webp {{ w.cover.large }}w" sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{{ w.cover.alt }}" loading="lazy" decoding="async">
+{%- endif %}
+            </div>
+            <div class="game-door is-left" aria-hidden="true"><div>{% if w.screen %}{{ gameWall(w) }}{% endif %}</div></div>
+{%- if w.cover.cutout %}
+            <img class="game-figure" src="{{ base }}-cutout-{{ w.cover.width }}.webp" srcset="{{ base }}-cutout-340.webp 340w, {{ base }}-cutout-{{ w.cover.width }}.webp {{ w.cover.width }}w, {{ base }}-cutout-{{ w.cover.large }}.webp {{ w.cover.large }}w" sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{{ w.cover.alt }}" loading="lazy" decoding="async">
+{%- endif %}
+            <div class="game-door is-right" aria-hidden="true"><div></div></div>
+          </div></div>
+{%- endmacro -%}
+
+{#- 文字牆：era 遊戲的畫面。時刻與紀錄由 home/game.js 更新，這裡是遊戲第一天早上出門的狀態 -#}
+{%- macro gameWall(w) -%}
+<div class="game-wall">
+              <p class="game-wall-title">{{ w.title }}</p>
+              <p class="game-wall-menu">檔案(F) 說明(H) <span>{{ w.screen.version }}</span></p>
+              <p><b data-game-clock>【第1天 06:00】</b></p>
+              <p>地點：{{ w.screen.place }}</p>
+              <p class="game-wall-gauge is-time">時刻<i></i><span>(<span data-game-minutes>360</span>/1440)</span></p>
+              <p class="game-wall-heading">▼[－][狀態]</p>
+{%- for bar in w.screen.bars %}
+              <p class="game-wall-gauge">{{ bar[0] }}<i></i>({{ bar[1] }}/{{ bar[1] }})</p>
+{%- endfor %}
+              <p class="game-wall-heading">▼[－][印象]</p>
+{%- for name in w.screen.attitudes %}
+              <p class="game-wall-gauge is-empty">{{ name }} Lv0<i></i>0</p>
+{%- endfor %}
+              <p class="game-wall-heading">▼[－][指令]</p>
+              <p class="game-wall-row">{% for command in w.screen.commands %}<span data-game-command="{{ command[1] }}"{% if loop.last %} class="is-current"{% endif %}>{{ command[1] }}[{{ command[0] }}]</span>{% endfor %}</p>
+              <div class="game-wall-rule"></div>
+              <p>＜上回指令：<span data-game-log-title>{{ (w.screen.commands | last)[1] }}</span>＞</p>
+              <p><b data-game-log>你來到了{{ w.screen.place }}。</b></p>
+            </div>
+{%- endmacro -%}
+
+{#- 指令只有 JS 執行時才有作用，所以預設隱藏，由 home/game.js 顯示 -#}
+{%- macro gameConsole() -%}
+<div class="game-console" hidden>
+              <p data-game-clock>【第1天 06:00】</p>
+              <button class="game-command is-primary" type="button" data-command="push"><span>[0]</span><b>推開</b></button>
+              <button class="game-command" type="button" data-command="rest"><span>[700]</span><b>休息</b></button>
+              <span class="visually-hidden game-console-status" role="status"></span>
+            </div>
+{%- endmacro -%}
+
 {#- 名冊：沒有 JS 時是跳到各作品的目錄；有 JS 時變成切換面板。只有一項時不輸出。
     數量級距（4 以下、5～10、11 以上）決定欄數與列高 -#}
 {%- macro tabs(list, folder, prefix, label) -%}
