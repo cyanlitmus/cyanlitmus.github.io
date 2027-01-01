@@ -9,79 +9,50 @@ toTop: true
 styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css", "/home/contact.css"]
 scripts: ["/home/home.js"]
 ---
-{% from "partials/hero.njk" import thickArrow, thinArrow, cardContent %}
+{% from "partials/hero.njk" import thinArrow, gameButton, novelsButton %}
 {% from "partials/signal-logo.njk" import signalLogo %}
 {% from "partials/works.njk" import tabsCount, workImage, tabs %}
-{#- 用寬螢幕首屏的條件：共四處，要一起改，位置列在 hero.css 的「切換」 -#}
-{%- set wide = "(min-width: 1280px) and (min-aspect-ratio: 3/2)" -%}
-{#- 1×1 的透明圖：給沒顯示的那種首屏用，瀏覽器才不會下載兩張主視覺 -#}
-{%- set blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" -%}
+{%- set tableNovels = works.novels | onTable %}
   <main id="main">
     <!-- ===== 首屏 ===== -->
     <section class="hero" id="top">
-      <!-- 寬螢幕的首屏。兩種首屏同時只顯示一種（條件是上面的 wide），圖片也只下載顯示的那一張 -->
-      <div class="hero-wide">
-        <div class="hero-panel" aria-hidden="true"></div>
-        <div class="hero-slash" aria-hidden="true"></div>
-        <div class="hero-horizon" aria-hidden="true"></div>
-        <picture class="hero-image">
-          <source media="not all and {{ wide }}" srcset="{{ blank }}">
-          <img src="/assets/images/eraTCL-hero-plum.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-click-target="image">
-        </picture>
-        <h1 class="hero-title"><span class="hero-title-cjk" data-click-target="title">柯青</span> <span class="hero-title-latin" lang="en"><span>Climus</span></span></h1>
-        <!-- 職稱：分在斜線兩側，各兩行 -->
-        <p class="hero-subtitle">
-          <span class="hero-subtitle-left"><span>程式</span><span>設計</span></span><span class="visually-hidden">／</span>
-          <span class="hero-subtitle-right"><span>敘事</span><span>設計</span></span>
-        </p>
-        <!-- eraTCL 資訊塊：整塊用一個變數縮放，任何尺寸形狀都一樣 -->
-        <a class="hero-card" href="#games">
-          {{ cardContent(works.games[0]) }}
-        </a>
-        <nav class="hero-links" aria-label="作品與技能">
-          <a href="#games">
-            <b>遊戲</b><small>{{ works.games[0].status }}的<wbr>獨立遊戲</small>
-            {{ thickArrow("down") }}
-          </a>
-          <a href="#novels">
-            <b>小說</b><small>戀愛、喜劇、實驗性小說</small>
-            {{ thickArrow("down") }}
-          </a>
-          <a href="/developer/">
-            <b>開發技能</b><small>技能與技術棧、學歷與經歷</small>
-            {{ thickArrow("right") }}
-          </a>
-        </nav>
+      <!-- 印樣攤在傾斜的桌面上，人物立在前方。印樣是入口的捷徑，只給滑鼠與觸控；鍵盤與讀屏器使用下面的入口 -->
+      <div class="hero-scene">
+        <div class="hero-table">
+          <div class="hero-plane" aria-hidden="true">
+            <div class="hero-desk"></div>
+            <svg class="hero-waves" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/><circle cx="150" cy="150" r="149"/><circle cx="150" cy="150" r="149"/><circle cx="150" cy="150" r="149"/></svg>
+            <div class="hero-giant" lang="en">Climus</div>
+{%- for w in tableNovels %}
+            <div class="hero-print hero-print-novel hero-print-novel-{{ loop.index }}" data-focus="novels">
+              <i style="--hero-print-image: url('/assets/images/novels/{{ w.id }}-print.webp')"></i>
+              <img src="/assets/images/novels/{{ w.id }}-{{ w.cover.width }}.webp" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="" decoding="async" fetchpriority="low">
+            </div>
+{%- endfor %}
+            <div class="hero-print hero-print-game" data-focus="games">
+              <span class="hero-print-field"><i></i></span>
+              <b lang="en">{{ works.games[0].title }}</b>
+              <small lang="en">{{ works.games[0].engine }}<br>{{ works.games[0].started }}–</small>
+            </div>
+          </div>
+          <img class="hero-figure" src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-click-target="image">
+        </div>
       </div>
 
-      <!-- 窄螢幕的首屏：手機、平板、接近正方形的視窗 -->
-      <div class="hero-compact">
-        <h1 class="hero-compact-title"><span class="hero-compact-title-cjk" data-click-target="title">柯青</span> <span class="hero-compact-title-latin" lang="en">Climus</span></h1>
-        <div class="hero-compact-content">
-          <p class="hero-compact-subtitle"><span>程式設計</span><i aria-hidden="true">／</i><span>敘事設計</span></p>
-          <nav class="hero-compact-links" aria-label="作品">
-            <a href="#games">
-              <span class="hero-compact-card"><span class="hero-card">{{ cardContent(works.games[0]) }}</span></span>
-            </a>
-            <a href="#novels">
-              <small>小說</small><b>戀愛、喜劇、<br>實驗性小說</b>
-              {{ thinArrow("down") }}
-            </a>
-          </nav>
-          <nav class="hero-compact-secondary-links links-inverse" aria-label="聯絡與技能">
-            <a href="#contact"><b>聯絡</b>{{ thinArrow("down") }}</a>
-            <a href="/developer/"><b>開發技能</b>{{ thinArrow("right") }}</a>
-          </nav>
-        </div>
-        <figure class="hero-compact-image">
-          <picture>
-            <source media="{{ wide }}" srcset="{{ blank }}">
-            <img src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-click-target="image">
-          </picture>
-          <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="9"/><path d="M20 0v40M0 20h40"/></svg>
-          <figcaption aria-hidden="true">eraTCL 主視覺</figcaption>
-        </figure>
+      <div class="hero-title">
+        <h1 data-click-target="title">柯青</h1>
+        <p class="hero-subtitle">程式設計／敘事設計<small lang="en">Programming / Narrative design</small></p>
+        <p class="hero-label"><span>個人</span><span>作品集</span></p>
       </div>
+
+      <nav class="hero-buttons" aria-label="作品">
+          {{ gameButton(works.games[0]) }}
+{%- if tableNovels | length %}
+          {{ novelsButton(tableNovels) }}
+{%- endif %}
+      </nav>
+
+      <button class="hero-pause-button" type="button" aria-pressed="false" aria-label="暫停背景動畫"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/><path d="M4 1.5v15L16 9z"/></svg></button>
 
       <!-- 隱藏開關打開後才出現（hero.js）。連點的目標標了 data-click-target -->
       <nav class="hero-hidden-links links-inverse" aria-label="美術資產與設計規範" hidden>

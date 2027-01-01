@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
-import { checkArt, checkCovers, checkData } from "../tools/check-data.mjs";
+import { checkArt, checkCovers, checkData, hasPrint } from "../tools/check-data.mjs";
 
 // 加上修改時間：預覽時改了資料，才不會讀到 Node 記住的舊版本
 const readData = async (name) => {
@@ -51,6 +51,11 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("dependencies", getDependencies);
   eleventyConfig.addFilter("importMap", (urls) =>
     JSON.stringify({ imports: Object.fromEntries(urls.map((url) => [url, addVersion(url)])) }),
+  );
+
+  // 首屏桌面上的小說：名冊的前三部，不含成人作品。桌面有三個位置（src/home/hero.css）
+  eleventyConfig.addFilter("onTable", (novels) =>
+    novels.filter((novel) => hasPrint("novels", novel)).slice(0, 3),
   );
 
   // 預覽時改了 CSS/JS 要重算

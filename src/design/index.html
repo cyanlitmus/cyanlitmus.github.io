@@ -17,7 +17,7 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
    隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt。
    概念與圖例在 partials/design-concepts.njk；數值由 _data/tokens.js 讀 tokens.css；元件直接用首頁的樣式與片段 #}
 {% from "partials/works.njk" import tabsCount, tabs %}
-{% from "partials/hero.njk" import cardContent, thinArrow %}
+{% from "partials/hero.njk" import gameButton, novelsButton, thinArrow %}
 
 {%- macro colorCell(value, name) -%}
 <i class="swatch" style="background: {{ value }}"></i>{{ name }}
@@ -162,10 +162,13 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
       </article>
 
       <article class="component">
-        <h3>eraTCL 資訊塊</h3>
-        <p>用排版組成的作品名稱。上下兩行等寬，「開發中」的左緣是主斜線的角度，任何尺寸形狀都一樣。</p>
-        <div class="component-stage is-brand" inert>
-          <div class="hero-card">{{ cardContent(works.games[0]) }}</div>
+        <h3>首屏的入口</h3>
+        <p>帶有作品圖像的大型入口，圖像從 5:2 的斜邊露出。滑鼠移上時整片轉為石蕊紅，首屏的桌面同時對焦到對應的印樣。</p>
+        <div class="component-stage" inert>
+          <div class="hero-buttons">
+          {{ gameButton(works.games[0]) }}
+          {{ novelsButton(works.novels | onTable) }}
+          </div>
         </div>
       </article>
 

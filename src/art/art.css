@@ -1,7 +1,7 @@
 /* =========================================================
    美術資產集（/art/）
    ---------------------------------------------------------
-   頁面標題、段名、表格在 css/docs.css，eraTCL 標題組在 home/hero.css。
+   頁面標題、段名、表格在 css/docs.css，eraTCL 標題組在本檔最後。
    組合標誌（.art-lockup）是標誌本身的比例，不套字級階梯
    ========================================================= */
 
@@ -436,4 +436,48 @@ html:not(.js) .art-downloads {
   font: 600 max(12px, 3.6cqw) / 1 var(--font-family-latin);
   letter-spacing: 0.12em;
   white-space: nowrap;
+}
+
+/* ---------- eraTCL 標題組 ----------
+   寬 16.4em，內部全用 em，整塊只隨 --hero-card-font-size 縮放，任何尺寸形狀都一樣。
+   上下兩行等寬；「開發中」和 eraTCL 的大寫等高，左緣是5:2。--hero-card-title-font-size-ratio：eraTCL 的字級（em） */
+.hero-card {
+  --hero-card-title-font-size-ratio: 3.02;
+  width: 16.4em;
+  color: var(--color-text-inverse);
+  font: 700 var(--hero-card-font-size)/1 var(--font-family-latin);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.hero-card-header {
+  display: flex;
+  gap: 0.3em;
+  height: calc(var(--hero-card-title-font-size-ratio) * 0.7em);
+}
+
+.hero-card-header b {
+  flex: none;
+  font-weight: 800;
+  font-size: calc(var(--hero-card-title-font-size-ratio) * 1em);
+  line-height: 0.7;
+  letter-spacing: -0.015em;
+}
+
+.hero-card-badge {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding-left: 0.5em;
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+  clip-path: polygon(0.77em 0, 100% 0, 100% 100%, 0 100%);
+  font: 900 1.1em/1 var(--font-family-cjk);
+  letter-spacing: 0.02em;
+}
+
+.hero-card-tagline {
+  display: block;
+  margin-top: 0.52em;
+  line-height: 1.1;
 }

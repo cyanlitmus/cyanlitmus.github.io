@@ -1,15 +1,45 @@
 {#- 首屏重複用到的零件（index.html） -#}
-{#- 箭頭：粗的給寬螢幕的方塊，細的給其他入口。down 捲到這一頁的段落，right 前往別頁 -#}
+{#- 箭頭：粗的給首屏的入口，細的給其他入口。down 捲到這一頁的段落，right 前往別頁 -#}
 {%- macro thickArrow(direction) -%}
 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ 'M12 3v17M5 13l7 7 7-7' if direction == 'down' else 'M3 12h17M13 5l7 7-7 7' }}"/></svg>
 {%- endmacro -%}
 {%- macro thinArrow(direction) -%}
 <svg viewBox="0 0 16 16" aria-hidden="true"><path d="{{ 'M8 2v11M3 8.5l5 5 5-5' if direction == 'down' else 'M2 8h11M8.5 3l5 5-5 5' }}"/></svg>
 {%- endmacro -%}
-{#- 遊戲資訊塊的內容，w 是 _data/works.js 的一筆遊戲。外框的 .hero-card 由使用的地方寫：寬螢幕是連結，窄螢幕是文字 -#}
+{#- eraTCL 標題組的內容，w 是 _data/works.js 的一筆遊戲。只有美術資產集使用，外框的 .hero-card 在 art/art.css -#}
 {%- macro cardContent(w) -%}
 <span class="hero-card-header"><b{% if w.lang %} lang="{{ w.lang }}"{% endif %}>{{ w.title }}</b><span class="hero-card-badge">{{ w.status }}</span></span>
 {%- if w.taglineInline %}
 <span class="hero-card-tagline" lang="en">{{ w.taglineInline }}</span>
 {%- endif %}
+{%- endmacro -%}
+{#- 首屏的入口。game 是一筆遊戲，novels 是要露出封面的小說。文字欄決定圖像從哪裡開始，文字變長時圖像自動讓位 -#}
+{%- macro gameButton(game) -%}
+<a class="hero-button hero-button-game" href="#games" data-focus="games">
+            <span class="hero-button-face">
+              <span class="hero-button-image" aria-hidden="true"><i></i></span>
+              <span class="hero-button-text">
+                <small>遊戲<b>{{ game.status }}</b></small>
+                <strong{% if game.lang %} lang="{{ game.lang }}"{% endif %}>{{ game.title }}{{ thickArrow("down") }}</strong>
+{%- if game.taglineInline %}
+                <span class="hero-button-note" lang="en">{{ game.taglineInline }}</span>
+{%- endif %}
+              </span>
+            </span>
+          </a>
+{%- endmacro -%}
+{%- macro novelsButton(novels) -%}
+<a class="hero-button hero-button-novels" href="#novels" data-focus="novels">
+            <span class="hero-button-face">
+              <span class="hero-button-image" aria-hidden="true">
+{%- for w in novels %}
+                <span><img src="/assets/images/novels/{{ w.id }}-340.webp" width="340" height="{{ (340 * w.cover.height / w.cover.width) | round }}" alt="" decoding="async"{% if w.cover.face %} style="--hero-button-image-scale: {{ w.cover.face.zoom }}; --hero-button-image-position-x: {{ w.cover.face.x }}; --hero-button-image-position-y: {{ w.cover.face.y }}"{% endif %}></span>
+{%- endfor %}
+              </span>
+              <span class="hero-button-text">
+                <strong>小說{{ thickArrow("down") }}</strong>
+                <span class="hero-button-note">戀愛、喜劇、實驗性</span>
+              </span>
+            </span>
+          </a>
 {%- endmacro -%}

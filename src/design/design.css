@@ -466,8 +466,9 @@
   margin: 0;
 }
 
-.component-stage .hero-card {
-  --hero-card-font-size: clamp(12px, 2.4cqw, 26px);
+.component-stage .hero-buttons {
+  width: min(100%, 27rem);
+  margin: 0;
 }
 
 .component-stage .rating-legend {
