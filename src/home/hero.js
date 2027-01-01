@@ -30,9 +30,14 @@ const initIntro = (hero) => {
 // 由 CSS 決定桌面的樣子。觸控沒有「移上」，所以點按後先對焦，再前往段落
 const initFocus = (hero) => {
   const FOCUS_DELAY_MS = 350; // 和 tokens.css 的 --duration-moderate 相同，對焦完成才離開
+  const PRINT_HOVER_DELAY_MS = 180; // 滑鼠在印樣上停留這麼久才對焦，路過不算
+  const HOVER_TOLERANCE_PX = 120; // 印樣對焦後會移開，滑鼠離開原處這麼遠才算離開
   const buttons = [...hero.querySelectorAll(".hero-button")];
   let isTouch = false;
   let departureTimer = 0;
+  let hoverTimer = 0;
+  let pendingHover = null; // 停在印樣上，還沒對焦。格式和 hover 相同
+  let hover = null; // 滑鼠造成的對焦：{ name, target, isButton, x, y }，target、x、y 是對焦時指到的元件和滑鼠的位置
 
   const setFocus = (name) => {
     buttons.forEach(({ dataset: { focus } }) =>
@@ -43,7 +48,19 @@ const initFocus = (hero) => {
     }
   };
 
-  const clearFocus = () => setFocus(null);
+  const cancelPendingHover = () => {
+    clearTimeout(hoverTimer);
+    pendingHover = null;
+  };
+
+  const clearFocus = () => {
+    cancelPendingHover();
+    hover = null;
+    setFocus(null);
+  };
+
+  const isNearHover = ({ clientX, clientY }) =>
+    hover !== null && Math.hypot(clientX - hover.x, clientY - hover.y) < HOVER_TOLERANCE_PX;
 
   addEventListener(
     "pointerdown",
@@ -54,18 +71,56 @@ const initFocus = (hero) => {
   );
   addEventListener("keydown", () => (isTouch = false), { capture: true });
 
-  hero.querySelectorAll("[data-focus], .hero-figure").forEach((element) => {
-    const name = element.dataset.focus ?? "games"; // 人物屬於主打的遊戲
-    element.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") {
-        setFocus(name);
-      }
-    });
-    element.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "mouse") {
+  // 對焦主要由入口觸發，移上就反應。桌面上的印樣要停留一下，人物不觸發。
+  // 印樣對焦後會移開，滑鼠還在原處附近時不換焦點，畫面才不會來回跳動
+  hero.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") {
+      return;
+    }
+    const target = event.target.closest("[data-focus]");
+    const isButton = buttons.includes(target);
+    if (hover && !hover.isButton && !isButton && isNearHover(event)) {
+      return;
+    }
+
+    if (!target) {
+      cancelPendingHover();
+      if (hover) {
         clearFocus();
       }
-    });
+      return;
+    }
+
+    const name = target.dataset.focus;
+    if (name === hover?.name && isButton === hover.isButton) {
+      return;
+    }
+    const nextHover = { name, target, isButton, x: event.clientX, y: event.clientY };
+    if (isButton) {
+      cancelPendingHover();
+      hover = nextHover;
+      setFocus(name);
+      return;
+    }
+
+    if (hover) {
+      clearFocus();
+    }
+    if (pendingHover?.target !== target) {
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => {
+        hover = pendingHover;
+        pendingHover = null;
+        setFocus(hover.name);
+      }, PRINT_HOVER_DELAY_MS);
+    }
+    pendingHover = nextHover;
+  });
+  hero.addEventListener("pointerleave", () => {
+    cancelPendingHover();
+    if (hover) {
+      clearFocus();
+    }
   });
 
   buttons.forEach((button) => {
@@ -92,12 +147,15 @@ const initFocus = (hero) => {
     });
   });
 
-  // 印樣是入口的捷徑。人物不跳轉，留給隱藏開關
-  hero.querySelectorAll(".hero-print").forEach((print) => {
-    print.addEventListener("click", (event) => {
+  // 印樣是入口的捷徑。對焦後印樣會移開，所以滑鼠還在附近時，以對焦時指到的元件為準。
+  // 人物不跳轉，留給隱藏開關
+  hero.querySelector(".hero-scene").addEventListener("click", (event) => {
+    const target = isNearHover(event) ? hover.target : event.target;
+    const print = target.closest(".hero-print");
+    if (print) {
       event.stopPropagation();
       buttons.find(({ dataset }) => dataset.focus === print.dataset.focus)?.click();
-    });
+    }
   });
 
   // 離開首屏就復原，捲回來時不會停在對焦的樣子

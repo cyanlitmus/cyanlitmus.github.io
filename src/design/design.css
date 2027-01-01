@@ -467,6 +467,7 @@
 }
 
 .component-stage .hero-buttons {
+  --hero-button-height: 132px; /* 首屏的上限 */
   width: min(100%, 27rem);
   margin: 0;
 }
