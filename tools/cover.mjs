@@ -1,5 +1,5 @@
 // 由原圖產生作品封面的三種尺寸，並清除作者資訊（EXIF、XMP）。
-// 先在 src/_data/works.js 寫好那一筆
+// 先在 src/_data/works.js 寫好那一筆。cover.cutout 為 true 時，一併產生去背圖（原圖是 {id}-cover-cutout.png）
 //
 // npm run cover -- novels qunqing          原圖是 resources/originals/novels/qunqing-cover.*
 // npm run cover -- novels qunqing 圖.png   指定原圖
@@ -9,7 +9,7 @@ import { readdir, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 import works from "../src/_data/works.js";
-import { getCoverWidths } from "./check-data.mjs";
+import { getCoverNames, getCoverWidths } from "./check-data.mjs";
 
 const ORIGINALS = "resources/originals";
 const QUALITY = 82;
@@ -37,11 +37,13 @@ export const makeCovers = async (source, widths) => {
   );
 };
 
-const findOriginal = async (type, id) => {
+const findOriginal = async (type, id, suffix = "") => {
   const folder = `${ORIGINALS}/${type}`;
-  const name = (await readdir(folder)).find((file) => file.replace(/\.\w+$/, "") === `${id}-cover`);
+  const name = (await readdir(folder)).find(
+    (file) => file.replace(/\.\w+$/, "") === `${id}-cover${suffix}`,
+  );
   if (!name) {
-    throw new Error(`${folder} 沒有 ${id}-cover 的圖檔`);
+    throw new Error(`${folder} 沒有 ${id}-cover${suffix} 的圖檔`);
   }
   return `${folder}/${name}`;
 };
@@ -51,16 +53,21 @@ const run = async ([type, id, source]) => {
   if (!work) {
     throw new Error("用法：npm run cover -- <games|novels> <works.js 裡的 id> [原圖]");
   }
-  const original = source ?? (await findOriginal(type, id));
-  const covers = await makeCovers(original, getCoverWidths(work));
-  for (const { width, height, data } of covers) {
-    const path = `src/assets/images/${type}/${id}-${width}.webp`;
-    await writeFile(path, data);
-    console.log(`${path}  ${width}×${height}  ${Math.round(data.length / 1024)} KB`);
-  }
-  const { height } = covers.find(({ width }) => width === work.cover.width);
-  if (height !== work.cover.height) {
-    console.log(`works.js 的 cover.height 要改成 ${height}`);
+  for (const name of getCoverNames(work)) {
+    const original =
+      name === id
+        ? (source ?? (await findOriginal(type, id)))
+        : await findOriginal(type, id, "-cutout");
+    const covers = await makeCovers(original, getCoverWidths(work));
+    for (const { width, height, data } of covers) {
+      const path = `src/assets/images/${type}/${name}-${width}.webp`;
+      await writeFile(path, data);
+      console.log(`${path}  ${width}×${height}  ${Math.round(data.length / 1024)} KB`);
+    }
+    const { height } = covers.find(({ width }) => width === work.cover.width);
+    if (height !== work.cover.height) {
+      console.log(`works.js 的 cover.height 要改成 ${height}`);
+    }
   }
 };
 

@@ -35,7 +35,9 @@ const countUp = (element, clock, isCancelled) => {
 
 // onComplete：看得見的部分演完時呼叫，段落比畫面高時會呼叫好幾次
 const enterOnScroll = (section, onComplete) => {
-  const coverImage = section.querySelector(".is-active .work-image img");
+  const coverImages = [
+    ...section.querySelectorAll(".is-active .work-image img, .is-active .game-scene img"),
+  ];
   const levelElement = section.querySelector(".about-title b"); // 只有「關於」有
   const levelText = levelElement && levelElement.textContent;
   let isReady = false;
@@ -157,10 +159,14 @@ const enterOnScroll = (section, onComplete) => {
         return;
       }
       preloadObserver.disconnect();
-      if (coverImage) {
-        coverImage.loading = "eager";
+      if (coverImages.length) {
         await Promise.race([
-          coverImage.decode().catch(() => {}),
+          Promise.all(
+            coverImages.map((image) => {
+              image.loading = "eager";
+              return image.decode().catch(() => {});
+            }),
+          ),
           new Promise((resolve) => setTimeout(resolve, 800)),
         ]);
       }

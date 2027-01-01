@@ -1,7 +1,8 @@
 /* =========================================================
    首頁：遊戲與小說
    ---------------------------------------------------------
-   舞台、名冊、兩個區段的版面、進場與切換作品的動畫。行為在 works.js
+   舞台與名冊（遊戲、小說共用）、小說的版面、進場與切換作品的動畫。行為在 works.js。
+   遊戲的版面在 game.css
    ========================================================= */
 
 /* ---------- 作品：舞台＋名冊 ----------
@@ -20,39 +21,22 @@
 }
 
 /* 沒有 JS：作品依序列出 */
-html:not(.js) .work {
+html:not(.js) .novel .work {
   padding: var(--space-32) var(--page-padding-inline);
 }
 
-html:not(.js) .work-container {
+html:not(.js) .novel .work-container {
   margin-top: 0;
 }
 
-html:not(.js) .work-image {
+html:not(.js) .novel .work-image {
   width: 240px;
   margin: var(--space-20) 0;
 }
 
-html:not(.js) .work-image img {
+html:not(.js) .novel .work-image img {
   width: 100%;
   height: auto;
-}
-
-html:not(.js) .game :is(h3, .game-content) {
-  position: static;
-  width: auto;
-  height: auto;
-  margin: 0;
-  padding: var(--space-16) 0;
-}
-
-html:not(.js) .game h3 {
-  font-size: 72px;
-  white-space: normal;
-}
-
-html:not(.js) .game-horizon {
-  display: none;
 }
 
 /* 名冊：格子的左右緣是 5:2 斜線，相鄰兩格貼齊；每列頭尾的外側切直。
@@ -483,483 +467,6 @@ html:not(.js) .game-horizon {
   }
 }
 
-/* ---------- 遊戲 ---------- */
-.game {
-  --color-focus: var(--color-focus-inverse);
-  background: var(--color-background-brand);
-  color: var(--color-text-inverse);
-}
-
-.game.is-live .work:not(.is-active) {
-  display: none;
-}
-
-/* 作品名：
-     --game-title-font-size   eraTCL 剛好撐滿欄寬的字級。它的字寬是 3.42em，所以是欄寬 × .292
-     --game-title-max-font-size   其他名稱依實際長度算出的上限（works.js）
-     --game-title-height-ratio  字佔的高度，以字級為 1 */
-.game h3 {
-  --game-title-height-ratio: 0.74;
-  font-weight: 800;
-  font-size: min(var(--game-title-font-size), var(--game-title-max-font-size, 100vw));
-  line-height: 0.74;
-  letter-spacing: -0.035em;
-  white-space: nowrap;
-}
-
-.game h3:not([lang="en"]) {
-  --game-title-height-ratio: 1.06;
-  font-family: var(--font-family-cjk);
-  font-weight: 900;
-  line-height: 1.06;
-  letter-spacing: -0.02em;
-}
-
-.game h3.is-two-line {
-  --game-title-height-ratio: 2.12;
-  white-space: normal;
-  word-break: normal;
-  text-wrap: balance;
-}
-
-.game-horizon {
-  display: block;
-  height: 2px;
-  background: var(--color-border-inverse);
-}
-
-/* 原圖很暗，提亮後才看得到臉 */
-.game .work-image img {
-  filter: brightness(1.35) contrast(1.08);
-}
-
-.game .tabs {
-  background: var(--color-background-brand);
-}
-
-.game .tabs-item img {
-  filter: saturate(0.7) brightness(1.15);
-}
-
-.game .tabs-item[aria-selected="true"] img {
-  filter: brightness(1.35) contrast(1.08);
-}
-
-.game-content dl {
-  display: grid;
-}
-
-.game-content dt {
-  color: var(--color-text-inverse-secondary);
-  font-weight: 500;
-  font-size: var(--font-size-label);
-  line-height: 1.5;
-  letter-spacing: 0.06em;
-}
-
-.game-content dd {
-  font-weight: 900;
-  font-size: var(--font-size-heading-small);
-  line-height: 1.4;
-}
-
-/* 標語：三行的開頭落在一條 5:2 斜線上，和主斜線平行；結尾落在另一條線上，每行往右多 .2em。
-   字形、字距都維持正常，這三行的自然長度剛好等差；只微調行首（--game-tagline-line-offset，寫在 works.js）。整組寬 6.4 × --game-tagline-font-size */
-.game-tagline {
-  --game-tagline-line-height: 1.2em;
-  --game-tagline-skew-offset: calc(var(--game-tagline-line-height) * 0.4);
-  width: max-content;
-  font: 800 var(--game-tagline-font-size)/var(--game-tagline-line-height) var(--font-family-latin);
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.game-tagline > span {
-  display: block;
-  padding-left: calc(var(--game-tagline-line-skew-offset, 0em) + var(--game-tagline-line-offset));
-  word-spacing: 0.03em;
-}
-
-.game-tagline > span:nth-last-child(2) {
-  --game-tagline-line-skew-offset: var(--game-tagline-skew-offset);
-}
-
-.game-tagline > span:nth-last-child(3) {
-  --game-tagline-line-skew-offset: calc(var(--game-tagline-skew-offset) * 2);
-}
-
-@media (max-width: 719px) {
-  /* 手機：欄名牌、作品名、斜切封面（標語在左）、名冊、資料。封面吃掉剩下的高度 */
-  .game {
-    --game-title-font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.292);
-    --game-tagline-font-size: clamp(19px, 6.4cqw, 40px);
-  }
-
-  .js .game {
-    display: grid;
-    grid-template: 46px 140px 2px minmax(176px, 1fr) auto auto / 100%;
-  }
-
-  .js .game .work-container,
-  .js .game .work.is-active {
-    display: contents;
-  }
-
-  .game h3 {
-    grid-area: 2 / 1;
-    align-self: end;
-    margin: 0 var(--page-padding-inline) 0 calc(var(--page-padding-inline) - 4px);
-    font-size: min(
-      var(--game-title-font-size),
-      var(--game-title-max-font-size, 100vw),
-      126px / var(--game-title-height-ratio)
-    ); /* 兩行也收在 140px 的標題列裡 */
-  }
-
-  .game h3:not([lang="en"]) {
-    margin-bottom: var(--space-8);
-  }
-
-  .game .game-horizon {
-    grid-area: 3 / 1;
-  }
-
-  /* 斜線：--game-slash-right-position-x 底端的右緣，--game-slash-skew-offset 上下端的水平位移，寬 16px */
-  .js .game .work-image {
-    --game-slash-right-position-x: calc(57% - 20cqh);
-    --game-slash-skew-offset: 40cqh;
-    grid-area: 4 / 1;
-    position: relative;
-    overflow: clip;
-    container-type: size;
-  }
-
-  .js .game .work-image::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background: var(--color-background-signal);
-    clip-path: polygon(
-      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset) - 16px) 0,
-      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
-      var(--game-slash-right-position-x) 100%,
-      calc(var(--game-slash-right-position-x) - 16px) 100%
-    );
-  }
-
-  .js .game .work-image::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--color-background-brand);
-    clip-path: polygon(
-      0 0,
-      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
-      var(--game-slash-right-position-x) 100%,
-      0 100%
-    );
-  }
-
-  /* --game-image-width 圖寬。圖上兩眼之間（離左緣 .49、離上緣 .409 倍圖寬）對準封面寬的 78.5%、高的 49% */
-  .js .game .work-image img {
-    --game-image-width: max(400px, 150cqh);
-    position: absolute;
-    left: calc(78.5cqw - 0.49 * var(--game-image-width));
-    top: calc(49cqh - 0.409 * var(--game-image-width));
-    width: var(--game-image-width);
-    max-width: none;
-    height: auto;
-  }
-
-  .js .game .game-tagline {
-    grid-area: 4 / 1;
-    z-index: 2;
-    padding: var(--space-20) 0 0 var(--page-padding-inline);
-  }
-
-  .game .tabs {
-    grid-area: 5 / 1;
-  }
-
-  .game .tabs-item:focus-visible {
-    background: var(--color-layer);
-  }
-
-  .game-content {
-    grid-area: 6 / 1;
-    padding: var(--space-20) var(--page-padding-inline) var(--space-24);
-  }
-
-  .game-content dl {
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
-    gap: var(--space-12);
-  }
-
-  /* 高度是整數，封面底部才不會透出細縫 */
-  .game-content dd {
-    font-size: var(--font-size-body-large);
-    line-height: var(--line-height-body-large);
-  }
-
-  .game-content > p {
-    margin-top: var(--space-12);
-  }
-}
-
-@media (min-width: 720px) {
-  .game .tabs-item:hover img {
-    filter: brightness(1.35) contrast(1.08);
-  }
-
-  .game .work-container {
-    flex: 1;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: calc(var(--space-64) * -1);
-  }
-
-  .js .game .work-image {
-    overflow: clip;
-  }
-
-  .js .game .work-image img {
-    position: absolute;
-    width: var(--game-image-width);
-    max-width: none;
-    height: auto;
-  }
-
-  /* 主斜線：右邊的群青蓋住封面 */
-  .js .game .work-image::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    background: var(--color-background-brand);
-    transform: skewX(-21.8deg);
-  }
-}
-
-@media (min-width: 720px) and (max-width: 1279px) {
-  /* 平板：標題在上，封面在斜線右邊、標語在左，資料在下 */
-  .game {
-    --game-title-font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.292);
-
-    /* 封面的高：一屏扣掉名冊、其他各列和作品名（21.6cqw ＝ 29.2cqw × .74） */
-    --game-image-height: clamp(
-      280px,
-      calc(var(--section-min-height) - var(--tabs-height) - 246px - 21.6cqw),
-      92cqw
-    );
-
-    /* 標語的字級：不碰到右邊的斜線 */
-    --game-tagline-font-size: min(
-      clamp(40px, 4.4svh, 84px),
-      (
-          34cqw - var(--work-slash-width) - var(--page-padding-inline) + var(--game-image-height) *
-            0.4 - 28px
-        ) /
-        7.9
-    );
-  }
-
-  .js .game .work {
-    display: grid;
-    grid-template: 1fr 2px var(--game-image-height) auto / 100%;
-    padding-top: var(--space-64);
-  }
-
-  .game h3 {
-    align-self: end;
-    margin: var(--space-32) var(--page-padding-inline) 0 calc(var(--page-padding-inline) - 0.03em);
-  }
-
-  .game h3:not([lang="en"]) {
-    margin-bottom: var(--space-8);
-  }
-
-  .js .game .work-image {
-    --game-image-width: max(88cqw, 1.3 * var(--game-image-height));
-    grid-area: 3 / 1;
-    position: relative;
-  }
-
-  .js .game .work-image img {
-    left: calc(70cqw - 0.49 * var(--game-image-width));
-    top: calc(0.46 * var(--game-image-height) - 0.409 * var(--game-image-width));
-  }
-
-  .js .game .work-image::after {
-    right: 66cqw;
-    width: 120cqw;
-    border-right: var(--work-slash-width) solid var(--color-border-signal);
-    transform-origin: 100% 100%;
-  }
-
-  .js .game .game-tagline {
-    grid-area: 3 / 1;
-    z-index: 1;
-    padding: var(--space-24) var(--page-padding-inline);
-  }
-
-  .game-content {
-    padding: var(--space-20) var(--page-padding-inline) var(--space-32);
-  }
-
-  .game-content dl {
-    grid-template-columns: repeat(4, 1fr);
-  }
-
-  .game-content > p {
-    margin-top: var(--space-16);
-  }
-}
-
-@media (min-width: 720px) and (max-width: 1279px) and (max-height: 900px) {
-  /* 平板橫放：標題縮小一級，整段才收得進一屏 */
-  .game {
-    --game-title-font-size: min((100cqw - 2 * var(--page-padding-inline)) * 0.292, 25svh);
-    --game-image-height: clamp(
-      220px,
-      calc(
-        var(--section-min-height) - var(--tabs-height) - 262px - var(--game-title-font-size) * 0.74
-      ),
-      92cqw
-    );
-  }
-
-  .game h3 {
-    margin-top: var(--space-20);
-  }
-
-  .game-content {
-    padding: var(--space-16) var(--page-padding-inline) var(--space-20);
-  }
-
-  .game-content > p {
-    margin-top: var(--space-8);
-  }
-}
-
-@media (min-width: 1280px) {
-  /* 桌機：封面在左、斜線、作品名站在白色地平線上 */
-  .game {
-    --game-slash-left: 33cqw; /* 斜線底端的左緣 */
-    --game-horizon-bottom: 212px; /* 地平線離底的高度，也是資料欄的高 */
-    --game-title-left: calc(
-      var(--game-slash-left) + var(--work-slash-width) + var(--game-horizon-bottom) * 0.4 + 11cqw
-    ); /* 作品名和資料欄的左緣 */
-    --game-title-width: calc(
-      100cqw - var(--page-padding-inline) - var(--game-title-left)
-    ); /* 作品名的欄寬 */
-    --game-title-font-size: calc(var(--game-title-width) * 0.292);
-    --game-tagline-top: clamp(40px, 7svh, 84px); /* 標語的上緣 */
-
-    /* 標語的字級：視窗矮、名冊多列時先縮標語，留高度給作品名 */
-    --game-tagline-font-size: min(
-      clamp(44px, 4.2cqw, 104px),
-      (
-          var(--section-min-height) - var(--tabs-height) - var(--game-horizon-bottom) -
-            var(--game-tagline-top) - 24px
-        ) *
-        0.175
-    );
-  }
-
-  /* --game-height 舞台的高 */
-  .game .work-container {
-    --game-height: calc(var(--section-min-height) - var(--tabs-height));
-    min-height: var(--game-height);
-  }
-
-  .js .game .work-image {
-    --game-image-width: max(70cqw, 118svh);
-    position: absolute;
-    inset: 0 auto 0 0;
-    width: calc(var(--game-slash-left) + 42cqw);
-  }
-
-  .js .game .work-image img {
-    left: calc(var(--game-image-width) * -0.057);
-    top: calc(var(--game-image-width) * -0.1);
-  }
-
-  .js .game .work-image::after {
-    left: var(--game-slash-left);
-    right: -100cqw;
-    border-left: var(--work-slash-width) solid var(--color-border-signal);
-    transform-origin: 0 100%;
-  }
-
-  /* 蓋在封面的群青斜面之上 */
-  .js .game :is(h3, .game-horizon, .game-tagline, .game-content) {
-    z-index: 1;
-  }
-
-  /* 視窗矮、名冊多列時，作品名不撞到上面的標語（高 3.6 × --game-tagline-font-size：三行，行高 1.2） */
-  .game h3 {
-    position: absolute;
-    left: var(--game-title-left);
-    bottom: var(--game-horizon-bottom);
-    width: var(--game-title-width);
-    margin: 0 0 -1px -0.03em;
-    font-size: min(
-      var(--game-title-font-size),
-      var(--game-title-max-font-size, 100vw),
-      (
-          var(--game-height) - var(--game-horizon-bottom) - var(--game-tagline-top) -
-            var(--game-tagline-font-size) * 3.6 - 24px
-        ) /
-        var(--game-title-height-ratio)
-    );
-  }
-
-  /* 中文的筆畫比英文低 */
-  .game h3:not([lang="en"]) {
-    margin-bottom: var(--space-8);
-  }
-
-  .game .game-horizon {
-    position: absolute;
-    right: 0;
-    bottom: calc(var(--game-horizon-bottom) - 2px);
-    left: calc(
-      var(--game-slash-left) + var(--work-slash-width) + var(--game-horizon-bottom) * 0.4
-    ); /* 斜線在這個高度的右緣 */
-  }
-
-  /* 標語和主斜線平行：以最後一列的下緣算起點 */
-  .js .game .game-tagline {
-    position: absolute;
-    top: var(--game-tagline-top);
-    left: calc(
-      var(--game-slash-left) + var(--work-slash-width) +
-        (var(--game-height) - var(--game-tagline-top) - var(--game-tagline-font-size) * 3.6) * 0.4 +
-        var(--game-tagline-font-size) * 0.6
-    );
-  }
-
-  .game-content {
-    position: absolute;
-    left: var(--game-title-left);
-    right: var(--page-padding-inline);
-    bottom: 0;
-    height: var(--game-horizon-bottom);
-    padding-top: var(--space-24);
-  }
-
-  .game-content dl {
-    grid-template-columns: repeat(4, auto);
-    justify-content: space-between;
-  }
-
-  .game-content > p {
-    margin-top: var(--space-16);
-  }
-}
-
 /* ---------- 小說 ---------- */
 .novel .novel-genre {
   font-weight: 700;
@@ -1330,12 +837,10 @@ html:not(.js) .game-horizon {
     line-height: 1.7;
   }
 
-  .game-content dt,
   .about-content dt {
     font-size: clamp(14px, 1.2svh, 21px);
   }
 
-  .game-content dd,
   .novel .novel-genre {
     font-size: clamp(24px, 2.1svh, 38px);
   }
@@ -1344,27 +849,12 @@ html:not(.js) .game-horizon {
 /* ---------- 進場與切換作品 ---------- */
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
-  .game:is(.is-entering, .is-swapping) .is-active h3                                { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: rise; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-horizon                     { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: grow-x; transform-origin: left; }
-  .game:is(.is-entering, .is-swapping) .is-active .work-image::after                { --animation-delay-ratio: .2;  --animation-duration-ratio: .6; animation-name: wipe-down; }
-  .game:is(.is-entering, .is-swapping) .is-active .work-image img                   { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
-  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(1) { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(2) { --animation-delay-ratio: .73; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(3) { --animation-delay-ratio: .81; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-content                     { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
   .novel:is(.is-entering, .is-swapping) .is-active h3                               { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: wipe-right; }
   .novel:is(.is-entering, .is-swapping) .work-panel                                 { --animation-delay-ratio: .2;  --animation-duration-ratio: .8; animation-name: plane-open; }
   .novel:is(.is-entering, .is-swapping) .is-active .novel-genre                     { --animation-delay-ratio: .45; --animation-duration-ratio: .4; animation-name: wipe-right; }
   .novel:is(.is-entering, .is-swapping) .is-active .work-image                      { --animation-delay-ratio: .7;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
   .novel:is(.is-entering, .is-swapping) .is-active .novel-description               { --animation-delay-ratio: .8;  --animation-duration-ratio: .5; animation-name: wipe-right; }
   .is-entering .tabs                                                                { --animation-delay-ratio: 1;   --animation-duration-ratio: .6; animation-name: wipe-right; }
-}
-
-/* prettier-ignore */
-@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
-  /* 手機的斜線和色面是用裁切做的，從斜線的形狀展開 */
-  .game:is(.is-entering, .is-swapping) .is-active .work-image::after  {                                                              animation-name: none; }
-  .game:is(.is-entering, .is-swapping) .is-active .work-image::before { --animation-delay-ratio: .2; --animation-duration-ratio: .6; animation-name: cover-slash; }
 }
 
 /* 斜線先劈到底，群青再往右展開 */
@@ -1379,16 +869,5 @@ html:not(.js) .game-horizon {
 
   to {
     clip-path: inset(0);
-  }
-}
-
-@keyframes cover-slash {
-  from {
-    clip-path: polygon(
-      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset) - 16px) 0,
-      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
-      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
-      calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset) - 16px) 0
-    );
   }
 }

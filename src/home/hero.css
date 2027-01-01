@@ -173,39 +173,15 @@
   fill: var(--palette-gray-40);
 }
 
-/* 電波：每一圈各是一張圖層，只畫一次，之後由 GPU 放大與淡出。
-   縮放寫成 transform：寫成 scale 屬性時，Chrome 每一格都要回到主執行緒計算。
-   最大直徑 300em。圖層只做到 --hero-wave-size，其餘靠放大，--hero-wave-scale 是兩者的比 */
-.hero-waves {
-  --hero-wave-size: 150em;
-  --hero-wave-scale: 2;
-  transform: rotateX(50deg);
-}
-
-@media (max-aspect-ratio: 1/1), (pointer: coarse) {
-  .hero-waves {
-    --hero-wave-size: 75em;
-    --hero-wave-scale: 4;
-  }
-}
-
+/* 電波：在桌面上擴散的圓，每一圈是一張圖（npm run desk），由 GPU 放大與淡出。
+   用點陣圖，圖層的大小就由圖檔決定；用 SVG 的話，有些手機會照放大後的尺寸重新配置，佔滿圖像記憶體。
+   圓經過透視是正橢圓，所以位置和長寬事先算好，不用 3D。算法寫在「入場動畫」的 hero-wave-spread */
 .hero-wave {
-  left: calc(var(--hero-wave-size) / -2);
-  top: calc(var(--hero-wave-size) / -2);
-  width: var(--hero-wave-size);
-  height: var(--hero-wave-size);
+  left: -37.5em;
+  top: -37.5em;
+  width: 75em;
+  height: 75em;
   will-change: transform, opacity;
-}
-
-.hero-wave circle {
-  fill: none;
-  stroke: var(--palette-gray-50);
-  stroke-width: 0.35;
-}
-
-.hero-wave:nth-child(2) circle {
-  stroke: var(--color-border-signal);
-  stroke-width: 1.1;
 }
 
 .hero-figure {
@@ -225,12 +201,18 @@
 }
 
 /* ---------- 失焦 ----------
-   模糊的半徑不做過渡：半徑每跨過一個級距，瀏覽器就要當場編譯一次著色器，第一次對焦會停頓。
-   失焦與清楚各一層疊在一起，清楚的在上，只過渡它的 opacity。完全清楚之後才收起失焦的一層，中途不會透出桌面。
+   清楚與失焦各一層疊在一起，只過渡 opacity。模糊的半徑不做過渡：瀏覽器每一格都要重算，第一次對焦會停頓。
+   兩層都半透明時會透出後面的印樣，所以出現的一層先快後慢，消失的一層先慢後快，隨時有一層接近不透明。
    小說的印樣也是兩層：灰階在下，彩色在上 */
+.hero-figure-sharp {
+  transition: opacity var(--duration-moderate) var(--easing-decelerate);
+}
+
 .hero-figure-blurred {
   opacity: 0;
-  transition: opacity 0s var(--duration-moderate);
+  pointer-events: none;
+  transition: opacity var(--duration-moderate) var(--easing-accelerate);
+  will-change: opacity;
 }
 
 /* 由 npm run halftone 產生，四周各多 2em 給暈開的邊緣 */
@@ -238,11 +220,6 @@
   inset: -2em;
   width: calc(100% + 4em);
   height: calc(100% + 4em);
-  pointer-events: none;
-}
-
-.hero-figure-sharp {
-  transition: opacity var(--duration-moderate) linear;
 }
 
 .hero-print-gray {
@@ -473,10 +450,11 @@
 
 .is-novels-focused .hero-figure-sharp {
   opacity: 0;
+  transition-timing-function: var(--easing-accelerate);
 }
 
 .is-novels-focused .hero-figure-blurred {
-  transition-delay: 0s;
+  transition-timing-function: var(--easing-decelerate);
 }
 
 .is-novels-focused .hero-print-field {
@@ -1779,9 +1757,11 @@ html:not(.js) .hero-pause-button {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* 電波持續播放，不跟著開場的快慢 */
+  /* 電波持續播放，不跟著開場的快慢。每 4.5 秒一道，擴散 13.5 秒後由 hero.js 刪除並補上新的，所以同時只有三道 */
   .hero-wave {
-    animation: hero-wave 18s linear infinite;
+    animation:
+      hero-wave-spread 13.5s linear infinite,
+      hero-wave-fade 13.5s linear infinite;
   }
 
   .hero-wave:nth-child(2) {
@@ -1790,10 +1770,6 @@ html:not(.js) .hero-pause-button {
 
   .hero-wave:nth-child(3) {
     animation-delay: -9s;
-  }
-
-  .hero-wave:nth-child(4) {
-    animation-delay: -13.5s;
   }
 }
 
@@ -1809,19 +1785,15 @@ html:not(.js) .hero-pause-button {
   /* 電波停成同心圓 */
   .hero-wave {
     opacity: 0.5;
-    transform: scale(calc(0.25 * var(--hero-wave-scale)));
+    transform: translateY(4.136em) scale(1.014, 0.661);
   }
 
   .hero-wave:nth-child(2) {
-    transform: scale(calc(0.45 * var(--hero-wave-scale)));
+    transform: translateY(14.33em) scale(1.888, 1.273);
   }
 
   .hero-wave:nth-child(3) {
-    transform: scale(calc(0.65 * var(--hero-wave-scale)));
-  }
-
-  .hero-wave:nth-child(4) {
-    transform: scale(calc(0.85 * var(--hero-wave-scale)));
+    transform: translateY(33.561em) scale(2.89, 2.064);
   }
 }
 
@@ -1848,18 +1820,62 @@ html:not(.js) .hero-pause-button {
   }
 }
 
-@keyframes hero-wave {
+/* 半徑 r 由 29.8em 等速擴大到 119.2em，投影後的橢圓（em）：d ＝ 170² －（r sin 50°）²，
+   中心往下 170 r² sin 50° cos 50° ÷ d，半寬 170 r ÷ √d，半高 170² r cos 50° ÷ d。
+   縮放是半寬、半高除以圖上的半徑 37.25em。170 是 .hero-table 的透視距離，50° 是桌面的角度 */
+@keyframes hero-wave-spread {
   0% {
-    opacity: 0;
-    transform: scale(calc(0.2 * var(--hero-wave-scale)));
+    transform: translateY(2.619em) scale(0.807, 0.524);
   }
 
-  8% {
-    opacity: 0.9;
+  10% {
+    transform: translateY(4.484em) scale(1.056, 0.69);
+  }
+
+  20% {
+    transform: translateY(6.904em) scale(1.311, 0.863);
+  }
+
+  30% {
+    transform: translateY(9.932em) scale(1.572, 1.045);
+  }
+
+  40% {
+    transform: translateY(13.64em) scale(1.842, 1.239);
+  }
+
+  50% {
+    transform: translateY(18.118em) scale(2.123, 1.449);
+  }
+
+  60% {
+    transform: translateY(23.486em) scale(2.417, 1.677);
+  }
+
+  70% {
+    transform: translateY(29.9em) scale(2.728, 1.928);
+  }
+
+  80% {
+    transform: translateY(37.565em) scale(3.057, 2.209);
+  }
+
+  90% {
+    transform: translateY(46.755em) scale(3.411, 2.526);
   }
 
   100% {
+    transform: translateY(57.844em) scale(3.794, 2.891);
+  }
+}
+
+@keyframes hero-wave-fade {
+  0%,
+  100% {
     opacity: 0;
-    transform: scale(var(--hero-wave-scale));
+  }
+
+  10% {
+    opacity: 0.9;
   }
 }

@@ -10,6 +10,8 @@
 //             width   中尺寸的寬度，height 是它的高度
 //             large   大尺寸的寬度（小尺寸固定是 340）
 //             alt     替代文字
+//             cutout  有去背圖時寫 true，只有遊戲：{id}-cutout-{寬度}.webp，人物站在門前面。
+//                     原圖是 {id}-cover-cutout.png，尺寸和封面的原圖相同。網點版 {id}-print.webp 由 npm run halftone 產生
 //             face    名冊格子的取景：zoom 是圖寬相對格寬的倍率，x、y 是臉的中心在封面上的位置
 //
 // 只有遊戲
@@ -18,6 +20,9 @@
 // tagline        標語，可省略。固定三行（home/works.css 照三行排），一行一組 [文字, 行首微調 em]。
 //                微調讓三行開頭的筆畫貼在同一條斜線上，改字要重新量
 // taglineInline  美術資產集的標題組用的單行標語，可省略
+// screen         左側文字牆的遊戲畫面，可省略。內容取自遊戲本身：
+//                  version 引擎版本、place 開場的地點、bars 量條 [名稱, 上限]、
+//                  attitudes 角色對主角的印象、commands 指令 [編號, 名稱]
 //
 // 只有小說
 // genre     類型
@@ -38,6 +43,7 @@ export default {
         height: 818,
         large: 832,
         alt: "eraTCL 封面：站在昏暗門口、抬頭望向鏡頭的短髮女孩",
+        cutout: true,
         face: { zoom: "150%", x: "49%", y: "34%" },
       },
       tagline: [
@@ -47,6 +53,25 @@ export default {
       ],
       taglineInline: "#And this, they called making love.",
       synopsis: ["以基於 C# 的遊戲引擎 Emuera 開發中的獨立遊戲。"],
+      screen: {
+        version: "Emuera Ver. 1.824",
+        place: "家",
+        bars: [
+          ["體力", 1000],
+          ["氣力", 1000],
+        ],
+        attitudes: ["好感印象", "信賴印象", "敬畏印象"],
+        commands: [
+          [500, "對話"],
+          [505, "送禮"],
+          [510, "摸頭"],
+          [511, "牽手"],
+          [512, "擁抱"],
+          [700, "休息"],
+          [701, "就寢"],
+          [710, "移動"],
+        ],
+      },
     },
   ],
 

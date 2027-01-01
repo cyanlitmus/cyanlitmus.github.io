@@ -2,7 +2,7 @@
    首頁：各段共用
    ---------------------------------------------------------
    展開動畫、區段版面與欄名牌、進場的狀態、開發技能頁入口。
-   首屏在 hero.css，遊戲與小說在 works.css，關於在 about.css，聯絡在 contact.css。
+   首屏在 hero.css，遊戲在 game.css，名冊與小說在 works.css，關於在 about.css，聯絡在 contact.css。
    寬度分三種：手機 719px 以下｜平板 720～1279px｜桌機 1280px 以上。
    main 是容器：版面寬度用 cqw（扣掉捲軸後的內容寬），不用 vw。
    斜邊的斜率是 5:2：高度 × .4 ＝ 水平位移
@@ -163,7 +163,7 @@ main {
 
 @media (prefers-reduced-motion: no-preference) {
   /* 時間表的寫法和首屏相同：每個元件寫 動畫名稱、--animation-delay-ratio 開始、--animation-duration-ratio 長度，
-     兩個比例都乘上 --animation-duration。其餘設定由這一條統一給。各段的時間表在 works.css、about.css、contact.css */
+     兩個比例都乘上 --animation-duration。其餘設定由這一條統一給。各段的時間表在 game.css、works.css、about.css、contact.css */
   :is(.is-entering, .is-swapping) *,
   :is(.is-entering, .is-swapping) ::before,
   :is(.is-entering, .is-swapping) ::after {

@@ -16,6 +16,10 @@ const isHttps = (value) => URL.canParse(value) && new URL(value).protocol === "h
 const isTaglineLine = (value) =>
   Array.isArray(value) && value.length === 2 && isText(value[0]) && Number.isFinite(value[1]);
 
+const isNameFirst = (value) =>
+  Array.isArray(value) && value.length === 2 && isText(value[0]) && isInteger(value[1]);
+const isNumberFirst = (value) => Array.isArray(value) && isNameFirst(value.toReversed());
+
 const ID = [(value) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value), "小寫英文、數字、連字號"];
 
 // 每種資料有哪些欄位。[檢查, 應該是什麼]，名稱結尾的 ? 表示可省略。
@@ -38,12 +42,20 @@ const WORK = {
 };
 const GAME = {
   ...WORK,
+  cover: { ...COVER, "cutout?": [isFlag, "true，沒有去背圖就不寫"] },
   status: TEXT,
   engine: TEXT,
   demo: TEXT,
   started: [(value) => /^\d{4}$/.test(value), "四位數的年份"],
   "tagline?": [(value) => isList(isTaglineLine)(value) && value.length === 3, "三行 [文字, 微調]"],
   "taglineInline?": TEXT,
+  "screen?": {
+    version: TEXT,
+    place: TEXT,
+    bars: [isList(isNameFirst), "至少一筆 [名稱, 上限]"],
+    attitudes: TEXTS,
+    commands: [isList(isNumberFirst), "至少一筆 [編號, 名稱]"],
+  },
 };
 const NOVEL = { ...WORK, genre: TEXT, "adult?": [isFlag, "true，不是成人作品就不寫"] };
 
@@ -182,6 +194,12 @@ export const checkData = ({ works, profile, skills, art }) => {
 // 封面的三種寬度。tools/cover.mjs 也用這一組
 export const getCoverWidths = ({ cover }) => [SMALL_WIDTH, cover.width, cover.large];
 
+// 一部作品的圖檔名稱。去背圖和封面的尺寸相同
+export const getCoverNames = ({ id, cover }) => (cover.cutout ? [id, `${id}-cutout`] : [id]);
+
+// 遊戲人物的網點版，只有有去背圖的作品才有。tools/halftone.mjs 產生
+export const getPrintName = ({ id, cover }) => (cover.cutout ? `${id}-print.webp` : null);
+
 // 首屏桌面上的小說：名冊的前三部，不含成人作品。桌面有三個位置（src/home/hero.css）
 export const getTableNovels = (novels) => novels.filter(({ adult }) => !adult).slice(0, 3);
 
@@ -192,8 +210,14 @@ export const checkCovers = async (works) => {
     const folder = `${IMAGES}/${type}`;
     const files = new Set(await readdir(folder));
     for (const work of list) {
-      for (const width of getCoverWidths(work)) {
-        const name = `${work.id}-${width}.webp`;
+      const print = getPrintName(work);
+      if (print && !files.delete(print)) {
+        problems.push(`${folder}/${print} 不存在，用 npm run halftone 產生`);
+      }
+      const sizes = getCoverNames(work).flatMap((base) =>
+        getCoverWidths(work).map((width) => ({ width, name: `${base}-${width}.webp` })),
+      );
+      for (const { width, name } of sizes) {
         if (!files.delete(name)) {
           problems.push(`${folder}/${name} 不存在，用 npm run cover 產生`);
           continue;

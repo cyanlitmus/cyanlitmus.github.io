@@ -1,4 +1,4 @@
-// 首頁的首屏：開場動畫、桌面的對焦、電波的暫停、隱藏開關。樣式和時間表在 hero.css
+// 首頁的首屏：開場動畫、桌面的對焦、電波的刪除與暫停、隱藏開關。樣式和時間表在 hero.css
 import { hasModifierKey, reducedMotionQuery } from "../js/runtime.js";
 
 // ===== 開場動畫 =====
@@ -198,6 +198,25 @@ const initFocus = (hero) => {
   });
 };
 
+// ===== 刪除電波 =====
+// 電波擴散到最遠、完全透明時刪除元素，瀏覽器才會釋放它的圖層，再補上新的一道。
+// 時機是動畫播完一輪，所以暫停時不會刪除。
+// 新的電波接續原本的進度：從背景分頁回來時，幾道會同時替換，都從頭開始的話會疊成一道
+const initWaves = (hero) => {
+  hero
+    .querySelector(".hero-waves")
+    .addEventListener("animationiteration", ({ target: wave, animationName }) => {
+      if (animationName !== "hero-wave-spread") {
+        return;
+      }
+      const [animation] = wave.getAnimations();
+      const { progress, duration } = animation.effect.getComputedTiming();
+      const newWave = wave.cloneNode();
+      newWave.style.animationDelay = `${-progress * duration}ms`;
+      wave.replaceWith(newWave);
+    });
+};
+
 // ===== 暫停電波 =====
 const initPauseButton = (hero) => {
   const pauseButton = hero.querySelector(".hero-pause-button");
@@ -278,6 +297,7 @@ export const initHero = () => {
   const hero = document.querySelector(".hero");
   initIntro(hero);
   initFocus(hero);
+  initWaves(hero);
   initPauseButton(hero);
   initNavBackground();
   initHiddenLinks();

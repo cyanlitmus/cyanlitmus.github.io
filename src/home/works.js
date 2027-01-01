@@ -68,17 +68,22 @@ export const initWorks = () => {
 
     // 封面預載：沒顯示的作品原本不會載入，第一次切換時圖還沒到，動畫會播在空白上。
     // 在頁面載入完、瀏覽器閒下來時才抓並先解碼，避免和捲動搶資源。訪客開了「省數據」就不預載
-    const coverImages = tabPanels.map((tabPanel) => tabPanel.querySelector(".work-image img"));
+    const coverImages = tabPanels.map((tabPanel) => [
+      ...tabPanel.querySelectorAll(".work-image img, .game-scene img"),
+    ]);
 
-    const loadImage = (image) => {
-      image.loading = "eager";
-      return image.decode().catch(() => {});
-    };
+    const loadImages = (images) =>
+      Promise.all(
+        images.map((image) => {
+          image.loading = "eager";
+          return image.decode().catch(() => {});
+        }),
+      );
 
     const requestIdle = window.requestIdleCallback || ((callback) => setTimeout(callback, 1500));
     if (!(navigator.connection && navigator.connection.saveData)) {
       addEventListener("load", () =>
-        requestIdle(() => coverImages.forEach(loadImage), { timeout: 4000 }),
+        requestIdle(() => coverImages.forEach(loadImages), { timeout: 4000 }),
       );
     }
 
@@ -96,7 +101,7 @@ export const initWorks = () => {
       // 圖最多等 0.7 秒
       if (!isInstant) {
         await Promise.race([
-          loadImage(coverImages[i]),
+          loadImages(coverImages[i]),
           new Promise((resolve) => setTimeout(resolve, 700)),
         ]);
       }

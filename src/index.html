@@ -6,13 +6,13 @@ description: "柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL �
 ogDescription: "程式設計／敘事設計 ｜ Programming / Narrative design"
 ogType: website
 toTop: true
-styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css", "/home/contact.css"]
+styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/game.css", "/home/about.css", "/home/contact.css"]
 scripts: ["/home/home.js"]
 ---
 {% from "partials/hero.njk" import thinArrow, gameButton, novelsButton %}
 {% from "partials/logo.njk" import logoShapes %}
 {% from "partials/signal-logo.njk" import signalLogo %}
-{% from "partials/works.njk" import tabsCount, workImage, tabs %}
+{% from "partials/works.njk" import tabsCount, workImage, gameScene, gameConsole, tabs %}
 {%- set tableNovels = works.novels | onTable %}
   <main id="main">
     <!-- ===== 首屏 ===== -->
@@ -21,7 +21,7 @@ scripts: ["/home/home.js"]
       <div class="hero-scene">
         <div class="hero-table">
           <div class="hero-desk" aria-hidden="true"></div>
-          <div class="hero-waves" aria-hidden="true"><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg></div>
+          <div class="hero-waves" aria-hidden="true"><img class="hero-wave" src="/assets/images/hero-wave.webp" width="1200" height="1200" alt="" decoding="async"><img class="hero-wave" src="/assets/images/hero-wave-signal.webp" width="1200" height="1200" alt="" decoding="async"><img class="hero-wave" src="/assets/images/hero-wave.webp" width="1200" height="1200" alt="" decoding="async"></div>
           <div class="hero-plane" aria-hidden="true">
             <div class="hero-giant" lang="en">Climus</div>
             <svg class="hero-mark" viewBox="0 0 98 98"><defs><pattern id="hero-mark-dots" width="1.7" height="1.7" patternUnits="userSpaceOnUse"><circle cx=".85" cy=".85" r=".63"/></pattern><clipPath id="hero-mark-shape">{{ logoShapes() }}</clipPath></defs><rect width="98" height="98" fill="url(#hero-mark-dots)" clip-path="url(#hero-mark-shape)"/></svg>
@@ -37,8 +37,8 @@ scripts: ["/home/home.js"]
             </div>
           </div>
           <div class="hero-figure">
-            <img class="hero-figure-blurred" src="/assets/images/eraTCL-hero-blurred.webp" alt="" decoding="async">
             <img class="hero-figure-sharp" src="/assets/images/eraTCL-hero.webp" width="543" height="1160" alt="eraTCL 主視覺：紫灰色幾何構圖中的無臉短髮角色" decoding="async" fetchpriority="high" data-click-target="image">
+            <img class="hero-figure-blurred" src="/assets/images/eraTCL-hero-blurred.webp" width="300" height="609" alt="" decoding="async">
           </div>
         </div>
       </div>
@@ -72,17 +72,22 @@ scripts: ["/home/home.js"]
       <div class="work-container">
 {%- for w in works.games %}
         <article class="work" id="game-{{ w.id }}">
-          <h3 lang="{{ w.lang or 'zh-Hant' }}">{{ w.title }}</h3>
-          <i class="game-horizon" aria-hidden="true"></i>
-          <div class="work-image">{{ workImage(w, "games", "(min-width: 1280px) 75vw, (min-width: 720px) 95vw, 420px") }}</div>
+          {{ gameScene(w) }}
+          <div class="game-info">
+            <h3 lang="{{ w.lang or 'zh-Hant' }}">{{ w.title }}</h3>
+            <i class="game-horizon" aria-hidden="true"></i>
 {%- if w.tagline %}
-          <p class="game-tagline" lang="en">{% for line in w.tagline %}<span style="--game-tagline-line-offset:{{ line[1] }}em">{{ line[0] }}</span> {% endfor %}</p>
+            <p class="game-tagline" lang="en">{% for line in w.tagline %}<span style="--game-tagline-line-offset:{{ line[1] }}em">{{ line[0] }}</span> {% endfor %}</p>
 {%- endif %}
-          <div class="game-content">
-            <dl>{% for row in [["引擎", w.engine], ["狀態", w.status], ["Demo", w.demo], ["開始", w.started]] %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
+            <div class="game-content">
+              <dl>{% for row in [["引擎", w.engine], ["狀態", w.status], ["Demo", w.demo], ["開始", w.started]] %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
 {%- for p in w.synopsis %}
-            <p>{{ p | safe }}</p>
+              <p>{{ p | safe }}</p>
 {%- endfor %}
+            </div>
+{%- if w.screen %}
+            {{ gameConsole() }}
+{%- endif %}
           </div>
         </article>
 {%- endfor %}

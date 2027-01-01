@@ -20,13 +20,16 @@
   --palette-rose-50: #f0416f; /* 石蕊紅：反應 */
   --palette-indigo-70: #2f4a7d; /* 淺群青 */
   --palette-indigo-80: #18325f; /* 群青：青與紅疊印的深色 */
-  --palette-plum-80: #3d3249; /* 梅紫：取自 eraTCL 主視覺，不作為色版 */
+  --palette-plum-60: #75648a; /* 淺梅紫 */
+  --palette-plum-80: #3d3249; /* 梅紫：eraTCL 的作品色，取自主視覺 */
 
   /* ---------- 語意顏色：底色與面板 ---------- */
   --color-background: var(--palette-gray-10); /* 頁面 */
   --color-background-inverse: var(--palette-graphite); /* 黑底的按鈕、欄名牌、頁尾 */
   --color-background-brand: var(--palette-indigo-80); /* 作品與情境的色面 */
   --color-background-brand-subtle: var(--palette-indigo-70); /* 未選取的稱號、名冊 hover、18+ 格 */
+  --color-background-game: var(--palette-plum-80); /* 遊戲段落的門 */
+  --color-background-game-subtle: var(--palette-plum-60); /* 量條還沒填滿的部分 */
   --color-background-signal: var(--palette-cyan-40); /* 信號：主要動作、選取、目前位置、色版 */
   --color-background-accent: var(--palette-rose-50); /* 反應：hover、按下、翻印的色版 */
   --color-layer: var(--palette-white); /* 卡片、表格；深底上的白色方塊 */
