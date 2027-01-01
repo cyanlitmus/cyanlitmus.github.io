@@ -30,10 +30,15 @@
   isolation: isolate;
 }
 
-/* 停在頁首時導覽列透明，捲動或打開選單後恢復底色（is-scrolled 由 hero.js 加上） */
+/* 停在頁首時導覽列透明，捲動或打開選單後恢復底色（is-scrolled 由 hero.js 加上）。手機保留底線 */
 .js .nav:has(+ main > .hero):not(.is-scrolled, .is-open) {
-  border-color: transparent;
   background: none;
+}
+
+@media (min-width: 720px) {
+  .js .nav:has(+ main > .hero):not(.is-scrolled, .is-open) {
+    border-color: transparent;
+  }
 }
 
 /* ---------- 桌面 ----------
@@ -228,13 +233,8 @@
   transition: opacity 0s var(--duration-moderate);
 }
 
-/* 開場用的彩色失焦版，播完就不再出現 */
-.hero-figure-entering {
-  opacity: 0;
-}
-
-/* 兩張失焦版由 npm run halftone 產生，四周各多 2em 給暈開的邊緣 */
-.hero-figure :is(.hero-figure-blurred, .hero-figure-entering) {
+/* 由 npm run halftone 產生，四周各多 2em 給暈開的邊緣 */
+.hero-figure .hero-figure-blurred {
   inset: -2em;
   width: calc(100% + 4em);
   height: calc(100% + 4em);
@@ -480,10 +480,17 @@
 }
 
 .is-novels-focused .hero-print-field {
-  filter: grayscale(1);
+  background: var(--palette-gray-50);
+  transition-duration: var(--duration-moderate);
 }
 
 /* ---------- 名字 ---------- */
+/* 名字與入口各自固定一張圖層。否則會和後方的印樣共用，對焦與捲動時圖層增減，文字要跟著重畫，可能短暫消失 */
+.hero-title,
+.hero-buttons {
+  will-change: transform;
+}
+
 .hero-title {
   grid-row: 2;
   display: grid;
@@ -1721,7 +1728,7 @@ html:not(.js) .hero-pause-button {
 }
 
 /* ---------- 入場動畫 ----------
-   名字先到，印樣一張張放上桌，人物最後對焦，入口展開。
+   名字先到，印樣一張張放上桌，人物最後升起，入口展開。
    <html> 上的狀態（hero-intro.njk、hero.js 加上）：
      is-back     從別頁回來，播快版
      is-in       訪客開始操作，立刻完成
@@ -1765,8 +1772,6 @@ html:not(.js) .hero-pause-button {
   .hero-print-novel-3    { --animation-delay-ratio: .56; }
   .hero-print-game       { --animation-delay-ratio: .69; }
   .hero-figure           { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-rise; animation-timing-function: var(--easing-decelerate); }
-  .hero-figure-entering  { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-blur; }
-  .hero-figure-sharp     { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-focus; animation-timing-function: var(--easing-decelerate); }
   .hero-buttons a        { --animation-delay-ratio: .95;  --animation-duration-ratio: .45; animation-name: wipe-right; }
   .hero-buttons a + a    { --animation-delay-ratio: 1.07; }
   .hero-button-image     { --animation-delay-ratio: 1.25; --animation-duration-ratio: .55; animation-name: wipe-left; }
@@ -1840,20 +1845,6 @@ html:not(.js) .hero-pause-button {
 
   60% {
     opacity: 1;
-  }
-}
-
-/* 人物對焦：失焦的一層先出現，清楚的一層蓋上來 */
-@keyframes hero-figure-blur {
-  from,
-  99% {
-    opacity: 1;
-  }
-}
-
-@keyframes hero-figure-focus {
-  from {
-    opacity: 0;
   }
 }
 
