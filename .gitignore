@@ -1,5 +1,4 @@
 # 原始素材（高解析原檔、各版本截圖）只留在本機，不公開到 GitHub Pages
 resources/
-/redesign-archive.zip
 node_modules/
 _site/

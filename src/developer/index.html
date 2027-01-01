@@ -7,6 +7,11 @@ ogDescription: "遊戲開發與資訊工程技能 ｜ Game development and softw
 ogType: profile
 bodyId: top
 toTop: true
+menu:
+  - { id: gamedev, zh: 遊戲<br>開發 }
+  - { id: cs, zh: 資訊<br>工程 }
+  - { id: languages, zh: 語言<br>能力 }
+  - { id: experience, zh: 學歷<br>經歷 }
 styles: ["/css/components.css", "/developer/developer.css"]
 ---
 {% from "partials/skills.njk" import skillRows %}
@@ -29,7 +34,7 @@ styles: ["/css/components.css", "/developer/developer.css"]
       </dl>
 
       <!-- 兩大區的跳轉索引 -->
-      <nav class="page-nav" aria-label="本頁分區 On this page">
+      <nav class="page-nav" aria-label="技能分區 Skills">
         <a href="#gamedev">
           <span class="page-nav-title">遊戲開發</span>
           <span class="page-nav-subtitle" lang="en">Game development</span>
@@ -105,9 +110,9 @@ styles: ["/css/components.css", "/developer/developer.css"]
       </header>
       <div class="section-content">
         <dl class="description-list">
-          <div><dt>中文</dt><dd>母語</dd></div>
-          <div><dt>英文</dt><dd>熟練</dd></div>
-          <div><dt>日文</dt><dd>N87<span class="description-list-note" lang="en">Mine kept going down lol.</span></dd></div>
+{%- for language in profile.languages %}
+          <div><dt>{{ language.name }}</dt><dd>{{ language.level }}{% if language.note %}<span class="description-list-note" lang="en">{{ language.note }}</span>{% endif %}</dd></div>
+{%- endfor %}
         </dl>
       </div>
     </section>
@@ -119,20 +124,15 @@ styles: ["/css/components.css", "/developer/developer.css"]
       </header>
       <div class="section-content">
         <ol class="timeline">
+{%- for item in profile.timeline %}
           <li>
-            <p class="timeline-date timeline-date-muted" lang="en">2027<span class="timeline-date-note">B.S.</span></p>
+            <p class="timeline-date{% if item.isMuted %} timeline-date-muted{% endif %}" lang="en">{{ item.date }}{% if item.note %}<span class="timeline-date-note">{{ item.note }}</span>{% endif %}</p>
             <div>
-              <h3>元智大學 資訊工程學系</h3>
-              <p>學士，2027 年畢業。</p>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description }}</p>
             </div>
           </li>
-          <li>
-            <p class="timeline-date" lang="en">2026–</p>
-            <div>
-              <h3>開始 eraTCL 的開發</h3>
-              <p>以 Emuera 引擎製作獨立遊戲。</p>
-            </div>
-          </li>
+{%- endfor %}
         </ol>
       </div>
     </section>

@@ -68,34 +68,88 @@ main {
   min-width: 0;
 }
 
+/* 窄螢幕沿用寬螢幕的構圖：左欄放疊成方塊的標題，右欄放圖例或清單；技能表佔滿兩欄，類別對齊左欄。
+   .section-content 不參與排版，裡面的元件直接放進這個網格 */
 @container main (max-width: 839px) {
   .section {
-    grid-template-columns: 1fr;
+    --section-side-width: 76px; /* 左欄：標題的兩個字、類別 */
+    --section-column-gap: var(--space-12);
+    --table-rating-padding-right: 0px; /* 導軌版的箭頭方塊一直停在右下角，程度欄要讓開 */
+    --section-key-width: calc(
+      var(--font-size-heading) * 2.04
+    ); /* 右欄清單的欄名：放得下「2026–」 */
+    grid-template-columns: var(--section-side-width) 1fr;
+    column-gap: var(--section-column-gap);
     padding-bottom: var(--space-48);
   }
 
-  .section-header,
-  .section-content {
+  .section-header {
     grid-column: 1;
+    margin-bottom: var(--space-20);
   }
 
   .section-header h2 {
     position: static;
-    margin-bottom: var(--space-24);
   }
 
+  /* 比左欄寬，往右伸出去 */
   .section-header h2 span[lang="en"] {
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-12);
+    white-space: nowrap;
   }
 
-  /* 四字標題在左欄放不下才斷行；單欄滿寬放得下，取消斷行，「與」回到行內 */
-  .section-header h2 br {
-    display: none;
+  .section-content {
+    display: contents;
   }
 
-  .section-header h2 .section-title-conjunction {
-    display: inline;
-    margin: 0 0.04em;
+  /* 上緣對齊標題的第一行，讓出英文標籤的高度 */
+  .section-content > :is(.rating-legend, .description-list, .timeline) {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start;
+    margin-top: calc(var(--line-height-label) + var(--space-12) + 2px);
+  }
+
+  /* 四級各一行，和標題的兩行等高 */
+  .section-content > .rating-legend {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    margin-bottom: var(--space-20);
+  }
+
+  .rating-legend li {
+    display: flex;
+  }
+
+  .section-content .rating {
+    font-size: var(--font-size-label);
+    line-height: var(--line-height-label);
+  }
+
+  .section-content > .table {
+    grid-column: 1 / -1;
+  }
+}
+
+/* 只有上面的窄螢幕版面會用到這些變數 */
+@container main (min-width: 600px) {
+  .section {
+    --section-side-width: 160px;
+    --section-column-gap: var(--space-24);
+    --table-rating-padding-right: calc(var(--back-to-top-width) - var(--page-padding-inline));
+  }
+}
+
+/* 兩個字剛好撐滿左欄。手機的標題字級太小，撐不起方塊 */
+@media (max-width: 719px) {
+  /* 跳到這一段時，上緣的黑線收進標頭的黑線，不會疊成兩倍粗 */
+  .section {
+    scroll-margin-top: -2px;
+  }
+
+  .section-header h2 {
+    font-size: 2.25rem;
   }
 }
 
@@ -137,11 +191,11 @@ main {
   font-weight: 700;
 }
 
-/* 窄螢幕：標籤與值仍左右並排，標籤欄固定寬 */
-@container main (max-width: 599px) {
+@container main (max-width: 839px) {
   .description-list > div {
-    grid-template-columns: 4.5rem 1fr;
-    gap: var(--space-12);
+    grid-template-columns: minmax(var(--section-key-width), max-content) 1fr;
+    gap: var(--section-column-gap);
+    padding: var(--space-12) 0;
   }
 }
 
@@ -235,23 +289,26 @@ main {
   margin-top: var(--space-8);
 }
 
-/* 窄螢幕：年份放在上方當標籤，標題與說明用整行寬度 */
-@container main (max-width: 599px) {
+@container main (max-width: 839px) {
   .timeline li {
-    grid-template-columns: 1fr;
-    row-gap: var(--space-8);
+    grid-template-columns: minmax(var(--section-key-width), max-content) 1fr;
+    gap: var(--section-column-gap);
+    padding: var(--space-12) 0;
+  }
+
+  .timeline p {
+    margin-top: 0;
   }
 
   .timeline-date-note {
-    display: inline;
-    margin: 0 0 0 0.6em;
+    margin-top: var(--space-4);
   }
 }
 
 /* ---------- 對齊網格（寬螢幕） ----------
    內容區是第 4～12 欄（9 欄），--page-column-width 是其中一欄的寬。雙欄元件的左欄佔 3 欄，第二欄一律從第 7 欄開始；
    表格欄位落在欄線上。 */
-@media (min-width: 720px) {
+@container main (min-width: 840px) {
   .description-list > div,
   .timeline li {
     --page-column-width: calc((100% - 8 * var(--page-column-gap)) / 9);
@@ -261,7 +318,7 @@ main {
 
 /* 技能表：類別 2 欄、技術 4 欄、程度 3 欄。
    表格欄寬不接受「百分比＋長度」的 calc，改用容器單位：100cqw = 內容區寬。
-   欄寬太窄放不下時（main 839px 以下）改用下方的直排清單 */
+   main 839px 以下的欄寬在「窄螢幕的技能表」 */
 @container main (min-width: 840px) {
   .section-content {
     container-type: inline-size;
@@ -440,76 +497,47 @@ main {
   line-height: var(--line-height-body-small);
 }
 
-/* 窄螢幕與中等寬度：表格改成直排清單，不橫向捲動。
-   類別獨立一行 → 技術與程度並排；欄名由內容自己說明，只留給讀屏器 */
+/* 窄螢幕的技能表：和寬螢幕同樣三欄。類別對齊段落標題，程度欄剛好放得下「■■□ 規劃中」（方塊 40px ＋ 三個字），其餘都給技術 */
 @container main (max-width: 839px) {
-  .table,
-  .table tbody {
-    display: block;
+  .table {
+    table-layout: fixed;
   }
 
-  .table thead {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-
-  /* 程度欄固定寬、靠左：每一列都是獨立的網格，欄寬固定，方塊才會上下對齊（最長是「■■□ 規劃中」：方塊 38px ＋ 三個字） */
-  .table tr {
-    display: grid;
-    grid-template-columns: 1fr calc(38px + 3 * var(--font-size-body-small));
-    align-items: baseline;
-    gap: 2px var(--space-16);
-    padding: var(--space-12) 0;
-    border-top: 1px solid var(--color-border-subtle);
-  }
-
-  .table td {
-    line-height: var(--line-height-body-small);
-  }
-
-  /* 線改畫在 tr 上；上面畫在格子上的線權重較高，要用 !important 蓋掉 */
   .table th,
   .table td {
-    padding: 0;
-    border: 0 !important;
+    padding: var(--space-8) var(--section-column-gap) var(--space-8) 0;
   }
 
-  .table tr.table-group-start {
-    border-top-color: var(--color-border-strong);
+  .table th:last-child,
+  .table td:last-child {
+    padding-right: 0;
   }
 
-  /* 上面緊鄰整張表的結構線，只留較粗的那條 */
-  .table tbody tr:first-child {
-    border-top: 0;
+  .table thead th {
+    padding-block: var(--space-4);
   }
 
-  .table tbody tr:last-child {
-    border-bottom: 1px solid var(--color-border-subtle);
+  .table thead th:nth-child(1) {
+    width: calc(var(--section-side-width) + var(--section-column-gap));
   }
 
-  /* 類別獨立一行，組與組之間拉開 */
+  .table thead th:nth-child(3) {
+    width: calc(40px + 3 * var(--font-size-label) + var(--table-rating-padding-right));
+  }
+
+  /* 左欄窄，類別和技術同一級，靠粗細與位置區分 */
   .table tbody th {
-    grid-column: 1 / -1;
-    display: flex;
-    align-items: baseline;
-    gap: var(--space-8);
-    margin: var(--space-8) 0 var(--space-12);
-  }
-
-  .table tr.table-group-start:first-child th {
-    margin-top: 0;
-  }
-
-  .table tbody th span {
-    font-size: var(--font-size-body-small);
+    font-size: var(--font-size-body);
     line-height: var(--line-height-body-small);
   }
 
-  .table td:last-child {
-    justify-self: start;
+  /* 術語和備註用標籤字級、收窄字寬，多半一行就放得下 */
+  .table th span,
+  .table td > span[lang="en"],
+  .table .table-note {
+    font-size: var(--font-size-label);
+    line-height: 1.35;
+    font-variation-settings: "wdth" 92;
   }
 }
 
@@ -571,7 +599,7 @@ main {
   color: var(--color-text-inverse-secondary);
 }
 
-/* 開發技能頁窄螢幕：提高資訊量。頁首與連結收緊、跳轉卡維持並排、區段標題不斷行、技能列高收緊 */
+/* 開發技能頁窄螢幕：提高資訊量。頁首與連結收緊、跳轉卡維持並排 */
 @media (max-width: 719px) {
   .page-header {
     padding: var(--space-32) 0;
@@ -620,21 +648,6 @@ main {
     margin-top: var(--space-8);
     font-size: var(--font-size-label);
     line-height: var(--line-height-label);
-  }
-
-  /* 技能清單：列高收緊 */
-  .table tr {
-    padding: var(--space-8) 0;
-    row-gap: 0;
-  }
-
-  .table td > span[lang="en"],
-  .table .table-note {
-    line-height: var(--line-height-label);
-  }
-
-  .table tbody th {
-    margin: var(--space-4) 0 var(--space-8);
   }
 }
 

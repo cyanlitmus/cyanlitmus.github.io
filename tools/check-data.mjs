@@ -1,0 +1,165 @@
+// 檢查 src/_data 的作品、個人資料、技能，以及封面圖檔。有問題時建置會失敗，錯的資料不會上線。
+// 建置時由 config/eleventy.config.js 執行
+import { readdir } from "node:fs/promises";
+import sharp from "sharp";
+
+const IMAGES = "src/assets/images";
+const SMALL_WIDTH = 340;
+
+const isText = (value) => typeof value === "string" && value.trim() !== "";
+const isInteger = (value) => Number.isInteger(value) && value > 0;
+const isPercent = (value) => /^\d+(?:\.\d+)?%$/.test(value);
+const isFlag = (value) => value === true;
+const isList = (isItem) => (value) =>
+  Array.isArray(value) && value.length > 0 && value.every(isItem);
+const isHttps = (value) => URL.canParse(value) && new URL(value).protocol === "https:";
+const isTaglineLine = (value) =>
+  Array.isArray(value) && value.length === 2 && isText(value[0]) && Number.isFinite(value[1]);
+
+// 每種資料有哪些欄位。[檢查, 應該是什麼]，名稱結尾的 ? 表示可省略。
+// 沒列在這裡的欄位也算錯：拼錯的選填欄位（例如 adult）不會有其他徵兆
+const TEXT = [isText, "文字，不可空白"];
+const TEXTS = [isList(isText), "至少一段文字"];
+const SIZE = [isInteger, "正整數"];
+
+const FACE = { zoom: [isPercent, "百分比"], x: [isPercent, "百分比"], y: [isPercent, "百分比"] };
+const COVER = { width: SIZE, height: SIZE, large: SIZE, alt: TEXT, "face?": FACE };
+const LINK = { label: TEXT, url: [isHttps, "https:// 開頭的網址"] };
+const WORK = {
+  id: [(value) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value), "小寫英文、數字、連字號"],
+  title: TEXT,
+  "lang?": TEXT,
+  lines: TEXTS,
+  synopsis: TEXTS,
+  "links?": [LINK],
+  cover: COVER,
+};
+const GAME = {
+  ...WORK,
+  status: TEXT,
+  engine: TEXT,
+  demo: TEXT,
+  started: [(value) => /^\d{4}$/.test(value), "四位數的年份"],
+  "tagline?": [(value) => isList(isTaglineLine)(value) && value.length === 3, "三行 [文字, 微調]"],
+  "taglineInline?": TEXT,
+};
+const NOVEL = { ...WORK, genre: TEXT, "adult?": [isFlag, "true，不是成人作品就不寫"] };
+
+const PROFILE = {
+  level: SIZE,
+  bio: TEXTS,
+  titles: [{ name: TEXT, description: TEXT }],
+  equipment: [{ plus: SIZE, name: TEXT }],
+  skills: TEXTS,
+  drops: TEXT,
+  languages: [{ name: TEXT, level: TEXT, "note?": TEXT }],
+  timeline: [
+    { date: TEXT, "note?": TEXT, "isMuted?": [isFlag, "true"], title: TEXT, description: TEXT },
+  ],
+};
+
+const SKILL = {
+  "zh?": TEXT,
+  en: TEXT,
+  "note?": TEXT,
+  rating: [(value) => [0, 1, 2, 3].includes(value), "0～3"],
+  level: TEXT,
+};
+const SKILLS = {
+  gamedev: [{ zh: TEXT, en: TEXT, skills: [SKILL] }],
+  software: [{ zh: TEXT, en: TEXT, skills: [SKILL] }],
+};
+
+// 規則有三種寫法：[函式, 說明] 檢查一個值，{…} 檢查物件的欄位，[{…}] 檢查清單裡的每一筆
+const checkShape = (value, rule, path) => {
+  if (Array.isArray(rule) && typeof rule[0] === "function") {
+    const [isValid, expected] = rule;
+    return isValid(value) ? [] : [`${path} 應該是${expected}`];
+  }
+  if (Array.isArray(rule)) {
+    return Array.isArray(value) && value.length
+      ? value.flatMap((item, i) => checkShape(item, rule[0], `${path}[${item?.id ?? i}]`))
+      : [`${path} 應該是清單，而且不可以是空的`];
+  }
+  if (typeof value !== "object" || value === null || Array.isArray(value)) {
+    return [`${path} 應該是一組欄位`];
+  }
+
+  const fields = Object.entries(rule).map(([key, fieldRule]) => ({
+    name: key.replace("?", ""),
+    isOptional: key.endsWith("?"),
+    fieldRule,
+  }));
+  const names = fields.map(({ name }) => name);
+  return [
+    ...Object.keys(value)
+      .filter((name) => !names.includes(name))
+      .map((name) => `${path}.${name} 不是已知的欄位，是不是拼錯了？`),
+    ...fields.flatMap(({ name, isOptional, fieldRule }) => {
+      if (Object.hasOwn(value, name)) {
+        return checkShape(value[name], fieldRule, `${path}.${name}`);
+      }
+      return isOptional ? [] : [`${path} 缺少 ${name}`];
+    }),
+  ];
+};
+
+// 回傳問題的清單，沒有問題就是空的
+export const checkData = ({ works, profile, skills }) => {
+  const problems = [
+    ...checkShape(works, { games: [GAME], novels: [NOVEL] }, "works"),
+    ...checkShape(profile, PROFILE, "profile"),
+    ...checkShape(skills, SKILLS, "skills"),
+  ];
+  // 欄位不對時，下面的比較沒有意義
+  if (problems.length) {
+    return problems;
+  }
+
+  for (const [type, list] of Object.entries(works)) {
+    const ids = list.map(({ id }) => id);
+    ids
+      .filter((id, i) => ids.indexOf(id) !== i)
+      .forEach((id) => problems.push(`works.${type} 有兩部作品的 id 都是 ${id}`));
+  }
+
+  const { novels } = works;
+  const firstAdult = novels.findIndex(({ adult }) => adult);
+  if (firstAdult >= 0 && novels.slice(firstAdult).some(({ adult }) => !adult)) {
+    problems.push(`works.novels[${novels[firstAdult].id}] 是成人作品，要排在最後`);
+  }
+  novels
+    .filter(({ adult, cover }) => adult && cover.face)
+    .forEach(({ id }) =>
+      problems.push(`works.novels[${id}] 是成人作品，名冊不放封面，不要寫 face`),
+    );
+  return problems;
+};
+
+// 封面的三種寬度。tools/cover.mjs 也用這一組
+export const getCoverWidths = ({ cover }) => [SMALL_WIDTH, cover.width, cover.large];
+
+// 封面都在、尺寸和資料相符，資料夾裡也沒有多餘的圖
+export const checkCovers = async (works) => {
+  const problems = [];
+  for (const [type, list] of Object.entries(works)) {
+    const folder = `${IMAGES}/${type}`;
+    const files = new Set(await readdir(folder));
+    for (const work of list) {
+      for (const width of getCoverWidths(work)) {
+        const name = `${work.id}-${width}.webp`;
+        if (!files.delete(name)) {
+          problems.push(`${folder}/${name} 不存在，用 npm run cover 產生`);
+          continue;
+        }
+        const size = await sharp(`${folder}/${name}`).metadata();
+        const { cover } = work;
+        if (size.width !== width || (width === cover.width && size.height !== cover.height)) {
+          problems.push(`${folder}/${name} 實際是 ${size.width}×${size.height}，和 cover 不符`);
+        }
+      }
+    }
+    files.forEach((name) => problems.push(`${folder}/${name} 沒有作品使用`));
+  }
+  return problems;
+};

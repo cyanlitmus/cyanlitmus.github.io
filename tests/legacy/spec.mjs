@@ -1,9 +1,11 @@
-// 設計規範的自動檢查。先執行 npm run build，再執行 npm test
-// 每一項對應 /design/「基本要求」的編號。視窗大小取自實際使用的手機、平板與筆電
+// Legacy：測試將全部重寫，不再新增或維護。
+// 設計規範的自動檢查。先執行 npm run build，再執行 npm run test:legacy
+// 每一項對應 docs/DESIGN.md「基本要求」的編號。視窗大小取自實際使用的手機、平板與筆電
 import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 import puppeteer from "puppeteer-core";
+import sharp from "sharp";
 
 const SITE = "_site";
 const PAGES = ["/", "/developer/", "/design/", "/logo/", "/404.html"];
@@ -82,6 +84,14 @@ const checkContrast = async (page) => {
       image.loading = "eager";
     });
     await Promise.all(images.map((image) => image.decode().catch(() => {})));
+  });
+
+  // 整頁截圖會拍到停在畫面外的「回到頁首」，蓋住同一位置的文字。先移到頁尾下方的空白處。
+  // 截圖會觸發 resize，頁面會重設位置，所以用 !important 固定
+  const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.addStyleTag({
+    content: `body { padding-bottom: 80px !important }
+      .back-to-top[inert] { transform: translateY(${pageHeight + 8}px) !important; transition: none !important }`,
   });
 
   const texts = await page.evaluate(() => {
@@ -484,7 +494,7 @@ const checkTextSpacing = async (path, viewport) => {
           getComputedStyle(element).visibility === "hidden" ||
           // 首屏的名字視同標誌；inert 是設計規範的展示品，在首頁已經檢查過
           element.closest(
-            ".visually-hidden, .table thead, .hero-card, .hero-title, .hero-compact-title, svg, [aria-hidden], [inert]",
+            ".visually-hidden, .hero-card, .hero-title, .hero-compact-title, svg, [aria-hidden], [inert]",
           )
         ) {
           continue;
@@ -646,7 +656,7 @@ const checkSource = async () => {
   );
   files.forEach(([name, text]) => {
     if (name.endsWith(".js") && text.includes("cubic-bezier(")) {
-      report("MOT-4", name, "腳本寫死動畫曲線，改用 site.js 的 EASING_*");
+      report("MOT-4", name, "腳本寫死動畫曲線，改用 runtime.js 的 EASING_*");
     }
   });
   // Stylelint 查不到 @container 的條件，在這裡檢查
@@ -711,13 +721,14 @@ const checkListSizes = async () => {
   }
 };
 
-// ===== 圖片不含 EXIF =====
-const checkExif = async () => {
+// ===== 圖片不含作者資訊：EXIF、XMP、IPTC =====
+const checkMetadata = async () => {
   for (const name of await readdir(join(SITE, "assets"), { recursive: true })) {
     if (/\.(webp|jpe?g|png)$/.test(name)) {
-      const body = await readFile(join(SITE, "assets", name));
-      if (body.includes("EXIF") || body.includes("Exif\0") || body.includes("eXIf")) {
-        report("CON-4", name, "含有 EXIF");
+      const metadata = await sharp(join(SITE, "assets", name)).metadata();
+      const found = ["exif", "xmp", "iptc"].filter((type) => metadata[type]);
+      if (found.length) {
+        report("CON-4", name, `含有 ${found.join("、").toUpperCase()}`);
       }
     }
   }
@@ -736,7 +747,7 @@ for (const path of PAGES) {
     () => checkHover(path, VIEWPORTS[4]),
   );
 }
-jobs.push(checkWithoutScript, checkListSizes, checkPatterns, checkSource, checkExif);
+jobs.push(checkWithoutScript, checkListSizes, checkPatterns, checkSource, checkMetadata);
 const count = jobs.length;
 await Promise.all(
   Array.from({ length: 4 }, async () => {

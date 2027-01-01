@@ -443,7 +443,7 @@
   }
 }
 
-/* 關於：柯青 → Lv. 從地平線長出、數字從 1 數到 23（home.js）→ 的村人A → 頭像 → 狀態欄往下展開 → 各欄依序掃開 */
+/* 關於：柯青 → Lv. 從地平線長出、數字從 1 數到 23（entrance.js）→ 的村人A → 頭像 → 狀態欄往下展開 → 各欄依序掃開 */
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
   .about.is-entering .about-title span:first-child           { --animation-delay-ratio: .1;   --animation-duration-ratio: .4;  animation-name: wipe-right; }

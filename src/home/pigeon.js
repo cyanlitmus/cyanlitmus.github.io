@@ -1,8 +1,10 @@
-// 彩蛋：鴿子。reducedMotionQuery 由 site.js 提供
+// 彩蛋：鴿子
 //
 // 連點頭像 3 次，一隻幾何鴿子從畫面底部點著頭走過去，中途停下來啄兩下。
 // 點牠會「咕咕！」一聲飛走。（自介：和小動物相處良好，尤其是鴿子）
-{
+import { EASING_ACCELERATE, reducedMotionQuery } from "../js/runtime.js";
+
+export const initPigeon = () => {
   const aboutImage = document.querySelector(".about .about-image");
 
   const PIGEON_SVG = `
@@ -197,4 +199,4 @@
       releasePigeon();
     }
   });
-}
+};

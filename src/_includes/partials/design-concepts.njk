@@ -75,23 +75,30 @@
 {%- endfor -%}
 {%- endmacro %}
 
+{#- 概念的標題與說明，文字來自 docs/DESIGN.md -#}
+{%- macro conceptText(title) -%}
+{%- set concept = guidelines.getConcept(title) -%}
+<h3>{{ concept.title }}</h3>
+        <p>{{ concept.text }}</p>
+{%- if concept.items.length %}
+        <ul class="concept-list">
+{%- for item in concept.items %}
+          <li>{{ item }}</li>
+{%- endfor %}
+        </ul>
+{%- endif %}
+{%- endmacro %}
+
     <section id="concepts">
       <div class="sec-title"><h2>設計概念<span lang="en">Concepts</span></h2></div>
       <p class="section-intro">概念不是限制。有更好的做法時可以不照做，只要說得出理由。</p>
 
       <article class="concept">
-        <h3>體驗優先於視覺</h3>
-        <p>設計可以大膽，但不能讓人讀不到、找不到、按不到。兩者衝突時，選擇好讀、好用的做法。</p>
-        <ul class="concept-list">
-          <li>標題與它的內文放在一起，中間不插入導覽</li>
-          <li>內文維持整齊的一欄，不配合圖片變形</li>
-          <li>文字不壓在圖像的細節上</li>
-        </ul>
+        {{ conceptText("體驗優先於視覺") }}
       </article>
 
       <article class="concept">
-        <h3>一條斜線貫穿全站</h3>
-        <p>5:2 的斜線來自標誌的天線，用來分開兩個面、指出方向。所有斜邊使用同一個角度。</p>
+        {{ conceptText("一條斜線貫穿全站") }}
         <div class="diagram is-four">
           <figure>
             <div class="diagram-frame diagram-logo">{{ logo("concept-logo") }}<svg viewBox="0 0 160 100" aria-hidden="true"><path class="diagram-axis" d="M105.9 0 65.9 100"/></svg></div>
@@ -113,21 +120,19 @@
       </article>
 
       <article class="concept">
-        <h3>用排版做裝飾</h3>
-        <p>畫面的張力來自既有的內容：放大名字、拉開大小對比、安排位置。不為了填補空間加入沒有資訊的文字或編號。字形保持原樣，不拉伸、不壓縮。</p>
+        {{ conceptText("用排版做裝飾") }}
       </article>
 
       <article class="concept">
-        <h3>每個畫面有一個主角</h3>
-        <p>先決定訪客第一眼要看到什麼，其他元素退後。空間變小時，先減少元素，而不是把全部縮小。留白是構圖的一部分，不需要填滿。</p>
+        {{ conceptText("每個畫面有一個主角") }}
         <div class="diagram is-pairs">
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="封面最大，標題、內文與名冊都比它小">{{ stage(69, works.novels[0].file) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="封面最大，標題、內文與名冊都比它小">{{ stage(69, works.novels[0].id) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
             <figcaption><b>建議</b>封面是主角，文字與名冊退後</figcaption>
           </figure>
           <figure>
             <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="三張封面一樣大，各有一樣大的標題與內文">
-              {%- for i in range(0, 3) %}<image href="/assets/images/novels/{{ works.novels[i].file }}-340.webp" x="{{ 12 + i * 43 }}" y="6" width="34" height="46" preserveAspectRatio="xMidYMin slice"/><path class="diagram-ink" d="M{{ 12 + i * 43 }} 56h34v6h-34z"/><path class="diagram-text" d="M{{ 12 + i * 43 }} 66h34v2h-34zM{{ 12 + i * 43 }} 71h28v2h-28z"/>{% endfor -%}
+              {%- for i in range(0, 3) %}<image href="/assets/images/novels/{{ works.novels[i].id }}-340.webp" x="{{ 12 + i * 43 }}" y="6" width="34" height="46" preserveAspectRatio="xMidYMin slice"/><path class="diagram-ink" d="M{{ 12 + i * 43 }} 56h34v6h-34z"/><path class="diagram-text" d="M{{ 12 + i * 43 }} 66h34v2h-34zM{{ 12 + i * 43 }} 71h28v2h-28z"/>{% endfor -%}
             </svg>
             <figcaption><b>避免</b>每樣一樣大，不知道先看哪裡</figcaption>
           </figure>
@@ -143,8 +148,7 @@
       </article>
 
       <article class="concept">
-        <h3>顏色精簡，各有分工</h3>
-        <p>色系在精不在多。加入新顏色之前，先確認現有的顏色做不到。</p>
+        {{ conceptText("顏色精簡，各有分工") }}
         {#- 首頁 1440×900 整頁截圖、不含圖片的像素比例。首頁大改時要重新量 #}
         <ul class="color-share">
           <li style="flex-grow: 46"><i class="is-paper"></i><b>紙白</b>閱讀的底色</li>
@@ -155,8 +159,7 @@
       </article>
 
       <article class="concept">
-        <h3>每一段都是完整的畫面</h3>
-        <p>不同尺寸使用不同構圖，不是同一張圖的縮放。名字、人物與入口都留著，人物的頭部保持完整。</p>
+        {{ conceptText("每一段都是完整的畫面") }}
         <div class="diagram is-scaled">
           <figure>
             <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="寬螢幕的首屏：斜線把畫面切成兩面，人物站在右邊">{{ heroWide(4) }}</svg>
@@ -179,8 +182,7 @@
       </article>
 
       <article class="concept">
-        <h3>動態跟著閱讀順序</h3>
-        <p>先看到名字，再看到斜線與人物，最後是入口。訪客一操作，畫面就立即到位。</p>
+        {{ conceptText("動態跟著閱讀順序") }}
         <ol class="diagram is-four">
           {%- for step in ["名字", "斜線與職稱", "人物", "入口"] %}
           <li>
@@ -192,19 +194,18 @@
       </article>
 
       <article class="concept">
-        <h3>內容會一直增加</h3>
-        <p>設計清單時，同時想像只有一項和有十幾項的樣子。作品變多時，由名冊調整，舞台上的封面仍是主角。</p>
+        {{ conceptText("內容會一直增加") }}
         <div class="diagram is-three">
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="一部作品：沒有名冊，封面使用整個高度">{{ stage(81, works.novels[0].file) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="一部作品：沒有名冊，封面使用整個高度">{{ stage(81, works.novels[0].id) }}</svg>
             <figcaption><b>1 部</b>不需要名冊</figcaption>
           </figure>
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="四部作品：名冊排成一列，寫出名稱與類型">{{ stage(69, works.novels[0].file) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="四部作品：名冊排成一列，寫出名稱與類型">{{ stage(69, works.novels[0].id) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
             <figcaption><b>4 部</b>排成一列，寫出名稱與類型</figcaption>
           </figure>
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="十二部作品：名冊排成兩列，只留名稱">{{ stage(63.8, works.novels[0].file) }}<path class="diagram-ink" d="M134 64.4h10V81h-10z"/>{{ rosterRow(6, 64.4, 8, 0, false) }}{{ rosterRow(6, 73, 8, -1, false) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="十二部作品：名冊排成兩列，只留名稱">{{ stage(63.8, works.novels[0].id) }}<path class="diagram-ink" d="M134 64.4h10V81h-10z"/>{{ rosterRow(6, 64.4, 8, 0, false) }}{{ rosterRow(6, 73, 8, -1, false) }}</svg>
             <figcaption><b>12 部</b>排成兩列，只留名稱</figcaption>
           </figure>
         </div>

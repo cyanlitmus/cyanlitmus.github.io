@@ -208,6 +208,20 @@ main:not(.container) {
   transition: transform var(--duration-fast) var(--easing-standard);
 }
 
+/* 離開這一頁的連結：黑線隔開，加上箭頭 */
+.nav-menu-page a {
+  gap: var(--space-4);
+}
+
+.nav-menu-page svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
 @media (max-width: 719px) {
   .nav {
     position: sticky;
@@ -295,7 +309,7 @@ main:not(.container) {
   .js .nav-button {
     position: relative;
     display: block;
-    width: 20px;
+    width: var(--nav-button-width);
     height: 12px; /* 上下緣對齊左邊的「Climus」，線和它的筆畫一樣粗 */
   }
 
@@ -306,7 +320,7 @@ main:not(.container) {
     inset: -16px -18px;
   }
 
-  /* 三條線，打開時變成叉 */
+  /* 三條線，打開時先跳一下，再變成叉 */
   .nav-button svg {
     width: 100%;
     fill: none;
@@ -327,9 +341,9 @@ main:not(.container) {
 
   .nav-button[aria-expanded="true"] path {
     transition:
-      translate 0.12s ease-in,
-      rotate 0.15s ease-out 0.12s,
-      opacity 0s 0.12s;
+      translate 0.12s ease-in 0.25s,
+      rotate 0.15s ease-out 0.37s,
+      opacity 0s 0.37s;
   }
 
   .nav-button[aria-expanded="true"] path:nth-child(1) {
@@ -346,12 +360,12 @@ main:not(.container) {
     rotate: -45deg;
   }
 
-  /* 軸：和標頭共用一條線。展開時標頭的下緣線縮成按鈕那麼長，再擴散下移，落在最下面當軸線（動畫在 site.js） */
+  /* 軸：和標頭共用一條線。展開時標頭的下緣線縮成按鈕那麼長，再擴散下移，落在最下面當軸線（動畫在 menu.js） */
   .js .nav.is-open {
     border-color: transparent;
   }
 
-  /* 往上借用標頭下半部的 12px 空白：矮螢幕上，軸線才不會壓到封面的大名字 */
+  /* 往上借用標頭下半部的 12px 空白：矮螢幕上，軸線才不會壓到首屏的大名字 */
   .js .nav-menu {
     position: absolute;
     left: 0;
@@ -411,6 +425,27 @@ main:not(.container) {
     padding-right: var(--page-padding-inline);
   }
 
+  /* 隔線立在軸上，上緣不進入標頭：收合時那裡要是空的 */
+  .js .nav-menu .nav-menu-page {
+    flex-grow: 0;
+    margin-left: var(--space-12);
+  }
+
+  .js .nav-menu .nav-menu-page::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12px;
+    bottom: 0;
+    width: 2px;
+    background: var(--color-border-strong);
+  }
+
+  .js .nav-menu .nav-menu-page a {
+    padding-left: var(--space-12);
+    color: var(--color-text-primary);
+  }
+
   .js .nav-menu a[aria-current] {
     color: var(--color-text-primary);
     font-weight: 900;
@@ -424,7 +459,7 @@ main:not(.container) {
     outline-offset: -3px;
   }
 
-  /* 目前段落：軸線上的一段玫瑰粉，和文字等寬，換段時沿著軸滑過去（--nav-indicator-position-x、--nav-indicator-width 由 site.js 算） */
+  /* 目前段落：軸線上的一段玫瑰粉，和文字等寬，換段時沿著軸滑過去（--nav-indicator-position-x、--nav-indicator-width 由 menu.js 算） */
   .js .nav-menu ul::before {
     content: "";
     position: absolute;
@@ -496,6 +531,22 @@ main:not(.container) {
     transform: none;
   }
 
+  .nav-menu-page {
+    margin-top: var(--space-12);
+    padding-top: var(--space-12);
+    border-top: 2px solid var(--color-border-strong);
+  }
+
+  /* 導軌最窄 64px，箭頭縮小才不會貼到邊 */
+  .nav-menu-page a {
+    gap: 3px;
+  }
+
+  .nav-menu-page svg {
+    width: 10px;
+    height: 10px;
+  }
+
   .nav .repository-links a {
     display: grid;
     place-items: center;
@@ -531,13 +582,56 @@ main:not(.container) {
     font-size: var(--font-size-body-small);
   }
 
-  .nav-menu br {
+  /* 換頁的連結維持兩行，右邊才放得下箭頭 */
+  .nav-menu li:not(.nav-menu-page) br {
     display: none;
+  }
+}
+
+/* 點開時的跳動，和首頁的引導同一個動作：圖示亮起玫瑰粉，三條線由下往上依次往右縮一下再伸回來。
+   跳完（.27 秒）才變成叉。收起時不跳 */
+@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+  .nav-button[aria-expanded="true"] {
+    animation: menu-highlight 0.56s;
+  }
+
+  .nav-button[aria-expanded="true"] path {
+    animation: menu-bar 0.2s;
+  }
+
+  .nav-button[aria-expanded="true"] path:nth-child(2) {
+    animation-delay: 0.035s;
+  }
+
+  .nav-button[aria-expanded="true"] path:nth-child(1) {
+    animation-delay: 0.07s;
+  }
+}
+
+@keyframes menu-highlight {
+  0%,
+  75% {
+    color: var(--color-text-accent);
+  }
+}
+
+@keyframes menu-bar {
+  0%,
+  100% {
+    transform-origin: right;
+    animation-timing-function: ease-in;
+  }
+
+  40% {
+    scale: 0.3 1;
+    transform-origin: right;
+    animation-timing-function: ease-out;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nav-button path,
+  .nav-button[aria-expanded="true"] path,
   .nav-menu a::before,
   .js .nav-menu ul::before {
     transition: none;
@@ -545,7 +639,7 @@ main:not(.container) {
 }
 
 /* ---------- 箭頭方塊 ----------
-   停在右下角「回到頁首」，捲動後才出現（位置 --back-to-top-position-x、--back-to-top-position-y 由 site.js 算） */
+   停在右下角「回到頁首」，捲動後才出現（位置 --back-to-top-position-x、--back-to-top-position-y 由 back-to-top.js 算） */
 .back-to-top {
   position: fixed;
   left: 0;

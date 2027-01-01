@@ -286,7 +286,7 @@
 .signal-wave {
   position: absolute;
   z-index: -1;
-  /* stylelint-disable-next-line unit-disallowed-list -- 例外 LAY-4：手機網址列收起時 svh 比畫面矮，電波的上緣會被切掉 */
+  /* stylelint-disable-next-line unit-disallowed-list -- 手機網址列收起時 svh 比畫面矮，電波的上緣會被切掉 */
   inset: -100vh 0 0;
   overflow: clip;
   pointer-events: none;
@@ -509,7 +509,7 @@
   }
 }
 
-/* 一行放不下時，整句換行 */
+/* 一行放不下時，span 裡的後半句整段換行 */
 @media (max-width: 719px), (min-width: 1280px) {
   .contact-description span {
     display: inline-block;
