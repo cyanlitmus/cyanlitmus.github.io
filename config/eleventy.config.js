@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
+import sharp from "sharp";
 import { checkArt, checkCovers, checkData, hasPrint } from "../tools/check-data.mjs";
 import { findMissingCharacters } from "../tools/fonts.mjs";
 
@@ -25,6 +26,9 @@ const getDependencies = (entries) => {
   }
   return [...found].filter((url) => !entries.includes(url));
 };
+
+// 預設的快取會一直占住讀過的圖檔，預覽時 npm run cover 之類的指令就無法覆寫（Windows）
+sharp.cache(false);
 
 export default function (eleventyConfig) {
   // 不需要處理的靜態檔案，原樣複製，網址就是 src/ 底下的路徑，例如 src/art/art.css → /art/art.css
