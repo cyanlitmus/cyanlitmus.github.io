@@ -4,7 +4,7 @@
    區段版面、規格表、時間軸、技能表、跳轉卡。程度方塊在 css/components.css
    ========================================================= */
 
-/* 容器：版面依扣掉導軌後的內容寬調整 */
+/* 容器：版面依扣掉捲軸後的內容寬調整 */
 main {
   container: main / inline-size;
 }
@@ -74,7 +74,7 @@ main {
   .section {
     --section-side-width: 76px; /* 左欄：標題的兩個字、類別 */
     --section-column-gap: var(--space-12);
-    --table-rating-padding-right: 0px; /* 導軌版的箭頭方塊一直停在右下角，程度欄要讓開 */
+    --table-rating-padding-right: 0px; /* 720px 以上的箭頭方塊一直停在右下角，程度欄要讓開 */
     --section-key-width: calc(
       var(--font-size-heading) * 2.04
     ); /* 右欄清單的欄名：放得下「2026–」 */

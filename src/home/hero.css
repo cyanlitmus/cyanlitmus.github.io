@@ -58,7 +58,7 @@
   overflow: clip;
 
   /* 首屏 */
-  --hero-height: max(560px, 100svh);
+  --hero-height: max(560px, 100svh - var(--nav-height));
   --hero-slash-ratio: 0.4; /* 主斜線的斜率 5:2：高度 × .4 ＝ 水平位移 */
   --hero-padding-block: clamp(24px, 4.2svh, 60px);
   --hero-content-offset: max(
@@ -487,7 +487,7 @@
 }
 
 /* ---------- 窄螢幕 ----------
-   寬度用容器查詢，看的是扣掉導軌後的內容寬。一列的高度＝一個中文字（--hero-title-font-size），「柯青」直排貫穿兩列。
+   寬度用容器查詢，看的是扣掉捲軸後的內容寬。一列的高度＝一個中文字（--hero-title-font-size），「柯青」直排貫穿兩列。
    839px 以下：左欄入口、右欄人物，兩個看不見的方塊並排，人物越過第一條線往上長
    840px 以上：入口排在名字下面的面板裡，人物在右側窄柱
    撐滿一屏，多出來的高度上下分成 2:3，整組略高於正中央 */
