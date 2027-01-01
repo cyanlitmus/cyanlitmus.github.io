@@ -8,6 +8,7 @@
    <section class="hero"> 上的狀態（hero.js 加上）：
      is-games-focused、is-novels-focused  焦點在遊戲或小說的印樣
      is-paused                            訪客暫停了電波
+     is-refocusing                        正在換焦點，電波先停下
 
    目錄：版面 → 桌面 → 印樣的位置 → 對焦 → 名字 → 入口 → 暫停 → 黑底按鈕 → 隱藏的入口 → 各種構圖 → 入場動畫
    ========================================================= */
@@ -76,33 +77,34 @@
   transform-style: preserve-3d;
 }
 
-.hero-desk {
+/* 桌面：近處是網點；遠方的點會擠成一片，改用網格一路延伸到接近地平線。網格在網點的上面，間距是點的五倍。
+   兩層都用由透明到底色的漸層淡出。用 mask 的話，每一格都要各多畫一張暫存圖 */
+.hero-plane::before {
+  content: "";
+  position: absolute;
   left: -190em;
   top: -210em;
   width: 380em;
   height: 380em;
-  background: radial-gradient(circle, var(--palette-gray-40) 0.22em, transparent 0.27em) 0 0 / 2.6em
-    2.6em;
-  mask: radial-gradient(closest-side, var(--palette-graphite) 42%, transparent 70%);
+  background:
+    radial-gradient(closest-side, transparent 42%, var(--color-background) 70%),
+    radial-gradient(circle, var(--palette-gray-40) 0.22em, transparent 0.27em) 0 0 / 2.6em 2.6em;
+  pointer-events: none;
 }
 
-/* 遠方：點在遠處會擠成一片，改用網格一路延伸到接近地平線。間距是點的五倍，近處和點疊在一起 */
-.hero-plane::before {
-  content: "";
-  position: absolute;
+.hero-grid {
   left: -650em;
   top: -650em;
   width: 1300em;
   height: 1300em;
   background:
+    radial-gradient(closest-side, transparent 28%, var(--color-background) 66%),
     linear-gradient(90deg, var(--palette-gray-30) max(1px, 0.14em), transparent 0) 0 0 / 13em 13em,
     linear-gradient(var(--palette-gray-30) max(1px, 0.14em), transparent 0) 0 0 / 13em 13em;
-  mask: radial-gradient(closest-side, var(--palette-graphite) 28%, transparent 66%);
-  pointer-events: none;
 }
 
 /* 裝飾不攔截點按 */
-:is(.hero-desk, .hero-giant, .hero-mark, .hero-waves) {
+:is(.hero-grid, .hero-giant, .hero-mark, .hero-waves) {
   pointer-events: none;
 }
 
@@ -176,8 +178,20 @@
    失焦與清楚各一層疊在一起，清楚的在上，只過渡它的 opacity。完全清楚之後才收起失焦的一層，中途不會透出桌面 */
 .hero-figure-blurred {
   opacity: 0;
-  filter: blur(0.3em) grayscale(1);
   transition: opacity 0s var(--duration-moderate);
+}
+
+/* 開場用的彩色失焦版，播完就不再出現 */
+.hero-figure-entering {
+  opacity: 0;
+}
+
+/* 兩張失焦版由 npm run halftone 產生，四周各多 2em 給暈開的邊緣 */
+.hero-figure :is(.hero-figure-blurred, .hero-figure-entering) {
+  inset: -2em;
+  width: calc(100% + 4em);
+  height: calc(100% + 4em);
+  pointer-events: none;
 }
 
 .hero-figure-sharp {
@@ -437,8 +451,13 @@
   transition-delay: 0s;
 }
 
+/* 半徑和平時的小說印樣相同，可以共用著色器。灰階另外套在色塊上，和模糊合在一起就會是新的一種 */
 .is-novels-focused .hero-print-game {
-  filter: blur(0.3em) grayscale(1);
+  filter: blur(0.3em);
+}
+
+.is-novels-focused .hero-print-field {
+  filter: grayscale(1);
 }
 
 /* ---------- 名字 ---------- */
@@ -1698,6 +1717,7 @@ html:not(.js) .hero-pause-button {
 }
 
 .is-held .hero *,
+.is-refocusing .hero-waves circle,
 .is-paused .hero-waves circle {
   animation-play-state: paused !important;
 }
@@ -1723,7 +1743,7 @@ html:not(.js) .hero-pause-button {
   .hero-print-novel-3    { --animation-delay-ratio: .56; }
   .hero-print-game       { --animation-delay-ratio: .69; }
   .hero-figure           { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-rise; animation-timing-function: var(--easing-decelerate); }
-  .hero-figure-blurred   { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-blur; }
+  .hero-figure-entering  { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-blur; }
   .hero-figure-sharp     { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-focus; animation-timing-function: var(--easing-decelerate); }
   .hero-buttons a        { --animation-delay-ratio: .95;  --animation-duration-ratio: .45; animation-name: wipe-right; }
   .hero-buttons a + a    { --animation-delay-ratio: 1.07; }
@@ -1801,17 +1821,11 @@ html:not(.js) .hero-pause-button {
   }
 }
 
-/* 人物對焦：失焦的一層先出現，清楚的一層蓋上來。模糊的半徑全程不變 */
+/* 人物對焦：失焦的一層先出現，清楚的一層蓋上來 */
 @keyframes hero-figure-blur {
   from,
   99% {
     opacity: 1;
-    filter: blur(0.6em);
-  }
-
-  to {
-    opacity: 0;
-    filter: blur(0.6em);
   }
 }
 
