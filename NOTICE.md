@@ -20,7 +20,7 @@
 
 | 資源 | 授權 | 使用方式 |
 | --- | --- | --- |
-| [Archivo](https://fonts.google.com/specimen/Archivo) | SIL Open Font License 1.1 | 由 Google Fonts 載入，未收錄於本儲存庫 |
-| [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) | SIL Open Font License 1.1 | 由 Google Fonts 載入，未收錄於本儲存庫 |
+| [Archivo](https://fonts.google.com/specimen/Archivo) | [SIL Open Font License 1.1](src/assets/fonts/archivo-OFL.txt) | 子集收錄於 `src/assets/fonts/`，斜體由 Google Fonts 載入 |
+| [Noto Sans TC](https://fonts.google.com/noto/specimen/Noto+Sans+TC) | [SIL Open Font License 1.1](src/assets/fonts/noto-sans-tc-OFL.txt) | 子集收錄於 `src/assets/fonts/`，罕用字由 Google Fonts 載入 |
 
 GitHub 與 GitLab 的圖示為各自所有者的商標，僅用於標示連結。

@@ -1,4 +1,5 @@
-// 由原圖產生作品封面的三種尺寸，並清除作者資訊（EXIF、XMP）。先在 src/_data/works.js 寫好那一筆
+// 由原圖產生作品封面的三種尺寸，並清除作者資訊（EXIF、XMP）。小說另外產生首屏桌面用的網點版。
+// 先在 src/_data/works.js 寫好那一筆
 //
 // npm run cover -- novels qunqing          原圖是 resources/originals/novels/qunqing-cover.*
 // npm run cover -- novels qunqing 圖.png   指定原圖
@@ -8,10 +9,12 @@ import { readdir, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 import works from "../src/_data/works.js";
-import { getCoverWidths } from "./check-data.mjs";
+import { getCoverWidths, hasPrint } from "./check-data.mjs";
+import { makeHalftone } from "./halftone.mjs";
 
 const ORIGINALS = "resources/originals";
 const QUALITY = 82;
+const PRINT = { width: 680, cellSize: 6, gain: 1.08 };
 
 // 每種寬度一張 WebP。sharp 預設不保留中繼資料，這裡再確認一次
 export const makeCovers = async (source, widths) => {
@@ -50,11 +53,18 @@ const run = async ([type, id, source]) => {
   if (!work) {
     throw new Error("用法：npm run cover -- <games|novels> <works.js 裡的 id> [原圖]");
   }
-  const covers = await makeCovers(source ?? (await findOriginal(type, id)), getCoverWidths(work));
+  const original = source ?? (await findOriginal(type, id));
+  const covers = await makeCovers(original, getCoverWidths(work));
   for (const { width, height, data } of covers) {
     const path = `src/assets/images/${type}/${id}-${width}.webp`;
     await writeFile(path, data);
     console.log(`${path}  ${width}×${height}  ${Math.round(data.length / 1024)} KB`);
+  }
+  if (hasPrint(type, work)) {
+    const path = `src/assets/images/${type}/${id}-print.webp`;
+    const print = await makeHalftone(original, PRINT);
+    await writeFile(path, print);
+    console.log(`${path}  網點版  ${Math.round(print.length / 1024)} KB`);
   }
   const { height } = covers.find(({ width }) => width === work.cover.width);
   if (height !== work.cover.height) {

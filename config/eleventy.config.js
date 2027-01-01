@@ -3,7 +3,8 @@ import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
-import { checkCovers, checkData } from "../tools/check-data.mjs";
+import { checkArt, checkCovers, checkData, hasPrint } from "../tools/check-data.mjs";
+import { findMissingCharacters } from "../tools/fonts.mjs";
 
 // 加上修改時間：預覽時改了資料，才不會讀到 Node 記住的舊版本
 const readData = async (name) => {
@@ -26,7 +27,7 @@ const getDependencies = (entries) => {
 };
 
 export default function (eleventyConfig) {
-  // 不需要處理的靜態檔案，原樣複製，網址就是 src/ 底下的路徑，例如 src/logo/logo.css → /logo/logo.css
+  // 不需要處理的靜態檔案，原樣複製，網址就是 src/ 底下的路徑，例如 src/art/art.css → /art/art.css
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/favicon.*");
   // 各資料夾裡的 CSS、JS、圖。[a-z]* 只取字母開頭的資料夾：底線開頭的 _data、_includes 是建置用的，不公開
@@ -53,24 +54,38 @@ export default function (eleventyConfig) {
     JSON.stringify({ imports: Object.fromEntries(urls.map((url) => [url, addVersion(url)])) }),
   );
 
+  // 首屏桌面上的小說：名冊的前三部，不含成人作品。桌面有三個位置（src/home/hero.css）
+  eleventyConfig.addFilter("onTable", (novels) =>
+    novels.filter((novel) => hasPrint("novels", novel)).slice(0, 3),
+  );
+
   // 預覽時改了 CSS/JS 要重算
-  // 設計規範頁的內容來自這兩個檔案，預覽時改了要重新產生
+  // 設計規範頁的內容來自這些檔案，預覽時改了要重新產生
   eleventyConfig.addWatchTarget("src/css/tokens.css");
   eleventyConfig.addWatchTarget("docs/DESIGN.md");
+  eleventyConfig.addWatchTarget("docs/typography.md");
 
   eleventyConfig.on("eleventy.before", () => hashes.clear());
 
   // 資料寫錯就讓建置失敗，不會部署
   eleventyConfig.on("eleventy.before", async () => {
-    const [works, profile, skills] = await Promise.all(
-      ["works", "profile", "skills"].map(readData),
+    const [works, profile, skills, art] = await Promise.all(
+      ["works", "profile", "skills", "art"].map(readData),
     );
-    const problems = checkData({ works, profile, skills });
+    const problems = checkData({ works, profile, skills, art });
     if (!problems.length) {
-      problems.push(...(await checkCovers(works)));
+      problems.push(...(await checkCovers(works)), ...(await checkArt(art)));
     }
     if (problems.length) {
       throw new Error(`資料有 ${problems.length} 個問題：\n  ${problems.join("\n  ")}`);
+    }
+  });
+
+  // 字型缺字只提醒：缺的字會由 Google Fonts 補上，只是載入較慢
+  eleventyConfig.on("eleventy.before", async () => {
+    const missing = await findMissingCharacters();
+    if (missing.length) {
+      console.warn(`字型檔缺少 ${missing.length} 個字：${missing.join("")}。請執行 npm run fonts`);
     }
   });
 

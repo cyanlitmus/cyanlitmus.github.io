@@ -1,10 +1,11 @@
 {
   "url": "https://cyanlitmus.github.io",
   "ogImage": "/assets/images/og.jpg",
-  "ogImageAlt": "柯青 Climus：遊戲程式／敘事設計",
+  "ogImageAlt": "柯青 Climus：程式設計／敘事設計",
   "nav": [
     { "id": "games", "zh": "遊戲" },
     { "id": "novels", "zh": "小說" },
+    { "id": "plugins", "zh": "插件" },
     { "id": "about", "zh": "關於" },
     { "id": "contact", "zh": "聯絡" }
   ],

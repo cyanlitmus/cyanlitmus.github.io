@@ -17,7 +17,7 @@
 // engine、demo、started  資料欄的引擎、Demo、開始年份
 // tagline        標語，可省略。固定三行（home/works.css 照三行排），一行一組 [文字, 行首微調 em]。
 //                微調讓三行開頭的筆畫貼在同一條斜線上，改字要重新量
-// taglineInline  首屏用的單行標語，可省略
+// taglineInline  美術資產集的標題組用的單行標語，可省略
 //
 // 只有小說
 // genre     類型

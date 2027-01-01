@@ -10,6 +10,7 @@
 | 等級、自介、稱號、裝備、語言、學歷與經歷 | `src/_data/profile.js` |
 | 開發技能 | `src/_data/skills.js` |
 | 導覽選單、聯絡連結、社群分享預覽圖 | `src/_data/site.json` |
+| 美術資產的解說 | `src/_data/art.js` |
 
 增減欄位時，同步修改 `tools/check-data.mjs` 的欄位定義。
 
@@ -17,8 +18,24 @@
 
 1. 在 `src/_data/works.js` 對應的陣列加一筆。`id` 使用小寫英文，成人作品排在最後。
 2. 將原圖存成 `resources/originals/{games 或 novels}/{id}-cover.png`。此目錄不納入版本控制。
-3. 執行 `npm run cover -- novels {id}`，產生三種尺寸的封面並移除中繼資料。
-4. 執行 `npm run build` 確認資料與圖片。
+3. 執行 `npm run cover -- novels {id}`，產生三種尺寸的封面並移除中繼資料。小說另外產生首屏桌面使用的網點版，成人作品除外。
+   - 首屏的桌面放置名冊上的前三部小說，不含成人作品。要更換時調整陣列的順序。
+4. 在 `src/_data/art.js` 的封面章節加一筆解說，以 `work` 對應作品的 `id`。
+5. 執行 `npm run build` 確認資料與圖片。
+
+## 字型缺字
+
+網站的字型檔收錄全站用到的字與 1000 個常用字。新文字用到其他字時，`npm run build` 會列出缺少的字，執行 `npm run fonts` 補上，並將 `tools/font-characters.txt` 與 `src/assets/fonts/` 一起提交。未補上時由 Google Fonts 提供，畫面相同，載入較慢。
+
+## 新增美術資產
+
+標誌、主視覺與圖形加入網站後，在[美術資產集](../src/_data/art.js)登記，頁面為 `/art/`。
+
+1. 在對應的章節加一筆，寫明三件事：`what`（是什麼）、`why`（為什麼這樣設計）、`use`（怎麼用）。
+2. 圖檔以 `files` 列出，格式、尺寸與大小在建置時讀取，不需手寫。以程式碼繪製的資產改寫 `source`，並在 `src/_includes/partials/art-previews.njk` 加入預覽圖。
+3. 被取代的資產將 `status` 改為 `legacy`，並在 `why` 說明取代的原因。
+
+本儲存庫是公開的，尚未公開的素材不得登記。
 
 ## 新增頁面
 

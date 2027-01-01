@@ -1,0 +1,29 @@
+{#- 美術資產集（/art/）的預覽圖：沒有圖檔的資產在這裡依 id 繪製，直接使用網站的片段 -#}
+{%- from "partials/logo.njk" import logo -%}
+{%- from "partials/signal-logo.njk" import signalLogo -%}
+{%- from "partials/hero.njk" import cardContent, thickArrow, thinArrow -%}
+
+{#- 組合標誌。direction：horizontal 橫式、vertical 直式。caption 可省略 -#}
+{%- macro lockup(direction, caption) -%}
+<div class="art-lockup is-{{ direction }}">{{ logo() }}<div class="art-lockup-text"><span class="art-lockup-cjk">柯青</span><span class="art-lockup-latin" lang="en">CLIMUS</span>{% if caption %}<span class="art-lockup-caption" lang="en">{{ caption }}</span>{% endif %}</div></div>
+{%- endmacro -%}
+
+{%- macro artPreview(item, works) -%}
+{%- if item.id == "logo-mark" -%}
+<div class="art-mark">{{ logo() }}</div>
+{%- elif item.id == "logo-icon" -%}
+<img class="art-icon" src="{{ '/favicon.svg' | v }}" width="160" height="160" alt="石墨底的 CL 標誌">
+{%- elif item.id == "logo-lockup" -%}
+{{ lockup("horizontal", "CYANLITMUS") }}
+{%- elif item.id == "eratcl-lockup" -%}
+<div class="hero-card">{{ cardContent(works.games[0]) }}</div>
+{%- elif item.id == "logo-antenna" or item.id == "launch-pad" -%}
+<div class="art-antenna">{{ signalLogo(item.id) }}</div>
+{%- elif item.id == "interface-icons" -%}
+<div class="art-icons">{{ thickArrow("down") }}{{ thickArrow("right") }}{{ thinArrow("down") }}{{ thinArrow("right") }}<svg viewBox="0 0 16 16"><path d="M13 8H2.5M7 3.5L2.5 8 7 12.5"/></svg><svg viewBox="0 0 24 24"><path d="M12 22V3M4 11l8-8 8 8"/></svg><svg viewBox="0 0 20 12"><path d="M0 .875h20M0 6h20M0 11.125h20"/></svg></div>
+{%- elif item.id == "slant" -%}
+<svg class="art-slant" viewBox="0 0 120 80"><path class="art-slant-face" d="M40 15H100L80 65H20z"/><path class="art-slant-guide" d="M20 65V15H40M20 72H40M14 15V65"/><text x="30" y="79">2</text><text x="9" y="42">5</text></svg>
+{%- elif item.id == "circles" -%}
+<svg class="art-circles" viewBox="0 0 400 400"><circle cx="200" cy="200" r="190"/><circle cx="200" cy="200" r="120"/><path d="M0 200h400M60 60l280 280"/></svg>
+{%- endif -%}
+{%- endmacro -%}

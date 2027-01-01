@@ -26,11 +26,48 @@ html {
   }
 }
 
+/* 自己的字型檔，由 npm run fonts 產生。Core 是全站用到的字加上常用字，其餘的罕用字由 Google Fonts 的 Noto Sans TC 補上。
+   檔案的字重可以連續變化，但只宣告四種，和 Google Fonts 提供的相同：宣告整個範圍時，600、800 的中文會變細 */
+@font-face {
+  font-family: "Noto Sans TC Core";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-tc-core.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans TC Core";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-tc-core.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans TC Core";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-tc-core.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Noto Sans TC Core";
+  font-weight: 900;
+  font-display: swap;
+  src: url("/assets/fonts/noto-sans-tc-core.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Archivo";
+  font-weight: 300 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  src: url("/assets/fonts/archivo.woff2") format("woff2");
+}
+
 /* 網頁字型下載完成前的替代字型：上下留白調成和正式字型相同，換字型時版面才不會跳動 */
 @font-face {
   font-family: "Noto Sans TC Fallback";
-  src:
-    local("Noto Sans CJK TC"), local("Microsoft JhengHei"), local("PingFang TC"), local("Arial");
+  src: local("Noto Sans CJK TC"), local("Microsoft JhengHei"), local("PingFang TC"), local("Arial");
   ascent-override: 116%;
   descent-override: 28.8%;
   line-gap-override: 0%;
@@ -49,7 +86,6 @@ body {
   flex-direction: column;
   min-height: 100svh;
   margin: 0;
-  padding-left: var(--nav-width);
   overflow-x: clip;
   background: var(--color-background);
   color: var(--color-text-primary);
@@ -171,16 +207,64 @@ main:not(.container) {
   width: 100%;
 }
 
-.logo .logo-wedge {
-  fill: var(--palette-rose-50);
+/* 標誌：電波平時是石蕊青，滑鼠移上導覽的標誌時變紅並往外擴散 */
+.logo {
+  overflow: visible;
+  color: var(--color-text-primary); /* 連結的文字變紅時，L 保持石墨 */
+}
+
+.logo-wave {
+  fill: var(--logo-wave-color, var(--palette-cyan-40));
+  transition:
+    fill var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.nav-logo:hover .logo-wave {
+  --logo-wave-color: var(--palette-rose-50);
+}
+
+.nav-logo:hover .logo-wave-outer {
+  transform: translateX(-4px);
 }
 
 /* ---------- 導覽 ----------
-   720px 以上：固定在左側的導軌；手機：黏在頂端的一列，左邊是名字，選單預設收起。
+   黏在頂端的一列，左邊是名字。720px 以上直接列出項目；手機的選單預設收起，
    點開後標頭往下展開，下緣的黑線移下去變成軸線，每一段立在軸上。
-   目前位置用玫瑰粉標示：導軌是左緣的記號，手機是軸線上的一段 */
+   目前位置用石蕊青標示：都是立在下緣線上的一段 */
 .nav {
+  position: sticky;
+  top: 0;
   z-index: var(--z-index-nav);
+  display: flex;
+  align-items: center;
+  height: var(--nav-height);
+  background: var(--color-background);
+  border-bottom: 2px solid var(--color-border-strong);
+}
+
+.nav-logo {
+  flex: none;
+  display: flex;
+  align-items: center;
+  min-width: 44px;
+  height: 56px;
+}
+
+.nav-title {
+  display: block;
+  font-weight: 900;
+  font-size: var(--font-size-body-large);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.nav-title span {
+  margin-left: 0.3em;
+  font-weight: 500;
+  font-variation-settings: "wdth" 75;
+  letter-spacing: 0;
 }
 
 .nav a {
@@ -188,7 +272,7 @@ main:not(.container) {
 }
 
 .nav-button,
-.nav-title {
+.nav-menu br {
   display: none;
 }
 
@@ -204,7 +288,7 @@ main:not(.container) {
 .nav-menu a::before {
   content: "";
   position: absolute;
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
   transition: transform var(--duration-fast) var(--easing-standard);
 }
 
@@ -224,42 +308,11 @@ main:not(.container) {
 
 @media (max-width: 719px) {
   .nav {
-    position: sticky;
-    top: 0;
-    display: flex;
-    align-items: center;
-    height: var(--nav-height);
     padding: 0 var(--space-12) 0 var(--page-padding-inline);
-    background: var(--color-background);
-    border-bottom: 2px solid var(--color-border-strong);
-  }
-
-  .nav-logo {
-    flex: none;
-    display: flex;
-    align-items: center;
-    min-width: 44px;
-    height: 56px;
   }
 
   .nav-logo .logo {
     display: none;
-  }
-
-  .nav-title {
-    display: block;
-    font-weight: 900;
-    font-size: var(--font-size-body-large);
-    line-height: 1;
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-  }
-
-  .nav-title span {
-    margin-left: 0.3em;
-    font-weight: 500;
-    font-variation-settings: "wdth" 75;
-    letter-spacing: 0;
   }
 
   /* 沒有 JS：五個連結攤開，先讓出位置 */
@@ -296,7 +349,6 @@ main:not(.container) {
     transform: none;
   }
 
-  .nav-menu br,
   .nav .repository-links {
     display: none;
   }
@@ -459,7 +511,7 @@ main:not(.container) {
     outline-offset: -3px;
   }
 
-  /* 目前段落：軸線上的一段玫瑰粉，和文字等寬，換段時沿著軸滑過去（--nav-indicator-position-x、--nav-indicator-width 由 menu.js 算） */
+  /* 目前段落：軸線上的一段石蕊青，和文字等寬，換段時沿著軸滑過去（--nav-indicator-position-x、--nav-indicator-width 由 menu.js 算） */
   .js .nav-menu ul::before {
     content: "";
     position: absolute;
@@ -467,7 +519,7 @@ main:not(.container) {
     bottom: 2px;
     width: var(--nav-indicator-width, 0);
     height: 4px;
-    background: var(--color-background-accent);
+    background: var(--color-background-signal);
     translate: var(--nav-indicator-position-x, 0);
     transition:
       translate var(--duration-fast) var(--easing-standard),
@@ -477,80 +529,82 @@ main:not(.container) {
 
 @media (min-width: 720px) {
   .nav {
-    position: fixed;
-    left: 0;
-    top: 0;
-    bottom: 0;
-    width: var(--nav-width);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: var(--space-12) 0;
-    background: var(--color-layer);
-    border-right: 2px solid var(--color-border-strong);
+    padding: 0 var(--page-padding-inline);
   }
 
   .nav-logo {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: 56px;
+    gap: var(--space-12);
   }
 
   .nav-logo .logo {
-    width: calc(var(--nav-width) - 34px);
+    width: 40px;
   }
 
   .nav-menu {
-    width: 100%;
-    margin: auto 0;
+    margin-left: auto;
+  }
+
+  .nav-menu ul {
+    display: flex;
   }
 
   .nav-menu a {
-    min-height: 52px;
-    padding-left: var(--space-16);
-    font-size: var(--font-size-label);
-    line-height: 1.35;
+    height: calc(var(--nav-height) - 2px);
+    padding: 0 clamp(var(--space-8), 1.3vw, var(--space-20));
+    font-size: var(--font-size-body-small);
   }
 
-  .nav-menu a:hover {
-    background: var(--color-layer-hover);
-    color: var(--color-text-primary);
-  }
-
+  /* 目前位置是青色的一段，立在下緣線上。滑鼠移上其他項目時，同一個位置長出紅色的一段 */
   .nav-menu a::before {
-    left: 0;
-    top: 0;
+    left: clamp(var(--space-8), 1.3vw, var(--space-20));
+    right: clamp(var(--space-8), 1.3vw, var(--space-20));
     bottom: 0;
-    width: 10px;
+    height: 6px;
     transform: scaleX(0);
     transform-origin: left;
   }
 
-  .nav-menu a[aria-current]::before {
+  .nav-menu a:hover {
+    color: inherit;
+  }
+
+  .nav-menu a:not([aria-current]):hover::before {
+    background: var(--color-background-accent);
+  }
+
+  .nav-menu a:is([aria-current], :hover)::before {
     transform: none;
   }
 
+  .nav a:focus-visible {
+    outline-offset: -3px;
+  }
+
   .nav-menu-page {
-    margin-top: var(--space-12);
-    padding-top: var(--space-12);
-    border-top: 2px solid var(--color-border-strong);
+    position: relative;
+    margin-left: var(--space-8);
+    padding-left: var(--space-8);
   }
 
-  /* 導軌最窄 64px，箭頭縮小才不會貼到邊 */
-  .nav-menu-page a {
-    gap: 3px;
+  .nav-menu-page::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 30%;
+    bottom: 30%;
+    width: 2px;
+    background: var(--color-border-strong);
   }
 
-  .nav-menu-page svg {
-    width: 10px;
-    height: 10px;
+  .nav .repository-links {
+    display: flex;
+    margin-left: var(--space-8);
   }
 
   .nav .repository-links a {
     display: grid;
     place-items: center;
-    width: var(--nav-width);
+    width: 44px;
     height: 44px;
   }
 
@@ -561,34 +615,7 @@ main:not(.container) {
   }
 }
 
-/* 極矮的視窗（手機橫放） */
-@media (min-width: 720px) and (max-height: 480px) {
-  .nav {
-    padding: 0;
-  }
-
-  .nav-menu a {
-    min-height: 44px;
-  }
-
-  .nav .repository-links {
-    display: none;
-  }
-}
-
-@media (min-width: 1280px) {
-  .nav-menu a {
-    padding-left: var(--space-12);
-    font-size: var(--font-size-body-small);
-  }
-
-  /* 換頁的連結維持兩行，右邊才放得下箭頭 */
-  .nav-menu li:not(.nav-menu-page) br {
-    display: none;
-  }
-}
-
-/* 點開時的跳動，和首頁的引導同一個動作：圖示亮起玫瑰粉，三條線由下往上依次往右縮一下再伸回來。
+/* 點開時的跳動，和首頁的引導同一個動作：圖示亮起石蕊紅，三條線由下往上依次往右縮一下再伸回來。
    跳完（.27 秒）才變成叉。收起時不跳 */
 @media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
   .nav-button[aria-expanded="true"] {
@@ -630,6 +657,7 @@ main:not(.container) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo-wave,
   .nav-button path,
   .nav-button[aria-expanded="true"] path,
   .nav-menu a::before,
@@ -641,6 +669,7 @@ main:not(.container) {
 /* ---------- 箭頭方塊 ----------
    停在右下角「回到頁首」，捲動後才出現（位置 --back-to-top-position-x、--back-to-top-position-y 由 back-to-top.js 算） */
 .back-to-top {
+  --color-focus: var(--color-focus-inverse);
   position: fixed;
   left: 0;
   top: 0;
@@ -677,6 +706,7 @@ html:not(.js) .back-to-top {
 }
 
 .back-to-top:hover {
+  --color-focus: var(--palette-graphite);
   background: var(--color-background-accent);
   color: var(--color-text-primary);
 }
@@ -691,6 +721,7 @@ html:not(.js) .back-to-top {
 
 /* ---------- 頁尾 ---------- */
 .footer {
+  --color-focus: var(--color-focus-inverse);
   display: flex;
   justify-content: space-between;
   align-items: center;

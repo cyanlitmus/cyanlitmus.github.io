@@ -4,7 +4,7 @@
    區段版面、規格表、時間軸、技能表、跳轉卡。程度方塊在 css/components.css
    ========================================================= */
 
-/* 容器：版面依扣掉導軌後的內容寬調整 */
+/* 容器：版面依扣掉捲軸後的內容寬調整 */
 main {
   container: main / inline-size;
 }
@@ -22,13 +22,13 @@ main {
   grid-column: 1 / 4;
 }
 
-/* 玫瑰粉分頁籤：壓在區塊黑線起點 */
+/* 石蕊青分頁籤：壓在區塊黑線起點 */
 .section-header::before {
   content: "";
   display: block;
   width: 2.5rem;
   height: 6px;
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
   margin: calc(var(--space-24) * -1) 0 var(--space-20);
 }
 
@@ -74,7 +74,7 @@ main {
   .section {
     --section-side-width: 76px; /* 左欄：標題的兩個字、類別 */
     --section-column-gap: var(--space-12);
-    --table-rating-padding-right: 0px; /* 導軌版的箭頭方塊一直停在右下角，程度欄要讓開 */
+    --table-rating-padding-right: 0px; /* 720px 以上的箭頭方塊一直停在右下角，程度欄要讓開 */
     --section-key-width: calc(
       var(--font-size-heading) * 2.04
     ); /* 右欄清單的欄名：放得下「2026–」 */
@@ -636,7 +636,7 @@ main {
     padding: var(--space-12) var(--space-16) var(--space-16);
   }
 
-  /* 這個字級的玫瑰粉對比不足，改用鋼灰 */
+  /* 這個字級的石蕊紅對比不足，改用鋼灰 */
   .page-nav-subtitle {
     color: var(--color-text-secondary);
     margin-top: 2px;

@@ -189,7 +189,7 @@ const enterOnScroll = (section, onComplete) => {
   };
 };
 
-// ===== 遊戲、小說、關於、聯絡的進場 =====
+// ===== 遊戲、小說、插件、關於、聯絡的進場 =====
 // 第一次捲到畫面中間才播，離開就暫停，捲回來接著播。在這一段點按或把焦點移進來，立刻完成。
 // 樣式（is-entering 進場中、is-waiting 暫停）由這裡加上，程式沒有執行時內容照常顯示
 export const initEntrance = () => {
@@ -197,7 +197,7 @@ export const initEntrance = () => {
     return;
   }
   const guideMenu = createMenuGuide(() => sections.some((section) => section.isPlaying()));
-  const sections = [...document.querySelectorAll(".game, .novel, .about, .contact")].map(
+  const sections = [...document.querySelectorAll(".game, .novel, .plugins, .about, .contact")].map(
     (section) => enterOnScroll(section, guideMenu),
   );
 

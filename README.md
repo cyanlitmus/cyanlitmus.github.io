@@ -1,6 +1,6 @@
 # 柯青 Climus ｜ CyanLitmus
 
-柯青（遊戲程式／敘事設計）的個人網站與作品集：<https://cyanlitmus.github.io>
+柯青（程式設計／敘事設計）的個人網站與作品集：<https://cyanlitmus.github.io>
 
 本站為靜態網站，以 [Eleventy](https://www.11ty.dev/) 建置，透過 GitHub Actions 部署至 GitHub Pages。
 
@@ -14,7 +14,9 @@ npm start       # 啟動開發伺服器：http://localhost:8080
 npm run build   # 建置並輸出至 _site/
 npm run lint    # 檢查格式與樣式寫法
 npm run format  # 整理格式
-npm run cover   # 由原圖產生作品封面
+npm run cover   # 由原圖產生作品封面與網點版
+npm run halftone  # 由人物圖產生首屏的網點版
+npm run fonts   # 產生網站的字型檔
 ```
 
 | 目的 | 文件 |
@@ -22,6 +24,7 @@ npm run cover   # 由原圖產生作品封面
 | 更新作品、個人資料或新增頁面 | [內容維護](docs/content.md) |
 | 修改樣式、腳本或模板 | [開發規範](CONTRIBUTING.md) |
 | 設計或調整畫面 | [設計準則](docs/DESIGN.md)。實例為 `/design/`，以開發伺服器開啟 |
+| 調整文字或首屏入口的大小 | [字級規範](docs/typography.md)。實例為 `/design/typography/` |
 
 ## 分支與部署
 
@@ -52,7 +55,9 @@ git checkout develop && git merge master && git push origin develop
 | `/` | `src/index.html` | 首頁：遊戲、小說、關於、聯絡 |
 | `/developer/` | `src/developer/` | 開發技能、語言、學歷與經歷 |
 | `/design/` | `src/design/` | 設計準則的實例（未公開連結） |
-| `/logo/` | `src/logo/` | 標誌設計稿（未公開連結） |
+| `/design/typography/` | `src/design/typography.html` | 字級規範的實例（未公開連結） |
+| `/art/` | `src/art/` | 美術資產集：標誌規範、主視覺、封面與圖形的解說（未公開連結） |
+| `/logo/` | `src/logo/` | 轉址至 `/art/#logo` |
 | 404 | `src/404.html` | 錯誤頁面 |
 
 標示「未公開連結」的頁面已設定 `noindex`，主站亦不提供公開連結。

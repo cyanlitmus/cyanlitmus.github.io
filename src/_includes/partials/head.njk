@@ -26,9 +26,13 @@
   <link rel="icon" href="{{ '/favicon.svg' | v }}" type="image/svg+xml">
   <link rel="apple-touch-icon" href="{{ '/assets/images/apple-touch-icon.png' | v }}">
 
+  <!-- 預先載入自己的字型。網址要和 site.css 的 @font-face 完全相同，加上版本號會重複下載 -->
+  <link rel="preload" href="/assets/fonts/noto-sans-tc-core.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- Google Fonts 只補自己的字型檔沒有的：罕用字，以及 Archivo 的斜體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,300..900;1,62..125,300..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@1,62..125,300..900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <script>document.documentElement.classList.add("js")</script>
 {%- if page.url == "/" %}
 {% include "partials/hero-intro.njk" %}

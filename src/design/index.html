@@ -17,30 +17,16 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
    隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt。
    概念與圖例在 partials/design-concepts.njk；數值由 _data/tokens.js 讀 tokens.css；元件直接用首頁的樣式與片段 #}
 {% from "partials/works.njk" import tabsCount, tabs %}
-{% from "partials/hero.njk" import cardContent, thinArrow %}
+{% from "partials/hero.njk" import gameButton, novelsButton, thinArrow %}
 
 {%- macro colorCell(value, name) -%}
 <i class="swatch" style="background: {{ value }}"></i>{{ name }}
 {%- endmacro -%}
 
-{#- 三種畫面各一個數值的表 -#}
-{%- macro sizeTable(caption, list) -%}
-<div class="tables" tabindex="0" role="region" aria-label="{{ caption }}">
-        <table>
-          <caption>{{ caption }}</caption>
-          <thead><tr><th scope="col">變數</th><th scope="col">手機</th><th scope="col">平板</th><th scope="col">桌機</th>{% if list[0].note %}<th scope="col">用途</th>{% endif %}</tr></thead>
-          <tbody>
-{%- for token in list %}
-            <tr><th scope="row"><code>--{{ token.name }}</code></th>{% for size in token.pixels %}<td>{{ size }}</td>{% endfor %}{% if list[0].note %}<td>{{ token.note }}</td>{% endif %}</tr>
-{%- endfor %}
-          </tbody>
-        </table>
-      </div>
-{%- endmacro %}
   <header class="top">
     <div class="container">
       <h1>設計規範<span lang="en">CLIMUS — DESIGN GUIDELINES</span></h1>
-      <p>說明設計這個網站時要遵循的概念，用來幫助判斷，不規定每個元件的尺寸、數量與順序。準則以 <code>docs/DESIGN.md</code> 為準，這一頁以圖例與實際元件展示。</p>
+      <p>說明設計這個網站時要遵循的概念，用來幫助判斷，不規定每個元件的尺寸、數量與順序。準則以 <code>docs/DESIGN.md</code> 為準，這一頁以圖例與實際元件展示。文字的大小另見<a href="/design/typography/">字級規範</a>。</p>
     </div>
   </header>
 
@@ -90,15 +76,6 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
         </table>
       </div>
 {%- endfor %}
-
-      <h3>字級與行高</h3>
-      <ul class="type-samples">
-{%- for token in tokens.fontSizes | reverse %}
-        <li><span style="font-size: var(--{{ token.name }})">柯青 Climus</span><code>--{{ token.name }}</code></li>
-{%- endfor %}
-      </ul>
-      {{ sizeTable("字級（px）", tokens.fontSizes) }}
-      {{ sizeTable("行高（px）", tokens.lineHeights) }}
 
       <h3>間距</h3>
       <ul class="spaces">
@@ -162,16 +139,19 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
       </article>
 
       <article class="component">
-        <h3>eraTCL 資訊塊</h3>
-        <p>用排版組成的作品名稱。上下兩行等寬，「開發中」的左緣是主斜線的角度，任何尺寸形狀都一樣。</p>
-        <div class="component-stage is-brand" inert>
-          <div class="hero-card">{{ cardContent(works.games[0]) }}</div>
+        <h3>首屏的入口</h3>
+        <p>帶有作品圖像的大型入口，圖像從 5:2 的斜邊露出。滑鼠移上時整片轉為石蕊紅，首屏的桌面同時對焦到對應的印樣。</p>
+        <div class="component-stage" inert>
+          <div class="hero-buttons">
+          {{ gameButton(works.games[0]) }}
+          {{ novelsButton(works.novels | onTable) }}
+          </div>
         </div>
       </article>
 
       <article class="component">
         <h3>按鈕</h3>
-        <p>黑底是主要動作，黑框是其他選擇。同一組裡只有一個主要動作。</p>
+        <p>帶有石蕊青色塊的是主要動作，石墨框是其他選擇，滑鼠移上時轉為石蕊紅。同一組裡只有一個主要動作。</p>
         <div class="component-stage" inert>
           <div class="contact">
             <div class="contact-actions">
@@ -186,7 +166,7 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
         <h3>入口</h3>
         <p>帶訪客到別的地方。箭頭往下是這一頁的其他段落，往右是另一頁。</p>
         <div class="component-stage" inert>
-          <div class="component-links links-inverse">
+          <div class="component-links links-outline">
             <a href="/#contact"><b>聯絡</b>{{ thinArrow("down") }}</a>
             <a href="/developer/"><b>開發技能</b>{{ thinArrow("right") }}</a>
           </div>

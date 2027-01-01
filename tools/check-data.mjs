@@ -1,6 +1,6 @@
-// 檢查 src/_data 的作品、個人資料、技能，以及封面圖檔。有問題時建置會失敗，錯的資料不會上線。
+// 檢查 src/_data 的作品、個人資料、技能、美術資產，以及圖檔。有問題時建置會失敗，錯的資料不會上線。
 // 建置時由 config/eleventy.config.js 執行
-import { readdir } from "node:fs/promises";
+import { access, readdir } from "node:fs/promises";
 import sharp from "sharp";
 
 const IMAGES = "src/assets/images";
@@ -16,6 +16,8 @@ const isHttps = (value) => URL.canParse(value) && new URL(value).protocol === "h
 const isTaglineLine = (value) =>
   Array.isArray(value) && value.length === 2 && isText(value[0]) && Number.isFinite(value[1]);
 
+const ID = [(value) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value), "小寫英文、數字、連字號"];
+
 // 每種資料有哪些欄位。[檢查, 應該是什麼]，名稱結尾的 ? 表示可省略。
 // 沒列在這裡的欄位也算錯：拼錯的選填欄位（例如 adult）不會有其他徵兆
 const TEXT = [isText, "文字，不可空白"];
@@ -26,7 +28,7 @@ const FACE = { zoom: [isPercent, "百分比"], x: [isPercent, "百分比"], y: [
 const COVER = { width: SIZE, height: SIZE, large: SIZE, alt: TEXT, "face?": FACE };
 const LINK = { label: TEXT, url: [isHttps, "https:// 開頭的網址"] };
 const WORK = {
-  id: [(value) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value), "小寫英文、數字、連字號"],
+  id: ID,
   title: TEXT,
   "lang?": TEXT,
   lines: TEXTS,
@@ -70,6 +72,25 @@ const SKILLS = {
   software: [{ zh: TEXT, en: TEXT, skills: [SKILL] }],
 };
 
+const PATHS = [isList((value) => /^\/[^\s]+$/.test(value)), "/ 開頭的路徑清單"];
+const ART_ITEM = {
+  id: ID,
+  "name?": TEXT,
+  "en?": TEXT,
+  "work?": TEXT,
+  status: [(value) => ["current", "legacy"].includes(value), "current 或 legacy"],
+  what: TEXT,
+  why: TEXT,
+  use: TEXT,
+  "usedIn?": TEXT,
+  "files?": PATHS,
+  "image?": TEXT,
+  "alt?": TEXT,
+  "source?": TEXT,
+  "download?": [isFlag, "true"],
+};
+const ART = [{ id: ID, zh: TEXT, en: TEXT, items: [ART_ITEM] }];
+
 // 規則有三種寫法：[函式, 說明] 檢查一個值，{…} 檢查物件的欄位，[{…}] 檢查清單裡的每一筆
 const checkShape = (value, rule, path) => {
   if (Array.isArray(rule) && typeof rule[0] === "function") {
@@ -104,12 +125,34 @@ const checkShape = (value, rule, path) => {
   ];
 };
 
+// 資產的編號不重複、每部作品剛好有一筆封面解說、其餘資產有名稱與出處
+const checkArtLinks = (art, works) => {
+  const items = art.flatMap((chapter) => chapter.items);
+  const ids = [...art, ...items].map(({ id }) => id);
+  const workIds = Object.values(works).flatMap((list) => list.map(({ id }) => id));
+  const coverIds = items.flatMap(({ work }) => work ?? []);
+  return [
+    ...ids.filter((id, i) => ids.indexOf(id) !== i).map((id) => `art 有兩筆的 id 都是 ${id}`),
+    ...coverIds
+      .filter((id, i) => !workIds.includes(id) || coverIds.indexOf(id) !== i)
+      .map((id) => `art 的 work: ${id} 不是作品的 id，或重複了`),
+    ...workIds.filter((id) => !coverIds.includes(id)).map((id) => `art 缺少作品 ${id} 的封面解說`),
+    ...items
+      .filter(({ work, name, files, source }) => !work && !(name && (files || source)))
+      .map(({ id }) => `art[${id}] 缺少 name，或 files 與 source 都沒有寫`),
+    ...items
+      .filter(({ image, alt }) => Boolean(image) !== Boolean(alt))
+      .map(({ id }) => `art[${id}] 的 image 與 alt 要一起寫`),
+  ];
+};
+
 // 回傳問題的清單，沒有問題就是空的
-export const checkData = ({ works, profile, skills }) => {
+export const checkData = ({ works, profile, skills, art }) => {
   const problems = [
     ...checkShape(works, { games: [GAME], novels: [NOVEL] }, "works"),
     ...checkShape(profile, PROFILE, "profile"),
     ...checkShape(skills, SKILLS, "skills"),
+    ...checkShape(art, ART, "art"),
   ];
   // 欄位不對時，下面的比較沒有意義
   if (problems.length) {
@@ -133,11 +176,14 @@ export const checkData = ({ works, profile, skills }) => {
     .forEach(({ id }) =>
       problems.push(`works.novels[${id}] 是成人作品，名冊不放封面，不要寫 face`),
     );
-  return problems;
+  return [...problems, ...checkArtLinks(art, works)];
 };
 
 // 封面的三種寬度。tools/cover.mjs 也用這一組
 export const getCoverWidths = ({ cover }) => [SMALL_WIDTH, cover.width, cover.large];
+
+// 首屏的桌面只放小說的印樣，成人作品不放
+export const hasPrint = (type, { adult }) => type === "novels" && !adult;
 
 // 封面都在、尺寸和資料相符，資料夾裡也沒有多餘的圖
 export const checkCovers = async (works) => {
@@ -159,7 +205,27 @@ export const checkCovers = async (works) => {
         }
       }
     }
+    for (const work of list.filter((item) => hasPrint(type, item))) {
+      const name = `${work.id}-print.webp`;
+      if (!files.delete(name)) {
+        problems.push(`${folder}/${name} 不存在，用 npm run cover 產生`);
+      }
+    }
     files.forEach((name) => problems.push(`${folder}/${name} 沒有作品使用`));
   }
   return problems;
+};
+
+// 資產的檔案都存在
+export const checkArt = async (art) => {
+  const paths = art
+    .flatMap(({ items }) => items)
+    .flatMap(({ files = [], image, source }) => [
+      ...[...files, image ?? []].flat().map((url) => `src${url}`),
+      ...(source ? [source] : []),
+    ]);
+  const results = await Promise.allSettled([...new Set(paths)].map((path) => access(path)));
+  return [...new Set(paths)]
+    .filter((_, i) => results[i].status === "rejected")
+    .map((path) => `art 的檔案 ${path} 不存在`);
 };

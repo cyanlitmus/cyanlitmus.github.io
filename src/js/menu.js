@@ -7,7 +7,7 @@ import {
 } from "./runtime.js";
 
 // ===== 手機頁首的選單：預設收起，點開後往下展開成軸 =====
-// 點選單外面或按 Esc 會收起。點連結時，等粉紅段在軸上滑到新的位置再收起。捲動不會收起，粉紅段跟著目前段落走
+// 點選單外面或按 Esc 會收起。點連結時，等青色段在軸上滑到新的位置再收起。捲動不會收起，青色段跟著目前段落走
 export const initMenu = () => {
   const button = document.querySelector(".nav-button");
   const panel = document.getElementById("nav-menu");
@@ -18,7 +18,7 @@ export const initMenu = () => {
   const list = panel.querySelector("ul");
   const isOpen = () => button.getAttribute("aria-expanded") === "true";
 
-  // 粉紅段的位置：對齊目前段落的文字。沒有目前段落時縮到最左邊
+  // 青色段的位置：對齊目前段落的文字。沒有目前段落時縮到最左邊
   const updateIndicator = () => {
     const current = panel.querySelector("[aria-current]");
     let x = 0;
@@ -43,8 +43,8 @@ export const initMenu = () => {
   addEventListener("resize", updateIndicator);
   updateIndicator();
 
-  // 展開：標頭的下緣線縮成按鈕那麼長 → 往兩側擴散 → 往下移，選單在線的上方露出來 → 粉紅段沿著軸長出來。
-  // 收起是展開的倒放：粉紅段縮回 → 線把選單帶回標頭 → 縮成按鈕那麼長 → 擴散回整條。
+  // 展開：標頭的下緣線縮成按鈕那麼長 → 往兩側擴散 → 往下移，選單在線的上方露出來 → 青色段沿著軸長出來。
+  // 收起是展開的倒放：青色段縮回 → 線把選單帶回標頭 → 縮成按鈕那麼長 → 擴散回整條。
   // 另外寫一組而不直接倒著播：展開時擴散和下移是重疊的，倒過來會在選單收完以前就切掉文字。
   // 還沒播完就反悔，從當下的位置折返
   const DURATION_MS = 420; // 展開、收起一樣長
@@ -143,7 +143,7 @@ export const initMenu = () => {
         { clipPath: "inset(0)", offset: 0.84 },
         { clipPath: "inset(0)" },
       ]),
-      // 粉紅段
+      // 青色段
       createAnimation(
         list,
         [
@@ -218,7 +218,7 @@ export const initMenu = () => {
     button.focus({ preventScroll: true });
   });
 
-  // 轉成導軌時收乾淨
+  // 轉成寬螢幕的導覽時收乾淨
   phoneQuery.addEventListener("change", () => {
     setOpen(false);
     hide();

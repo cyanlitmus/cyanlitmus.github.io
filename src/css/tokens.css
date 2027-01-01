@@ -1,7 +1,7 @@
 /* =========================================================
    全站的設計變數
    ---------------------------------------------------------
-   顏色、字級、行高、版面尺寸只在這裡定義，元件一律引用變數。準則見 docs/DESIGN.md
+   顏色、字級、行高、版面尺寸只在這裡定義，元件一律引用變數。準則見 docs/DESIGN.md，字級另見 docs/typography.md
    ========================================================= */
 
 :root {
@@ -9,31 +9,33 @@
      只說明是什麼顏色，數字越大越深。元件應該使用下面的語意顏色，
      標誌、鴿子、電波等圖像可以直接使用。不要在程式裡現場混色 */
   --palette-white: #ffffff; /* 純白 */
-  --palette-gray-10: #f4f3f6; /* 紙白：帶一點梅紫的冷灰白，讓封面白邊浮出來 */
+  --palette-gray-10: #f3f5f6; /* 紙白：冷灰白，讓封面白邊浮出來 */
   --palette-gray-20: #e8e6ed; /* 淡紫灰 */
   --palette-gray-30: #d3d1da; /* 細線灰 */
   --palette-gray-40: #b8b6c4; /* 霧灰 */
   --palette-gray-50: #9b98a6; /* 鴿灰 */
   --palette-gray-60: #66646f; /* 鋼灰 */
-  --palette-black: #000000; /* 黑 */
-  --palette-plum-70: #5a4e66; /* 暗梅紫 */
-  --palette-plum-80: #3d3249; /* 深梅紫：取自 eraTCL 主視覺 */
-  --palette-rose-50: #d4517e; /* 玫瑰粉 */
+  --palette-graphite: #14171a; /* 石墨 */
+  --palette-cyan-40: #1cc4dc; /* 石蕊青：信號，紙白上只能當色塊 */
+  --palette-rose-50: #f0416f; /* 石蕊紅：反應 */
+  --palette-indigo-70: #2f4a7d; /* 淺群青 */
+  --palette-indigo-80: #18325f; /* 群青：青與紅疊印的深色 */
+  --palette-plum-80: #3d3249; /* 梅紫：取自 eraTCL 主視覺，不作為色版 */
 
   /* ---------- 語意顏色：底色與面板 ---------- */
   --color-background: var(--palette-gray-10); /* 頁面 */
-  --color-background-inverse: var(--palette-black); /* 黑底的按鈕、欄名牌、頁尾 */
-  --color-background-brand: var(--palette-plum-80); /* 作品與情境的色面 */
-  --color-background-brand-subtle: var(--palette-plum-70); /* 未選取的稱號、名冊 hover、18+ 格 */
-  --color-background-accent: var(--palette-rose-50); /* 斜線、選取、hover、目前位置 */
-  --color-layer: var(--palette-white); /* 導軌、卡片、表格；深底上的白色方塊 */
-  --color-layer-hover: var(--palette-gray-30); /* 導軌選單的 hover */
+  --color-background-inverse: var(--palette-graphite); /* 黑底的按鈕、欄名牌、頁尾 */
+  --color-background-brand: var(--palette-indigo-80); /* 作品與情境的色面 */
+  --color-background-brand-subtle: var(--palette-indigo-70); /* 未選取的稱號、名冊 hover、18+ 格 */
+  --color-background-signal: var(--palette-cyan-40); /* 信號：主要動作、選取、目前位置、色版 */
+  --color-background-accent: var(--palette-rose-50); /* 反應：hover、按下、翻印的色版 */
+  --color-layer: var(--palette-white); /* 卡片、表格；深底上的白色方塊 */
   --color-layer-accent: var(--palette-gray-20); /* 程式碼與圖例 */
 
   /* ---------- 語意顏色：文字與圖示 ---------- */
-  --color-text-primary: var(--palette-black); /* 標題、內文 */
+  --color-text-primary: var(--palette-graphite); /* 標題、內文 */
   --color-text-secondary: var(--palette-gray-60); /* 說明、欄名 */
-  --color-text-brand: var(--palette-plum-80); /* 404 的大數字 */
+  --color-text-brand: var(--palette-indigo-80); /* 404 的大數字 */
   --color-text-accent: var(--palette-rose-50); /* 記號、箭頭、hover 的文字 */
   --color-text-inverse: var(--palette-white); /* 深底上的文字 */
   --color-text-inverse-secondary: var(--palette-gray-40); /* 深底上的說明、欄名 */
@@ -41,17 +43,22 @@
   /* ---------- 語意顏色：線與框 ---------- */
   --color-border-subtle: var(--palette-gray-30); /* 分隔線、裝飾圓 */
   --color-border-default: var(--palette-gray-60); /* 空的程度方塊 */
-  --color-border-strong: var(--palette-black); /* 結構線 */
+  --color-border-strong: var(--palette-graphite); /* 結構線 */
   --color-border-inverse: var(--palette-white); /* 深底上的結構線 */
-  --color-border-accent: var(--palette-rose-50); /* 主斜線、信箱的底線 */
-  --color-focus: var(--palette-rose-50); /* 鍵盤焦點 */
+  --color-border-signal: var(--palette-cyan-40); /* 主斜線 */
+  --color-border-accent: var(--palette-rose-50); /* 信箱的底線 */
+  --color-focus: var(--palette-graphite); /* 鍵盤焦點。深色面上的容器改成 --color-focus-inverse */
+  --color-focus-inverse: var(--palette-cyan-40); /* 深色面上的鍵盤焦點 */
 
   /* ---------- 字體 ---------- */
-  --font-family-cjk: "Noto Sans TC", "Archivo", "Noto Sans TC Fallback", system-ui, sans-serif;
-  --font-family-latin: "Archivo", "Noto Sans TC", "Archivo Fallback", system-ui, sans-serif;
+  --font-family-cjk:
+    "Noto Sans TC Core", "Noto Sans TC", "Archivo", "Noto Sans TC Fallback", system-ui, sans-serif;
+  --font-family-latin:
+    "Archivo", "Noto Sans TC Core", "Noto Sans TC", "Archivo Fallback", system-ui, sans-serif;
 
   /* ---------- 字級：三種畫面各一組，元件只引用變數 ----------
      手機（719px 以下）｜平板（720～1279px）｜桌機（1280px 以上）
+     數值同時列在 docs/typography.md，要一起改，建置時會核對。
      手機自成一套：內文以「一行 26 個字」反推字級，按鈕、選單、說明和內文同級；
      標籤只用在一行內排完的短字 */
   --font-size-label: 0.75rem; /* 12｜14｜14  標籤、欄名、圖說 */
@@ -74,9 +81,8 @@
   /* ---------- 版面 ---------- */
   --page-text-max-width: 36em; /* 段落寬度：每行最多 36 個字 */
   --page-column-gap: 1.5rem; /* 12 欄網格的欄距 */
-  --page-padding-inline: 20px; /* 內容到畫面（或導軌）的距離：20｜40｜48～104 */
-  --nav-width: 0px; /* 左側導軌的寬度：手機沒有｜64｜88 */
-  --nav-height: 58px; /* 手機頁首的高度；導軌版是 0 */
+  --page-padding-inline: 20px; /* 內容到畫面的距離：20｜40｜48～104 */
+  --nav-height: 58px; /* 頂部導覽的高度，含 2px 的下緣線：58｜64｜72 */
   --nav-button-width: 20px; /* 手機選單按鈕的寬度 */
   --back-to-top-width: 56px; /* 箭頭方塊：56｜64 */
   --section-min-height: calc(100svh - var(--nav-height)); /* 一屏：首頁每一段至少這麼高 */
@@ -95,7 +101,7 @@
 
   /* ---------- 圖層：會蓋過其他區段的東西才用。區段內部的前後順序用 -1～5 ---------- */
   --z-index-floating: 40; /* 回到頁首、電波的衝擊波 */
-  --z-index-nav: 50; /* 導軌、手機頁首 */
+  --z-index-nav: 50; /* 頂部導覽 */
   --z-index-overlay: 60; /* 鴿子：走過所有內容的前面 */
   --z-index-skip-link: 100; /* 跳到主要內容 */
 
@@ -107,7 +113,7 @@
   --easing-decelerate: cubic-bezier(0.3, 0.7, 0.3, 1); /* 一開始就快、慢慢停下：電波、放開後彈回 */
   --easing-accelerate: cubic-bezier(0.5, 0, 0.8, 0.6); /* 越來越快：離開畫面 */
 
-  /* 主斜線的斜率是 5:2（和 CL 標誌的天線相同）：高度 × .4 ＝ 水平位移，skewX(-21.8deg) */
+  /* 主斜線的斜率是 5:2（和 CL 標誌的斜豎相同）：高度 × .4 ＝ 水平位移，skewX(-21.8deg) */
 }
 
 @media (min-width: 720px) {
@@ -121,10 +127,9 @@
     --line-height-body: 1.75rem;
     --line-height-body-large: 2rem;
     --page-padding-inline: 40px;
-    --nav-width: 64px;
-    --nav-height: 0px;
+    --nav-height: 64px;
     --back-to-top-width: 64px;
-    --section-min-height: max(620px, 100svh);
+    --section-min-height: max(620px, 100svh - var(--nav-height));
   }
 }
 
@@ -138,13 +143,13 @@
     --line-height-body-small: 1.75rem;
     --line-height-body: 2rem;
     --page-padding-inline: clamp(48px, 4.2vw, 104px);
-    --nav-width: 88px;
+    --nav-height: 72px;
   }
 }
 
 /* 矮螢幕筆電 */
 @media (min-width: 1280px) and (max-height: 600px) {
   :root {
-    --section-min-height: max(560px, 100svh);
+    --section-min-height: max(560px, 100svh - var(--nav-height));
   }
 }
