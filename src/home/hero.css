@@ -14,9 +14,7 @@
 
 /* ---------- 版面 ---------- */
 .hero {
-  --hero-padding-inline: max(var(--page-padding-inline), (100cqw - 190svh) / 2);
-
-  /* 入口的大小由高度決定，寬度、字級、切角都跟著它。尺寸表在 docs/DESIGN.md「首屏入口的尺寸」，要一起改 */
+  /* 入口的大小由高度決定，寬度、字級、切角都跟著它。尺寸表在 docs/typography.md「首屏的入口」，要一起改 */
   --hero-button-height: clamp(76px, min(9cqw, 14svh), 132px);
   --hero-column-width: clamp(17rem, min(20cqw + 100px, var(--hero-button-height) * 3.4), 27rem);
   position: relative;
@@ -43,7 +41,14 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  font-size: min(1svh, 0.66cqw);
+
+  /* 最後一項用在小視窗：入口右側剩下的寬度要放得下印樣到人物，人物才不會被右緣切掉 */
+  font-size: min(
+    1svh,
+    0.66cqw,
+    (100cqw - var(--page-padding-inline) - max(var(--hero-column-width), 20rem) - var(--space-16)) /
+      92
+  );
 }
 
 .hero-scene * {
@@ -57,7 +62,7 @@
   /* 平時在構圖的位置。視窗窄到印樣會碰到名字和入口時，整張桌面往右讓 */
   left: max(
     50% + 22em,
-    var(--hero-padding-inline) + max(var(--hero-column-width), 20rem) + var(--space-16) +
+    var(--page-padding-inline) + max(var(--hero-column-width), 20rem) + var(--space-16) +
       var(--hero-table-clearance)
   );
   top: 57%;
@@ -387,7 +392,7 @@
   grid-template: "name name" auto "subtitle label" auto / auto 1fr;
   align-items: center;
   column-gap: clamp(14px, 1.8cqw, 28px);
-  padding-inline: var(--hero-padding-inline);
+  padding-inline: var(--page-padding-inline);
 }
 
 .hero-title h1 {
@@ -462,7 +467,7 @@
   display: grid;
   gap: var(--space-8);
   width: var(--hero-column-width);
-  margin: clamp(18px, 3.6svh, 36px) var(--hero-padding-inline) 0;
+  margin: clamp(18px, 3.6svh, 36px) var(--page-padding-inline) 0;
 }
 
 .hero-button {
@@ -790,7 +795,7 @@ html:not(.js) .hero-pause-button {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-8);
   width: var(--hero-column-width);
-  margin: var(--space-8) var(--hero-padding-inline) var(--space-16);
+  margin: var(--space-8) var(--page-padding-inline) var(--space-16);
 }
 
 .hero-hidden-links[hidden] {
@@ -893,7 +898,7 @@ html:not(.js) .hero-pause-button {
 /* 超寬：封面放大，往兩側拉開 */
 @media (min-aspect-ratio: 7/3) {
   .hero-table {
-    --hero-table-clearance: 70em;
+    --hero-table-clearance: 91em;
   }
 
   .hero-figure {
@@ -901,21 +906,21 @@ html:not(.js) .hero-pause-button {
   }
 
   .hero-print-novel-1 {
-    --hero-print-position-x: -45;
+    --hero-print-position-x: -59;
     --hero-print-position-y: -20;
     --hero-print-rotation: 9deg;
     --hero-print-scale: 1.2;
   }
 
   .hero-print-novel-2 {
-    --hero-print-position-x: -1;
+    --hero-print-position-x: -8;
     --hero-print-position-y: -31;
     --hero-print-rotation: 1deg;
     --hero-print-scale: 1.1;
   }
 
   .hero-print-novel-3 {
-    --hero-print-position-x: -13;
+    --hero-print-position-x: -25;
     --hero-print-position-y: 23;
     --hero-print-rotation: 14deg;
     --hero-print-scale: 1.05;
@@ -928,7 +933,7 @@ html:not(.js) .hero-pause-button {
   }
 
   .is-games-focused .hero-print-novel-1 {
-    --hero-print-position-x: -46;
+    --hero-print-position-x: -58;
     --hero-print-position-y: -25;
     --hero-print-rotation: 8deg;
     --hero-print-scale: 1.1;
@@ -984,7 +989,6 @@ html:not(.js) .hero-pause-button {
 /* 橫拿的手機：縮小名字與留白，入口維持可以按的大小 */
 @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
   .hero {
-    --hero-padding-inline: var(--page-padding-inline);
     grid-template-rows: 4px auto auto 1fr;
     min-height: max(340px, 100svh);
   }
@@ -1069,9 +1073,8 @@ html:not(.js) .hero-pause-button {
 /* 直式：名字在上、桌面在中、入口在下 */
 @media (max-aspect-ratio: 1/1) {
   .hero {
-    --hero-padding-inline: var(--page-padding-inline);
     --hero-button-height: clamp(80px, 13svh, 120px);
-    --hero-column-width: calc(100cqw - 2 * var(--hero-padding-inline));
+    --hero-column-width: calc(100cqw - 2 * var(--page-padding-inline));
     grid-template: auto minmax(12rem, 1fr) auto auto / 100%;
   }
 
@@ -1088,7 +1091,7 @@ html:not(.js) .hero-pause-button {
   .hero-table {
     left: 56%;
     top: 50em;
-    font-size: min(1.3cqw, 100cqh / 84);
+    font-size: min(1.3cqw, 100cqh / 92);
   }
 
   .hero-title {
@@ -1119,7 +1122,7 @@ html:not(.js) .hero-pause-button {
     grid-area: 1 / 1;
     justify-self: end;
     position: static;
-    margin-right: calc(var(--hero-padding-inline) - 12px);
+    margin-right: calc(var(--page-padding-inline) - 12px);
     background: none;
     color: var(--color-text-secondary);
   }
