@@ -1377,12 +1377,8 @@ html:not(.js) .hero-pause-button {
 }
 
 /* 手機：人物的上緣接在標籤下方，下緣站在入口上，右緣對齊頁面邊距（入口的右端）。
-   小說的印樣在左側互相交疊，都留在畫面內。兩個入口並排成一列 */
+   小說的印樣在左側互相交疊，都留在畫面內。入口透明，並排成一列，直接放在桌面上 */
 @media (max-aspect-ratio: 1/1) and (max-width: 719px) {
-  .hero {
-    --hero-button-height: clamp(52px, min(9.5svh, 17.5cqw), 88px);
-  }
-
   .hero-table {
     left: calc(100% - var(--page-padding-inline) - 23em); /* 23em 是桌面的原點到人物的右緣 */
     font-size: min(1.9cqw, 100cqh / 79);
@@ -1405,7 +1401,7 @@ html:not(.js) .hero-pause-button {
   }
 
   .hero-print-novel-1 {
-    --hero-print-position-x: -24;
+    --hero-print-position-x: -22;
     --hero-print-position-y: -25;
     --hero-print-scale: 0.78;
   }
@@ -1417,7 +1413,7 @@ html:not(.js) .hero-pause-button {
   }
 
   .hero-print-novel-3 {
-    --hero-print-position-x: -22;
+    --hero-print-position-x: -20;
     --hero-print-position-y: -3;
     --hero-print-scale: 0.72;
   }
@@ -1454,12 +1450,12 @@ html:not(.js) .hero-pause-button {
   }
 
   .is-novels-focused .hero-print-novel-1 {
-    --hero-print-position-x: -19;
+    --hero-print-position-x: -16;
     --hero-print-position-y: -28;
   }
 
   .is-novels-focused .hero-print-novel-2 {
-    --hero-print-position-x: 16;
+    --hero-print-position-x: 14;
     --hero-print-position-y: -31;
   }
 
@@ -1468,56 +1464,117 @@ html:not(.js) .hero-pause-button {
     --hero-print-position-y: 3;
   }
 
+  /* 入口是透明的，後面不能有圖像：遊戲的印樣收到小說後方，人物退到畫面外 */
   .is-novels-focused .hero-print-game {
-    --hero-print-position-y: 60;
+    --hero-print-position-x: 14;
+    --hero-print-position-y: -6;
+    --hero-print-scale: 0.7;
   }
 
   .is-novels-focused .hero-figure {
-    translate: 0 66em;
+    translate: 0 calc(80em + 10rem); /* 80em 是人物的頂端到入口的上緣，10rem 容納入口與隱藏的入口 */
   }
 
-  /* 一列的寬度和內文相同 */
+  /* 入口：沒有底色和圖像，上緣一條橫線，兩格合計與內文同寬。字級和間距跟著視窗的寬度，320px 寬時仍排在一列 */
   .hero-buttons {
-    --hero-button-secondary-height: var(--hero-button-height);
-    grid-template-columns: 5fr 4fr;
+    --hero-button-font-size: clamp(1.4375rem, 7.2cqw, 2rem); /* eraTCL 的字級 */
+    grid-template-columns: 5fr 3fr;
+    gap: clamp(12px, 4cqw, 20px);
     width: calc(100% - 2 * var(--page-padding-inline));
   }
 
-  .hero-button-text {
-    padding-left: calc(var(--hero-button-height) * 0.18);
+  .hero-button {
+    border-top: 2px solid var(--color-border-strong);
+    transition: border-color var(--duration-fast);
+  }
+
+  .hero-button .hero-button-face {
+    display: block;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    background: none;
+    color: var(--color-text-primary);
+  }
+
+  .hero-button :is(.hero-button-image, .hero-button-note) {
+    display: none;
+  }
+
+  .hero-button .hero-button-text {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 4px;
+    min-height: 48px;
+    padding-left: 0;
+  }
+
+  .hero-button .hero-button-text svg {
+    order: 1;
+    width: 16px;
+    margin: 0 0 0 auto;
+    color: inherit;
+  }
+
+  /* 拆開外層，狀態與箭頭才能和作品名排在同一列 */
+  .hero-button-game small {
+    display: contents;
   }
 
   .hero-button-game strong {
-    font-size: calc(var(--hero-button-height) * 0.35);
+    order: -1;
+    font-weight: 800;
+    font-size: var(--hero-button-font-size);
+    line-height: 0.7;
+    letter-spacing: -0.02em;
+  }
+
+  /* 開發狀態和 eraTCL 的大寫等高，左緣 5:2 */
+  .hero-button-game b {
+    --hero-button-badge-height: calc(var(--hero-button-font-size) * 0.72);
+    display: grid;
+    place-items: center;
+    height: var(--hero-button-badge-height);
+    padding-inline: calc(var(--hero-button-badge-height) * 0.6) 6px;
+    clip-path: polygon(calc(var(--hero-button-badge-height) * 0.4) 0, 100% 0, 100% 100%, 0 100%);
+    background: var(--color-background-signal);
+    font-size: max(0.75rem, var(--hero-button-font-size) * 0.45);
+    line-height: 1;
+    transition: background var(--duration-fast);
+  }
+
+  /* 分類已經由作品名與狀態表達，只留給讀屏器 */
+  .hero-button-game small span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 
   .hero-button-novels strong {
-    font-size: calc(var(--hero-button-height) * 0.3);
+    flex: 1;
+    font-size: calc(var(--hero-button-font-size) * 0.8);
   }
 
-  .hero-button-novels svg {
-    width: calc(var(--hero-button-height) * 0.24);
+  /* 對焦：橫線與狀態的色塊轉為石蕊紅，箭頭往下（共用的規則） */
+  .is-games-focused .hero-button-game,
+  .is-novels-focused .hero-button-novels {
+    border-color: var(--color-border-accent);
   }
 
-  .hero-button-note {
-    display: none;
+  .is-games-focused .hero-button-game b {
+    background: var(--color-background-accent);
   }
 
-  .hero-button .hero-button-image {
-    margin-left: 0;
-  }
-
-  /* 只放得下一張臉 */
-  .hero-button-novels .hero-button-image {
-    width: calc(var(--hero-button-height) * 1.06);
-  }
-
-  .hero-button-novels .hero-button-image span:first-child {
-    clip-path: polygon(calc(var(--hero-button-height) * 0.4) 0, 100% 0, 100% 100%, 0 100%);
-  }
-
-  .hero-button-novels .hero-button-image span + span {
-    display: none;
+  :is(
+      .is-games-focused .hero-button-game,
+      .is-novels-focused .hero-button-novels,
+      html:not(.js) .hero-button:hover
+    )
+    .hero-button-face {
+    background: none;
   }
 
   /* 打開隱藏的入口時，接在作品入口下面 */
