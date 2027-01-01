@@ -20,7 +20,7 @@
   --palette-rose-50: #f0416f; /* 石蕊紅：反應 */
   --palette-indigo-70: #2f4a7d; /* 淺群青 */
   --palette-indigo-80: #18325f; /* 群青：青與紅疊印的深色 */
-  --palette-plum-80: #3d3249; /* 梅紫：保留，暫不使用 */
+  --palette-plum-80: #3d3249; /* 梅紫：首屏的深色色版，取自 eraTCL 主視覺 */
 
   /* ---------- 語意顏色：底色與面板 ---------- */
   --color-background: var(--palette-gray-10); /* 頁面 */
