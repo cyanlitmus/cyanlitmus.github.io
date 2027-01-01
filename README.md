@@ -52,7 +52,8 @@ git checkout develop && git merge master && git push origin develop
 | `/` | `src/index.html` | 首頁：遊戲、小說、關於、聯絡 |
 | `/developer/` | `src/developer/` | 開發技能、語言、學歷與經歷 |
 | `/design/` | `src/design/` | 設計準則的實例（未公開連結） |
-| `/logo/` | `src/logo/` | 標誌設計稿（未公開連結） |
+| `/art/` | `src/art/` | 美術資產集：標誌規範、主視覺、封面與圖形的解說（未公開連結） |
+| `/logo/` | `src/logo/` | 轉址至 `/art/#logo` |
 | 404 | `src/404.html` | 錯誤頁面 |
 
 標示「未公開連結」的頁面已設定 `noindex`，主站亦不提供公開連結。

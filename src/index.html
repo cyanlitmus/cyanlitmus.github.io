@@ -10,6 +10,7 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
 scripts: ["/home/home.js"]
 ---
 {% from "partials/hero.njk" import thickArrow, thinArrow, cardContent %}
+{% from "partials/signal-logo.njk" import signalLogo %}
 {% from "partials/works.njk" import tabsCount, workImage, tabs %}
 {#- 用寬螢幕首屏的條件：共四處，要一起改，位置列在 hero.css 的「切換」 -#}
 {%- set wide = "(min-width: 1280px) and (min-aspect-ratio: 3/2)" -%}
@@ -83,8 +84,8 @@ scripts: ["/home/home.js"]
       </div>
 
       <!-- 隱藏開關打開後才出現（hero.js）。連點的目標標了 data-click-target -->
-      <nav class="hero-hidden-links links-inverse" aria-label="標誌與設計規範" hidden>
-        <a href="/logo/"><b>標誌</b>{{ thinArrow("right") }}</a>
+      <nav class="hero-hidden-links links-inverse" aria-label="美術資產與設計規範" hidden>
+        <a href="/art/"><b>美術資產</b>{{ thinArrow("right") }}</a>
         <a href="/design/"><b>設計規範</b>{{ thinArrow("right") }}</a>
       </nav>
     </section>
@@ -189,7 +190,7 @@ scripts: ["/home/home.js"]
            每次一道、粗細和速度不一、長按蓄力、每 10 次大招、50～450 宇宙回話、每 100 次充能、第 500 次宇宙的回答（見 signal.js） -->
       <div class="signal">
         <span class="signal-count" lang="en" aria-hidden="true"></span>
-        {% include "partials/signal-logo.njk" %}
+        {{ signalLogo("signal") }}
         <p class="signal-tagline"><span>「</span>在世界末日前<br>向宇宙發送<br>愛的信號吧！」</p>
         <p class="signal-reply" role="status"></p>
         <button class="signal-button" type="button">向宇宙發射愛的電波</button>

@@ -3,7 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
 import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
-import { checkCovers, checkData } from "../tools/check-data.mjs";
+import { checkArt, checkCovers, checkData } from "../tools/check-data.mjs";
 
 // 加上修改時間：預覽時改了資料，才不會讀到 Node 記住的舊版本
 const readData = async (name) => {
@@ -26,7 +26,7 @@ const getDependencies = (entries) => {
 };
 
 export default function (eleventyConfig) {
-  // 不需要處理的靜態檔案，原樣複製，網址就是 src/ 底下的路徑，例如 src/logo/logo.css → /logo/logo.css
+  // 不需要處理的靜態檔案，原樣複製，網址就是 src/ 底下的路徑，例如 src/art/art.css → /art/art.css
   eleventyConfig.addPassthroughCopy("src/assets");
   eleventyConfig.addPassthroughCopy("src/favicon.*");
   // 各資料夾裡的 CSS、JS、圖。[a-z]* 只取字母開頭的資料夾：底線開頭的 _data、_includes 是建置用的，不公開
@@ -62,12 +62,12 @@ export default function (eleventyConfig) {
 
   // 資料寫錯就讓建置失敗，不會部署
   eleventyConfig.on("eleventy.before", async () => {
-    const [works, profile, skills] = await Promise.all(
-      ["works", "profile", "skills"].map(readData),
+    const [works, profile, skills, art] = await Promise.all(
+      ["works", "profile", "skills", "art"].map(readData),
     );
-    const problems = checkData({ works, profile, skills });
+    const problems = checkData({ works, profile, skills, art });
     if (!problems.length) {
-      problems.push(...(await checkCovers(works)));
+      problems.push(...(await checkCovers(works)), ...(await checkArt(art)));
     }
     if (problems.length) {
       throw new Error(`資料有 ${problems.length} 個問題：\n  ${problems.join("\n  ")}`);

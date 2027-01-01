@@ -1,0 +1,439 @@
+/* =========================================================
+   美術資產集（/art/）
+   ---------------------------------------------------------
+   頁面標題、段名、表格在 css/docs.css，eraTCL 標題組在 home/hero.css。
+   組合標誌（.art-lockup）是標誌本身的比例，不套字級階梯
+   ========================================================= */
+
+/* 需要 JS 的操作，沒有 JS 時不顯示 */
+html:not(.js) .is-scripted {
+  display: none;
+}
+
+/* ---------- 狀態切換 ---------- */
+.art-filter {
+  display: flex;
+  gap: var(--space-8);
+  margin-top: var(--space-24);
+}
+
+.art-filter button {
+  min-width: 96px;
+  height: 44px;
+  padding: 0 var(--space-16);
+  box-shadow: inset 0 0 0 2px var(--color-border-strong);
+  font-weight: 700;
+  font-size: var(--font-size-body-small);
+}
+
+.art-filter button[aria-pressed="true"] {
+  background: var(--color-background-signal);
+  box-shadow: inset 0 -4px 0 var(--color-border-strong);
+}
+
+.art-filter button:hover {
+  background: var(--color-background-accent);
+}
+
+/* ---------- 一項資產 ---------- */
+.art-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-40) var(--space-24);
+}
+
+.art-item {
+  min-width: 0;
+  scroll-margin-top: calc(var(--nav-height) + var(--space-24));
+}
+
+.art-item[hidden] {
+  display: none;
+}
+
+.art-preview {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  padding: var(--space-24);
+  overflow: hidden;
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-layer);
+  container-type: inline-size;
+}
+
+.art-preview img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+}
+
+/* 固定高度的預覽區：圖片依高度縮放 */
+.art-item .art-preview > img:not(.art-icon) {
+  position: relative;
+  height: 100%;
+  object-fit: contain;
+}
+
+.art-preview.is-figure-plum,
+.art-preview.is-graphite {
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+}
+
+.art-preview.is-figure-plum {
+  background: var(--palette-plum-80);
+}
+
+.art-preview.is-eratcl-lockup,
+.art-preview.is-indigo {
+  background: var(--color-background-brand);
+  color: var(--color-text-inverse);
+}
+
+.art-adult {
+  font: 800 var(--font-size-heading) / 1 var(--font-family-latin);
+  color: var(--color-text-secondary);
+}
+
+.art-item-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-4) var(--space-8);
+  margin-top: var(--space-16);
+}
+
+.art-item-header h3 {
+  font-weight: 900;
+  font-size: var(--font-size-body-large);
+  line-height: var(--line-height-body-large);
+}
+
+.art-item-header span,
+.art-colorway figcaption span {
+  font: 600 var(--font-size-label) / var(--line-height-label) var(--font-family-latin);
+  color: var(--color-text-secondary);
+}
+
+.art-item-status {
+  padding: 0 var(--space-8);
+  background: var(--color-background-inverse);
+  color: var(--color-text-inverse);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+
+.art-item-notes {
+  display: grid;
+  gap: var(--space-8);
+  margin-top: var(--space-12);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
+}
+
+.art-item-notes div {
+  display: grid;
+  grid-template-columns: 4em minmax(0, 1fr);
+}
+
+.art-item-notes dt {
+  font-weight: 700;
+}
+
+.art-item-notes dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.art-item-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4) var(--space-16);
+  margin: var(--space-12) 0 0;
+  padding: 0;
+  list-style: none;
+  font: 600 var(--font-size-label) / var(--space-24) var(--font-family-latin);
+  color: var(--color-text-secondary);
+}
+
+/* ---------- 下載 ---------- */
+.art-downloads {
+  display: flex;
+  gap: var(--space-8);
+}
+
+html:not(.js) .art-downloads {
+  display: none;
+}
+
+.art-downloads button {
+  min-width: 52px;
+  height: 32px;
+  padding: 0 var(--space-12);
+  box-shadow: inset 0 0 0 2px var(--color-border-strong);
+  font: 700 var(--font-size-label) / 1 var(--font-family-latin);
+  color: var(--color-text-primary);
+}
+
+.art-downloads button:hover {
+  background: var(--color-background-accent);
+  box-shadow: none;
+}
+
+/* ---------- 預覽圖 ---------- */
+.art-mark {
+  width: 50cqw;
+}
+
+.art-preview .logo {
+  display: block;
+  color: inherit;
+}
+
+.art-preview.is-reaction {
+  --logo-wave-color: var(--palette-rose-50);
+}
+
+.art-preview.is-mono {
+  --logo-wave-color: var(--palette-graphite);
+}
+
+.art-preview.is-reversed {
+  --logo-wave-color: var(--palette-white);
+}
+
+.art-preview .hero-card {
+  --hero-card-font-size: 4.6cqw;
+}
+
+.art-antenna {
+  width: 52cqw;
+}
+
+.art-antenna svg {
+  display: block;
+}
+
+.art-antenna .logo-wedge {
+  fill: var(--palette-rose-50);
+}
+
+.art-icons {
+  display: grid;
+  grid-template-columns: repeat(4, 32px);
+  gap: var(--space-32);
+}
+
+.art-icons svg {
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+}
+
+.art-icons svg[viewBox="0 0 24 24"] {
+  stroke-width: 4;
+}
+
+.art-slant {
+  width: 70cqw;
+  font: 700 7px var(--font-family-latin);
+  text-anchor: middle;
+}
+
+.art-slant-face {
+  fill: var(--color-background-signal);
+}
+
+.art-slant-guide {
+  fill: none;
+  stroke: var(--color-border-strong);
+  stroke-width: 0.8;
+}
+
+.art-circles {
+  width: 52cqw;
+  fill: none;
+  stroke: var(--color-border-subtle);
+  stroke-width: 2;
+}
+
+/* ---------- 標誌規範 ---------- */
+.art-subtitle {
+  margin: var(--space-48) 0 var(--space-16);
+  font-weight: 900;
+  font-size: var(--font-size-body);
+}
+
+.sec-title + .art-subtitle {
+  margin-top: 0;
+}
+
+.art-construction {
+  display: grid;
+  gap: var(--space-32);
+  align-items: center;
+}
+
+@media (min-width: 1280px) {
+  .art-construction {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.art-construction-figure {
+  overflow-x: auto;
+  padding: var(--space-16);
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-layer);
+}
+
+/* 圖中的字要有 12px：窄螢幕不縮小，改在框內橫向捲動 */
+.art-construction-figure svg {
+  display: block;
+  width: 100%;
+  min-width: 450px;
+}
+
+.art-steps {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+  padding-left: 1.5em;
+  list-style: decimal;
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
+  color: var(--color-text-secondary);
+}
+
+.art-steps b {
+  color: var(--color-text-primary);
+}
+
+.art-steps li > b:first-child {
+  margin-right: 0.6em;
+}
+
+.art-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-16);
+  margin: var(--space-24) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+
+.art-swatches i {
+  display: block;
+  width: 96px;
+  height: 56px;
+  margin-bottom: var(--space-4);
+  border: 2px solid var(--color-border-strong);
+}
+
+.art-swatches span {
+  display: block;
+  color: var(--color-text-secondary);
+}
+
+.art-colorways,
+.art-lockups {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: var(--space-24);
+}
+
+.art-colorway {
+  margin: 0;
+}
+
+.art-colorway figcaption {
+  margin-top: var(--space-12);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
+}
+
+.art-colorway p {
+  margin: 0 0 var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.art-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-24) var(--space-32);
+  padding: var(--space-24);
+  border: 2px solid var(--color-border-strong);
+  background: var(--color-layer);
+}
+
+.art-sizes figure {
+  margin: 0;
+  font-size: var(--font-size-label);
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+.art-sizes .logo {
+  display: block;
+  width: var(--art-size);
+  margin: 0 auto var(--space-8);
+}
+
+/* ---------- 組合標誌：尺寸隨所在的框縮放 ---------- */
+.art-lockup {
+  display: flex;
+  align-items: center;
+  gap: 5cqw;
+  line-height: 1;
+}
+
+.art-lockup .logo {
+  flex: none;
+  width: 32cqw;
+}
+
+.art-lockup.is-vertical {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3cqw;
+}
+
+.art-lockup.is-vertical .logo {
+  width: 26cqw;
+}
+
+.art-lockup-text > span {
+  display: block;
+}
+
+.art-lockup-cjk {
+  font-weight: 900;
+  font-size: 15cqw;
+  letter-spacing: 0.02em;
+}
+
+.art-lockup-latin {
+  margin-top: 0.25em;
+  font: 800 13.6cqw / 0.85 var(--font-family-latin);
+  font-variation-settings: "wdth" 62;
+  letter-spacing: -0.01em;
+}
+
+/* 12px 是全站最小的字 */
+.art-lockup-caption {
+  margin-top: 0.9em;
+  padding-top: 0.6em;
+  border-top: 2px solid currentColor;
+  font: 600 max(12px, 3.6cqw) / 1 var(--font-family-latin);
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}

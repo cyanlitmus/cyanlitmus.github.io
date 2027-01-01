@@ -1,0 +1,197 @@
+---
+layout: layouts/base.njk
+permalink: /art/
+title: "美術資產集 ｜ 柯青 Climus"
+robots: "noindex, nofollow"
+bodyId: top
+bodyClass: page-art
+toTop: true
+menu:
+  - { id: identity, zh: 標識 }
+  - { id: logo, zh: 標誌規範 }
+  - { id: visual, zh: 主視覺 }
+  - { id: covers, zh: 封面 }
+  - { id: graphics, zh: 圖形 }
+styles: ["/home/hero.css", "/css/docs.css", "/art/art.css"]
+scripts: ["/art/art.js"]
+---
+{# 隱藏頁面：不放進導覽、sitemap 或 robots.txt。資產與解說在 _data/art.js，預覽圖在 partials/art-previews.njk #}
+{% from "partials/logo.njk" import logo, logoShapes %}
+{% from "partials/art-previews.njk" import artPreview, lockup %}
+
+{#- 標誌的下載按鈕：檔案由 logo-export.js 產生，沒有 JS 時不顯示 -#}
+{%- macro downloads(variant, colorway) -%}
+<span class="art-downloads is-scripted"><button type="button" data-variant="{{ variant }}" data-colorway="{{ colorway }}">SVG</button><button type="button" data-variant="{{ variant }}" data-colorway="{{ colorway }}" data-png-size="1024">PNG</button></span>
+{%- endmacro -%}
+
+{#- 一項資產。work 是封面對應的作品，folder 是它的圖檔資料夾 -#}
+{%- macro artItem(item, work, folder) -%}
+{%- set image = "/assets/images/" + folder + "/" + work.id + "-" + work.cover.width + ".webp" if work else item.image -%}
+      <article class="art-item" id="{{ item.id }}" data-status="{{ item.status }}">
+        <div class="art-preview is-{{ item.id }}">
+{%- if work and work.adult %}
+          <b class="art-adult" lang="en">18+</b>
+{%- elif work %}
+          <img src="{{ image | v }}" width="{{ work.cover.width }}" height="{{ work.cover.height }}" alt="{{ work.cover.alt }}" loading="lazy" decoding="async">
+{%- elif item.image %}
+          <img src="{{ item.image | v }}" width="{{ artFiles[item.image].width }}" height="{{ artFiles[item.image].height }}" alt="{{ item.alt }}" loading="lazy" decoding="async">
+{%- else %}
+          {{ artPreview(item, works) }}
+{%- endif %}
+        </div>
+        <header class="art-item-header">
+          <h3{% if work.lang %} lang="{{ work.lang }}"{% endif %}>{{ work.title if work else item.name }}</h3>
+{%- if item.en %}<span lang="en">{{ item.en }}</span>{% endif %}
+{%- if item.status == "legacy" %}<b class="art-item-status">舊版</b>{% endif %}
+        </header>
+        <dl class="art-item-notes">
+          <div><dt>是什麼</dt><dd>{{ item.what }}</dd></div>
+          <div><dt>為什麼</dt><dd>{{ item.why }}</dd></div>
+          <div><dt>怎麼用</dt><dd>{{ item.use }}</dd></div>
+{%- if item.usedIn or work %}
+          <div><dt>用在</dt><dd>{{ item.usedIn or ("首頁的遊戲" if folder == "games" else "首頁的小說") }}</dd></div>
+{%- endif %}
+        </dl>
+{%- if item.id == "logo-mark" %}
+        <p class="art-item-files"><a href="#logo">標誌規範與下載</a></p>
+{%- elif item.id == "logo-icon" %}
+        <div class="art-item-files">{{ downloads("icon", "graphite") }}</div>
+{%- endif %}
+{%- if work or item.files %}
+        <ul class="art-item-files">
+{%- for path in ([image] if work else item.files) %}
+          <li>{% if item.download %}<a href="{{ path }}" download>{{ artFiles[path].label }}</a>{% else %}{{ artFiles[path].label }}{% endif %}</li>
+{%- endfor %}
+        </ul>
+{%- endif %}
+      </article>
+{%- endmacro %}
+
+  <header class="top">
+    <div class="container">
+      <h1>美術資產集<span lang="en">CLIMUS — ART ASSETS</span></h1>
+      <p>網站使用的標誌、主視覺、封面與圖形，以及每一項的由來與用法。色票、字級與元件見<a href="/design/">設計規範</a>。<br>著作權為柯青 Climus 所有，未經同意不得使用。</p>
+      <div class="art-filter is-scripted" role="group" aria-label="依狀態顯示">
+{%- for status in [{ id: "current", zh: "現行" }, { id: "legacy", zh: "舊版" }] %}
+{%- set count = 0 %}{% for chapter in art %}{% for item in chapter.items %}{% if item.status == status.id %}{% set count = count + 1 %}{% endif %}{% endfor %}{% endfor %}
+        <button type="button" aria-pressed="false" data-filter="{{ status.id }}">{{ status.zh }} {{ count }}</button>
+{%- endfor %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+{%- for chapter in art %}
+    <section id="{{ chapter.id }}" data-chapter>
+      <div class="sec-title"><h2>{{ chapter.zh }}<span lang="en">{{ chapter.en }}</span></h2></div>
+      <div class="art-list">
+{%- for item in chapter.items %}
+{%- if item.work %}
+{%- for folder, list in works %}{% for work in list %}{% if work.id == item.work %}
+{{ artItem(item, work, folder) }}
+{%- endif %}{% endfor %}{% endfor %}
+{%- else %}
+{{ artItem(item) }}
+{%- endif %}
+{%- endfor %}
+      </div>
+    </section>
+{%- if chapter.id == "identity" %}
+
+    <!-- ===== CL 標誌規範 ===== -->
+    <section id="logo" data-status="current">
+      <div class="sec-title"><h2>標誌規範<span lang="en">Logo guidelines</span></h2></div>
+
+      <h3 class="art-subtitle">構成規則</h3>
+      <div class="art-construction">
+        <div class="art-construction-figure" tabindex="0" role="region" aria-label="CL 標誌構成圖">
+          <svg viewBox="-14 -12 126 112" role="img" aria-label="CL 標誌構成圖">
+            <g stroke="var(--palette-gray-40)" stroke-width=".3" fill="none" stroke-dasharray="1.4 1.4">
+              <circle cx="45.82" cy="48.46" r="44.46"/><circle cx="45.82" cy="48.46" r="28.67"/><circle cx="45.82" cy="48.46" r="20.67"/>
+            </g>
+            {{ logoShapes() }}
+            <g stroke="var(--palette-rose-50)" stroke-width=".35" fill="none" stroke-dasharray="1.6 1">
+              <path d="M-4 4H108M-4 88H108M20.7 100L65.5 -12"/>
+            </g>
+            <circle cx="45.82" cy="48.46" r="1" fill="var(--palette-rose-50)"/>
+            <g font-family="Archivo, 'Noto Sans TC', sans-serif" font-size="3.4" font-weight="600" fill="var(--palette-graphite)">
+              <text x="86" y="2.4">頂線 y = 4</text><text x="86" y="93">底線 y = 88</text>
+              <text x="68" y="-6">5:2（68.2°）</text>
+              <text x="78" y="44">O (45.8, 48.5)</text>
+              <path d="M77 43L47.5 48.2" stroke="var(--palette-rose-50)" stroke-width=".35"/>
+            </g>
+          </svg>
+        </div>
+        <div>
+          <ol class="art-steps">
+            <li><b>L</b>頂線到底線高 <code>84</code>。斜豎的斜率為 <code>5:2</code>，水平寬 <code>17</code>；橫畫厚 <code>17</code>，末端同為 5:2。</li>
+            <li><b>切線</b>斜豎左緣往左平移 <code>4.5</code>（水平距離），圓版的右側到此為止。</li>
+            <li><b>圓</b>圓心在斜豎的左緣上，同時滿足兩個條件：<b>上緣對齊頂線</b>，<b>與切線相交的下方尖角對齊底線</b>。由此得到 O = (45.8, 48.5)、半徑 <code>44.46</code>。</li>
+            <li><b>外環</b>寬度等於斜豎的實際厚度：<code>17 × cos 21.8° ≈ 15.78</code>。</li>
+            <li><b>核心</b>與外環相隔 <code>8</code>，半徑 <code>20.67</code>。</li>
+            <li><b>角</b>全部為直角或尖角，不使用圓角。</li>
+          </ol>
+          <ul class="art-swatches">
+{%- for name in ["cyan-40", "graphite", "rose-50", "gray-10"] %}{% for token in tokens.palette %}{% if token.name == "palette-" + name %}
+            <li><i style="background: var(--{{ token.name }})"></i><b>{{ token.title }}</b><span>{{ token.value | upper }}</span></li>
+{%- endif %}{% endfor %}{% endfor %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="tables">
+        <table>
+          <caption>使用規範</caption>
+          <tbody>
+            <tr><th>留白</th><td>四周至少一個斜豎的寬度（17）</td></tr>
+            <tr><th>最小尺寸</th><td>16px。所有尺寸使用同一個圖形</td></tr>
+            <tr><th>不要</th><td>拉長變形、旋轉、填滿空隙、把 C 補成完整的圓、平時使用紅色的電波</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="art-subtitle">配色</h3>
+      <div class="art-colorways">
+        <figure class="art-colorway">
+          <div class="art-preview"><div class="art-mark">{{ logo() }}</div></div>
+          <figcaption><b>主案</b> <span lang="en">Primary</span><p>淺色底的標準用法。</p>{{ downloads("logo", "primary") }}</figcaption>
+        </figure>
+        <figure class="art-colorway">
+          <div class="art-preview is-graphite"><div class="art-mark">{{ logo() }}</div></div>
+          <figcaption><b>石墨底</b> <span lang="en">On graphite</span><p>深色底的標準用法，也用於網站圖示。</p>{{ downloads("logo", "graphite") }}</figcaption>
+        </figure>
+        <figure class="art-colorway">
+          <div class="art-preview is-indigo"><div class="art-mark">{{ logo() }}</div></div>
+          <figcaption><b>群青底</b> <span lang="en">On indigo</span><p>放在群青色版上時使用。</p>{{ downloads("logo", "indigo") }}</figcaption>
+        </figure>
+        <figure class="art-colorway">
+          <div class="art-preview is-reaction"><div class="art-mark">{{ logo() }}</div></div>
+          <figcaption><b>反應</b> <span lang="en">Reaction</span><p>只用於滑鼠移上與按下，不作為靜態標誌。</p>{{ downloads("logo", "reaction") }}</figcaption>
+        </figure>
+        <figure class="art-colorway">
+          <div class="art-preview is-mono"><div class="art-mark">{{ logo() }}</div></div>
+          <figcaption><b>單色黑</b> <span lang="en">Mono</span><p>印刷、印章。</p>{{ downloads("logo", "mono") }}</figcaption>
+        </figure>
+        <figure class="art-colorway">
+          <div class="art-preview is-graphite is-reversed"><div class="art-mark">{{ logo() }}</div></div>
+          <figcaption><b>反白</b> <span lang="en">Reversed</span><p>深色底的單色印刷。</p>{{ downloads("logo", "reversed") }}</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="art-subtitle">組合標誌</h3>
+      <div class="art-lockups">
+        <div class="art-preview">{{ lockup("horizontal", "CYANLITMUS") }}</div>
+        <div class="art-preview">{{ lockup("vertical") }}</div>
+        <div class="art-preview is-indigo">{{ lockup("horizontal", "INDIE GAMES · FICTION") }}</div>
+      </div>
+
+      <h3 class="art-subtitle">尺寸測試</h3>
+      <div class="art-sizes">
+{%- for size in [16, 24, 32, 48, 64, 96, 128] %}
+        <figure style="--art-size: {{ size }}px">{{ logo() }}<figcaption>{{ size }}px</figcaption></figure>
+{%- endfor %}
+      </div>
+    </section>
+{%- endif %}
+{%- endfor %}
+  </main>
