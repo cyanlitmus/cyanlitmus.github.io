@@ -20,9 +20,9 @@ scripts: ["/home/home.js"]
       <!-- 印樣攤在傾斜的桌面上，人物立在前方。印樣是入口的捷徑，只給滑鼠與觸控；鍵盤與讀屏器使用下面的入口 -->
       <div class="hero-scene">
         <div class="hero-table">
+          <div class="hero-desk" aria-hidden="true"></div>
+          <div class="hero-waves" aria-hidden="true"><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg><svg class="hero-wave" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/></svg></div>
           <div class="hero-plane" aria-hidden="true">
-            <div class="hero-grid"></div>
-            <svg class="hero-waves" viewBox="0 0 300 300"><circle cx="150" cy="150" r="149"/><circle cx="150" cy="150" r="149"/><circle cx="150" cy="150" r="149"/><circle cx="150" cy="150" r="149"/></svg>
             <div class="hero-giant" lang="en">Climus</div>
             <svg class="hero-mark" viewBox="0 0 98 98"><defs><pattern id="hero-mark-dots" width="1.7" height="1.7" patternUnits="userSpaceOnUse"><circle cx=".85" cy=".85" r=".63"/></pattern><clipPath id="hero-mark-shape">{{ logoShapes() }}</clipPath></defs><rect width="98" height="98" fill="url(#hero-mark-dots)" clip-path="url(#hero-mark-shape)"/></svg>
 {%- for w in tableNovels %}

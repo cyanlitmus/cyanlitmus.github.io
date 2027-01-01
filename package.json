@@ -16,6 +16,7 @@
     "test:legacy": "node --test tests/legacy/data.mjs && node tests/legacy/spec.mjs",
     "cover": "node tools/cover.mjs",
     "halftone": "node tools/halftone.mjs",
+    "desk": "node tools/desk.mjs",
     "fonts": "node tools/fonts.mjs"
   },
   "devDependencies": {
