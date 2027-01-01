@@ -485,6 +485,12 @@
   transition-delay: 0s;
 }
 
+/* 名字與入口各自固定一張圖層。否則會和後方的印樣共用，對焦與捲動時圖層增減，文字要跟著重畫，可能短暫消失 */
+.hero-title,
+.hero-buttons {
+  will-change: transform;
+}
+
 .is-novels-focused .hero-print-field {
   filter: grayscale(1);
 }
