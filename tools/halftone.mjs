@@ -1,23 +1,12 @@
 // 把圖片翻印成單色網點。輸出只有「有墨」與「透明」兩種像素，顏色由 CSS 的 mask 決定
 //
-// npm run halftone   由首屏的人物圖產生網點版和失焦版，會覆蓋同名的檔案
+// npm run halftone   由首屏的人物圖產生網點版，會覆蓋同名的檔案
 import { writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 
 const FIGURE = "src/assets/images/eraTCL-hero.webp";
 const FIGURE_PRINT = "src/assets/images/eraTCL-hero-print.webp";
-
-// 人物的失焦版，對焦小說時使用，灰階。事先做好，瀏覽器就不必即時計算模糊。
-// BLUR 是模糊的半徑，單位是場景的 em。人物寬 38em，四周各加 2em 給暈開的邊緣，和 src/home/hero.css 的 .hero-figure 相同
-const FIGURE_WIDTH = 38;
-const BLUR_MARGIN = 2;
-const FIGURE_BLURRED = "src/assets/images/eraTCL-hero-blurred.webp";
-const BLURRED_WIDTH = 300;
-const BLUR = 0.3;
-
-// 和 CSS 的 grayscale(1) 相同的係數
-const GRAYSCALE = Array(3).fill([0.2126, 0.7152, 0.0722]);
 
 // 網線 45 度，全站一致。cellSize 是網點的間距（px），gain 是墨量的倍率
 const makeHalftone = async (source, { width, cellSize, gain }) => {
@@ -46,33 +35,8 @@ const makeHalftone = async (source, { width, cellSize, gain }) => {
     .toBuffer();
 };
 
-const makeBlurred = async (source) => {
-  const pixelsPerEm = BLURRED_WIDTH / (FIGURE_WIDTH + BLUR_MARGIN * 2);
-  const margin = Math.round(BLUR_MARGIN * pixelsPerEm);
-  const padded = await sharp(source)
-    .resize({ width: BLURRED_WIDTH - margin * 2 })
-    .extend({
-      top: margin,
-      bottom: margin,
-      left: margin,
-      right: margin,
-      background: { r: 0, g: 0, b: 0, alpha: 0 },
-    })
-    .png()
-    .toBuffer();
-  return sharp(padded)
-    .blur(BLUR * pixelsPerEm)
-    .recomb(GRAYSCALE)
-    .webp({ quality: 80, alphaQuality: 60 })
-    .toBuffer();
-};
-
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   const print = await makeHalftone(FIGURE, { width: 1086, cellSize: 11, gain: 1.1 });
   await writeFile(FIGURE_PRINT, print);
   console.log(`${FIGURE_PRINT}  ${Math.round(print.length / 1024)} KB`);
-
-  const blurred = await makeBlurred(FIGURE);
-  await writeFile(FIGURE_BLURRED, blurred);
-  console.log(`${FIGURE_BLURRED}  ${Math.round(blurred.length / 1024)} KB`);
 }
