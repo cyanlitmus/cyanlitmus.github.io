@@ -1,6 +1,7 @@
 // Eleventy 設定：把 src/ 的頁面套上共用的頁首、頁尾，輸出到 _site/。路徑都從專案根目錄算起
 import { createHash } from "node:crypto";
 import { readFileSync, statSync } from "node:fs";
+import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
 import { checkCovers, checkData } from "../tools/check-data.mjs";
 
@@ -9,6 +10,19 @@ const readData = async (name) => {
   const path = `src/_data/${name}.js`;
   const url = `${pathToFileURL(path)}?v=${statSync(path).mtimeMs}`;
   return (await import(url)).default;
+};
+
+// 進入點直接與間接匯入的模組，用網站根目錄的路徑表示，不含進入點本身
+const getDependencies = (entries) => {
+  const found = new Set(entries);
+  // 走訪時加入的項目也會走到
+  for (const url of found) {
+    const source = readFileSync(`src${url}`, "utf8");
+    for (const [, specifier] of source.matchAll(/^(?:import|\}) .*?from "(\.[^"]+)";$/gm)) {
+      found.add(posix.join(posix.dirname(url), specifier));
+    }
+  }
+  return [...found].filter((url) => !entries.includes(url));
 };
 
 export default function (eleventyConfig) {
@@ -21,7 +35,7 @@ export default function (eleventyConfig) {
   // 快取版本號：依檔案內容自動產生，例如 /css/style.css?v=3f9a1c2e
   // 內容沒變，網址就不變；內容一改，訪客的瀏覽器就會抓新檔，不必再手動改 ?v=
   const hashes = new Map();
-  eleventyConfig.addFilter("v", (url) => {
+  const addVersion = (url) => {
     if (!hashes.has(url)) {
       const hash = createHash("sha256")
         .update(readFileSync(`src${url}`))
@@ -30,10 +44,19 @@ export default function (eleventyConfig) {
       hashes.set(url, hash);
     }
     return `${url}?v=${hashes.get(url)}`;
-  });
+  };
+  eleventyConfig.addFilter("v", addVersion);
+
+  // import 的路徑不能帶版本號，由 import map 對應。沒有它，模組更新後訪客可能拿到新舊混用的版本
+  eleventyConfig.addFilter("dependencies", getDependencies);
+  eleventyConfig.addFilter("importMap", (urls) =>
+    JSON.stringify({ imports: Object.fromEntries(urls.map((url) => [url, addVersion(url)])) }),
+  );
+
   // 預覽時改了 CSS/JS 要重算
-  // 設計規範頁的數值表來自 tokens.css，預覽時改了要重新產生
+  // 設計規範頁的內容來自這兩個檔案，預覽時改了要重新產生
   eleventyConfig.addWatchTarget("src/css/tokens.css");
+  eleventyConfig.addWatchTarget("docs/DESIGN.md");
 
   eleventyConfig.on("eleventy.before", () => hashes.clear());
 

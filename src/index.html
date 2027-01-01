@@ -7,19 +7,19 @@ ogDescription: "遊戲程式／敘事設計 ｜ Game programming / Narrative des
 ogType: website
 toTop: true
 styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css", "/home/contact.css"]
-scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", "/home/contact.js", "/home/signal.js", "/home/pigeon.js"]
+scripts: ["/home/home.js"]
 ---
 {% from "partials/logo.njk" import logo %}
 {% from "partials/hero.njk" import thickArrow, thinArrow, cardContent %}
 {% from "partials/works.njk" import tabsCount, workImage, tabs %}
-{#- 用寬螢幕封面的條件：共四處，要一起改，位置列在 hero.css 的「切換」 -#}
+{#- 用寬螢幕首屏的條件：共四處，要一起改，位置列在 hero.css 的「切換」 -#}
 {%- set wide = "(min-width: 1280px) and (min-aspect-ratio: 3/2)" -%}
-{#- 1×1 的透明圖：給沒顯示的那種封面用，瀏覽器才不會下載兩張主視覺 -#}
+{#- 1×1 的透明圖：給沒顯示的那種首屏用，瀏覽器才不會下載兩張主視覺 -#}
 {%- set blank = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" -%}
   <main id="main">
     <!-- ===== 首屏 ===== -->
     <section class="hero" id="top">
-      <!-- 寬螢幕的封面。兩種封面同時只顯示一種（條件是上面的 wide），圖片也只下載顯示的那一張 -->
+      <!-- 寬螢幕的首屏。兩種首屏同時只顯示一種（條件是上面的 wide），圖片也只下載顯示的那一張 -->
       <div class="hero-wide">
         <div class="hero-panel" aria-hidden="true"></div>
         <div class="hero-slash" aria-hidden="true"></div>
@@ -54,7 +54,7 @@ scripts: ["/home/hero.js", "/home/works.js", "/home/about.js", "/home/home.js", 
         </nav>
       </div>
 
-      <!-- 窄螢幕的封面：手機、平板、接近正方形的視窗 -->
+      <!-- 窄螢幕的首屏：手機、平板、接近正方形的視窗 -->
       <div class="hero-compact">
         <h1 class="hero-compact-title"><span class="hero-compact-title-cjk" data-click-target="title">柯青</span> <span class="hero-compact-title-latin" lang="en">Climus</span></h1>
         <div class="hero-compact-content">

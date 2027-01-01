@@ -13,8 +13,7 @@
     "build": "eleventy --config=config/eleventy.config.js",
     "format": "prettier --write \"src/**/*.{css,js}\" \"{config,tools,tests}/*.{js,mjs}\"",
     "lint": "prettier --check \"src/**/*.{css,js}\" \"{config,tools,tests}/*.{js,mjs}\" && stylelint \"src/**/*.css\"",
-    "test": "npm run test:data && node tests/spec.mjs",
-    "test:data": "node --test tests/data.mjs",
+    "test:legacy": "node --test tests/legacy/data.mjs && node tests/legacy/spec.mjs",
     "cover": "node tools/cover.mjs"
   },
   "devDependencies": {

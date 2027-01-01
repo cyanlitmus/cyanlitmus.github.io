@@ -17,9 +17,14 @@
 {% endif %}
 {% include "partials/footer.njk" %}
 
-  <script src="{{ '/js/site.js' | v }}"></script>
-{%- for src in scripts %}
-  <script src="{{ src | v }}"></script>
+{%- set entries = ["/js/site.js"].concat(scripts or []) %}
+{%- set modules = entries | dependencies %}
+  <script type="importmap">{{ modules | importMap | safe }}</script>
+{%- for href in modules %}
+  <link rel="modulepreload" href="{{ href | v }}">
+{%- endfor %}
+{%- for src in entries %}
+  <script type="module" src="{{ src | v }}"></script>
 {%- endfor %}
 </body>
 </html>

@@ -1,11 +1,11 @@
 /* =========================================================
-   首頁的封面（首屏）
+   首頁的首屏
    ---------------------------------------------------------
    變數在 tokens.css，導覽在 site.css；main 容器和共用的 @keyframes 在 home.css；行為在 hero.js。
-   兩種封面同時只顯示一種，都在 .hero 裡：
+   兩種首屏同時只顯示一種，都在 .hero 裡：
      .hero-wide  寬螢幕：寬 1280px 以上，而且寬高比 3:2 以上。斜線把畫面切成兩面
      .hero-compact  其他所有畫面：名字在上，左邊是入口、右邊是人物，留白包在外圍
-   這個條件寫在本檔的「切換」和 index.html 的 wide，改的時候兩邊要一起改。
+   這個條件用在四處，列在本檔的「切換」。
 
    目錄：共用 → 寬螢幕 → 資訊塊 → 窄螢幕 → 黑底按鈕 → 隱藏的入口 → 切換 → 入場動畫
    ========================================================= */
@@ -19,7 +19,7 @@
   min-height: var(--section-min-height);
 }
 
-/* 名字。--hero-title-font-size：一個中文字的大小，兩種封面各自計算。
+/* 名字。--hero-title-font-size：一個中文字的大小，兩種首屏各自計算。
    Climus 放大到 1.3 倍字身，大寫高度和「柯」相同；行高壓到 .74，再用負下距補掉基線到盒底的空隙，字底才會坐在地平線上 */
 .hero-title-cjk,
 .hero-compact-title-cjk {
@@ -426,7 +426,7 @@
 }
 
 /* ---------- eraTCL 資訊塊 ----------
-   裝飾字，兩種封面共用。寬 16.4em，內部全用 em，整塊只隨 --hero-card-font-size 縮放，任何尺寸形狀都一樣。
+   裝飾字，兩種首屏共用。寬 16.4em，內部全用 em，整塊只隨 --hero-card-font-size 縮放，任何尺寸形狀都一樣。
    上下兩行等寬；「開發中」和 eraTCL 的大寫等高，左緣是主斜線的 5:2。--hero-card-title-font-size-ratio：eraTCL 的字級（em） */
 .hero-card {
   --hero-card-title-font-size-ratio: 3.02;
@@ -489,7 +489,7 @@
    寬度用容器查詢，看的是扣掉導軌後的內容寬。一列的高度＝一個中文字（--hero-title-font-size），「柯青」直排貫穿兩列。
    839px 以下：左欄入口、右欄人物，兩個看不見的方塊並排，人物越過第一條線往上長
    840px 以上：入口排在名字下面的面板裡，人物在右側窄柱
-   封面撐滿一屏，多出來的高度上下分成 2:3，整組略高於正中央 */
+   撐滿一屏，多出來的高度上下分成 2:3，整組略高於正中央 */
 .hero::before,
 .hero::after {
   content: "";
@@ -1047,7 +1047,7 @@
 }
 
 /* ---------- 切換 ----------
-   預設是窄螢幕的封面，符合條件才換成寬螢幕的。
+   預設是窄螢幕的首屏，符合條件才換成寬螢幕的。
    條件 (min-width: 1280px) and (min-aspect-ratio: 3/2) 共四處，要一起改（CSS 的媒體查詢不能用變數）：
      這裡、下方「入場動畫」的 --animation-duration、home.css 的 --animation-duration、index.html 的 wide */
 @media (min-width: 1280px) and (min-aspect-ratio: 3/2) {
@@ -1105,12 +1105,13 @@
    <html> 上的狀態（hero-intro.njk、hero.js 加上）：
      is-back     從別頁回來，播快版
      is-in       訪客點按或按 Tab，立刻完成
-     is-held     封面不在畫面上，先暫停 */
+     is-held     首屏不在畫面上，先暫停 */
 /* stylelint-disable-next-line no-duplicate-selectors -- 動畫的設定集中放在這一節 */
 .hero {
   --animation-duration: 1s;
 }
 
+/* 條件共四處，列在 hero.css 的「切換」 */
 @media (min-width: 1280px) and (min-aspect-ratio: 3/2) {
   .hero {
     --animation-duration: 1.3s;

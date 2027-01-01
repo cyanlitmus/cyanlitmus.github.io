@@ -22,7 +22,7 @@ const COLORS = {
 };
 
 // 取出標誌的圖形，把 CSS 變數與 currentColor 換成指定的顏色
-function getSymbolMarkup(id, { foreground, wedge }) {
+const getSymbolMarkup = (id, { foreground, wedge }) => {
   const symbolElement = document.getElementById("m-" + id);
   const clone = symbolElement.cloneNode(true);
   // 用 style 掛 --logo-wedge-color 的元素：粉色楔形（填色；有描邊寬度的也一起描邊，圓角靠描邊做出來）
@@ -38,10 +38,10 @@ function getSymbolMarkup(id, { foreground, wedge }) {
     body: clone.innerHTML.replaceAll("currentColor", foreground),
     viewBox: symbolElement.getAttribute("viewBox"),
   };
-}
+};
 
 // variant：標誌（cl、cl-bold）或成品（icon、avatar）。colorway：COLORS 的配色，成品的配色固定
-function buildSVG(variant, colorway) {
+const buildSVG = (variant, colorway) => {
   if (variant === "icon") {
     // 小尺寸版；位置對齊 16px 像素格（平台上緣第 10 像素、圓環左緣第 1 像素）
     const symbol = getSymbolMarkup("cl-bold", COLORS.mono); // 單色黑：網站 favicon 用的配色
@@ -69,15 +69,15 @@ function buildSVG(variant, colorway) {
     viewBoxHeight + padding * 2,
   ];
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${left} ${top} ${width} ${height}"><rect x="${left}" y="${top}" width="${width}" height="${height}" fill="${colors.background}"/>${symbol.body}</svg>`;
-}
+};
 
-function download(blob, name) {
+const download = (blob, name) => {
   const link = document.createElement("a");
   link.href = URL.createObjectURL(blob);
   link.download = name;
   link.click();
   setTimeout(() => URL.revokeObjectURL(link.href), 1000);
-}
+};
 
 document.querySelectorAll(".dl button").forEach((button) => {
   button.addEventListener("click", () => {

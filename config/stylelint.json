@@ -1,6 +1,7 @@
 {
   "extends": "stylelint-config-standard",
   "ignoreFiles": ["_site/**"],
+  "reportDescriptionlessDisables": true,
   "rules": {
     "at-rule-empty-line-before": [
       "always",
@@ -73,7 +74,7 @@
         "/^(?:min|max)-aspect-ratio$/": ["1/1", "3/2", "2/1", "7/3"]
       },
       {
-        "message": "切換值只用固定的幾個，列在 CLAUDE.md「命名與寫法」的斷點；元件內部用 @container main"
+        "message": "Breakpoint 只用 docs/DESIGN.md「切換版面」列出的數值；元件內部用 @container main"
       }
     ],
     "custom-property-pattern": [
