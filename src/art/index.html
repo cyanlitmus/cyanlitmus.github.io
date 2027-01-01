@@ -70,7 +70,7 @@ scripts: ["/art/art.js"]
   <header class="top">
     <div class="container">
       <h1>美術資產集<span lang="en">CLIMUS — ART ASSETS</span></h1>
-      <p>網站使用的標誌、主視覺、封面與圖形，以及每一項的由來與用法。色票、字級與元件見<a href="/design/">設計規範</a>。<br>著作權為柯青 Climus 所有，未經同意不得使用。</p>
+      <p>網站使用的標誌、主視覺、封面與圖形，以及每一項的由來與用法。色票與元件見<a href="/design/">設計規範</a>，文字的大小見<a href="/design/typography/">字級規範</a>。<br>著作權為柯青 Climus 所有，未經同意不得使用。</p>
       <div class="art-filter is-scripted" role="group" aria-label="依狀態顯示">
 {%- for status in [{ id: "current", zh: "現行" }, { id: "legacy", zh: "舊版" }] %}
 {%- set count = 0 %}{% for chapter in art %}{% for item in chapter.items %}{% if item.status == status.id %}{% set count = count + 1 %}{% endif %}{% endfor %}{% endfor %}

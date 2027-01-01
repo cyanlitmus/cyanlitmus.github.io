@@ -1,0 +1,63 @@
+---
+layout: layouts/base.njk
+permalink: /design/typography/
+title: "字級規範 — 柯青 Climus"
+robots: "noindex, nofollow"
+bodyId: top
+bodyClass: page-design
+toTop: true
+menu:
+  - { id: section-1, zh: 級別 }
+  - { id: section-2, zh: 行高 }
+  - { id: section-3, zh: 級別以外 }
+  - { id: section-4, zh: 首屏的入口 }
+styles: ["/css/components.css", "/css/docs.css", "/design/design.css"]
+---
+{# 內容由 _data/typography.js 讀 docs/typography.md 產生，這裡只加上級別的樣張。
+   隱藏頁面：由 /design/ 連到這裡，不要加進 sitemap 或 robots.txt #}
+{%- macro inline(text) -%}
+{{ text | escape | replace(r/`([^`]+)`/g, "<code>$1</code>") | safe }}
+{%- endmacro %}
+  <header class="top">
+    <div class="container">
+      <h1>字級規範<span lang="en">CLIMUS — TYPOGRAPHY</span></h1>
+      <p>全站文字的大小，以及大小隨文字決定的首屏入口。以 <code>docs/typography.md</code> 為準，其他準則見<a href="/design/">設計規範</a>。</p>
+    </div>
+  </header>
+
+  <main class="container" id="main">
+{%- for section in typography.sections %}
+    <section id="section-{{ loop.index }}">
+      <div class="sec-title"><h2>{{ section.title }}</h2></div>
+{%- for block in section.blocks %}
+{%- if block.type == "text" %}
+      <p class="section-intro">{{ inline(block.text) }}</p>
+{%- elif block.type == "list" %}
+      <ul class="concept-list">
+{%- for item in block.items %}
+        <li>{{ inline(item) }}</li>
+{%- endfor %}
+      </ul>
+{%- else %}
+      <div class="tables" tabindex="0" role="region" aria-label="{{ section.title }}：{{ block.head[0] }}">
+        <table>
+          <thead><tr>{% for cell in block.head %}<th scope="col">{{ cell }}</th>{% endfor %}</tr></thead>
+          <tbody>
+{%- for row in block.rows %}
+            <tr>{% for cell in row %}{% if loop.first %}<th scope="row">{{ inline(cell) }}</th>{% else %}<td>{{ inline(cell) }}</td>{% endif %}{% endfor %}</tr>
+{%- endfor %}
+          </tbody>
+        </table>
+      </div>
+{%- endif %}
+{%- endfor %}
+{%- if loop.first %}
+      <ul class="type-samples">
+{%- for token in tokens.fontSizes | reverse %}
+        <li><span style="font-size: var(--{{ token.name }})">柯青 Climus</span><code>--{{ token.name }}</code></li>
+{%- endfor %}
+      </ul>
+{%- endif %}
+    </section>
+{%- endfor %}
+  </main>

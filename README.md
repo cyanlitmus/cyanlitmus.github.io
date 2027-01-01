@@ -23,6 +23,7 @@ npm run halftone  # 由人物圖產生首屏的網點版
 | 更新作品、個人資料或新增頁面 | [內容維護](docs/content.md) |
 | 修改樣式、腳本或模板 | [開發規範](CONTRIBUTING.md) |
 | 設計或調整畫面 | [設計準則](docs/DESIGN.md)。實例為 `/design/`，以開發伺服器開啟 |
+| 調整文字或首屏入口的大小 | [字級規範](docs/typography.md)。實例為 `/design/typography/` |
 
 ## 分支與部署
 
@@ -53,6 +54,7 @@ git checkout develop && git merge master && git push origin develop
 | `/` | `src/index.html` | 首頁：遊戲、小說、關於、聯絡 |
 | `/developer/` | `src/developer/` | 開發技能、語言、學歷與經歷 |
 | `/design/` | `src/design/` | 設計準則的實例（未公開連結） |
+| `/design/typography/` | `src/design/typography.html` | 字級規範的實例（未公開連結） |
 | `/art/` | `src/art/` | 美術資產集：標誌規範、主視覺、封面與圖形的解說（未公開連結） |
 | `/logo/` | `src/logo/` | 轉址至 `/art/#logo` |
 | 404 | `src/404.html` | 錯誤頁面 |

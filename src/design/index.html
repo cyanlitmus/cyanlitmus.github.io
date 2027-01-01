@@ -23,24 +23,10 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
 <i class="swatch" style="background: {{ value }}"></i>{{ name }}
 {%- endmacro -%}
 
-{#- 三種畫面各一個數值的表 -#}
-{%- macro sizeTable(caption, list) -%}
-<div class="tables" tabindex="0" role="region" aria-label="{{ caption }}">
-        <table>
-          <caption>{{ caption }}</caption>
-          <thead><tr><th scope="col">變數</th><th scope="col">手機</th><th scope="col">平板</th><th scope="col">桌機</th>{% if list[0].note %}<th scope="col">用途</th>{% endif %}</tr></thead>
-          <tbody>
-{%- for token in list %}
-            <tr><th scope="row"><code>--{{ token.name }}</code></th>{% for size in token.pixels %}<td>{{ size }}</td>{% endfor %}{% if list[0].note %}<td>{{ token.note }}</td>{% endif %}</tr>
-{%- endfor %}
-          </tbody>
-        </table>
-      </div>
-{%- endmacro %}
   <header class="top">
     <div class="container">
       <h1>設計規範<span lang="en">CLIMUS — DESIGN GUIDELINES</span></h1>
-      <p>說明設計這個網站時要遵循的概念，用來幫助判斷，不規定每個元件的尺寸、數量與順序。準則以 <code>docs/DESIGN.md</code> 為準，這一頁以圖例與實際元件展示。</p>
+      <p>說明設計這個網站時要遵循的概念，用來幫助判斷，不規定每個元件的尺寸、數量與順序。準則以 <code>docs/DESIGN.md</code> 為準，這一頁以圖例與實際元件展示。文字的大小另見<a href="/design/typography/">字級規範</a>。</p>
     </div>
   </header>
 
@@ -90,15 +76,6 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
         </table>
       </div>
 {%- endfor %}
-
-      <h3>字級與行高</h3>
-      <ul class="type-samples">
-{%- for token in tokens.fontSizes | reverse %}
-        <li><span style="font-size: var(--{{ token.name }})">柯青 Climus</span><code>--{{ token.name }}</code></li>
-{%- endfor %}
-      </ul>
-      {{ sizeTable("字級（px）", tokens.fontSizes) }}
-      {{ sizeTable("行高（px）", tokens.lineHeights) }}
 
       <h3>間距</h3>
       <ul class="spaces">

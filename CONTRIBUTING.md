@@ -1,6 +1,6 @@
 # 開發規範
 
-[專案首頁](README.md) · [設計準則](docs/DESIGN.md) · [內容維護](docs/content.md)
+[專案首頁](README.md) · [設計準則](docs/DESIGN.md) · [字級規範](docs/typography.md) · [內容維護](docs/content.md)
 
 本文件約束整個專案的架構、樣式、腳本與品質標準，適用於所有頁面。視覺與互動設計由[設計準則](docs/DESIGN.md)定義，本文件只約束實作方式。
 
