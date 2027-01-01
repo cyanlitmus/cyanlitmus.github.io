@@ -30,11 +30,17 @@
   isolation: isolate;
 }
 
-/* 停在頁首時導覽列透明，捲動或打開選單後恢復底色（is-scrolled 由 hero.js 加上） */
+/* 停在頁首時導覽列透明，捲動或打開選單後恢復底色（is-scrolled 由 hero.js 加上）。手機保留底線 */
 .js .nav:has(+ main > .hero):not(.is-scrolled, .is-open) {
   border-color: transparent;
   background: none;
 }
+@media (min-width: 720px) {
+  .js .nav:has(+ main > .hero):not(.is-scrolled, .is-open) {
+    border-color: transparent;
+  }
+}
+
 
 /* ---------- 桌面 ----------
    場景裡的長度都用 em，整個場景只隨 .hero-scene（直式是 .hero-table）的字級縮放。
