@@ -44,8 +44,8 @@
 }
 
 .contact-copy-button {
-  background: var(--color-background-inverse);
-  color: var(--color-text-inverse);
+  background: var(--color-background-signal);
+  color: var(--color-text-primary);
   font-weight: 700;
 }
 
@@ -220,7 +220,7 @@
   background: var(--color-background-brand);
 }
 
-/* 宇宙的回答（第 500 次）：聯絡區換成深梅紫底，之後不會變回去 */
+/* 宇宙的回答（第 500 次）：聯絡區換成群青底，之後不會變回去 */
 .contact-overlay {
   position: absolute;
   inset: 0;
@@ -230,6 +230,7 @@
 }
 
 .contact.is-answered {
+  --color-focus: var(--color-focus-inverse);
   color: var(--color-text-inverse);
   transition: color var(--duration-moderate);
 }

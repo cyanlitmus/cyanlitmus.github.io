@@ -29,8 +29,7 @@ html {
 /* 網頁字型下載完成前的替代字型：上下留白調成和正式字型相同，換字型時版面才不會跳動 */
 @font-face {
   font-family: "Noto Sans TC Fallback";
-  src:
-    local("Noto Sans CJK TC"), local("Microsoft JhengHei"), local("PingFang TC"), local("Arial");
+  src: local("Noto Sans CJK TC"), local("Microsoft JhengHei"), local("PingFang TC"), local("Arial");
   ascent-override: 116%;
   descent-override: 28.8%;
   line-gap-override: 0%;
@@ -178,7 +177,7 @@ main:not(.container) {
 /* ---------- 導覽 ----------
    720px 以上：固定在左側的導軌；手機：黏在頂端的一列，左邊是名字，選單預設收起。
    點開後標頭往下展開，下緣的黑線移下去變成軸線，每一段立在軸上。
-   目前位置用玫瑰粉標示：導軌是左緣的記號，手機是軸線上的一段 */
+   目前位置用石蕊青標示：導軌是左緣的記號，手機是軸線上的一段 */
 .nav {
   z-index: var(--z-index-nav);
 }
@@ -204,7 +203,7 @@ main:not(.container) {
 .nav-menu a::before {
   content: "";
   position: absolute;
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
   transition: transform var(--duration-fast) var(--easing-standard);
 }
 
@@ -459,7 +458,7 @@ main:not(.container) {
     outline-offset: -3px;
   }
 
-  /* 目前段落：軸線上的一段玫瑰粉，和文字等寬，換段時沿著軸滑過去（--nav-indicator-position-x、--nav-indicator-width 由 menu.js 算） */
+  /* 目前段落：軸線上的一段石蕊青，和文字等寬，換段時沿著軸滑過去（--nav-indicator-position-x、--nav-indicator-width 由 menu.js 算） */
   .js .nav-menu ul::before {
     content: "";
     position: absolute;
@@ -467,7 +466,7 @@ main:not(.container) {
     bottom: 2px;
     width: var(--nav-indicator-width, 0);
     height: 4px;
-    background: var(--color-background-accent);
+    background: var(--color-background-signal);
     translate: var(--nav-indicator-position-x, 0);
     transition:
       translate var(--duration-fast) var(--easing-standard),
@@ -588,7 +587,7 @@ main:not(.container) {
   }
 }
 
-/* 點開時的跳動，和首頁的引導同一個動作：圖示亮起玫瑰粉，三條線由下往上依次往右縮一下再伸回來。
+/* 點開時的跳動，和首頁的引導同一個動作：圖示亮起石蕊紅，三條線由下往上依次往右縮一下再伸回來。
    跳完（.27 秒）才變成叉。收起時不跳 */
 @media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
   .nav-button[aria-expanded="true"] {
@@ -641,6 +640,7 @@ main:not(.container) {
 /* ---------- 箭頭方塊 ----------
    停在右下角「回到頁首」，捲動後才出現（位置 --back-to-top-position-x、--back-to-top-position-y 由 back-to-top.js 算） */
 .back-to-top {
+  --color-focus: var(--color-focus-inverse);
   position: fixed;
   left: 0;
   top: 0;
@@ -677,6 +677,7 @@ html:not(.js) .back-to-top {
 }
 
 .back-to-top:hover {
+  --color-focus: var(--palette-graphite);
   background: var(--color-background-accent);
   color: var(--color-text-primary);
 }
@@ -691,6 +692,7 @@ html:not(.js) .back-to-top {
 
 /* ---------- 頁尾 ---------- */
 .footer {
+  --color-focus: var(--color-focus-inverse);
   display: flex;
   justify-content: space-between;
   align-items: center;

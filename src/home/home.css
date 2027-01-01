@@ -180,7 +180,7 @@ main {
 }
 
 /* ---------- 手機選單的引導 ----------
-   第一次離開首屏、段落演完進場、畫面靜下來後，頁首的黑線往右縮到按鈕下方，圖示亮起玫瑰粉，
+   第一次離開首屏、段落演完進場、畫面靜下來後，頁首的黑線往右縮到按鈕下方，圖示亮起石蕊紅，
    三條線由下往上依次往右縮一下再伸回來，黑線再恢復。時機由 menu-guide.js 決定，is-guiding 加在 .nav 上。
    圖示的影格（menu-highlight、menu-bar）和點開時共用，在 site.css */
 @media (max-width: 719px) {
@@ -239,7 +239,7 @@ main {
   }
 }
 
-/* ---------- 開發技能頁入口：玫瑰粉色帶，右邊的黑塊用主斜線切開 ---------- */
+/* ---------- 開發技能頁入口：石蕊青色帶，右邊的黑塊用主斜線切開 ---------- */
 .developer-link {
   position: relative;
   padding: clamp(28px, 3vw, 56px) var(--page-padding-inline);
@@ -248,7 +248,7 @@ main {
   grid-template-columns: auto 1fr;
   align-items: baseline;
   gap: var(--space-8) var(--space-24);
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
   color: var(--color-text-primary);
   text-decoration: none;
 }

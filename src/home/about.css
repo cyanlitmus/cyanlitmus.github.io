@@ -42,7 +42,7 @@
 .about-equipment dd::after {
   content: "";
   position: absolute;
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
   transform: skewX(-21.8deg);
 }
 
@@ -84,7 +84,7 @@
 }
 
 .badge[aria-pressed="true"] {
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
   color: var(--color-text-primary);
 }
 
@@ -167,7 +167,7 @@
     border-top: 2px solid var(--color-border-strong);
   }
 
-  /* 上緣墊紙白：梅紫才不會從自介後面透出細線 */
+  /* 上緣墊紙白：群青才不會從自介後面透出細線 */
   .about-content {
     flex: 1;
     padding-bottom: var(--space-32);

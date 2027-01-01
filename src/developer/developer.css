@@ -22,13 +22,13 @@ main {
   grid-column: 1 / 4;
 }
 
-/* 玫瑰粉分頁籤：壓在區塊黑線起點 */
+/* 石蕊青分頁籤：壓在區塊黑線起點 */
 .section-header::before {
   content: "";
   display: block;
   width: 2.5rem;
   height: 6px;
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
   margin: calc(var(--space-24) * -1) 0 var(--space-20);
 }
 
@@ -636,7 +636,7 @@ main {
     padding: var(--space-12) var(--space-16) var(--space-16);
   }
 
-  /* 這個字級的玫瑰粉對比不足，改用鋼灰 */
+  /* 這個字級的石蕊紅對比不足，改用鋼灰 */
   .page-nav-subtitle {
     color: var(--color-text-secondary);
     margin-top: 2px;

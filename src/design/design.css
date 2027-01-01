@@ -57,7 +57,7 @@
   top: calc(var(--line-height-body) / 2 - 0.5em);
   width: 4px;
   height: 1em;
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
   transform: skewX(-21.8deg);
 }
 
@@ -68,6 +68,10 @@
   margin: var(--space-24) 0 0;
   padding: 0;
   list-style: none;
+}
+
+.diagram.is-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .diagram.is-three {
@@ -129,31 +133,43 @@
   background: var(--color-background);
 }
 
-.diagram-logo {
-  position: relative;
-  box-sizing: content-box; /* 比例不含外框，才會和旁邊的圖同高 */
-  width: calc(100% - 4px);
-  aspect-ratio: 160 / 100;
-  overflow: hidden;
-}
-
-.diagram-logo svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
 .diagram-ink {
   fill: var(--color-background-inverse);
 }
 
-.diagram-plum {
+.diagram-indigo {
   fill: var(--color-background-brand);
 }
 
-.diagram-rose {
+.diagram-signal {
+  fill: var(--color-background-signal);
+}
+
+.diagram-accent {
   fill: var(--color-background-accent);
+}
+
+/* 印刷的網點：紙上的細點、巨字、翻印的色版。疏密不同，角度相同 */
+.diagram-dot {
+  fill: var(--color-border-subtle);
+}
+
+.diagram-dot.is-giant {
+  fill: var(--palette-gray-50);
+}
+
+.diagram-flood {
+  flood-color: var(--color-background-accent);
+}
+
+.diagram-mask {
+  fill: var(--palette-white);
+}
+
+.diagram-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
 }
 
 .diagram-paper {
@@ -180,16 +196,9 @@
   stroke-width: 0.3;
 }
 
-.diagram-axis {
-  fill: none;
-  stroke: var(--color-border-strong);
-  stroke-width: 1;
-  stroke-dasharray: 4 3;
-}
-
 .diagram-arrow {
   fill: none;
-  stroke: var(--color-border-accent);
+  stroke: var(--color-border-strong);
 }
 
 .diagram-word {
@@ -197,28 +206,23 @@
   font-weight: 900;
 }
 
-.diagram-word.is-latin {
-  font-family: var(--font-family-latin);
-  font-weight: 800;
-  font-variation-settings: "wdth" 62;
-  letter-spacing: -0.03em;
-}
-
-.diagram-word.is-card {
-  font-family: var(--font-family-latin);
-  font-weight: 800;
-}
-
 .diagram-word.is-inverse {
   fill: var(--color-text-inverse);
 }
 
-.diagram-arrow.is-ink {
-  stroke: var(--color-border-strong);
+.diagram-word.is-giant {
+  fill: url("#diagram-giant-dots");
+  font-family: var(--font-family-latin);
+  font-variation-settings: "wdth" 125;
+}
+
+.diagram-word.is-tiny {
+  font-family: var(--font-family-latin);
+  font-weight: 600;
 }
 
 /* ---------- 用色比例 ----------
-   寬度是首頁上的面積比例。窄的色塊也要放得下說明，所以有最小寬度 */
+   寬度示意面積的多寡。窄的色塊也要放得下說明，所以有最小寬度 */
 .color-share {
   display: flex;
   margin: var(--space-24) 0 0;
@@ -255,7 +259,7 @@
   background: var(--color-background);
 }
 
-.color-share .is-plum {
+.color-share .is-indigo {
   background: var(--color-background-brand);
 }
 
@@ -263,7 +267,11 @@
   background: var(--color-background-inverse);
 }
 
-.color-share .is-rose {
+.color-share .is-signal {
+  background: var(--color-background-signal);
+}
+
+.color-share .is-accent {
   background: var(--color-background-accent);
 }
 
@@ -495,7 +503,7 @@
     grid-column: 1 / -1;
   }
 
-  /* 這個字級的玫瑰粉對比不足，改用鋼灰 */
+  /* 這個字級的石蕊紅對比不足，改用鋼灰 */
   .diagram li > p b {
     color: var(--color-text-secondary);
   }

@@ -144,7 +144,7 @@ code {
 }
 
 @media (max-width: 719px) {
-  /* 這個字級的玫瑰粉對比不足，改用鋼灰 */
+  /* 這個字級的石蕊紅對比不足，改用鋼灰 */
   .sec-title b {
     color: var(--color-text-secondary);
   }

@@ -49,7 +49,7 @@
 }
 
 /* ---------- 寬螢幕 ----------
-   柯青直排，Climus 站在地平線上；斜線從地平線切到底，左邊紙白、右邊梅紫。
+   柯青直排，Climus 站在地平線上；斜線從地平線切到底，左邊紙白、右邊群青。
    所有位置都由下面的變數算出來。x 從畫面左邊量，y 從首屏上緣量 */
 .hero-wide {
   position: relative;
@@ -211,7 +211,7 @@
   position: absolute;
 }
 
-/* 斜線和梅紫：裁切的四個點依序是左上、右上、右下、左下（入場的 slash-down、field-open 要用同樣的順序） */
+/* 斜線和群青：裁切的四個點依序是左上、右上、右下、左下（入場的 slash-down、field-open 要用同樣的順序） */
 .hero-panel,
 .hero-slash {
   inset: var(--hero-horizon-top) 0 auto;
@@ -229,7 +229,7 @@
 }
 
 .hero-slash {
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
   clip-path: polygon(
     calc(var(--hero-slash-top-position-x) - var(--hero-slash-width)) 0,
     var(--hero-slash-top-position-x) 0,
@@ -429,6 +429,7 @@
    裝飾字，兩種首屏共用。寬 16.4em，內部全用 em，整塊只隨 --hero-card-font-size 縮放，任何尺寸形狀都一樣。
    上下兩行等寬；「開發中」和 eraTCL 的大寫等高，左緣是主斜線的 5:2。--hero-card-title-font-size-ratio：eraTCL 的字級（em） */
 .hero-card {
+  --color-focus: var(--color-focus-inverse);
   --hero-card-title-font-size-ratio: 3.02;
   width: 16.4em;
   color: var(--color-text-inverse);
@@ -561,7 +562,7 @@
   gap: var(--space-12) var(--hero-compact-column-gap);
 }
 
-/* 職稱：兩行，右邊一條玫瑰粉細斜線 */
+/* 職稱：兩行，右邊一條石蕊紅細斜線 */
 .hero-compact-subtitle {
   position: relative;
   grid-column: 1 / -1;
@@ -646,7 +647,7 @@
   color: var(--color-text-primary);
 }
 
-/* 人物比梅紫柱子寬，從柱子的上緣和左緣走出來。柱子左緣退讓，左側的碎片落在紙白上才看得見 */
+/* 人物比群青柱子寬，從柱子的上緣和左緣走出來。柱子左緣退讓，左側的碎片落在紙白上才看得見 */
 .hero-compact-image {
   --hero-compact-image-top-offset: clamp(4rem, 8cqw, 6.5rem); /* 人物超出柱頂的高度 */
   position: relative;
@@ -669,7 +670,7 @@
   right: -7px;
   width: 14px;
   height: 14px;
-  background: var(--color-background-accent);
+  background: var(--color-background-signal);
 }
 
 .hero-compact-image img {
@@ -1099,7 +1100,7 @@
 /* ---------- 入場動畫 ----------
    名字先落下，其他東西緊接著長出來，前後重疊。人物由上往下露出，頭先到。
    入口像霓虹燈開機，一盞一盞閃兩下再亮起。
-   「開發中」是主角（寬、窄都有）：先亮起，等全部的燈都亮了，只有它亮一下玫瑰粉，再回到黑底白字。
+   「開發中」是主角（寬、窄都有）：先亮起，等全部的燈都亮了，只有它亮一下石蕊紅，再回到黑底白字。
 
    --animation-duration 是整段的快慢：窄螢幕 1（入口在 2.2 秒全部亮起）；寬螢幕畫面大，放慢成 1.3 倍
    <html> 上的狀態（hero-intro.njk、hero.js 加上）：
@@ -1146,7 +1147,7 @@
 
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
-  /* 寬螢幕：柯青 → 地平線、斜線 → Climus → 梅紫從切口展開 → 職稱 → 主視覺、入口 → eraTCL → 霓虹燈 */
+  /* 寬螢幕：柯青 → 地平線、斜線 → Climus → 群青從切口展開 → 職稱 → 主視覺、入口 → eraTCL → 霓虹燈 */
   .hero-title-cjk                                                      { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
   .hero-horizon                                                        { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: grow-x; transform-origin: left; }
   .hero-slash                                                          { --animation-delay-ratio: .27;  --animation-duration-ratio: .5;  animation-name: slash-down; }   /* 等地平線畫到這裡 */
@@ -1166,7 +1167,7 @@
   .hero-links a + a :is(b, svg)                                        { --animation-delay-ratio: 2.02; --animation-duration-ratio: .26; animation-name: lamp-text; }
   .hero-links a:nth-child(3) :is(b, svg)                               { --animation-delay-ratio: 2.1;  }
 
-  /* 窄螢幕：柯青 → 地平線 → 梅紫柱子升起 → Climus → 職稱 → 主視覺、入口逐一 → 記號 */
+  /* 窄螢幕：柯青 → 地平線 → 群青柱子升起 → Climus → 職稱 → 主視覺、入口逐一 → 記號 */
   .hero-compact-title-cjk                                              { --animation-delay-ratio: 0;    --animation-duration-ratio: .5;  animation-name: wipe-down; }
   .hero-compact-content, .hero-compact-subtitle                        { --animation-delay-ratio: .1;   --animation-duration-ratio: .5;  animation-name: wipe-right; }   /* 地平線 */
   .hero-compact-image::before                                          { --animation-delay-ratio: .3;   --animation-duration-ratio: .7;  animation-name: grow-y; transform-origin: bottom; }
@@ -1334,7 +1335,7 @@
   }
 }
 
-/* 開發中：閃一下 → 亮白字 1.03 秒 → 亮玫瑰粉 .7 秒（63.2%）→ 播完回到平常的黑底白字。
+/* 開發中：閃一下 → 亮白字 1.03 秒 → 亮石蕊紅 .7 秒（63.2%）→ 播完回到平常的黑底白字。
    寬、窄螢幕都是 1.9 秒 */
 @keyframes lamp-badge {
   0%,

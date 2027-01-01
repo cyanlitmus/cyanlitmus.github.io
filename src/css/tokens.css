@@ -9,31 +9,35 @@
      只說明是什麼顏色，數字越大越深。元件應該使用下面的語意顏色，
      標誌、鴿子、電波等圖像可以直接使用。不要在程式裡現場混色 */
   --palette-white: #ffffff; /* 純白 */
-  --palette-gray-10: #f4f3f6; /* 紙白：帶一點梅紫的冷灰白，讓封面白邊浮出來 */
+  --palette-gray-10: #f3f5f6; /* 紙白：冷灰白，讓封面白邊浮出來 */
   --palette-gray-20: #e8e6ed; /* 淡紫灰 */
   --palette-gray-30: #d3d1da; /* 細線灰 */
   --palette-gray-40: #b8b6c4; /* 霧灰 */
   --palette-gray-50: #9b98a6; /* 鴿灰 */
   --palette-gray-60: #66646f; /* 鋼灰 */
-  --palette-black: #000000; /* 黑 */
-  --palette-plum-70: #5a4e66; /* 暗梅紫 */
-  --palette-plum-80: #3d3249; /* 深梅紫：取自 eraTCL 主視覺 */
-  --palette-rose-50: #d4517e; /* 玫瑰粉 */
+  --palette-graphite: #14171a; /* 石墨 */
+  --palette-black: #000000; /* 純黑：只用於標誌 */
+  --palette-cyan-40: #1cc4dc; /* 石蕊青：信號，紙白上只能當色塊 */
+  --palette-rose-50: #f0416f; /* 石蕊紅：反應 */
+  --palette-indigo-70: #2f4a7d; /* 淺群青 */
+  --palette-indigo-80: #18325f; /* 群青：青與紅疊印的深色 */
+  --palette-plum-80: #3d3249; /* 梅紫：保留，目前只用於標誌 */
 
   /* ---------- 語意顏色：底色與面板 ---------- */
   --color-background: var(--palette-gray-10); /* 頁面 */
-  --color-background-inverse: var(--palette-black); /* 黑底的按鈕、欄名牌、頁尾 */
-  --color-background-brand: var(--palette-plum-80); /* 作品與情境的色面 */
-  --color-background-brand-subtle: var(--palette-plum-70); /* 未選取的稱號、名冊 hover、18+ 格 */
-  --color-background-accent: var(--palette-rose-50); /* 斜線、選取、hover、目前位置 */
+  --color-background-inverse: var(--palette-graphite); /* 黑底的按鈕、欄名牌、頁尾 */
+  --color-background-brand: var(--palette-indigo-80); /* 作品與情境的色面 */
+  --color-background-brand-subtle: var(--palette-indigo-70); /* 未選取的稱號、名冊 hover、18+ 格 */
+  --color-background-signal: var(--palette-cyan-40); /* 信號：主要動作、選取、目前位置、色版 */
+  --color-background-accent: var(--palette-rose-50); /* 反應：hover、按下、翻印的色版 */
   --color-layer: var(--palette-white); /* 導軌、卡片、表格；深底上的白色方塊 */
   --color-layer-hover: var(--palette-gray-30); /* 導軌選單的 hover */
   --color-layer-accent: var(--palette-gray-20); /* 程式碼與圖例 */
 
   /* ---------- 語意顏色：文字與圖示 ---------- */
-  --color-text-primary: var(--palette-black); /* 標題、內文 */
+  --color-text-primary: var(--palette-graphite); /* 標題、內文 */
   --color-text-secondary: var(--palette-gray-60); /* 說明、欄名 */
-  --color-text-brand: var(--palette-plum-80); /* 404 的大數字 */
+  --color-text-brand: var(--palette-indigo-80); /* 404 的大數字 */
   --color-text-accent: var(--palette-rose-50); /* 記號、箭頭、hover 的文字 */
   --color-text-inverse: var(--palette-white); /* 深底上的文字 */
   --color-text-inverse-secondary: var(--palette-gray-40); /* 深底上的說明、欄名 */
@@ -41,10 +45,12 @@
   /* ---------- 語意顏色：線與框 ---------- */
   --color-border-subtle: var(--palette-gray-30); /* 分隔線、裝飾圓 */
   --color-border-default: var(--palette-gray-60); /* 空的程度方塊 */
-  --color-border-strong: var(--palette-black); /* 結構線 */
+  --color-border-strong: var(--palette-graphite); /* 結構線 */
   --color-border-inverse: var(--palette-white); /* 深底上的結構線 */
-  --color-border-accent: var(--palette-rose-50); /* 主斜線、信箱的底線 */
-  --color-focus: var(--palette-rose-50); /* 鍵盤焦點 */
+  --color-border-signal: var(--palette-cyan-40); /* 主斜線 */
+  --color-border-accent: var(--palette-rose-50); /* 信箱的底線 */
+  --color-focus: var(--palette-graphite); /* 鍵盤焦點。深色面上的容器改成 --color-focus-inverse */
+  --color-focus-inverse: var(--palette-cyan-40); /* 深色面上的鍵盤焦點 */
 
   /* ---------- 字體 ---------- */
   --font-family-cjk: "Noto Sans TC", "Archivo", "Noto Sans TC Fallback", system-ui, sans-serif;

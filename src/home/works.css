@@ -181,7 +181,7 @@ html:not(.js) .game-horizon {
 
   .tabs-item[aria-selected="true"] {
     --tabs-item-border-width: 6px;
-    background: var(--color-background-accent);
+    background: var(--color-background-signal);
   }
 
   .tabs-item[aria-selected="true"] img {
@@ -302,7 +302,7 @@ html:not(.js) .game-horizon {
   }
 
   .tabs-item[aria-selected="true"] {
-    background: var(--color-background-accent);
+    background: var(--color-background-signal);
     color: var(--color-text-primary);
   }
 
@@ -485,6 +485,7 @@ html:not(.js) .game-horizon {
 
 /* ---------- 遊戲 ---------- */
 .game {
+  --color-focus: var(--color-focus-inverse);
   background: var(--color-background-brand);
   color: var(--color-text-inverse);
 }
@@ -638,7 +639,7 @@ html:not(.js) .game-horizon {
     position: absolute;
     inset: 0;
     z-index: 1;
-    background: var(--color-background-accent);
+    background: var(--color-background-signal);
     clip-path: polygon(
       calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset) - 16px) 0,
       calc(var(--game-slash-right-position-x) + var(--game-slash-skew-offset)) 0,
@@ -730,7 +731,7 @@ html:not(.js) .game-horizon {
     height: auto;
   }
 
-  /* 主斜線：右邊的梅紫蓋住封面 */
+  /* 主斜線：右邊的群青蓋住封面 */
   .js .game .work-image::after {
     content: "";
     position: absolute;
@@ -793,7 +794,7 @@ html:not(.js) .game-horizon {
   .js .game .work-image::after {
     right: 66cqw;
     width: 120cqw;
-    border-right: var(--work-slash-width) solid var(--color-border-accent);
+    border-right: var(--work-slash-width) solid var(--color-border-signal);
     transform-origin: 100% 100%;
   }
 
@@ -888,11 +889,11 @@ html:not(.js) .game-horizon {
   .js .game .work-image::after {
     left: var(--game-slash-left);
     right: -100cqw;
-    border-left: var(--work-slash-width) solid var(--color-border-accent);
+    border-left: var(--work-slash-width) solid var(--color-border-signal);
     transform-origin: 0 100%;
   }
 
-  /* 蓋在封面的梅紫斜面之上 */
+  /* 蓋在封面的群青斜面之上 */
   .js .game :is(h3, .game-horizon, .game-tagline, .game-content) {
     z-index: 1;
   }
@@ -979,7 +980,7 @@ html:not(.js) .game-horizon {
   position: absolute;
   inset: 0 -60% 0 var(--novel-slash-left);
   background: var(--color-background-brand);
-  border-left: var(--work-slash-width) solid var(--color-border-accent);
+  border-left: var(--work-slash-width) solid var(--color-border-signal);
   transform: skewX(-21.8deg);
   transform-origin: 0 100%;
 }
@@ -1366,7 +1367,7 @@ html:not(.js) .game-horizon {
   .game:is(.is-entering, .is-swapping) .is-active .work-image::before { --animation-delay-ratio: .2; --animation-duration-ratio: .6; animation-name: cover-slash; }
 }
 
-/* 斜線先劈到底，梅紫再往右展開 */
+/* 斜線先劈到底，群青再往右展開 */
 @keyframes plane-open {
   from {
     clip-path: inset(0 calc(100% - var(--work-slash-width)) 100% 0);

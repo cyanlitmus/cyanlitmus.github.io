@@ -10,7 +10,7 @@
 // 50～450 宇宙回話：波前反方向收回來被 C 接住，標誌一震，台詞才出現。
 // 每 100 次（充能）：接住訊號的瞬間，衝擊波從 C 掃過整個畫面，天線頂端多亮一道訊號弧（4 道滿格）。
 // 第 500 次宇宙給出回答：一首歌（Never Gonna Give You Up，訪客自己點開，新分頁）；
-//   同時聯絡區整塊由下往上換成深梅紫底、標誌反白，底色不會再變回去。之後天線自己持續發送訊號，按鈕變成「停止發射」，按下就停。
+//   同時聯絡區整塊由下往上換成群青底、標誌反白，底色不會再變回去。之後天線自己持續發送訊號，按鈕變成「停止發射」，按下就停。
 import {
   EASING_DECELERATE,
   EASING_GRADUAL,
@@ -29,16 +29,16 @@ export const initSignal = () => {
   // 顏色讀 CSS 色票，不寫死
   const rootStyle = getComputedStyle(document.documentElement);
 
-  const [ROSE_50, PLUM_80, BLACK, GRAY_10, GRAY_40, GRAY_60] = [
+  const [ROSE_50, INDIGO_80, GRAPHITE, GRAY_10, GRAY_40, GRAY_60] = [
     "--palette-rose-50",
-    "--palette-plum-80",
-    "--palette-black",
+    "--palette-indigo-80",
+    "--palette-graphite",
     "--palette-gray-10",
     "--palette-gray-40",
     "--palette-gray-60",
   ].map((name) => rootStyle.getPropertyValue(name).trim());
   const COMBO_INTERVAL_MS = 450; // 兩次按壓短於這個時間算連點
-  let palette = [ROSE_50, PLUM_80, BLACK]; // 回答之後換成 [PINK, PAPER, INK]（深梅紫底上看得見）
+  let palette = [ROSE_50, INDIGO_80, GRAPHITE]; // 回答之後換成 [PINK, PAPER, INK]（群青底上看得見）
   let pressCount = 0;
   let comboCount = 0;
   let lastPressTime = 0;
@@ -223,7 +223,7 @@ export const initSignal = () => {
   };
 
   // 每一下抽一次顏色：粉、黑、灰，最多連續兩下同色。
-  // 文字會壓在電波上面，和文字同明暗的顏色只抽細線（maxWeight）。回答之後底色是深梅紫，黑換成紙白、灰換成深一點的
+  // 文字會壓在電波上面，和文字同明暗的顏色只抽細線（maxWeight）。回答之後底色是群青，黑換成紙白、灰換成深一點的
   let recentColorIndexes = []; // 最近兩下
 
   const pickWaveColor = () => {
@@ -235,7 +235,7 @@ export const initSignal = () => {
     const isAnswered = contactSection.classList.contains("is-answered");
     return [
       { color: ROSE_50, maxWeight: 1 },
-      { color: isAnswered ? GRAY_10 : BLACK, maxWeight: 0.3 },
+      { color: isAnswered ? GRAY_10 : GRAPHITE, maxWeight: 0.3 },
       { color: isAnswered ? GRAY_60 : GRAY_40, maxWeight: 1 },
     ][colorIndex];
   };
@@ -301,7 +301,7 @@ export const initSignal = () => {
   // 每 10 次的大招，會射出畫面：光束，後面跟著一道大圓弧
   const launchBurst = (delay, power) => {
     // 中心條和文字的顏色相反，字壓在上面才讀得到
-    const coreColor = contactSection.classList.contains("is-answered") ? BLACK : GRAY_10;
+    const coreColor = contactSection.classList.contains("is-answered") ? GRAPHITE : GRAY_10;
     const beam = { draw: drawBeam, to: power * 300 };
     addWaves(
       { ...beam, lineWidth: BEAM_WIDTH, color: ROSE_50, delay, duration: 760, zIndex: 2 },
@@ -474,13 +474,13 @@ export const initSignal = () => {
     );
   };
 
-  // 宇宙的回答（第 500 次）：聯絡區由下往上換成深梅紫底，之後天線自己持續發送
+  // 宇宙的回答（第 500 次）：聯絡區由下往上換成群青底，之後天線自己持續發送
   const playFinale = (delay) => {
     const overlay = document.createElement("div");
     overlay.className = "contact-overlay";
     overlay.setAttribute("aria-hidden", "true");
     contactSection.prepend(overlay);
-    palette = [ROSE_50, GRAY_10, BLACK];
+    palette = [ROSE_50, GRAY_10, GRAPHITE];
     if (reducedMotionQuery.matches) {
       contactSection.classList.add("is-answered");
       return;
