@@ -6,17 +6,23 @@
 
 ## 快速開始
 
+需要 Node.js 24 以上版本。執行 `npm test` 另需安裝 Chrome。
+
 ```bash
 npm install     # 安裝相依套件
-npm start       # 啟動開發伺服器：http://localhost:8080（支援即時重新載入）
+npm start       # 啟動開發伺服器：http://localhost:8080
 npm run build   # 建置並輸出至 _site/
-npm run cover   # 由原圖產生作品封面：npm run cover -- novels qunqing
-npm run format  # 以 Prettier 整理 CSS 與 JS 的格式
-npm run lint    # 檢查格式（Prettier）與 CSS 寫法（Stylelint）
-npm test        # 測試資料檢查，再以 Chrome 檢查對比、點按範圍、鍵盤焦點等設計規範，須先建置
+npm test        # 檢查資料與設計規範，須先建置
+npm run lint    # 檢查格式與樣式寫法
+npm run format  # 整理格式
+npm run cover   # 由原圖產生作品封面
 ```
 
-`src/` 內的 HTML 為模板原始檔，不含共用的頁首與頁尾，請透過開發伺服器預覽。
+| 目的 | 文件 |
+| --- | --- |
+| 更新作品、個人資料或新增頁面 | [內容維護](docs/content.md) |
+| 修改樣式、腳本或模板 | [開發規範](CONTRIBUTING.md) |
+| 查詢設計概念、顏色、字級與元件 | 設計規範頁 `/design/`，以開發伺服器開啟 |
 
 ## 分支與部署
 
@@ -51,69 +57,6 @@ git checkout develop && git merge master && git push origin develop
 | 404 | `src/404.html` | 錯誤頁面 |
 
 標示「未公開連結」的頁面已設定 `noindex`，主站亦不提供公開連結。
-
-## 專案結構
-
-| 項目 | 位置 |
-| --- | --- |
-| 導覽選單、聯絡連結、社群分享預覽圖 | `src/_data/site.json` |
-| 遊戲與小說的作品 | `src/_data/works.js` |
-| 等級、自介、稱號、裝備、語言、學歷與經歷 | `src/_data/profile.js` |
-| 開發技能 | `src/_data/skills.js` |
-| 共用模板：`<head>`、頁首、頁尾、導覽按鈕、標誌、作品名冊、技能表 | `src/_includes/` |
-| 全站樣式與腳本 | `src/css/site.css`、`src/js/site.js`；多頁共用的元件在 `src/css/components.css`，設計規範與標誌頁共用的樣式在 `src/css/docs.css` |
-| 首頁首屏 | `src/home/hero.css`、`src/home/hero.js` |
-| 首頁其他段落 | `src/home/`：`home` 共用與進場、`works` 遊戲與小說、`about` 關於、`contact` 聯絡（另有 `signal.js` 電波玩具、`pigeon.js` 鴿子彩蛋） |
-| 頁面專屬樣式與腳本 | 各頁面目錄，例如 `src/developer/developer.css`、`src/logo/logo.css` |
-| 圖片資源 | `src/assets/images/`，作品封面依類型放在 `games/`、`novels/` |
-| 設計變數（色彩、字級、行高、間距、圖層、動態、版面尺寸） | `src/css/tokens.css` |
-| 建置與 CSS 檢查的設定 | `config/` |
-| 資料檢查、封面工具 | `tools/` |
-
-## 開發指南
-
-### 新增作品
-
-1. 在 `src/_data/works.js` 對應的陣列加一筆，欄位說明在檔案開頭。`id` 用小寫英文，不加序號；成人作品排在最後。
-2. 將原圖存成 `resources/originals/{games 或 novels}/{id}-cover.png`。這個資料夾不會上傳。
-3. 執行 `npm run cover -- novels {id}`，產生三種尺寸的封面並清除作者資訊。
-4. 執行 `npm run build`。欄位拼錯、`id` 重複或缺少封面時，會列出是哪一筆。
-
-### 新增頁面
-
-於 `src/` 建立對應目錄與 `index.html`，內容僅需 front matter 與 `<main>`，其餘由模板產生。以 `src/about/index.html` 為例：
-
-```html
----
-layout: layouts/base.njk
-permalink: /about/
-title: "頁面標題 ｜ 柯青 Climus"
-description: "頁面描述（供搜尋引擎使用）"
----
-<main id="main">…</main>
-```
-
-選填欄位：
-
-| 欄位 | 說明 |
-| --- | --- |
-| `ogDescription` | 社群分享描述。設定後才會輸出 Open Graph 標籤 |
-| `ogType` | Open Graph 類型，預設為 `website` |
-| `styles`、`scripts` | 頁面專屬的 CSS、JS 路徑陣列，例如 `["/logo/logo.css"]` |
-| `toTop` | 設為 `true` 時顯示「回到頁首」按鈕，須同時設定 `bodyId: top` |
-| `menu` | 頁面自己的分區選單，格式為 `{ id, zh }` 陣列；`id` 對應頁內區段。未設定時使用全站選單 |
-| `robots` | 搜尋引擎索引設定，例如 `noindex` |
-| `bodyId`、`bodyClass` | `<body>` 元素的 `id` 與 `class` |
-
-### 開發規範
-
-- **格式**：CSS 與 JS 以 Prettier 的格式為準，需要時執行 `npm run format` 整理、`npm run lint` 檢查，不是提交或部署的條件。HTML 模板不在範圍內。
-- **命名**：CSS 變數為 `--元件-部位-修飾-屬性`，class 為 `元件-部位-修飾`，狀態以 `is-` 開頭；JavaScript 使用 camelCase，固定常數使用 UPPER_SNAKE_CASE。
-- **顏色**：元件使用語意變數（`--color-*`），沒有對應用途時才直接使用色票（`--palette-*`）。
-- **路徑**：站內連結一律使用以 `/` 開頭的根目錄相對路徑，確保 404 頁面在任何層級的網址下皆能正確載入資源。
-- **快取**：靜態資源的版本參數（`?v=`）於建置時依檔案內容自動產生，請勿手動設定。
-- **設計**：設計時參考 `/design/` 的設計概念，並須符合其中的基本要求。數值表於建置時由 `src/css/tokens.css` 產生，變數的用途取自同一行的註解。
-- **無障礙**：所有動態效果須支援 `prefers-reduced-motion`。
 
 ## 待辦事項
 

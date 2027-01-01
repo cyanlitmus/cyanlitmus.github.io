@@ -1,0 +1,50 @@
+# 內容維護
+
+[專案首頁](../README.md) · [開發規範](../CONTRIBUTING.md)
+
+更新文字與作品時，只需修改 `src/_data/`。欄位說明位於各檔開頭。欄位有誤或缺少圖片時，建置會失敗並列出位置。
+
+| 內容 | 檔案 |
+| --- | --- |
+| 遊戲與小說 | `src/_data/works.js` |
+| 等級、自介、稱號、裝備、語言、學歷與經歷 | `src/_data/profile.js` |
+| 開發技能 | `src/_data/skills.js` |
+| 導覽選單、聯絡連結、社群分享預覽圖 | `src/_data/site.json` |
+
+增減欄位時，同步修改 `tools/check-data.mjs` 的欄位定義。
+
+## 新增作品
+
+1. 在 `src/_data/works.js` 對應的陣列加一筆。`id` 使用小寫英文，成人作品排在最後。
+2. 將原圖存成 `resources/originals/{games 或 novels}/{id}-cover.png`。此目錄不納入版本控制。
+3. 執行 `npm run cover -- novels {id}`，產生三種尺寸的封面並移除中繼資料。
+4. 執行 `npm run build` 確認資料與圖片。
+
+## 新增頁面
+
+於 `src/` 建立目錄與 `index.html`，只需撰寫 front matter 與 `<main>`，頁首與頁尾由版型產生。
+
+```html
+---
+layout: layouts/base.njk
+permalink: /about/
+title: "頁面標題 ｜ 柯青 Climus"
+description: "頁面描述（供搜尋引擎使用）"
+---
+<main id="main">…</main>
+```
+
+選填欄位：
+
+| 欄位 | 說明 |
+| --- | --- |
+| `ogDescription` | 社群分享描述。設定後才會輸出 Open Graph 標籤 |
+| `ogType` | Open Graph 類型，預設為 `website` |
+| `styles` | 頁面樣式的路徑陣列，依序載入 |
+| `scripts` | 頁面進入點的路徑陣列。匯入的模組會自動預先載入 |
+| `toTop` | 設為 `true` 時顯示「回到頁首」按鈕，須同時設定 `bodyId: top` |
+| `menu` | 頁面的分區選單，格式為 `{ id, zh }` 陣列。未設定時使用全站選單 |
+| `robots` | 搜尋引擎索引設定，例如 `noindex` |
+| `bodyId`、`bodyClass` | `<body>` 的 `id` 與 `class` |
+
+站內連結使用以 `/` 開頭的根目錄相對路徑。靜態資源以 `v` filter 輸出，版本參數於建置時產生。

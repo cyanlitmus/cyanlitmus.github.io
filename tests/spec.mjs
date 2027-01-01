@@ -647,7 +647,7 @@ const checkSource = async () => {
   );
   files.forEach(([name, text]) => {
     if (name.endsWith(".js") && text.includes("cubic-bezier(")) {
-      report("MOT-4", name, "腳本寫死動畫曲線，改用 site.js 的 EASING_*");
+      report("MOT-4", name, "腳本寫死動畫曲線，改用 runtime.js 的 EASING_*");
     }
   });
   // Stylelint 查不到 @container 的條件，在這裡檢查

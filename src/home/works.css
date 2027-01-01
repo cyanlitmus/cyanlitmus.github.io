@@ -342,7 +342,7 @@ html:not(.js) .game-horizon {
   }
 }
 
-/* 欄數：四部以內兩欄（全螢幕和平板橫放一列），更多時三、四、六欄 */
+/* 欄數：四部以內兩欄（桌機和平板橫放一列），更多時三、四、六欄 */
 @media (min-width: 720px) and (max-width: 1279px) {
   :is(.game, .novel):has(.is-few) {
     --tabs-column-count: 2;
@@ -742,7 +742,7 @@ html:not(.js) .game-horizon {
 }
 
 @media (min-width: 720px) and (max-width: 1279px) {
-  /* 分頁視窗：標題在上，封面在斜線右邊、標語在左，資料在下 */
+  /* 平板：標題在上，封面在斜線右邊、標語在左，資料在下 */
   .game {
     --game-title-font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.292);
 
@@ -843,7 +843,7 @@ html:not(.js) .game-horizon {
 }
 
 @media (min-width: 1280px) {
-  /* 全螢幕：封面在左、斜線、作品名站在白色地平線上 */
+  /* 桌機：封面在左、斜線、作品名站在白色地平線上 */
   .game {
     --game-slash-left: 33cqw; /* 斜線底端的左緣 */
     --game-horizon-bottom: 212px; /* 地平線離底的高度，也是資料欄的高 */
@@ -1312,7 +1312,7 @@ html:not(.js) .game-horizon {
   }
 }
 
-/* 全螢幕、橫向和較矮的視窗：書名最多兩行，只留最後一個換行 */
+/* 桌機、橫向和較矮的視窗：書名最多兩行，只留最後一個換行 */
 @media (min-width: 1280px),
   (min-width: 720px) and (max-height: 900px),
   (min-width: 720px) and (min-aspect-ratio: 1/1) {

@@ -1,4 +1,4 @@
-// 聯絡區的電波玩具「平台上的天線」。reducedMotionQuery、EASING_* 由 site.js 提供
+// 聯絡區的電波玩具「平台上的天線」
 //
 // 圖形是 CL 標誌（座標規則見 /logo/），viewBox 3.3 -49.2 408.9 408.9。
 // 每按一次：粉色天線壓進平台再彈起，沿 5:2 軸線送出一道圓弧。一次只送一道。
@@ -11,7 +11,14 @@
 // 每 100 次（充能）：接住訊號的瞬間，衝擊波從 C 掃過整個畫面，天線頂端多亮一道訊號弧（4 道滿格）。
 // 第 500 次宇宙給出回答：一首歌（Never Gonna Give You Up，訪客自己點開，新分頁）；
 //   同時聯絡區整塊由下往上換成深梅紫底、標誌反白，底色不會再變回去。之後天線自己持續發送訊號，按鈕變成「停止發射」，按下就停。
-{
+import {
+  EASING_DECELERATE,
+  EASING_GRADUAL,
+  EASING_STANDARD,
+  reducedMotionQuery,
+} from "../js/runtime.js";
+
+export const initSignal = () => {
   const signalButton = document.querySelector(".signal-button");
   const contactSection = signalButton.closest(".contact");
   const signalLogo = contactSection.querySelector(".signal-logo");
@@ -801,4 +808,4 @@
     }
     handlePress(endHold()); // 空白鍵的 click 在放開時才來，蓄力在這裡結算
   });
-}
+};

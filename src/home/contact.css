@@ -286,7 +286,7 @@
 .signal-wave {
   position: absolute;
   z-index: -1;
-  /* stylelint-disable-next-line unit-disallowed-list -- 例外 LAY-4：手機網址列收起時 svh 比畫面矮，電波的上緣會被切掉 */
+  /* stylelint-disable-next-line unit-disallowed-list -- 手機網址列收起時 svh 比畫面矮，電波的上緣會被切掉 */
   inset: -100vh 0 0;
   overflow: clip;
   pointer-events: none;
