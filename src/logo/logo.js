@@ -12,27 +12,20 @@ document.querySelectorAll(".ladder").forEach((element) => {
 
 // 匯出：組出獨立的 SVG（顏色寫死，不依賴本頁 CSS）
 const COLORS = {
-  // 彩色：紅色楔形固定
-  primary: { background: null, foreground: "#66646f", wedge: "#f0416f" }, // 主案：鋼灰
-  indigo: { background: "#18325f", foreground: "#f3f5f6", wedge: "#f0416f" }, // 群青底
-  // 單色：三個元素同色
-  mono: { background: null, foreground: "#14171a", wedge: "#14171a" }, // 單色黑
-  black: { background: "#14171a", foreground: "#f3f5f6", wedge: "#f3f5f6" }, // 反白
-  lowvis: { background: "#f3f5f6", foreground: "#d3d1da", wedge: "#d3d1da" }, // 低可視度
+  primary: { background: null, foreground: "#14171a", wave: "#1cc4dc" },
+  graphite: { background: "#14171a", foreground: "#ffffff", wave: "#1cc4dc" },
+  indigo: { background: "#18325f", foreground: "#ffffff", wave: "#1cc4dc" },
+  reaction: { background: null, foreground: "#14171a", wave: "#f0416f" },
+  mono: { background: null, foreground: "#14171a", wave: "#14171a" },
+  reversed: { background: "#14171a", foreground: "#ffffff", wave: "#ffffff" },
 };
 
-// 取出標誌的圖形，把 CSS 變數與 currentColor 換成指定的顏色
-const getSymbolMarkup = (id, { foreground, wedge }) => {
-  const symbolElement = document.getElementById("m-" + id);
+// 取出標誌的圖形，把 class 與 currentColor 換成指定的顏色
+const getSymbolMarkup = ({ foreground, wave }) => {
+  const symbolElement = document.getElementById("m-logo");
   const clone = symbolElement.cloneNode(true);
-  // 用 style 掛 --logo-wedge-color 的元素：紅色楔形（填色；有描邊寬度的也一起描邊，圓角靠描邊做出來）
-  clone.querySelectorAll("[style]").forEach((node) => {
-    node.removeAttribute("style");
-    node.setAttribute("fill", wedge);
-    if (node.hasAttribute("stroke-width")) {
-      node.setAttribute("stroke", wedge);
-    }
-  });
+  clone.querySelectorAll(".logo-wave").forEach((node) => node.setAttribute("fill", wave));
+  clone.querySelectorAll("[class]").forEach((node) => node.removeAttribute("class"));
 
   return {
     body: clone.innerHTML.replaceAll("currentColor", foreground),
@@ -40,21 +33,15 @@ const getSymbolMarkup = (id, { foreground, wedge }) => {
   };
 };
 
-// variant：標誌（cl、cl-bold）或成品（icon、avatar）。colorway：COLORS 的配色，成品的配色固定
+// variant：標誌（logo）或網站圖示（icon）。colorway：COLORS 的配色，網站圖示的配色固定
 const buildSVG = (variant, colorway) => {
   if (variant === "icon") {
-    // 小尺寸版；位置對齊 16px 像素格（平台上緣第 10 像素、圓環左緣第 1 像素）
-    const symbol = getSymbolMarkup("cl-bold", COLORS.mono); // 單色黑：網站 favicon 用的配色
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#f3f5f6"/><svg x="6.25" y="3.865" width="87.5" height="87.5" viewBox="${symbol.viewBox}">${symbol.body}</svg></svg>`;
-  }
-
-  if (variant === "avatar") {
-    const symbol = getSymbolMarkup("cl", COLORS.primary);
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="50" fill="#f3f5f6"/><circle cx="50" cy="50" r="48.5" fill="none" stroke="#14171a" stroke-width="3"/><svg x="21" y="21" width="58" height="58" viewBox="${symbol.viewBox}">${symbol.body}</svg></svg>`;
+    const symbol = getSymbolMarkup(COLORS.graphite);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#14171a"/><svg x="6.25" y="6.25" width="87.5" height="87.5" viewBox="${symbol.viewBox}">${symbol.body}</svg></svg>`;
   }
 
   const colors = COLORS[colorway];
-  const symbol = getSymbolMarkup(variant, colors);
+  const symbol = getSymbolMarkup(colors);
   if (!colors.background) {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${symbol.viewBox}">${symbol.body}</svg>`;
   }
@@ -83,7 +70,7 @@ document.querySelectorAll(".dl button").forEach((button) => {
   button.addEventListener("click", () => {
     const { variant, colorway, pngSize } = button.dataset;
     const svg = buildSVG(variant, colorway);
-    const name = `climus-logo-${variant}${colorway ? "-" + colorway : ""}`;
+    const name = `climus-${variant}${colorway ? "-" + colorway : ""}`;
     if (!pngSize) {
       download(new Blob([svg], { type: "image/svg+xml" }), `${name}.svg`);
       return;

@@ -7,7 +7,7 @@
 {%- set base = "" if isHome else "/" -%}
   <!-- ===== 導覽 ===== -->
   <header class="nav">
-    <a class="nav-logo" href="{{ '#top' if isHome else '/' }}" aria-label="柯青 Climus，{{ '回到頁首' if isHome else '回首頁' }}">{{ logo("nav") }}<span class="nav-title" aria-hidden="true">柯青<span lang="en">Climus</span></span></a>
+    <a class="nav-logo" href="{{ '#top' if isHome else '/' }}" aria-label="柯青 Climus，{{ '回到頁首' if isHome else '回首頁' }}">{{ logo() }}<span class="nav-title" aria-hidden="true">柯青<span lang="en">Climus</span></span></a>
     <button class="nav-button" type="button" aria-expanded="false" aria-controls="nav-menu" aria-label="選單"><svg viewBox="0 0 20 12" aria-hidden="true"><path d="M0 .875h20"/><path d="M0 6h20"/><path d="M0 11.125h20"/></svg></button>
     <nav class="nav-menu" id="nav-menu" aria-label="{{ '本頁分區' if menu else '主選單 Main' }}">
       <ul>

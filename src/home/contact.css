@@ -5,8 +5,8 @@
    ========================================================= */
 
 /* ---------- 聯絡：發射台 ----------
-   標誌放大，平台（L 的橫畫）就是電波按鈕，座右銘放在 C 的開口裡。
-   --signal-logo-scale：標誌座標的 1 單位。發射台裡的位置和大小都是標誌座標，乘上 --signal-logo-scale */
+   圖形是「平台上的天線」（partials/signal-logo.njk），平台就是電波按鈕，座右銘放在 C 的開口裡。
+   --signal-logo-scale：圖形座標的 1 單位。發射台裡的位置和大小都是圖形座標，乘上 --signal-logo-scale */
 .contact {
   z-index: 0;
   overflow: clip visible;
@@ -101,6 +101,7 @@
 
 /* 天線從平台上的根部伸縮 */
 .signal-logo .logo-wedge {
+  fill: var(--palette-rose-50);
   transform-box: fill-box;
   transform-origin: 8% 100%;
 }

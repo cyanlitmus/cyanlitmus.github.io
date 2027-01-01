@@ -110,7 +110,7 @@
   --easing-decelerate: cubic-bezier(0.3, 0.7, 0.3, 1); /* 一開始就快、慢慢停下：電波、放開後彈回 */
   --easing-accelerate: cubic-bezier(0.5, 0, 0.8, 0.6); /* 越來越快：離開畫面 */
 
-  /* 主斜線的斜率是 5:2（和 CL 標誌的天線相同）：高度 × .4 ＝ 水平位移，skewX(-21.8deg) */
+  /* 主斜線的斜率是 5:2（和 CL 標誌的斜豎相同）：高度 × .4 ＝ 水平位移，skewX(-21.8deg) */
 }
 
 @media (min-width: 720px) {

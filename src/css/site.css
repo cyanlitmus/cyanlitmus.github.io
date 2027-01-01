@@ -169,8 +169,25 @@ main:not(.container) {
   width: 100%;
 }
 
-.logo .logo-wedge {
-  fill: var(--palette-rose-50);
+/* 標誌：電波平時是石蕊青，滑鼠移上導覽的標誌時變紅並往外擴散 */
+.logo {
+  overflow: visible;
+  color: var(--color-text-primary); /* 連結的文字變紅時，L 保持石墨 */
+}
+
+.logo-wave {
+  fill: var(--logo-wave-color, var(--palette-cyan-40));
+  transition:
+    fill var(--duration-fast) var(--easing-standard),
+    transform var(--duration-fast) var(--easing-standard);
+}
+
+.nav-logo:hover .logo-wave {
+  --logo-wave-color: var(--palette-rose-50);
+}
+
+.nav-logo:hover .logo-wave-outer {
+  transform: translateX(-4px);
 }
 
 /* ---------- 導覽 ----------
@@ -602,6 +619,7 @@ main:not(.container) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .logo-wave,
   .nav-button path,
   .nav-button[aria-expanded="true"] path,
   .nav-menu a::before,
