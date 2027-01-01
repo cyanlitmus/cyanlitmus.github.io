@@ -479,6 +479,12 @@
 
 .is-novels-focused .hero-figure-sharp {
   opacity: 0;
+.is-novels-focused .hero-print-field {
+  background: var(--palette-gray-50);
+  transition-duration: var(--duration-moderate);
+}
+
+/* ---------- 名字 ---------- */
 }
 
 .is-novels-focused .hero-figure-blurred {
@@ -491,11 +497,6 @@
   will-change: transform;
 }
 
-.is-novels-focused .hero-print-field {
-  filter: grayscale(1);
-}
-
-/* ---------- 名字 ---------- */
 .hero-title {
   grid-row: 2;
   display: grid;

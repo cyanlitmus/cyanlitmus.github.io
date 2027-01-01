@@ -35,6 +35,7 @@ const initFocus = (hero) => {
   const buttons = [...hero.querySelectorAll(".hero-button")];
   let focusName = null;
   let isTouch = false;
+  let isDeparting = false; // 點了入口，正在捲往段落
   let departureTimer = 0;
   let hoverTimer = 0;
   let pendingHover = null; // 停在印樣上，還沒對焦。格式和 hover 相同
@@ -58,10 +59,19 @@ const initFocus = (hero) => {
     pendingHover = null;
   };
 
+  // 出發後焦點會移到段落，滑鼠也會離開入口。這時維持對焦，首屏捲出畫面才復原，印樣不會在眼前退回去
   const clearFocus = () => {
+    if (isDeparting) {
+      return;
+    }
     cancelPendingHover();
     hover = null;
     setFocus(null);
+  };
+
+  const finishDeparture = () => {
+    isDeparting = false;
+    clearFocus();
   };
 
   const isNearHover = ({ clientX, clientY }) =>
@@ -71,6 +81,9 @@ const initFocus = (hero) => {
     "pointerdown",
     (event) => {
       isTouch = event.pointerType !== "mouse";
+      if (isDeparting) {
+        finishDeparture(); // 捲到一半又按了別處
+      }
     },
     { capture: true, passive: true },
   );
@@ -79,7 +92,7 @@ const initFocus = (hero) => {
   // 對焦主要由入口觸發，移上就反應。桌面上的印樣要停留一下，人物不觸發。
   // 印樣對焦後會移開，滑鼠還在原處附近時不換焦點，畫面才不會來回跳動
   hero.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse") {
+    if (event.pointerType !== "mouse" || isDeparting) {
       return;
     }
     const target = event.target.closest("[data-focus]");
@@ -138,7 +151,11 @@ const initFocus = (hero) => {
 
     // 先攔下觸控的點按，對焦完成後再點一次，交給導覽與進場照常處理
     button.addEventListener("click", (event) => {
-      if (!isTouch || reducedMotionQuery.matches || hasModifierKey(event)) {
+      if (hasModifierKey(event)) {
+        return;
+      }
+      if (!isTouch || reducedMotionQuery.matches) {
+        isDeparting = true;
         return;
       }
       event.preventDefault();
@@ -163,12 +180,22 @@ const initFocus = (hero) => {
     }
   });
 
-  // 離開首屏就復原，捲回來時不會停在對焦的樣子
-  new IntersectionObserver((entries) => {
-    if (!entries.at(-1).isIntersecting) {
-      clearFocus();
+  // 離開首屏就復原，捲回來時不會停在對焦的樣子。抵達段落後，首屏可能還有一小條在導覽列後面
+  const MIN_VISIBLE_RATIO = 0.1;
+  new IntersectionObserver(
+    (entries) => {
+      if (entries.at(-1).intersectionRatio < MIN_VISIBLE_RATIO) {
+        finishDeparture();
+      }
+    },
+    { threshold: MIN_VISIBLE_RATIO },
+  ).observe(hero);
+  // 捲動中途停下，首屏還看得見
+  addEventListener("scrollend", () => {
+    if (isDeparting) {
+      finishDeparture();
     }
-  }).observe(hero);
+  });
 };
 
 // ===== 暫停電波 =====
