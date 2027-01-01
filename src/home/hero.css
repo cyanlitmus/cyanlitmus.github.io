@@ -160,11 +160,38 @@
   left: -24em;
   top: -49em;
   width: 38em;
-  height: auto;
+  aspect-ratio: 543 / 1160;
   translate: var(--hero-figure-offset-x);
-  transition:
-    filter var(--duration-moderate) var(--easing-standard),
-    translate var(--duration-moderate) var(--easing-standard);
+  transition: translate var(--duration-moderate) var(--easing-standard);
+}
+
+.hero-figure img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- 失焦 ----------
+   模糊的半徑不做過渡：半徑每跨過一個級距，瀏覽器就要當場編譯一次著色器，第一次對焦會停頓。
+   失焦與清楚各一層疊在一起，清楚的在上，只過渡它的 opacity。完全清楚之後才收起失焦的一層，中途不會透出桌面 */
+.hero-figure-blurred {
+  opacity: 0;
+  filter: blur(0.3em) grayscale(1);
+  transition: opacity 0s var(--duration-moderate);
+}
+
+.hero-figure-sharp {
+  transition: opacity var(--duration-moderate) linear;
+}
+
+.hero-print-sheet-blurred {
+  filter: blur(var(--hero-print-blur));
+  transition: opacity 0s;
+}
+
+.hero-print-sheet-sharp {
+  opacity: 0;
+  transition: opacity var(--duration-moderate) linear;
 }
 
 /* 可以連點的人物和名字（隱藏開關，hero.js） */
@@ -180,7 +207,6 @@
   --hero-print-rotation: 0deg;
   --hero-print-scale: 1;
   --hero-print-elevation: 0.2em; /* 稍微離開桌面，不和巨字在同一個平面 */
-  --hero-print-blur: 0em;
 
   /* 由螢幕上的位置反推桌面上的位置（透視的反函數），再轉回桌面的角度 */
   --hero-print-depth: calc(
@@ -202,13 +228,15 @@
       var(--hero-print-elevation)
     )
     rotate(var(--hero-print-rotation)) scale(var(--hero-print-scale));
+  pointer-events: none;
+  transition: transform var(--duration-moderate) var(--easing-standard);
+}
+
+/* 紙張 */
+.hero-print-game,
+.hero-print-sheet {
   background: var(--color-layer);
   box-shadow: 0.3em 0.5em 0.9em rgb(20 23 26 / 30%);
-  filter: blur(var(--hero-print-blur));
-  pointer-events: none;
-  transition:
-    transform var(--duration-moderate) var(--easing-standard),
-    filter var(--duration-moderate) var(--easing-standard);
 }
 
 /* 感應滑鼠與點按的範圍：只有封面中央的一塊，路過邊緣不會觸發 */
@@ -237,6 +265,10 @@
   height: 68.3em;
 }
 
+.hero-print-sheet {
+  inset: 0;
+}
+
 .hero-print-novel :is(i, img) {
   inset: 1.6em;
   width: calc(100% - 3.2em);
@@ -247,18 +279,16 @@
   background: var(--palette-gray-60);
 }
 
-.hero-print-novel img {
-  opacity: 0;
-  transition: opacity var(--duration-moderate) linear;
-}
-
-/* 主打的遊戲 */
+/* 主打的遊戲。失焦時正在快速移開，在移動最快的中點直接切換，不另外疊一層 */
 .hero-print-game {
   --hero-print-position-x: 22;
   --hero-print-position-y: 3;
   --hero-print-elevation: 1em;
   width: 54em;
   height: 76em;
+  transition:
+    transform var(--duration-moderate) var(--easing-standard),
+    filter 0s calc(var(--duration-moderate) / 2);
 }
 
 .hero-print-field {
@@ -325,14 +355,12 @@
     --hero-print-position-y: -33;
     --hero-print-rotation: 7deg;
     --hero-print-scale: 1;
-    --hero-print-blur: 0.42em;
   }
 
   .is-games-focused .hero-print-novel-2 {
     --hero-print-position-x: 29;
     --hero-print-position-y: -36;
     --hero-print-rotation: -3deg;
-    --hero-print-blur: 0.3em;
   }
 
   .is-games-focused .hero-print-novel-3 {
@@ -340,7 +368,6 @@
     --hero-print-position-y: -8;
     --hero-print-rotation: 9deg;
     --hero-print-scale: 1;
-    --hero-print-blur: 0.12em;
   }
 
   .is-games-focused .hero-print-game {
@@ -392,14 +419,25 @@
 .is-novels-focused .hero-print-novel {
   --hero-print-rotation: 15deg;
   --hero-print-elevation: 3em;
-  --hero-print-blur: 0em;
 }
 
-.is-novels-focused .hero-print-novel img {
+.is-novels-focused :is(.hero-print-sheet-sharp, .hero-figure-blurred) {
   opacity: 1;
 }
 
-.is-novels-focused :is(.hero-print-game, .hero-figure) {
+.is-novels-focused :is(.hero-print-sheet-blurred, .hero-figure-sharp) {
+  opacity: 0;
+}
+
+.is-novels-focused .hero-print-sheet-blurred {
+  transition-delay: var(--duration-moderate);
+}
+
+.is-novels-focused .hero-figure-blurred {
+  transition-delay: 0s;
+}
+
+.is-novels-focused .hero-print-game {
   filter: blur(0.3em) grayscale(1);
 }
 
@@ -1627,7 +1665,9 @@ html:not(.js) .hero-pause-button {
   .hero-print-novel-2    { --animation-delay-ratio: .43; }
   .hero-print-novel-3    { --animation-delay-ratio: .56; }
   .hero-print-game       { --animation-delay-ratio: .69; }
-  .hero-figure           { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-focus; animation-timing-function: var(--easing-decelerate); }
+  .hero-figure           { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-rise; animation-timing-function: var(--easing-decelerate); }
+  .hero-figure-blurred   { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-blur; }
+  .hero-figure-sharp     { --animation-delay-ratio: 1;    --animation-duration-ratio: .65; animation-name: hero-figure-focus; animation-timing-function: var(--easing-decelerate); }
   .hero-buttons a        { --animation-delay-ratio: .95;  --animation-duration-ratio: .45; animation-name: wipe-right; }
   .hero-buttons a + a    { --animation-delay-ratio: 1.07; }
   .hero-button-image     { --animation-delay-ratio: 1.25; --animation-duration-ratio: .55; animation-name: wipe-left; }
@@ -1693,15 +1733,34 @@ html:not(.js) .hero-pause-button {
   }
 }
 
-@keyframes hero-figure-focus {
+@keyframes hero-figure-rise {
   from {
     opacity: 0;
-    filter: blur(0.9em);
     translate: var(--hero-figure-offset-x) 5em;
   }
 
   60% {
     opacity: 1;
+  }
+}
+
+/* 人物對焦：失焦的一層先出現，清楚的一層蓋上來。模糊的半徑全程不變 */
+@keyframes hero-figure-blur {
+  from,
+  99% {
+    opacity: 1;
+    filter: blur(0.6em);
+  }
+
+  to {
+    opacity: 0;
+    filter: blur(0.6em);
+  }
+}
+
+@keyframes hero-figure-focus {
+  from {
+    opacity: 0;
   }
 }
 
