@@ -248,7 +248,7 @@
   rotate: 180deg;
 }
 
-.plugin-scene img {
+.plugin-scene :is(.plugin-copy, .plugin-print) img {
   position: absolute;
   inset: calc(var(--plugin-unit) * 0.7);
   width: calc(100% - var(--plugin-unit) * 1.4);
@@ -272,7 +272,11 @@
   height: calc(var(--plugin-unit) * 27.2);
 }
 
+/* 白邊是圖片自己的內距，底色是純白，所以不受灰階影響 */
 .plugin-proof {
+  padding: calc(var(--plugin-unit) * 0.7);
+  object-fit: cover;
+  filter: grayscale(1);
   transform: translate3d(
       calc(var(--plugin-unit) * -0.4),
       calc(var(--plugin-unit) * 0.3),
@@ -306,8 +310,13 @@
   visibility: hidden;
 }
 
+/* 選中時由灰階轉為彩色 */
+.plugin-image-color {
+  filter: grayscale(0);
+}
+
 .plugin-folder:not(.is-selected) .plugin-image-color {
-  opacity: 0;
+  filter: grayscale(1);
 }
 
 /* 前袋：上緣內凹，兩端是 5:2。邊緣淺一點，看得出厚度 */
@@ -427,7 +436,7 @@
   }
 
   .plugin-image-color {
-    transition: opacity var(--duration-fast);
+    transition: filter var(--duration-fast);
   }
 
   .plugin-print {
@@ -585,11 +594,13 @@
   text-wrap: pretty;
 }
 
+/* 標題一列、內容一列，每一項占一欄 */
 .plugin-info dl {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
   justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
+  gap: 0 var(--space-8);
   margin-top: calc(var(--plugin-info-gap) * 1.4);
 }
 
@@ -627,9 +638,6 @@
 .plugin-actions {
   container-type: inline-size;
   font-size: calc(var(--plugin-link-height) * 0.36);
-}
-
-.plugin-actions > div {
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -921,9 +929,6 @@
    橫式印在資料欄右邊，由名稱的上緣排到段落的底部。高度寫 0 再以 min-height 撐開，
    列高才只由資料欄決定，展開時名稱與按鈕不會移動。太長時在欄內捲動 */
 .plugin-details {
-  display: grid;
-  align-content: start;
-  gap: var(--space-24);
   width: var(--plugin-info-width);
   margin-top: var(--space-32);
   pointer-events: auto;
@@ -935,9 +940,13 @@
 }
 
 .plugin-details h4 {
-  margin: 0 0 var(--space-4);
+  margin: var(--space-24) 0 var(--space-4);
   font-size: var(--font-size-body-small);
   line-height: var(--line-height-body-small);
+}
+
+.plugin-details h4:first-child {
+  margin-top: 0;
 }
 
 .plugin-details p {
@@ -1197,7 +1206,7 @@
   }
 
   .plugins.is-expanded .is-active .plugin-details {
-    display: grid;
+    display: block;
   }
 
   .plugins.is-expanded .plugin-stage {
@@ -1225,12 +1234,14 @@
     position: absolute;
     left: var(--page-padding-inline);
     bottom: calc(100% + var(--plugin-tabs-space) + var(--plugin-paper-turn) + 4px);
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: var(--plugin-fact-gap);
+    display: block;
     margin: 0;
     white-space: nowrap;
     pointer-events: none;
+  }
+
+  .plugins.is-live .plugin-info dd + dt {
+    margin-top: var(--plugin-fact-gap);
   }
 
   .plugins.is-live .plugin-info :is(dt, dd) {

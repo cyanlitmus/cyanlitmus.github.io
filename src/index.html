@@ -132,7 +132,7 @@ scripts: ["/home/home.js"]
             <h3 lang="en">{% for line in p.lines %}<span class="plugin-title-line">{{ line }}</span>{% endfor %}</h3>
             <p class="plugin-kind">{{ p.kind }}</p>
             <p class="plugin-description">{{ p.description }}</p>
-            <dl>{% for row in [["環境", p.host], ["來源", p.source], ["語言", p.language], ["授權", p.license]] %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
+            <dl>{% for row in [["環境", p.host], ["來源", p.source], ["語言", p.language], ["授權", p.license]] %}<dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd>{% endfor %}</dl>
             {{ pluginActions(p, thinArrow("right")) }}
           </div>
           {% if p.details %}{{ pluginDetails(p) }}{% endif %}
