@@ -706,13 +706,17 @@
   height: calc(var(--plugin-link-height) * 0.5);
 }
 
+/* 外耳與內耳是分開的圖形，用同一個旋轉中心（耳朵底邊的中點，viewBox 座標）才會一起動 */
 .plugin-cat-ear {
   fill: var(--color-background-inverse);
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+  transform-origin: 29px 30px;
 }
 
-.plugin-cat-ear .is-inner {
+.plugin-cat-ear.is-right {
+  transform-origin: 73px 30px;
+}
+
+.plugin-cat-ear.is-inner {
   fill: var(--plugin-link-color);
 }
 
@@ -769,7 +773,7 @@
   transform: rotate(-7deg) scaleY(1.12);
 }
 
-.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-ear + .plugin-cat-ear {
+.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-ear.is-right {
   transform: rotate(7deg) scaleY(1.12);
 }
 
