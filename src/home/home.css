@@ -151,6 +151,18 @@ main {
   }
 }
 
+/* 量作品名字寬用的複本（work-titles.js），量完就移除。字級放大，量得比較準。加上 is-live 才蓋得過各段 h3 的字級 */
+[data-tabs].is-live > .work-title-ruler {
+  position: absolute;
+  visibility: hidden;
+  width: max-content;
+  font-size: 100px;
+}
+
+.work-title-ruler > * {
+  width: max-content;
+}
+
 /* 作品進場，和首屏同一套邏輯：作品名先到，斜線劈下，封面由上往下露出，其他文字由左掃開，前後重疊。
      is-entering 第一次捲到這一段（完整版，再加上欄名牌和名冊）；is-swapping 從名冊換作品（順序和速度都一樣）。
      is-entering 加在段落上，is-swapping 只加在換上的那一部作品上：下面的規則用了 *，加在段落上的話，沒顯示的作品也要重算樣式

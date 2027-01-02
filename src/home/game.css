@@ -2,7 +2,7 @@
    首頁：遊戲
    ---------------------------------------------------------
    封面畫的是推開門的人。門換成兩片 5:2 的門板：左門是 era 遊戲的文字畫面，右門放作品資料，
-   門縫透出首屏印樣的石蕊青。名冊在 tabs.css，指令的行為在 game.js，切換作品與作品名的縮放在 works.js
+   門縫透出首屏印樣的石蕊青。名冊在 tabs.css，指令與作品名的量測在 game.js，切換作品在 works.js
    ========================================================= */
 
 .game {
@@ -333,23 +333,35 @@
 /* ---------- 資料 ----------
    作品名：
      --game-title-font-size   eraTCL 剛好撐滿欄寬的字級。它的字寬是 3.42em，所以是欄寬 × .292
-     --game-title-max-font-size   其他名稱依實際長度算出的上限（works.js） */
+     --game-info-width   欄寬
+     --game-title-width   字寬是字級的幾倍（game.js），量好之前不縮放
+     --game-title-line-font-size   一行剛好放得下的字級 */
 .game h3 {
+  --game-title-line-font-size: calc(var(--game-info-width) / var(--game-title-width, 1));
   font-weight: 800;
-  font-size: min(var(--game-title-font-size), var(--game-title-max-font-size, 100vw));
+  font-size: min(var(--game-title-font-size), var(--game-title-line-font-size));
   line-height: 0.76;
   letter-spacing: -0.035em;
   white-space: nowrap;
 }
 
+/* 一行的字級不到預設的一半時，放大 1.8 倍排成兩行。乘上 1000 讓放大在這個界線立刻生效，不留中間的大小。
+   欄寬留 0.5%，剛好放滿一行時才不會折行 */
 .game h3:not([lang="en"]) {
+  --game-title-line-font-size: calc(var(--game-info-width) * 0.995 / var(--game-title-width, 1));
   font-family: var(--font-family-cjk);
   font-weight: 900;
+  font-size: min(
+    var(--game-title-font-size),
+    var(--game-title-line-font-size) +
+      clamp(
+        0px,
+        (var(--game-title-font-size) * 0.5 - var(--game-title-line-font-size)) * 1000,
+        var(--game-title-line-font-size) * 0.8
+      )
+  );
   line-height: 1.06;
   letter-spacing: -0.02em;
-}
-
-.game h3.is-two-line {
   white-space: normal;
   word-break: normal;
   text-wrap: balance;
@@ -490,10 +502,8 @@
   .game .work {
     --game-info-left: 58.6cqw;
     --game-details-height: 212px;
-    --game-title-font-size: min(
-      (100cqw - var(--page-padding-inline) - var(--game-info-left)) * 0.292,
-      21cqh
-    );
+    --game-info-width: calc(100cqw - var(--page-padding-inline) - var(--game-info-left));
+    --game-title-font-size: min(var(--game-info-width) * 0.292, 21cqh);
     --game-info-height: calc(
       var(--game-title-font-size) * 0.76 + var(--game-details-height) + var(--section-bottom-offset)
     );
@@ -600,10 +610,7 @@
   /* 23.5：說明的字數 */
   .game-content > p {
     margin-top: var(--space-4);
-    font-size: min(
-      var(--font-size-body-small),
-      (100cqw - var(--page-padding-inline) - var(--game-info-left)) / 23.5
-    );
+    font-size: min(var(--font-size-body-small), var(--game-info-width) / 23.5);
     line-height: 1.5rem;
   }
 
@@ -641,7 +648,8 @@
   }
 
   .game-info {
-    --game-title-font-size: min((100cqw - 2 * var(--page-padding-inline)) * 0.292, 150px);
+    --game-info-width: calc(100cqw - 2 * var(--page-padding-inline));
+    --game-title-font-size: min(var(--game-info-width) * 0.292, 150px);
     --game-tagline-font-size: min(4.9cqw, 40px);
     position: relative;
     display: flex;
@@ -663,7 +671,7 @@
 
   /* 矮的手機縮減留白，高度讓給場景。用 svh 連續縮放，網址列伸縮時才不會跳動 */
   .game-info {
-    --game-title-font-size: min((100cqw - 2 * var(--page-padding-inline)) * 0.292, 14svh);
+    --game-title-font-size: min(var(--game-info-width) * 0.292, 14svh);
     padding-block: clamp(12px, 5svh - 21px, 16px) clamp(4px, 15svh - 95px, 16px);
   }
 

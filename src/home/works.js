@@ -1,51 +1,18 @@
-// 首頁的遊戲、小說與插件：作品名縮放、從名冊切換作品。樣式在 game.css、novel.css、plugins.css，名冊的滑動在 tabs.js
+// 首頁的遊戲、小說與插件：從名冊切換作品。名冊的滑動在 tabs.js，樣式在 tabs.css。
+// 換好時在段落上送出 tabchange（detail.index 是第幾部），各段自己的反應寫在 novel.js、plugins.js。
+// 預設的第一部在 initWorks 執行時就選好，之後才啟動的功能直接讀 is-active，不會收到那一次
 import { loadImages, waitForImages } from "./images.js";
 import { revealTab } from "./tabs.js";
-
-// ===== 遊戲名稱：預設字級剛好讓 eraTCL 撐滿欄寬，其他名稱依實際長度縮放；中文太長時排成兩行 =====
-const initGameTitles = () => {
-  const gameTitles = [...document.querySelectorAll(".game h3")];
-
-  const fitTitleFontSizes = () =>
-    gameTitles.forEach((title) => {
-      // 沒顯示的作品量不到寬度，等切換到它時再量
-      if (!title.offsetParent) {
-        return;
-      }
-      title.style.removeProperty("--game-title-max-font-size");
-      title.classList.remove("is-two-line");
-      const range = document.createRange();
-      range.selectNodeContents(title);
-      const fitRatio = title.clientWidth / range.getBoundingClientRect().width;
-      if (fitRatio > 0.995) {
-        return;
-      }
-      const fontSize = parseFloat(getComputedStyle(title).fontSize) * fitRatio; // 一行剛好放得下的字級
-      const isTwoLine = title.lang !== "en" && fitRatio < 0.5;
-      title.classList.toggle("is-two-line", isTwoLine);
-      title.style.setProperty(
-        "--game-title-max-font-size",
-        `${(isTwoLine ? fontSize * 1.8 : fontSize).toFixed(1)}px`,
-      );
-    });
-
-  document.fonts.ready.then(fitTitleFontSizes);
-  addEventListener("resize", fitTitleFontSizes);
-  return fitTitleFontSizes;
-};
 
 // ===== 作品名冊（遊戲、小說、插件共用；舞台一次放一部，預設第一部） =====
 // 沒有 JS 時，名冊是跳到各作品的目錄，作品依序列出
 export const initWorks = () => {
-  const fitTitleFontSizes = initGameTitles();
-
   document.querySelectorAll("[data-tabs]").forEach((section) => {
     section.classList.add("is-live");
     const tabList = section.querySelector(".tabs");
     // 只有一部
     if (!tabList) {
-      const work = section.querySelector(".work");
-      work.classList.add("is-active");
+      section.querySelector(".work").classList.add("is-active");
       return;
     }
 
@@ -103,13 +70,7 @@ export const initWorks = () => {
         tabPanel.classList.toggle("is-active", itemIndex === i);
       });
 
-      // 各段自己的反應寫在 novel.js、plugins.js
       section.dispatchEvent(new CustomEvent("tabchange", { detail: { index: i } }));
-
-      // 量寬度會讓瀏覽器立刻重新排版，所以只有切換遊戲時才量
-      if (section.classList.contains("game")) {
-        fitTitleFontSizes();
-      }
       if (isInstant) {
         return;
       }

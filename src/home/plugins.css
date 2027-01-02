@@ -535,7 +535,7 @@
 }
 
 /* 和小說的書名相同：比說明窄，四周留白，不畫線。太長時縮到欄寬。
-   字寬（em）由 plugins.js 量出，之前以字數估算，0.66 是 Archivo 寬體每個字的平均寬度 */
+   字寬（em）由 work-titles.js 量出，之前以字數估算，0.66 是 Archivo 寬體每個字的平均寬度 */
 .plugins h3 {
   margin-left: -0.04em;
   font-family: var(--font-family-latin);
@@ -554,16 +554,6 @@
 
 .plugin-title-line {
   display: block;
-}
-
-.plugins .plugin-title-ruler {
-  position: absolute;
-  visibility: hidden;
-  font-size: 100px;
-}
-
-.plugin-title-ruler .plugin-title-line {
-  width: max-content;
 }
 
 .plugin-kind {
