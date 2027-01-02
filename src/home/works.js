@@ -1,4 +1,4 @@
-// 首頁的遊戲、小說與插件：作品名縮放、從名冊切換作品、小說進場的先後。樣式在 game.css、novel.css、plugins.css，名冊的滑動在 tabs.js
+// 首頁的遊戲、小說與插件：作品名縮放、從名冊切換作品。樣式在 game.css、novel.css、plugins.css，名冊的滑動在 tabs.js
 import { loadImages, waitForImages } from "./images.js";
 import { revealTab } from "./tabs.js";
 
@@ -34,25 +34,6 @@ const initGameTitles = () => {
   return fitTitleFontSizes;
 };
 
-// ===== 小說的進場：字行與簡介各自開始，順序每次隨機 =====
-// 時間切成等分再打散，順序隨機、節奏仍然平均。數值是 --animation-delay-ratio（home.css），範圍配合 novel.css 的時間表
-const shuffleDelays = (elements, start, end) => {
-  const shuffled = [...elements];
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
-  }
-  shuffled.forEach((element, i) => {
-    const delayRatio = start + ((end - start) * (i + Math.random())) / shuffled.length;
-    element.style.setProperty("--animation-delay-ratio", delayRatio.toFixed(3));
-  });
-};
-
-const shuffleNovelEntrance = (work) => {
-  shuffleDelays(work.querySelectorAll(".novel-line:not(.is-quote, .is-blurred)"), 0.15, 0.8);
-  shuffleDelays(work.querySelectorAll(".novel-description span"), 0.4, 0.65);
-};
-
 // ===== 作品名冊（遊戲、小說、插件共用；舞台一次放一部，預設第一部） =====
 // 沒有 JS 時，名冊是跳到各作品的目錄，作品依序列出
 export const initWorks = () => {
@@ -64,7 +45,6 @@ export const initWorks = () => {
     // 只有一部
     if (!tabList) {
       const work = section.querySelector(".work");
-      shuffleNovelEntrance(work);
       work.classList.add("is-active");
       return;
     }
@@ -119,12 +99,11 @@ export const initWorks = () => {
       if (requestId !== latestRequestId) {
         return;
       }
-      shuffleNovelEntrance(tabPanels[i]);
       tabPanels.forEach((tabPanel, itemIndex) => {
         tabPanel.classList.toggle("is-active", itemIndex === i);
       });
 
-      // 插件的檔案夾跟著翻頁（plugins.js）
+      // 各段自己的反應寫在 novel.js、plugins.js
       section.dispatchEvent(new CustomEvent("tabchange", { detail: { index: i } }));
 
       // 量寬度會讓瀏覽器立刻重新排版，所以只有切換遊戲時才量

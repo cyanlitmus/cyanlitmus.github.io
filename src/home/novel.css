@@ -1,7 +1,7 @@
 /* =========================================================
    首頁：小說
    ---------------------------------------------------------
-   場景與版面、進場與切換作品的動畫。行為在 works.js，名冊在 tabs.css
+   場景與版面、進場與切換作品的動畫。字行的先後在 novel.js，切換作品在 works.js，名冊在 tabs.css
    ========================================================= */
 
 /* ---------- 小說：場景 ----------
@@ -507,7 +507,7 @@
 
 /* ---------- 進場與切換作品 ----------
    書名先到，字行各自由上往下寫出來，再依前後順序疊上封面與失焦的黑字。
-   字行與簡介每一行的開始時間由 works.js 隨機決定 */
+   字行與簡介每一行的開始時間由 novel.js 隨機決定 */
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
   .novel :is(.is-entering .is-active, .is-swapping) .novel-title-line      { --animation-delay-ratio: .05; --animation-duration-ratio: .5; animation-name: wipe-right; }

@@ -5,6 +5,7 @@ import { initContact } from "./contact.js";
 import { initEntrance } from "./entrance.js";
 import { initGame } from "./game.js";
 import { initHero } from "./hero.js";
+import { initNovel } from "./novel.js";
 import { initPigeon } from "./pigeon.js";
 import { initPlugins } from "./plugins.js";
 import { initSectionScroll } from "./section-scroll.js";
@@ -17,9 +18,10 @@ startFeatures([
   initWorks,
   initTabs,
   initGame,
+  initNovel,
   initPlugins,
   initBadges,
-  // 進場要等第一部作品選好，才知道要播哪些動畫
+  // 進場要等第一部作品選好、小說的順序排好，才知道要播哪些動畫
   initEntrance,
   initContact,
   initSectionScroll,
