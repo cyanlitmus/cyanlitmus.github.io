@@ -70,7 +70,7 @@ main {
 
 /* 窄螢幕沿用寬螢幕的構圖：左欄放疊成方塊的標題，右欄放圖例或清單；技能表佔滿兩欄，類別對齊左欄。
    .section-content 不參與排版，裡面的元件直接放進這個網格 */
-@container main (max-width: 839px) {
+@container main (width < 840px) {
   .section {
     --section-side-width: 76px; /* 左欄：標題的兩個字、類別 */
     --section-column-gap: var(--space-12);
@@ -133,7 +133,7 @@ main {
 }
 
 /* 只有上面的窄螢幕版面會用到這些變數 */
-@container main (min-width: 600px) {
+@container main (width >= 600px) {
   .section {
     --section-side-width: 160px;
     --section-column-gap: var(--space-24);
@@ -142,7 +142,7 @@ main {
 }
 
 /* 兩個字剛好撐滿左欄。手機的標題字級太小，撐不起方塊 */
-@media (max-width: 719px) {
+@media (width < 720px) {
   /* 跳到這一段時，上緣的黑線收進標頭的黑線，不會疊成兩倍粗 */
   .section {
     scroll-margin-top: -2px;
@@ -191,7 +191,7 @@ main {
   font-weight: 700;
 }
 
-@container main (max-width: 839px) {
+@container main (width < 840px) {
   .description-list > div {
     grid-template-columns: minmax(var(--section-key-width), max-content) 1fr;
     gap: var(--section-column-gap);
@@ -227,7 +227,7 @@ main {
 }
 
 /* 標題移到內容上方後，左欄不再空著，圓會壓到表格 */
-@container main (max-width: 839px) {
+@container main (width < 840px) {
   .section-decoration {
     display: none;
   }
@@ -289,7 +289,7 @@ main {
   margin-top: var(--space-8);
 }
 
-@container main (max-width: 839px) {
+@container main (width < 840px) {
   .timeline li {
     grid-template-columns: minmax(var(--section-key-width), max-content) 1fr;
     gap: var(--section-column-gap);
@@ -308,7 +308,7 @@ main {
 /* ---------- 對齊網格（寬螢幕） ----------
    內容區是第 4～12 欄（9 欄），--page-column-width 是其中一欄的寬。雙欄元件的左欄佔 3 欄，第二欄一律從第 7 欄開始；
    表格欄位落在欄線上。 */
-@container main (min-width: 840px) {
+@container main (width >= 840px) {
   .description-list > div,
   .timeline li {
     --page-column-width: calc((100% - 8 * var(--page-column-gap)) / 9);
@@ -318,8 +318,8 @@ main {
 
 /* 技能表：類別 2 欄、技術 4 欄、程度 3 欄。
    表格欄寬不接受「百分比＋長度」的 calc，改用容器單位：100cqw = 內容區寬。
-   main 839px 以下的欄寬在「窄螢幕的技能表」 */
-@container main (min-width: 840px) {
+   main 未滿 840px 的欄寬在「窄螢幕的技能表」 */
+@container main (width >= 840px) {
   .section-content {
     container-type: inline-size;
   }
@@ -387,7 +387,7 @@ main {
 }
 
 /* 一列排得下就不折行：備用字型比較寬，載入途中折成兩行會讓整頁上下跳動 */
-@media (min-width: 720px) {
+@media (width >= 720px) {
   .page-links {
     flex-wrap: nowrap;
   }
@@ -498,7 +498,7 @@ main {
 }
 
 /* 窄螢幕的技能表：和寬螢幕同樣三欄。類別對齊段落標題，程度欄剛好放得下「■■□ 規劃中」（方塊 40px ＋ 三個字），其餘都給技術 */
-@container main (max-width: 839px) {
+@container main (width < 840px) {
   .table {
     table-layout: fixed;
   }
@@ -600,7 +600,7 @@ main {
 }
 
 /* 開發技能頁窄螢幕：提高資訊量。頁首與連結收緊、跳轉卡維持並排 */
-@media (max-width: 719px) {
+@media (width < 720px) {
   .page-header {
     padding: var(--space-32) 0;
   }
@@ -651,7 +651,7 @@ main {
   }
 }
 
-@media (max-width: 719px) {
+@media (width < 720px) {
   .page-nav-description {
     font-size: var(--font-size-body-small);
     line-height: var(--line-height-body-small);

@@ -2,7 +2,7 @@
 
 {%- macro pluginImage(p, className, alt) -%}
 {%- set base = "/assets/images/plugins/" + p.id -%}
-<img class="{{ className }}" src="{{ base }}-640.webp" srcset="{{ base }}-640.webp 640w, {{ base }}-1280.webp 1280w" sizes="(max-width: 719px) 64vw, (max-aspect-ratio: 1/1) 64vw, 41vw" width="640" height="400" alt="{{ alt }}" loading="lazy" decoding="async">
+<img class="{{ className }}" src="{{ base }}-640.webp" srcset="{{ base }}-640.webp 640w, {{ base }}-1280.webp 1280w" sizes="(width < 720px) 64vw, (aspect-ratio <= 1/1) 64vw, 41vw" width="640" height="400" alt="{{ alt }}" loading="lazy" decoding="async">
 {%- endmacro -%}
 
 {#- 檔案夾依名冊的順序輸出，前後由立體空間決定（home/plugins.css）。

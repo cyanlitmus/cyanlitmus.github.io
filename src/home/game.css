@@ -5,13 +5,8 @@
    門縫透出首屏印樣的石蕊青。舞台與名冊的共用樣式在 works.css，指令的行為在 game.js
    ========================================================= */
 
-/* 手機的網址列收起後畫面變高，一屏（svh）就填不滿，所以段落用收起時的高度（lvh）。
-     --game-min-height 段落的高度   --game-bottom-offset 比一屏多出的高度，資料讓開這一段，網址列展開時才不會被切掉 */
 .game {
   --color-focus: var(--color-focus-inverse);
-  --game-min-height: max(var(--section-min-height), 100lvh - var(--nav-height));
-  --game-bottom-offset: calc(var(--game-min-height) - var(--section-min-height));
-  min-height: var(--game-min-height);
   background: var(--color-background-game);
   color: var(--color-text-inverse);
 }
@@ -62,7 +57,7 @@
      --game-figure-width、--game-figure-left、--game-figure-top 封面的寬與左上角
      --game-door-left、--game-door-right 左、右門的邊在舞台頂端的位置，往下每 1 往左 .4
      --game-door-edge-width 門邊的寬   --game-push-distance 推開的距離
-   手扶在左門的邊上：拇指在門前，其他手指從門邊後面繞出來，中間的缺口在封面的 (.1502, .9231)。
+   手扶在左門的邊上：拇指在門前，虎口在門邊後面。拇指的上緣延伸到封面的 (.1599, .9303)，
    左門的邊必須通過這一點，所以位置由人物推算。人物與左門一起移動，手才不會離開門邊。
    右門要蓋住去背時切斷的手臂（封面 x .8、y 1.03 附近）。
    手的下緣在封面的 .993，人物的寬度以舞台的高度為上限，手才會留在畫面裡 */
@@ -76,7 +71,7 @@
   --game-door-edge-width: max(8px, 1cqw);
   --game-figure-top: calc(var(--game-figure-width) * 0.03);
   --game-door-left: calc(
-    var(--game-figure-left) + var(--game-figure-width) * 0.5194 + var(--game-figure-top) * 0.4
+    var(--game-figure-left) + var(--game-figure-width) * 0.532 + var(--game-figure-top) * 0.4
   );
   --game-push-distance: 0px;
   position: absolute;
@@ -111,6 +106,35 @@
   position: absolute;
   max-width: none;
   height: auto;
+}
+
+/* 同一張圖疊兩次。裁切寫在圖上，因為外層的 clip-path 用在進場。數值是圖的比例。
+   門前的一張挖掉門邊上的虎口，缺口的下緣順著拇指的上緣，切掉虎口的摺線；挖掉的部分由門後的一張補上。
+   兩張互相重疊一點，接縫才不會透出後面的顏色 */
+.game-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 60.7%,
+    14.06% 60.7%,
+    14.06% 63.07%,
+    14.54% 63.37%,
+    15.02% 63.47%,
+    15.5% 63.57%,
+    15.99% 63.65%,
+    16.47% 63.65%,
+    18.3% 60.5%,
+    0 60.5%
+  );
+}
+
+.game-figure.is-behind img {
+  clip-path: polygon(13.5% 60%, 20% 60%, 18.5% 64.2%, 14.3% 64.2%);
 }
 
 /* --game-look-x、--game-look-y 指標的位置，-1～1（game.js）。只移動遠處的翻印 */
@@ -273,7 +297,7 @@
 
 .game-wall-row {
   display: grid;
-  grid-template-columns: repeat(3, 7.2em);
+  grid-template-columns: 7.2em 7.7em 7.2em;
 }
 
 .game-wall-gauge {
@@ -453,26 +477,28 @@
 }
 
 /* ---------- 橫式：資料放在右門上 ---------- */
-@media (min-width: 720px) {
+@media (width >= 720px) {
   .game .work-container {
     margin-top: calc(var(--section-heading-height) * -1);
   }
 }
 
-@media (min-width: 720px) and (min-aspect-ratio: 1/1) {
-  /* --game-info-left 資料欄的左緣   --game-info-height 資料由標題上緣到底的高度，標題以下固定是 212px，再加上讓開的高度。
+@media (width >= 720px) and (aspect-ratio > 1/1) {
+  /* --game-info-left 資料欄的左緣   --game-info-height 資料由標題上緣到底的高度，再加上讓開的高度
+     --game-details-height 標題以下的高度，矮螢幕縮減留白。
      右門的邊從標題的左上角旁邊通過，其餘位置都由它推算 */
   .game .work {
     --game-info-left: 58.6cqw;
+    --game-details-height: 212px;
     --game-title-font-size: min(
       (100cqw - var(--page-padding-inline) - var(--game-info-left)) * 0.292,
       21cqh
     );
     --game-info-height: calc(
-      var(--game-title-font-size) * 0.76 + 212px + var(--game-bottom-offset)
+      var(--game-title-font-size) * 0.76 + var(--game-details-height) + var(--section-bottom-offset)
     );
     flex: none;
-    height: calc(var(--game-min-height) - var(--game-tabs-height, 0px));
+    height: calc(var(--section-height) - var(--game-tabs-height, 0px));
     container-type: size;
   }
 
@@ -494,7 +520,7 @@
     --game-tagline-top: 8cqh;
     --game-tagline-font-size: min(3.9cqw, 7.2cqh);
     position: absolute;
-    inset: 0 var(--page-padding-inline) calc(max(20px, 4cqh) + var(--game-bottom-offset))
+    inset: 0 var(--page-padding-inline) calc(max(20px, 4cqh) + var(--section-bottom-offset))
       var(--game-info-left);
     display: flex;
     flex-direction: column;
@@ -529,13 +555,13 @@
   }
 }
 
-@media (max-width: 1279px) {
+@media (width < 1280px) {
   .game-console {
     gap: 0 var(--space-16);
   }
 }
 
-@media (min-width: 720px) and (max-width: 1279px) and (min-aspect-ratio: 1/1) {
+@media (720px <= width < 1280px) and (aspect-ratio > 1/1) {
   .game-content dd {
     font-size: var(--font-size-body);
   }
@@ -546,15 +572,49 @@
   }
 
   /* 放不下時省略時刻，文字牆上還看得到 */
-  @container main (max-width: 839px) {
+  @container main (width < 840px) {
     .game-console p {
       display: none;
     }
   }
 }
 
+/* 矮螢幕：說明排成一行，留白縮到最小，標語才不會碰到作品名 */
+@media (width >= 720px) and (height <= 600px) and (aspect-ratio > 1/1) {
+  .game .work {
+    --game-details-height: 158px;
+  }
+
+  .game-info {
+    bottom: calc(10px + var(--section-bottom-offset));
+  }
+
+  .game-content dl {
+    padding-top: var(--space-8);
+  }
+
+  .game-content dd {
+    line-height: 1.5rem;
+  }
+
+  /* 23.5：說明的字數 */
+  .game-content > p {
+    margin-top: var(--space-4);
+    font-size: min(
+      var(--font-size-body-small),
+      (100cqw - var(--page-padding-inline) - var(--game-info-left)) / 23.5
+    );
+    line-height: 1.5rem;
+  }
+
+  .game-console {
+    margin-top: var(--space-4);
+    padding-top: var(--space-4);
+  }
+}
+
 /* ---------- 直式：門在上面，資料獨佔下面的底板 ---------- */
-@media (max-width: 719px), (max-aspect-ratio: 1/1) {
+@media (width < 720px), (aspect-ratio <= 1/1) {
   .game .work-container {
     margin-top: calc(var(--section-heading-height) * -1);
   }
@@ -565,8 +625,9 @@
     min-height: var(--section-min-height);
   }
 
+  /* 場景填滿資料以外的高度，矮螢幕跟著縮小 */
   .game-scene {
-    min-height: 62cqw;
+    min-height: 46cqw;
   }
 
   .game-stage {
@@ -595,9 +656,27 @@
   }
 }
 
-@media (max-width: 719px) {
+@media (width < 720px) {
   .game-scene {
-    min-height: min(96cqw, 60svh);
+    min-height: 220px;
+  }
+
+  /* 矮的手機縮減留白，高度讓給場景。用 svh 連續縮放，網址列伸縮時才不會跳動 */
+  .game-info {
+    --game-title-font-size: min((100cqw - 2 * var(--page-padding-inline)) * 0.292, 14svh);
+    padding-block: clamp(12px, 5svh - 21px, 16px) clamp(4px, 15svh - 95px, 16px);
+  }
+
+  .game-tagline {
+    margin-bottom: clamp(12px, 5svh - 21px, 16px);
+  }
+
+  .game-content dl {
+    padding-top: clamp(8px, 5svh - 25px, 12px);
+  }
+
+  .game-content > p {
+    margin-top: clamp(4px, 5svh - 29px, 8px);
   }
 
   .game h3[lang="en"] {
@@ -606,6 +685,8 @@
 
   .game-console {
     gap: 0 var(--space-12);
+    margin-top: clamp(4px, 10svh - 62px, 12px);
+    padding-top: clamp(4px, 5svh - 29px, 8px);
     font-size: var(--font-size-body);
   }
 }

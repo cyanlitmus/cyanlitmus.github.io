@@ -305,9 +305,9 @@
   z-index: 1;
 }
 
-@media (max-width: 719px) {
+@media (width < 720px) {
   .contact-email {
-    margin: var(--space-32) var(--page-padding-inline) 0;
+    margin: clamp(14px, 10svh - 48px, 32px) var(--page-padding-inline) 0;
     padding-bottom: var(--space-8);
     font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.1296);
     line-height: 1;
@@ -334,21 +334,23 @@
 
   .contact-description {
     order: 1;
-    margin: var(--space-20) var(--page-padding-inline) 0;
-    padding-bottom: calc(29 * var(--signal-logo-scale) + 40px); /* 充能的訊號弧會長到這裡 */
+    margin: clamp(10px, 7svh - 36px, 20px) var(--page-padding-inline) 0;
+    padding-bottom: calc(
+      29 * var(--signal-logo-scale) + clamp(8px, 9svh - 50px, 40px)
+    ); /* 充能的訊號弧會長到這裡 */
   }
 
   /* 整個標誌放進畫面，再依螢幕高度收小。C 的左緣對齊內文，天線的上方和右邊留空間給電波 */
   .contact {
     --signal-logo-scale: min(
       (100cqw - 2 * var(--page-padding-inline)) / 360,
-      max(0.82px, 40svh / 372)
+      max(0.66px, min(40svh, 50svh - 70px) / 372)
     );
   }
 
   .signal {
     order: 2;
-    margin: auto 0 var(--space-32)
+    margin: auto 0 calc(clamp(12px, 10svh - 54px, 32px) + var(--section-bottom-offset))
       calc(var(--page-padding-inline) - 48.5 * var(--signal-logo-scale));
   }
 
@@ -359,10 +361,10 @@
 }
 
 /* 平板和桌機：用格線排，玩具自己佔一格，任何尺寸都不會和文字、按鈕重疊。高度不夠時，這一段會變高 */
-@media (min-width: 720px) {
+@media (width >= 720px) {
   .contact {
     --contact-min-height: calc(
-      var(--section-min-height) - var(--contact-bottom-offset, 272px)
+      var(--section-height) - var(--contact-bottom-offset, 272px)
     ); /* 這一段的最小高度。--contact-bottom-offset 是下面的色帶加頁尾，由 contact.js 量 */
     --signal-margin-bottom: clamp(20px, 4svh, 44px); /* 標誌到底的距離 */
     --signal-margin-top: 10px; /* 訊號弧上方至少留的距離 */
@@ -413,7 +415,7 @@
 /* 上下排：信箱撐滿一行，玩具在按鈕下面，大小由剩下的高度決定。
    401：標誌 372 加訊號弧 29。.14：信箱的高和寬的比例。178px：欄名牌、按鈕、底線和間距。
    .78px：和最小的手機一樣大，不再縮小，改成讓這一段變高 */
-@media (min-width: 720px) and (max-width: 1279px) {
+@media (720px <= width < 1280px) {
   .contact {
     --signal-margin-top: 16px; /* 上面是按鈕 */
     --signal-logo-scale: clamp(
@@ -423,7 +425,7 @@
             (100cqw - 2 * var(--page-padding-inline)) * 0.14 - 178px
         ) /
         401,
-      min(1.12px, 0.128cqw)
+      min(1.6px, 0.128cqw)
     );
     grid-template-areas: "plate plate" "mail mail" "acts acts" "note toy";
     grid-template-rows: auto auto auto 1fr;
@@ -441,8 +443,8 @@
 
 /* 高度不夠上下排：分成兩欄，信箱縮到左欄，玩具用右欄的整個高度。
    內容寬不到 600px 時，左欄放不下三個按鈕，維持上下排 */
-@media (min-width: 720px) and (max-width: 1279px) and (max-height: 900px) {
-  @container main (min-width: 600px) {
+@media (720px <= width < 1280px) and (height <= 900px) {
+  @container main (width >= 600px) {
     .contact {
       --signal-margin-top: 10px; /* 上面沒有東西 */
       --signal-logo-scale: min(
@@ -484,8 +486,24 @@
   }
 }
 
+/* 矮螢幕：自己一屏，色帶與頁尾接在下面 */
+@media (width >= 720px) and (height <= 600px) {
+  .contact {
+    --contact-min-height: var(--section-height);
+  }
+}
+
+/* 橫放的手機：內文和直放時一樣大 */
+@media (720px <= width < 1280px) and (height <= 480px) {
+  .contact .contact-description {
+    padding-top: var(--space-12);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
 /* 桌機：文字靠底，玩具用右欄的整個高度 */
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .contact {
     --signal-logo-scale: min(
       (var(--contact-min-height) - var(--signal-margin-bottom) - var(--signal-margin-top)) / 401,
@@ -512,19 +530,19 @@
 }
 
 /* 一行放不下時，span 裡的後半句整段換行 */
-@media (max-width: 719px), (min-width: 1280px) {
+@media (width < 720px), (width >= 1280px) {
   .contact-description span {
     display: inline-block;
   }
 }
 
-@media (min-width: 1280px) and (max-height: 900px) {
+@media (width >= 1280px) and (height <= 900px) {
   .contact-description {
     padding-top: var(--space-16);
   }
 }
 
-@media (min-width: 1280px) and (max-height: 720px) {
+@media (width >= 1280px) and (height <= 720px) {
   .contact-actions {
     margin-block: var(--space-16) var(--space-20);
   }

@@ -70,7 +70,7 @@
   margin-bottom: var(--space-20);
 }
 
-@media (max-width: 719px) {
+@media (width < 720px) {
   /* 四級排成兩欄，不會剩一個掉到下一行 */
   .rating-legend {
     display: grid;
