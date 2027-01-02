@@ -212,7 +212,7 @@ export default [
         status: "current",
         what: "首頁聯絡區的天線，平台是按鈕，按下後向宇宙發射電波。",
         why: "沿用天線標誌的圖形，把靜態的標誌變成可以操作的物件。",
-        use: "各部分的位置與動畫都依圖形的座標計算，修改圖形時須同步調整 contact.css 與 signal.js。",
+        use: "各部分的位置與動畫都依圖形的座標計算，修改圖形時須同步調整 contact.css 與 signal-logo.js。",
         usedIn: "首頁的聯絡",
         source: "src/_includes/partials/signal-logo.njk",
       },
