@@ -306,7 +306,7 @@ main:not(.container) {
   stroke-width: 2;
 }
 
-@media (max-width: 719px) {
+@media (width < 720px) {
   .nav {
     padding: 0 var(--space-12) 0 var(--page-padding-inline);
   }
@@ -527,7 +527,7 @@ main:not(.container) {
   }
 }
 
-@media (min-width: 720px) {
+@media (width >= 720px) {
   .nav {
     padding: 0 var(--page-padding-inline);
   }
@@ -617,7 +617,7 @@ main:not(.container) {
 
 /* 點開時的跳動，和首頁的引導同一個動作：圖示亮起石蕊紅，三條線由下往上依次往右縮一下再伸回來。
    跳完（.27 秒）才變成叉。收起時不跳 */
-@media (max-width: 719px) and (prefers-reduced-motion: no-preference) {
+@media (width < 720px) and (prefers-reduced-motion: no-preference) {
   .nav-button[aria-expanded="true"] {
     animation: menu-highlight 0.56s;
   }
@@ -836,7 +836,7 @@ html:not(.js) .back-to-top {
   margin-top: var(--space-16);
 }
 
-@media (max-width: 719px) {
+@media (width < 720px) {
   .not-found {
     grid-template-columns: 1fr;
     align-items: start;

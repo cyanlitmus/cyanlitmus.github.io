@@ -16,7 +16,7 @@
 {#- 遊戲的門：門縫、虎口、左門（文字牆）、人物、右門，由後往前。沒有去背圖時，封面放在門縫裡（home/game.css） -#}
 {%- macro gameScene(w) -%}
 {%- set base = "/assets/images/games/" + w.id -%}
-{%- set sizes = "(min-width: 720px) 93svh, 106vw" -%}
+{%- set sizes = "(width >= 720px) 93svh, 106vw" -%}
 <div class="game-scene"><div class="game-stage">
             <div class="game-gap">
 {%- if w.cover.cutout %}
@@ -89,7 +89,7 @@
             <div class="novel-space" style="--novel-quote-length: {{ w.scene.quote | length }}" aria-hidden="true">
               {{ novelLine(scene.quote, " is-quote") }}
             </div>
-            <div class="work-image">{{ workImage(w, "novels", "(min-width: 1280px) 49svh, (min-width: 720px) 37svh, 28svh") }}</div>
+            <div class="work-image">{{ workImage(w, "novels", "(width >= 1280px) 49svh, (width >= 720px) 37svh, 28svh") }}</div>
           </div>
 {%- endmacro -%}
 

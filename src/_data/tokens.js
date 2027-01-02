@@ -28,8 +28,8 @@ export default async function () {
     );
   };
   const phone = new Map(tokens.map(({ name, value }) => [name, value]));
-  const tablet = new Map([...phone, ...mediaBlock("(min-width: 720px)")]);
-  const desktop = new Map([...tablet, ...mediaBlock("(min-width: 1280px)")]);
+  const tablet = new Map([...phone, ...mediaBlock("(width >= 720px)")]);
+  const desktop = new Map([...tablet, ...mediaBlock("(width >= 1280px)")]);
 
   // 換算成 px。clamp() 寫成「最小～最大」
   const toPixels = (values, name) => {

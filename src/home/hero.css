@@ -32,7 +32,7 @@
 
 /* 停在頁首時導覽列透明，捲動後恢復底色與底線（is-scrolled 由 hero.js 加上）。
    手機保留底線，所以也保留底色：只有線時，桌面的印樣會從線的後面穿過去 */
-@media (min-width: 720px) {
+@media (width >= 720px) {
   .js .nav:has(+ main > .hero):not(.is-scrolled) {
     border-color: transparent;
     background: none;
@@ -113,7 +113,7 @@
 
 /* 手機與平板的圖像記憶體放不下這麼大的平面，改用事先算好的圖（npm run desk）。
    範圍和 tools/desk.mjs 相同，要一起改 */
-@media (max-aspect-ratio: 1/1), (pointer: coarse) {
+@media (aspect-ratio <= 1/1), (pointer: coarse) {
   .hero-desk {
     left: -130em;
     top: -95em;
@@ -129,7 +129,7 @@
   }
 }
 
-@media (max-aspect-ratio: 3/4) and (max-width: 719px) {
+@media (aspect-ratio <= 3/4) and (width < 720px) {
   .hero-desk {
     left: -80em;
     width: 115em;
@@ -370,7 +370,7 @@
 }
 
 /* 對焦遊戲：人物和印樣移到中央，小說往兩側讓開。直式的人物原本就在中間，只有橫式需要 */
-@media not all and (max-aspect-ratio: 1/1) {
+@media (aspect-ratio > 1/1) {
   .is-games-focused .hero-print-novel-1 {
     --hero-print-position-x: -33;
     --hero-print-position-y: -33;
@@ -895,7 +895,7 @@ html:not(.js) .hero-pause-button {
 
 /* ---------- 各種構圖 ---------- */
 /* 接近 4:3：封面往上移，避開名字旁的文字 */
-@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) {
+@media (1/1 <= aspect-ratio <= 3/2) {
   .hero-table {
     --hero-table-clearance: 44em;
   }
@@ -987,7 +987,7 @@ html:not(.js) .hero-pause-button {
 }
 
 /* 超寬：封面放大，往兩側拉開 */
-@media (min-aspect-ratio: 7/3) {
+@media (aspect-ratio >= 7/3) {
   .hero-table {
     --hero-table-clearance: 91em;
   }
@@ -1077,9 +1077,9 @@ html:not(.js) .hero-pause-button {
   }
 }
 
-/* 寬 1279px 以下的橫式：人物的下緣對齊入口的下緣，大小由導覽到入口的高度決定。
+/* 寬未滿 1280px 的橫式：人物的下緣對齊入口的下緣，大小由導覽到入口的高度決定。
    場景是名字與入口佔用的那幾列，底部就是入口的下緣 */
-@media (min-aspect-ratio: 1/1) and (max-width: 1279px) {
+@media (aspect-ratio >= 1/1) and (width < 1280px) {
   .hero {
     grid-template-columns: 100%;
   }
@@ -1109,13 +1109,13 @@ html:not(.js) .hero-pause-button {
   }
 }
 
-@media (min-aspect-ratio: 1/1) and (max-aspect-ratio: 3/2) and (max-width: 1279px) {
+@media (1/1 <= aspect-ratio <= 3/2) and (width < 1280px) {
   .hero-table {
     --hero-table-width: 74;
   }
 
   /* 名字右側很窄：只保證人物放得下，小說的印樣收到人物後面，互相交疊 */
-  @container main (max-width: 839px) {
+  @container main (width < 840px) {
     .hero-table {
       --hero-table-clearance: 9em;
       --hero-table-width: 39;
@@ -1180,7 +1180,7 @@ html:not(.js) .hero-pause-button {
 }
 
 /* 橫拿的手機：縮小名字與留白，入口維持可以按的大小 */
-@media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+@media (height <= 480px) and (aspect-ratio >= 1/1) {
   .hero {
     grid-template-rows: 1fr auto auto auto;
     min-height: max(340px, 100svh);
@@ -1264,7 +1264,7 @@ html:not(.js) .hero-pause-button {
 }
 
 /* 直式：名字在上、桌面在中、入口在下 */
-@media (max-aspect-ratio: 1/1) {
+@media (aspect-ratio <= 1/1) {
   .hero {
     --hero-button-height: clamp(72px, min(10.5svh, 20cqw), 112px);
     grid-template: auto minmax(11rem, 1fr) auto auto / 100%;
@@ -1403,7 +1403,7 @@ html:not(.js) .hero-pause-button {
 
 /* 手機：人物的上緣接在標籤下方，下緣站在入口上，右緣對齊頁面邊距（入口的右端）。
    小說的印樣在左側互相交疊，都留在畫面內。入口透明，並排成一列，直接放在桌面上 */
-@media (max-aspect-ratio: 1/1) and (max-width: 719px) {
+@media (aspect-ratio <= 1/1) and (width < 720px) {
   .hero-table {
     left: calc(100% - var(--page-padding-inline) - 23em); /* 23em 是桌面的原點到人物的右緣 */
     font-size: min(1.9cqw, 100cqh / 79);
@@ -1609,7 +1609,7 @@ html:not(.js) .hero-pause-button {
 }
 
 /* 平板：人物放大，移到名字的右邊。兩個入口並排 */
-@media (max-aspect-ratio: 1/1) and (min-width: 720px) {
+@media (aspect-ratio <= 1/1) and (width >= 720px) {
   .hero {
     --hero-button-height: clamp(72px, min(10.5svh, 14cqw), 112px);
   }

@@ -1007,7 +1007,7 @@
 }
 
 /* 矮螢幕：縮減留白，段落也可以比其他段矮，800×600 才放得進一屏 */
-@media (min-width: 720px) and (max-height: 720px) and (min-aspect-ratio: 1/1) {
+@media (width >= 720px) and (height <= 720px) and (aspect-ratio >= 1/1) {
   .plugins {
     --section-min-height: max(520px, 100svh - var(--nav-height));
     --plugin-info-gap: 9px;
@@ -1018,7 +1018,6 @@
   .plugins .work {
     padding-bottom: calc(var(--tabs-height) + var(--space-40) + var(--plugins-bottom-offset));
   }
-
 }
 
 /* ---------- 直式：場景、名冊、資料由上往下 ----------
@@ -1027,7 +1026,7 @@
      --plugin-tabs-space 名冊連同上下留白的高度   --plugin-paper-turn 斜邊往左退一階的位置，從場景的下緣往上算，資料排在它的上方
      --plugin-paper-turn-right 斜邊在那個位置的右端
      --plugin-fact-width 最下面一項資料的寬。紙上寬下窄，越上面的放得下越長的字   --plugin-fact-gap 資料的間距 */
-@media (max-width: 719px), (max-aspect-ratio: 1/1) {
+@media (width < 720px), (aspect-ratio <= 1/1) {
   .plugins {
     --plugin-info-width: calc(100cqw - 2 * var(--page-padding-inline));
     --plugin-info-gap: 14px;
@@ -1197,14 +1196,14 @@
 }
 
 /* 直式平板：按鈕不撐滿，讓開右下角的「回到頁首」 */
-@media (min-width: 720px) and (max-aspect-ratio: 1/1) {
+@media (width >= 720px) and (aspect-ratio <= 1/1) {
   .plugin-actions {
     max-width: 440px;
   }
 }
 
 /* 手機：種類與說明放大，左側的紙窄 */
-@media (max-width: 719px) {
+@media (width < 720px) {
   .plugins {
     --plugin-fact-width: 68px;
     --plugin-fact-gap: 1.3svh;
@@ -1221,7 +1220,7 @@
 }
 
 /* 矮的手機：縮減留白 */
-@media (max-width: 719px) and (max-height: 720px) {
+@media (width < 720px) and (height <= 720px) {
   .plugins {
     --plugin-info-gap: 8px;
     --plugin-paper-turn: 38px;
@@ -1284,8 +1283,8 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) and (max-width: 719px),
-  (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
+@media (prefers-reduced-motion: no-preference) and (width < 720px),
+  (prefers-reduced-motion: no-preference) and (aspect-ratio <= 1/1) {
   .plugins.is-expanded .is-active .plugin-details {
     animation: wipe-down var(--duration-moderate) var(--easing-standard);
   }

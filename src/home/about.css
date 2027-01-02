@@ -133,7 +133,7 @@
   }
 }
 
-@media (max-width: 719px) {
+@media (width < 720px) {
   .about-image {
     position: absolute;
     right: 0;
@@ -256,7 +256,7 @@
   }
 }
 
-@media (min-width: 720px) {
+@media (width >= 720px) {
   .about-image {
     position: absolute;
     right: 0;
@@ -363,7 +363,7 @@
   }
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .about-image {
     width: clamp(116px, min(14cqw, 23svh), 340px);
   }
@@ -433,7 +433,7 @@
   line-height: 1.2;
 }
 
-@media (max-width: 719px) {
+@media (width < 720px) {
   .about-equipment dd {
     --about-list-padding-left: var(--page-padding-inline);
   }
@@ -465,7 +465,7 @@
 }
 
 /* 手機的自介在白底上，跟著狀態欄一起展開 */
-@media (max-width: 719px) {
+@media (width < 720px) {
   .about.is-entering .about-description {
     animation: none;
   }

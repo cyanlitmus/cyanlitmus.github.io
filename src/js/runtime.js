@@ -4,7 +4,7 @@
 export const reducedMotionQuery = matchMedia("(prefers-reduced-motion: reduce)");
 
 // 手機版面，和 CSS 的 breakpoint 相同
-export const phoneQuery = matchMedia("(max-width: 719px)");
+export const phoneQuery = matchMedia("(width < 720px)");
 
 // 動畫曲線只在 tokens.css 定義
 export const [EASING_STANDARD, EASING_GRADUAL, EASING_DECELERATE, EASING_ACCELERATE] = [

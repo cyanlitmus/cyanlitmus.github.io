@@ -482,13 +482,13 @@
 }
 
 /* ---------- 橫式：資料放在右門上 ---------- */
-@media (min-width: 720px) {
+@media (width >= 720px) {
   .game .work-container {
     margin-top: calc(var(--section-heading-height) * -1);
   }
 }
 
-@media (min-width: 720px) and (min-aspect-ratio: 1/1) {
+@media (width >= 720px) and (aspect-ratio >= 1/1) {
   /* --game-info-left 資料欄的左緣   --game-info-height 資料由標題上緣到底的高度，標題以下固定是 212px，再加上讓開的高度。
      右門的邊從標題的左上角旁邊通過，其餘位置都由它推算 */
   .game .work {
@@ -558,13 +558,13 @@
   }
 }
 
-@media (max-width: 1279px) {
+@media (width < 1280px) {
   .game-console {
     gap: 0 var(--space-16);
   }
 }
 
-@media (min-width: 720px) and (max-width: 1279px) and (min-aspect-ratio: 1/1) {
+@media (720px <= width < 1280px) and (aspect-ratio >= 1/1) {
   .game-content dd {
     font-size: var(--font-size-body);
   }
@@ -575,7 +575,7 @@
   }
 
   /* 放不下時省略時刻，文字牆上還看得到 */
-  @container main (max-width: 839px) {
+  @container main (width < 840px) {
     .game-console p {
       display: none;
     }
@@ -583,7 +583,7 @@
 }
 
 /* ---------- 直式：門在上面，資料獨佔下面的底板 ---------- */
-@media (max-width: 719px), (max-aspect-ratio: 1/1) {
+@media (width < 720px), (aspect-ratio <= 1/1) {
   .game .work-container {
     margin-top: calc(var(--section-heading-height) * -1);
   }
@@ -624,7 +624,7 @@
   }
 }
 
-@media (max-width: 719px) {
+@media (width < 720px) {
   .game-scene {
     min-height: min(96cqw, 60svh);
   }

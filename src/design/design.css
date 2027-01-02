@@ -482,7 +482,7 @@
 }
 
 /* ---------- 手機 ---------- */
-@media (max-width: 719px) {
+@media (width < 720px) {
   .diagram {
     gap: var(--space-20) var(--space-12);
   }

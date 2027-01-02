@@ -252,14 +252,14 @@
   margin: 0;
 }
 
-@media (min-width: 1280px) {
+@media (width >= 1280px) {
   .novel {
     --tabs-item-height: clamp(56px, min(8.8svh, 5.3cqw), 96px);
     --novel-tabs-max-width: 18cqw;
   }
 }
 
-@media (min-width: 1280px) and (max-height: 900px) {
+@media (width >= 1280px) and (height <= 900px) {
   .novel {
     --novel-height-shortage: calc(820px - 100svh);
   }
@@ -283,7 +283,7 @@
 }
 
 /* 矮螢幕：資訊欄加寬，封面往右讓 */
-@media (min-width: 1280px) and (max-height: 720px) {
+@media (width >= 1280px) and (height <= 720px) {
   .novel {
     --tabs-item-height: clamp(52px, 4.1cqw, 72px);
     --novel-tabs-max-width: 15cqw;
@@ -297,7 +297,7 @@
 }
 
 /* 平板橫放：封面縮小，名冊排在封面下面 */
-@media (min-width: 720px) and (max-width: 1279px) {
+@media (720px <= width < 1280px) {
   .novel {
     --novel-image-height: min(64cqh, 54cqw);
     --novel-image-top: 7cqh;
@@ -321,7 +321,7 @@
 /* ---------- 直式：場景在上，書名與簡介在下 ----------
    --novel-scene-height 場景的高：至少留給場景的比例，畫面很高時把多的高度也給場景
    --novel-info-padding-top 場景到書名的距離 */
-@media (max-width: 719px), (max-aspect-ratio: 1/1) {
+@media (width < 720px), (aspect-ratio <= 1/1) {
   .novel {
     --novel-scene-height: max(54svh, var(--novel-min-height) - 440px);
     --novel-image-height: min(84cqh, 64cqw);
@@ -375,7 +375,7 @@
 }
 
 /* 直式平板：書名與簡介左右並排 */
-@media (min-width: 720px) and (max-aspect-ratio: 1/1) {
+@media (width >= 720px) and (aspect-ratio <= 1/1) {
   .novel-info {
     display: grid;
     grid-template-columns: 36% 1fr;
@@ -390,7 +390,7 @@
 }
 
 /* 手機：名冊在場景的下緣，佔滿整行 */
-@media (max-width: 719px) {
+@media (width < 720px) {
   .novel {
     --tabs-item-height: clamp(48px, 7svh, 64px);
     --tabs-item-bar-height: 4px;
@@ -476,7 +476,7 @@
 }
 
 /* 高的視窗（直式平板、直放的螢幕）：內文跟著高度放大一點 */
-@media (min-width: 720px) and (max-width: 1279px) and (max-aspect-ratio: 1/1) {
+@media (720px <= width < 1280px) and (aspect-ratio <= 1/1) {
   .about-content,
   .contact-description {
     font-size: clamp(17px, 1.5svh, 28px);
