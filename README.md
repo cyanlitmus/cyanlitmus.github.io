@@ -54,7 +54,6 @@ git checkout develop && git merge master && git push origin develop
 | 路徑 | 原始檔 | 內容 |
 | --- | --- | --- |
 | `/` | `src/index.html` | 首頁：遊戲、小說、插件、關於、聯絡 |
-| `/plugins/{id}/` | `src/plugins/` | 插件的詳細頁，每個插件一頁 |
 | `/developer/` | `src/developer/` | 開發技能、語言、學歷與經歷 |
 | `/design/` | `src/design/` | 設計準則的實例（未公開連結） |
 | `/design/typography/` | `src/design/typography.html` | 字級規範的實例（未公開連結） |

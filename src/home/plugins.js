@@ -1,4 +1,4 @@
-// 首頁的插件：檔案夾跟著名冊翻頁，也可以點檔案夾或在場景上左右滑動。
+// 首頁的插件：檔案夾跟著名冊翻頁，也可以點檔案夾或在場景上左右滑動；按鈕在原地展開詳細資訊。
 // 選取、鍵盤與文字的切換在 works.js，檔案夾的先後在 plugin-folders.js，樣式在 plugins.css
 import { FOLDER_STATES, getFolderOrder, hasFolderState } from "./plugin-folders.js";
 
@@ -91,9 +91,81 @@ const initTitles = async (section) => {
   });
 };
 
+// 詳細資訊：展開的是整段（紙往右推），所以換到另一份時維持展開
+const initDetails = (section) => {
+  const scene = section.querySelector(".plugin-scene");
+  const toggles = [...section.querySelectorAll(".plugin-actions button")];
+  const getDetails = () => section.querySelector(".is-active .plugin-details");
+  const isExpanded = () => section.classList.contains("is-expanded");
+  let viewportWidth = innerWidth;
+
+  // 直式的場景填滿剩下的高度。先量出沒有展開時的高度並固定，展開時才不會縮放
+  const fixSceneHeight = () => {
+    const details = getDetails();
+    details.style.display = "none";
+    scene.style.removeProperty("--plugin-scene-height");
+    const { height } = scene.getBoundingClientRect();
+    details.style.display = "";
+    void details.offsetWidth; // 先讓瀏覽器套用，接著的展開才有過程
+    scene.style.setProperty("--plugin-scene-height", `${height}px`);
+  };
+
+  // 放不下、需要捲動時，鍵盤才要能停在內文上
+  const updateScrollFocus = () => {
+    const details = getDetails();
+    if (details.scrollHeight > details.clientHeight + 1) {
+      details.tabIndex = 0;
+    } else {
+      details.removeAttribute("tabindex");
+    }
+  };
+
+  const setExpanded = (shouldExpand) => {
+    if (shouldExpand) {
+      fixSceneHeight();
+    } else {
+      scene.style.removeProperty("--plugin-scene-height");
+    }
+    section.classList.toggle("is-expanded", shouldExpand);
+    toggles.forEach((toggle) => toggle.setAttribute("aria-expanded", String(shouldExpand)));
+    if (shouldExpand) {
+      updateScrollFocus();
+    }
+  };
+
+  section.classList.add("is-collapsible");
+  toggles.forEach((toggle) => toggle.addEventListener("click", () => setExpanded(!isExpanded())));
+
+  section.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !isExpanded()) {
+      return;
+    }
+    // 焦點在內文裡時，內文收起後焦點會消失，所以還給按鈕
+    if (getDetails().contains(document.activeElement)) {
+      section.querySelector(".is-active .plugin-actions button").focus();
+    }
+    setExpanded(false);
+  });
+
+  section.addEventListener("tabchange", () => {
+    if (isExpanded()) {
+      setExpanded(Boolean(getDetails()));
+    }
+  });
+
+  // 只看寬度：手機的網址列收放也會觸發，那時不必重量
+  addEventListener("resize", () => {
+    if (isExpanded() && innerWidth !== viewportWidth) {
+      setExpanded(true);
+    }
+    viewportWidth = innerWidth;
+  });
+};
+
 export const initPlugins = () => {
   const section = document.querySelector(".plugins");
   initTitles(section);
+  initDetails(section);
   const tabItems = [...section.querySelectorAll(".tabs-item")];
   // 只有一份時沒有名冊，也不必翻
   if (tabItems.length) {

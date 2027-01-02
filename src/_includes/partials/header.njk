@@ -1,6 +1,5 @@
 {#- 全站共用的導覽：黏在頂端的一列。720px 以上直接列出項目；手機的選單預設收起，點開後往下展開成一條軸（site.js）；沒有 JS 時連結直接攤開。
     首頁的選單連結用 #games（才能捲動與標示目前段落），其他頁用 /#games 回首頁的段落。
-    頁面的 front matter 有 navCurrent 時（插件的詳細頁），標出它屬於哪一段。
     頁面的 front matter 有 menu 時（開發技能、設計規範），改用那一頁自己的分區。
     「開發技能」會離開這一頁，用黑線隔開並加上箭頭，和頁內跳轉的項目區分 -#}
 {%- from "partials/logo.njk" import logo -%}
@@ -18,7 +17,7 @@
 {%- endfor %}
 {%- else %}
 {%- for item in site.nav %}
-        <li><a href="{{ base }}#{{ item.id }}"{% if item.id == navCurrent %} aria-current="true"{% endif %}>{{ item.zh }}</a></li>
+        <li><a href="{{ base }}#{{ item.id }}">{{ item.zh }}</a></li>
 {%- endfor %}
         <li class="nav-menu-page"><a href="/developer/"><span>開發技能</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11.5M9 3.5L13.5 8 9 12.5"/></svg></a></li>
 {%- endif %}
