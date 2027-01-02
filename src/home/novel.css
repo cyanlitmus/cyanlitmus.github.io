@@ -11,7 +11,7 @@
    高度用 cqh（場景的高），寬度用 cqw，所以只能在場景裡面使用。
    版面：左邊是書名與簡介，右邊是封面。場景與名冊固定是一屏，簡介較長、段落變高時不跟著放大。
      --novel-info-width 書名與簡介的寬
-     --novel-title-size 書名的字級，比簡介窄，四周才有留白   --novel-long-title-scale 簡介很長的作品（is-long），書名縮小幾倍
+     --novel-title-size 書名的字級，比簡介窄，四周才有留白   --novel-long-title-scale 簡介很長的作品（work-long），書名縮小幾倍
      --novel-title-length 書名一行有幾個字（index.html 算好，寫在書名上）
      --novel-tabs-max-width 名冊最寬多少，超出的部分滑動來看 */
 .novel {
@@ -80,12 +80,12 @@
 }
 
 /* Chrome 在某些寬度會少畫短句的頂端，加上濾鏡才會完整畫出來。0 不會變模糊 */
-.novel-line.is-excerpt {
+.novel-line-excerpt {
   filter: blur(0);
 }
 
 /* 字多的句子縮小，才不會高過封面 */
-.novel-line.is-quote {
+.novel-line-quote {
   --novel-line-size: min(5.6, 77 / var(--novel-quote-length));
   color: var(--novel-work-color);
   font-weight: 900;
@@ -93,7 +93,7 @@
 }
 
 /* 很寬的視窗往右移，才會靠著右緣 */
-.novel-line.is-blurred {
+.novel-line-blurred {
   --novel-line-size: 26;
   left: max(0px, 100cqw - var(--novel-image-center) - var(--novel-unit) * 72);
   font-weight: 900;
@@ -169,7 +169,7 @@
   opacity: 0.92;
 }
 
-.is-long h3 {
+.work-long h3 {
   font-size: calc(var(--novel-title-size) * var(--novel-long-title-scale));
 }
 
@@ -177,7 +177,7 @@
   display: block;
 }
 
-.novel-title-line.is-lead {
+.novel-title-line-lead {
   font-size: 0.52em;
   line-height: 1.3;
   letter-spacing: 0;
@@ -187,7 +187,7 @@
   --work-kind-color: var(--novel-work-color);
 }
 
-.is-long {
+.work-long {
   --work-kind-margin: clamp(14px, 2.4svh, 24px) 0 clamp(16px, 3.2svh, 32px);
 }
 
@@ -202,7 +202,7 @@
   opacity: 0.88;
 }
 
-.is-long .novel-description {
+.work-long .novel-description {
   font-size: clamp(15px, 1.11vw, 18px);
   line-height: 1.72;
 }
@@ -246,7 +246,7 @@
   }
 
   /* 簡介很長時，視窗比 820px 矮多少（--novel-height-shortage），資訊欄就加寬多少，封面跟著往右讓，行距也收一點 */
-  .novel:has(.is-active.is-long) {
+  .novel:has(.is-active.work-long) {
     --novel-info-width: clamp(
       min(31cqw, 560px),
       31cqw + var(--novel-height-shortage) * 2,
@@ -258,7 +258,7 @@
     );
   }
 
-  .is-long .novel-description {
+  .work-long .novel-description {
     line-height: clamp(1.62em, 1.72em - var(--novel-height-shortage) * 0.04, 1.72em);
   }
 }
@@ -293,7 +293,7 @@
     line-height: 1.7;
   }
 
-  .is-long .novel-description {
+  .work-long .novel-description {
     font-size: var(--font-size-body-small);
     line-height: 1.62;
   }
@@ -306,12 +306,12 @@
   }
 
   .novel,
-  .is-long {
+  .work-long {
     --work-kind-margin: var(--space-8) 0;
   }
 
   .novel-description,
-  .is-long .novel-description {
+  .work-long .novel-description {
     font-size: var(--font-size-body-small);
     line-height: 1.55;
   }
@@ -328,7 +328,7 @@
   }
 
   .novel-description,
-  .is-long .novel-description {
+  .work-long .novel-description {
     font-size: 13px;
   }
 }
@@ -349,12 +349,12 @@
     --novel-long-title-scale: 1;
   }
 
-  .novel-line.is-quote {
+  .novel-line-quote {
     --novel-line-offset-y: 7.55;
     --novel-line-size: min(5.04, 69.3 / var(--novel-quote-length));
   }
 
-  .novel-line.is-blurred {
+  .novel-line-blurred {
     left: calc(var(--novel-unit) * 3);
   }
 
@@ -392,12 +392,12 @@
   }
 
   .novel-description,
-  .is-long .novel-description {
+  .work-long .novel-description {
     font-size: clamp(16px, 2.2vw, 22px);
     line-height: 1.8;
   }
 
-  .is-long .novel-description {
+  .work-long .novel-description {
     font-size: clamp(15px, 1.9vw, 19px);
     line-height: 1.7;
   }
@@ -424,18 +424,19 @@
     opacity: var(--novel-line-phone-opacity, var(--novel-line-opacity));
   }
 
-  .novel-line.is-quote {
+  .novel-line-quote {
     --novel-line-offset-y: 4.05;
     --novel-line-size: min(5.7, 80 / var(--novel-quote-length));
     opacity: 0.95;
   }
 
   /* 靠右緣。它離鏡頭近，位移在畫面上會放大 1.72 倍 */
-  .novel-line.is-blurred {
+  .novel-line-blurred {
     left: max(
       var(--novel-unit) * 0.8,
       (100cqw - var(--novel-image-center) - var(--novel-unit) * 74) / 1.72
     );
+    opacity: 0.98;
   }
 
   /* 字行不補到螢幕的兩側，左緣也要淡出 */
@@ -466,17 +467,17 @@
     line-height: 1.2;
   }
 
-  .novel-title-line:not(.is-lead) {
+  .novel-title-line:not(.novel-title-line-lead) {
     display: inline-block;
   }
 
   .novel,
-  .is-long {
+  .work-long {
     --work-kind-margin: clamp(8px, 5svh - 25px, 12px) 0 clamp(8px, 10svh - 58px, 16px);
   }
 
   .novel-description,
-  .is-long .novel-description {
+  .work-long .novel-description {
     font-size: var(--font-size-body);
     line-height: 1.65;
   }
@@ -500,10 +501,10 @@
   .novel :is(.is-entering .is-active, .is-swapping) .novel-line::before    { display: block; animation-name: novel-line-text-enter; }
   .novel :is(.is-entering .is-active, .is-swapping) .work-kind             { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
   .novel :is(.is-entering .is-active, .is-swapping) .novel-description span { --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .novel :is(.is-entering .is-active, .is-swapping) .novel-line.is-quote   { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-line-quote       { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; }
   .novel :is(.is-entering .is-active, .is-swapping) .work-image            { --animation-delay-ratio: .7;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
-  .novel :is(.is-entering .is-active, .is-swapping) .novel-line.is-blurred { --animation-delay-ratio: .9;  --animation-duration-ratio: .7; animation-name: novel-blurred-enter; overflow-y: visible; }
-  .novel :is(.is-entering .is-active, .is-swapping) .novel-line.is-blurred::before { animation-name: none; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-line-blurred     { --animation-delay-ratio: .9;  --animation-duration-ratio: .7; animation-name: novel-blurred-enter; overflow-y: visible; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-line-blurred::before { animation-name: none; }
 }
 
 /* 由上往下寫出來：字行是往下滑的窗口，裡面的字反向移動，看起來停在原位。

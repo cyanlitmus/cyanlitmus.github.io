@@ -18,9 +18,9 @@
         </div>
 {%- for folder in folders %}
 {%- set p = folder.plugin %}
-        <div class="plugin-folder {{ folder.states }}{% if not p %} is-blank{% endif %}" style="--plugin-folder-order: {{ folder.order }}; --plugin-tab-offset: {{ folder.tabOffset }}%" aria-hidden="{{ 'false' if folder.order == 0 else 'true' }}">
+        <div class="plugin-folder {{ folder.states }}{% if not p %} plugin-folder-blank{% endif %}" style="--plugin-folder-order: {{ folder.order }}; --plugin-tab-offset: {{ folder.tabOffset }}%" aria-hidden="{{ 'false' if folder.order == 0 else 'true' }}">
 {%- if p %}
-          <div class="plugin-sheet is-rear" aria-hidden="true"><div class="plugin-copy">{{ pluginImage(p, "plugin-image-gray", "") }}</div><b class="plugin-tab" lang="en"><span>{{ folder.name }}</span></b></div>
+          <div class="plugin-sheet plugin-sheet-rear" aria-hidden="true"><div class="plugin-copy">{{ pluginImage(p, "plugin-image-gray", "") }}</div><b class="plugin-tab" lang="en"><span>{{ folder.name }}</span></b></div>
 {%- endif %}
           <div class="plugin-sheet" aria-hidden="true"><b class="plugin-tab" lang="en">{{ folder.name }}</b></div>
 {%- if p %}
@@ -37,12 +37,12 @@
     耳朵往下多畫到 36，超出 viewBox 的部分藏在身體後面，轉動時才不會露出底邊。
     貓是本站自己畫的，不是 GitHub 的標誌 -#}
 {%- macro pluginCat(p, arrow) -%}
-<a class="plugin-link" href="{{ p.url }}" aria-label="GitHub：{{ p.title }}"><svg class="plugin-cat-ears" viewBox="0 0 96 30" aria-hidden="true"><path class="plugin-cat-ear" d="M9.9 36 22 2 51.1 36Z"/><path class="plugin-cat-ear is-inner" d="M19.6 36 25 13 42.6 36Z"/><path class="plugin-cat-ear is-right" d="M50.9 36 80 2 92.1 36Z"/><path class="plugin-cat-ear is-inner is-right" d="M59.4 36 77 13 82.4 36Z"/></svg><svg class="plugin-cat-tail" viewBox="0 0 50 54" aria-hidden="true"><path d="M12 50C12 22 40 32 34 9"/></svg><span class="plugin-link-body"><svg class="plugin-cat-face" viewBox="0 0 96 54" aria-hidden="true"><path class="plugin-cat-eyes-open" d="M30.2 25a4.8 6.8 0 1 1 9.6 0a4.8 6.8 0 1 1-9.6 0ZM62.2 25a4.8 6.8 0 1 1 9.6 0a4.8 6.8 0 1 1-9.6 0Z"/><path class="plugin-cat-eyes-closed" d="M28 28q7-10 14 0M60 28q7-10 14 0"/><path class="plugin-cat-nose" d="M47 32h8l-4 4.500z"/><path class="plugin-cat-whiskers" d="M6 29l13 2M6 38l13-2M96 29l-13 2M96 38l-13-2"/></svg><span lang="en">GitHub</span></span><i>{{ arrow | safe }}</i></a>
+<a class="plugin-link" href="{{ p.url }}" aria-label="GitHub：{{ p.title }}"><svg class="plugin-cat-ears" viewBox="0 0 96 30" aria-hidden="true"><path class="plugin-cat-ear" d="M9.9 36 22 2 51.1 36Z"/><path class="plugin-cat-ear plugin-cat-ear-inner" d="M19.6 36 25 13 42.6 36Z"/><path class="plugin-cat-ear plugin-cat-ear-right" d="M50.9 36 80 2 92.1 36Z"/><path class="plugin-cat-ear plugin-cat-ear-inner plugin-cat-ear-right" d="M59.4 36 77 13 82.4 36Z"/></svg><svg class="plugin-cat-tail" viewBox="0 0 50 54" aria-hidden="true"><path d="M12 50C12 22 40 32 34 9"/></svg><span class="plugin-link-body"><svg class="plugin-cat-face" viewBox="0 0 96 54" aria-hidden="true"><path class="plugin-cat-eyes-open" d="M30.2 25a4.8 6.8 0 1 1 9.6 0a4.8 6.8 0 1 1-9.6 0ZM62.2 25a4.8 6.8 0 1 1 9.6 0a4.8 6.8 0 1 1-9.6 0Z"/><path class="plugin-cat-eyes-closed" d="M28 28q7-10 14 0M60 28q7-10 14 0"/><path class="plugin-cat-nose" d="M47 32h8l-4 4.500z"/><path class="plugin-cat-whiskers" d="M6 29l13 2M6 38l13-2M96 29l-13 2M96 38l-13-2"/></svg><span lang="en">GitHub</span></span><i>{{ arrow | safe }}</i></a>
 {%- endmacro -%}
 
 {#- 沒有公開的儲存庫時，同一隻貓睡著了：閉眼、耳朵放低、尾巴趴平，沒有箭頭。不能操作，所以不是連結 -#}
 {%- macro pluginCatAsleep() -%}
-<p class="plugin-link is-asleep"><svg class="plugin-cat-ears" viewBox="0 0 96 30" aria-hidden="true"><path class="plugin-cat-ear" d="M8 30 9 9 42 30ZM60 30 93 9 94 30Z"/></svg><svg class="plugin-cat-tail" viewBox="0 0 96 30" aria-hidden="true"><path d="M90 30C86 12 66 30 48 22S22 14 12 20"/></svg><span class="plugin-link-body"><span class="plugin-cat-label"><svg class="plugin-cat-face" viewBox="0 0 96 54" aria-hidden="true"><path class="plugin-cat-eyes-asleep" d="M28 24q7 9 14 0M60 24q7 9 14 0"/><path class="plugin-cat-nose" d="M47 33h8l-4 4.500z"/><path class="plugin-cat-whiskers" d="M6 31l13 1M6 39l13-2M96 31l-13 1M96 39l-13-2"/></svg>未公開程式碼</span><svg class="plugin-cat-snore" viewBox="0 0 40 30" aria-hidden="true"><path d="M2 18h9L2 28h9M20 3h14L20 18h14"/></svg></span></p>
+<p class="plugin-link plugin-link-asleep"><svg class="plugin-cat-ears" viewBox="0 0 96 30" aria-hidden="true"><path class="plugin-cat-ear" d="M8 30 9 9 42 30ZM60 30 93 9 94 30Z"/></svg><svg class="plugin-cat-tail" viewBox="0 0 96 30" aria-hidden="true"><path d="M90 30C86 12 66 30 48 22S22 14 12 20"/></svg><span class="plugin-link-body"><span class="plugin-cat-label"><svg class="plugin-cat-face" viewBox="0 0 96 54" aria-hidden="true"><path class="plugin-cat-eyes-asleep" d="M28 24q7 9 14 0M60 24q7 9 14 0"/><path class="plugin-cat-nose" d="M47 33h8l-4 4.500z"/><path class="plugin-cat-whiskers" d="M6 31l13 1M6 39l13-2M96 31l-13 1M96 39l-13-2"/></svg>未公開程式碼</span><svg class="plugin-cat-snore" viewBox="0 0 40 30" aria-hidden="true"><path d="M2 18h9L2 28h9M20 3h14L20 18h14"/></svg></span></p>
 {%- endmacro -%}
 
 {#- 按鈕列：左邊是貓，右邊是在原地展開的詳細資訊，沒有 details 時不放。加號的直線在展開後收起，變成減號 -#}

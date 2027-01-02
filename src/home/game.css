@@ -133,7 +133,7 @@
   );
 }
 
-.game-figure.is-behind img {
+.game-figure-behind img {
   clip-path: polygon(13.5% 60%, 20% 60%, 18.5% 64.2%, 14.3% 64.2%);
 }
 
@@ -152,7 +152,7 @@
 }
 
 .game-figure,
-.game-door.is-left {
+.game-door-left {
   transform: translateX(calc(var(--game-push-distance) * -1));
   transition: transform var(--duration-moderate) var(--easing-standard);
 }
@@ -176,7 +176,7 @@
 }
 
 /* 進場時門由右邊滑開，左側接一段同色的門板，才不會露出後面的門縫 */
-.game-door.is-left {
+.game-door-left {
   clip-path: polygon(
     -100cqw 0,
     var(--game-door-left) 0,
@@ -185,14 +185,14 @@
   );
 }
 
-.game-door.is-left::before {
+.game-door-left::before {
   content: "";
   position: absolute;
   inset: 0 calc(100% - 2px) 0 -100cqw;
   background: var(--color-background-game);
 }
 
-.game-door.is-left > div {
+.game-door-left > div {
   clip-path: polygon(
     0 0,
     calc(var(--game-door-left) - var(--game-door-edge-width)) 0,
@@ -203,7 +203,7 @@
   perspective-origin: 45cqw 40cqh;
 }
 
-.game-door.is-right {
+.game-door-right {
   clip-path: polygon(
     var(--game-door-right) 0,
     100% 0,
@@ -212,7 +212,7 @@
   );
 }
 
-.game-door.is-right > div {
+.game-door-right > div {
   clip-path: polygon(
     calc(var(--game-door-right) + var(--game-door-edge-width)) 0,
     100% 0,
@@ -222,7 +222,7 @@
 }
 
 /* 右門的邊是遊戲裡的一天：24 格，由下往上填到現在的時刻。--game-hour 由 game.js 更新 */
-.game-door.is-right::before {
+.game-door-right::before {
   --game-hour-height: calc(100cqh / 24);
   content: "";
   position: absolute;
@@ -317,11 +317,11 @@
   );
 }
 
-.game-wall-gauge.is-time i {
+.game-wall-gauge-time i {
   --game-gauge-value: calc(var(--game-minutes, 360) / 1440);
 }
 
-.game-wall-gauge.is-empty i {
+.game-wall-gauge-empty i {
   --game-gauge-value: 0;
 }
 
@@ -462,7 +462,7 @@
   text-underline-offset: 0.3em;
 }
 
-.game-command.is-primary span {
+.game-command-primary span {
   padding: 0 0.35em;
   background: var(--color-background-signal);
   color: var(--color-text-primary);
@@ -479,7 +479,7 @@
     text-decoration-color: currentColor;
   }
 
-  .game-command.is-primary:hover span {
+  .game-command-primary:hover span {
     background: var(--color-background-accent);
   }
 }
@@ -714,7 +714,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .game :is(.is-entering .is-active, .is-swapping) h3                                { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: rise; }
   .game :is(.is-entering .is-active, .is-swapping) .game-horizon                     { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: grow-x; transform-origin: left; }
-  .game :is(.is-entering .is-active, .is-swapping) .game-door.is-left                { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: game-door-open; }
+  .game :is(.is-entering .is-active, .is-swapping) .game-door-left                { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: game-door-open; }
   .game :is(.is-entering .is-active, .is-swapping) :is(.game-figure, .game-cover)    { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
   .game :is(.is-entering .is-active, .is-swapping) .game-tagline > span:nth-child(1) { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
   .game :is(.is-entering .is-active, .is-swapping) .game-tagline > span:nth-child(2) { --animation-delay-ratio: .73; --animation-duration-ratio: .4; animation-name: wipe-right; }
@@ -726,7 +726,7 @@
 @media (prefers-reduced-motion: reduce) {
   .game-gap,
   .game-figure,
-  .game-door.is-left {
+  .game-door-left {
     transition: none;
   }
 }

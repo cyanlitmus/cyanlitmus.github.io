@@ -7,10 +7,10 @@
             sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{{ w.cover.alt }}" loading="lazy" decoding="async">
 {%- endmacro -%}
 
-{#- 去背的人物。同一張圖疊兩次：is-behind 是門邊後面的虎口，另一張是門前的人物與拇指（home/game.css） -#}
+{#- 去背的人物。同一張圖疊兩次：game-figure-behind 是門邊後面的虎口，另一張是門前的人物與拇指（home/game.css） -#}
 {%- macro gameFigure(w, sizes, isBehind) -%}
 {%- set base = "/assets/images/games/" + w.id + "-cutout-" -%}
-<div class="game-figure{% if isBehind %} is-behind{% endif %}"><img src="{{ base }}{{ w.cover.width }}.webp" srcset="{{ base }}340.webp 340w, {{ base }}{{ w.cover.width }}.webp {{ w.cover.width }}w, {{ base }}{{ w.cover.large }}.webp {{ w.cover.large }}w" sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{% if not isBehind %}{{ w.cover.alt }}{% endif %}" loading="lazy" decoding="async"></div>
+<div class="game-figure{% if isBehind %} game-figure-behind{% endif %}"><img src="{{ base }}{{ w.cover.width }}.webp" srcset="{{ base }}340.webp 340w, {{ base }}{{ w.cover.width }}.webp {{ w.cover.width }}w, {{ base }}{{ w.cover.large }}.webp {{ w.cover.large }}w" sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{% if not isBehind %}{{ w.cover.alt }}{% endif %}" loading="lazy" decoding="async"></div>
 {%- endmacro -%}
 
 {#- 遊戲的門：門縫、虎口、左門（文字牆）、人物、右門，由後往前。沒有去背圖時，封面放在門縫裡（home/game.css） -#}
@@ -28,11 +28,11 @@
 {%- if w.cover.cutout %}
             {{ gameFigure(w, sizes, true) }}
 {%- endif %}
-            <div class="game-door is-left" aria-hidden="true"><div>{% if w.screen %}{{ gameWall(w) }}{% endif %}</div></div>
+            <div class="game-door game-door-left" aria-hidden="true"><div>{% if w.screen %}{{ gameWall(w) }}{% endif %}</div></div>
 {%- if w.cover.cutout %}
             {{ gameFigure(w, sizes, false) }}
 {%- endif %}
-            <div class="game-door is-right" aria-hidden="true"><div></div></div>
+            <div class="game-door game-door-right" aria-hidden="true"><div></div></div>
           </div></div>
 {%- endmacro -%}
 
@@ -43,14 +43,14 @@
               <p class="game-wall-menu">檔案(F) 說明(H) <span>{{ w.screen.version }}</span></p>
               <p><b data-game-clock>【第1天 06:00】</b></p>
               <p>地點：{{ w.screen.place }}</p>
-              <p class="game-wall-gauge is-time">時刻<i></i><span>(<span data-game-minutes>360</span>/1440)</span></p>
+              <p class="game-wall-gauge game-wall-gauge-time">時刻<i></i><span>(<span data-game-minutes>360</span>/1440)</span></p>
               <p class="game-wall-heading">▼[－][狀態]</p>
 {%- for bar in w.screen.bars %}
               <p class="game-wall-gauge">{{ bar[0] }}<i></i>({{ bar[1] }}/{{ bar[1] }})</p>
 {%- endfor %}
               <p class="game-wall-heading">▼[－][印象]</p>
 {%- for name in w.screen.attitudes %}
-              <p class="game-wall-gauge is-empty">{{ name }} Lv0<i></i>0</p>
+              <p class="game-wall-gauge game-wall-gauge-empty">{{ name }} Lv0<i></i>0</p>
 {%- endfor %}
               <p class="game-wall-heading">▼[－][指令]</p>
               <p class="game-wall-row">{% for command in w.screen.commands %}<span data-game-command="{{ command[1] }}"{% if loop.last %} class="is-current"{% endif %}>{{ command[1] }}[{{ command[0] }}]</span>{% endfor %}</p>
@@ -64,7 +64,7 @@
 {%- macro gameConsole() -%}
 <div class="game-console" hidden>
               <p data-game-clock>【第1天 06:00】</p>
-              <button class="game-command is-primary" type="button" data-command="push"><span>[0]</span><b>推開</b></button>
+              <button class="game-command game-command-primary" type="button" data-command="push"><span>[0]</span><b>推開</b></button>
               <button class="game-command" type="button" data-command="rest"><span>[700]</span><b>休息</b></button>
               <span class="visually-hidden game-console-status" role="status"></span>
             </div>
@@ -81,13 +81,13 @@
 <div class="novel-scene">
             <div class="novel-space" aria-hidden="true">
 {%- for line in scene.lines %}
-              {{ novelLine(line, " is-excerpt" if line.isExcerpt else "") }}
+              {{ novelLine(line, " novel-line-excerpt" if line.isExcerpt else "") }}
 {%- endfor %}
-              {{ novelLine(scene.blurred, " is-blurred") }}
+              {{ novelLine(scene.blurred, " novel-line-blurred") }}
             </div>
             <div class="novel-fade" aria-hidden="true"></div>
             <div class="novel-space" style="--novel-quote-length: {{ w.scene.quote | length }}" aria-hidden="true">
-              {{ novelLine(scene.quote, " is-quote") }}
+              {{ novelLine(scene.quote, " novel-line-quote") }}
             </div>
             <div class="work-image">{{ workImage(w, "novels", "(width >= 1280px) 49svh, (width >= 720px) 37svh, 28svh") }}</div>
           </div>

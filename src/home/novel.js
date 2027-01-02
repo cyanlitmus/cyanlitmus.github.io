@@ -17,7 +17,11 @@ export const initNovel = () => {
   const section = document.querySelector(".novel");
   const shuffleEntrance = () => {
     const work = section.querySelector(".work.is-active");
-    shuffleDelays(work.querySelectorAll(".novel-line:not(.is-quote, .is-blurred)"), 0.15, 0.8);
+    shuffleDelays(
+      work.querySelectorAll(".novel-line:not(.novel-line-quote, .novel-line-blurred)"),
+      0.15,
+      0.8,
+    );
     shuffleDelays(work.querySelectorAll(".novel-description span"), 0.4, 0.65);
   };
 

@@ -111,7 +111,7 @@ styles: ["/home/home.css", "/home/hero.css", "/home/tabs.css", "/home/about.css"
       <article class="component">
         <h3>欄名牌</h3>
         <p>標出每一段的開始。黑色貼齊畫面左上角，右緣是 5:2 斜邊，先告訴訪客走到哪裡，再讓出整個畫面。</p>
-        <div class="component-stage is-flush" inert>
+        <div class="component-stage component-stage-flush" inert>
           <div class="section-heading"><h2>小說</h2><span lang="en">Novels</span></div>
         </div>
       </article>
@@ -127,7 +127,7 @@ styles: ["/home/home.css", "/home/hero.css", "/home/tabs.css", "/home/about.css"
       <article class="component">
         <h3>稱號</h3>
         <p>一次選一個，說明顯示在下方。大小隨文字長短變化，數量增加時自動換行。</p>
-        <div class="component-stage is-brand" inert>
+        <div class="component-stage component-stage-brand" inert>
           <ul class="badge-list">
 {%- for title in profile.titles %}
             <li><button class="badge" type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ title.name }}</button></li>

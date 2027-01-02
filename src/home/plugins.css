@@ -168,7 +168,7 @@
     rotateX(calc(-87.5deg + 0.6deg * var(--plugin-folder-order)));
 }
 
-.plugin-folder.is-blank {
+.plugin-folder-blank {
   pointer-events: none;
 }
 
@@ -225,12 +225,12 @@
 }
 
 /* 背面：倒下後朝上，所以內容要倒過來放 */
-.plugin-sheet.is-rear {
+.plugin-sheet-rear {
   flex-direction: row-reverse;
   transform: rotateY(180deg);
 }
 
-.plugin-sheet.is-rear span {
+.plugin-sheet-rear span {
   rotate: 180deg;
 }
 
@@ -586,7 +586,7 @@
 }
 
 /* ---------- 按鈕 ----------
-   左邊是一隻趴著的黑貓，通往 GitHub；沒有公開的儲存庫時睡著了（is-asleep），只說明、不能操作。
+   左邊是一隻趴著的黑貓，通往 GitHub；沒有公開的儲存庫時睡著了（plugin-link-asleep），只說明、不能操作。
    右邊是外框的「詳細資訊」。
    所有長度跟著高度，貓的圖以高 54 的按鈕繪製。
    「詳細資訊」是 button，要先去掉瀏覽器的預設外觀 */
@@ -689,11 +689,11 @@
   transform-origin: 29px 30px;
 }
 
-.plugin-cat-ear.is-right {
+.plugin-cat-ear-right {
   transform-origin: 73px 30px;
 }
 
-.plugin-cat-ear.is-inner {
+.plugin-cat-ear-inner {
   fill: var(--plugin-link-color);
 }
 
@@ -734,7 +734,7 @@
   visibility: hidden;
 }
 
-.plugin-link:not(.is-asleep):is(:hover, :active) {
+.plugin-link:not(.plugin-link-asleep):is(:hover, :active) {
   --plugin-link-color: var(--color-background-accent);
 }
 
@@ -746,15 +746,15 @@
   visibility: inherit; /* 不用 visible：整份藏起來時，眼睛會單獨留在畫面上 */
 }
 
-.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-ear {
+.plugin-link:not(.plugin-link-asleep):is(:hover, :active) .plugin-cat-ear {
   transform: rotate(-7deg) scaleY(1.12);
 }
 
-.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-ear.is-right {
+.plugin-link:not(.plugin-link-asleep):is(:hover, :active) .plugin-cat-ear-right {
   transform: rotate(7deg) scaleY(1.12);
 }
 
-.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-tail {
+.plugin-link:not(.plugin-link-asleep):is(:hover, :active) .plugin-cat-tail {
   transform: rotate(16deg);
 }
 
@@ -763,14 +763,14 @@
 }
 
 /* 睡著的貓：石蕊青代表可以操作，所以這裡只有灰色，右端也沒有箭頭與切角 */
-.plugin-link.is-asleep {
+.plugin-link-asleep {
   --plugin-link-color: var(--palette-gray-40);
   flex-shrink: 1;
   min-width: min-content;
 }
 
 /* 放不下時 zZ 會換到第二行，被身體的高度藏起來，文字一直都在 */
-.is-asleep .plugin-link-body {
+.plugin-link-asleep .plugin-link-body {
   flex-shrink: 1;
   flex-wrap: wrap;
   align-content: flex-start;
@@ -788,7 +788,7 @@
   white-space: nowrap;
 }
 
-.is-asleep .plugin-cat-tail {
+.plugin-link-asleep .plugin-cat-tail {
   right: 0.4em;
   bottom: calc(100% - 3px);
   height: calc(var(--plugin-link-height) * 0.42);

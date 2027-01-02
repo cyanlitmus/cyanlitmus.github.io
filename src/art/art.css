@@ -6,7 +6,7 @@
    ========================================================= */
 
 /* 需要 JS 的操作，沒有 JS 時不顯示 */
-html:not(.js) .is-scripted {
+html:not(.js) :is(.art-filter, .art-downloads) {
   display: none;
 }
 
@@ -77,18 +77,18 @@ html:not(.js) .is-scripted {
   object-fit: contain;
 }
 
-.art-preview.is-figure-plum,
-.art-preview.is-graphite {
+.art-preview-figure-plum,
+.art-preview-graphite {
   background: var(--color-background-inverse);
   color: var(--color-text-inverse);
 }
 
-.art-preview.is-figure-plum {
+.art-preview-figure-plum {
   background: var(--palette-plum-80);
 }
 
-.art-preview.is-eratcl-lockup,
-.art-preview.is-indigo {
+.art-preview-eratcl-lockup,
+.art-preview-indigo {
   background: var(--color-background-brand);
   color: var(--color-text-inverse);
 }
@@ -165,10 +165,6 @@ html:not(.js) .is-scripted {
   gap: var(--space-8);
 }
 
-html:not(.js) .art-downloads {
-  display: none;
-}
-
 .art-downloads button {
   min-width: 52px;
   height: 32px;
@@ -193,15 +189,15 @@ html:not(.js) .art-downloads {
   color: inherit;
 }
 
-.art-preview.is-reaction {
+.art-preview-reaction {
   --logo-wave-color: var(--palette-rose-50);
 }
 
-.art-preview.is-mono {
+.art-preview-mono {
   --logo-wave-color: var(--palette-graphite);
 }
 
-.art-preview.is-reversed {
+.art-preview-reversed {
   --logo-wave-color: var(--palette-white);
 }
 
@@ -401,13 +397,13 @@ html:not(.js) .art-downloads {
   width: 32cqw;
 }
 
-.art-lockup.is-vertical {
+.art-lockup-vertical {
   flex-direction: column;
   align-items: flex-start;
   gap: 3cqw;
 }
 
-.art-lockup.is-vertical .logo {
+.art-lockup-vertical .logo {
   width: 26cqw;
 }
 

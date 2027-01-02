@@ -5,7 +5,7 @@
 
 {#- 組合標誌。direction：horizontal 橫式、vertical 直式。caption 可省略 -#}
 {%- macro lockup(direction, caption) -%}
-<div class="art-lockup is-{{ direction }}">{{ logo() }}<div class="art-lockup-text"><span class="art-lockup-cjk">柯青</span><span class="art-lockup-latin" lang="en">CLIMUS</span>{% if caption %}<span class="art-lockup-caption" lang="en">{{ caption }}</span>{% endif %}</div></div>
+<div class="art-lockup art-lockup-{{ direction }}">{{ logo() }}<div class="art-lockup-text"><span class="art-lockup-cjk">柯青</span><span class="art-lockup-latin" lang="en">CLIMUS</span>{% if caption %}<span class="art-lockup-caption" lang="en">{{ caption }}</span>{% endif %}</div></div>
 {%- endmacro -%}
 
 {%- macro artPreview(item, works) -%}
