@@ -84,13 +84,16 @@
           </div>
 {%- endmacro -%}
 
-{#- 名冊：可以左右滑動的軸（home/tabs.css、tabs.js）。沒有 JS 時是跳到各作品的目錄，有 JS 時變成切換面板。只有一項時不輸出 -#}
-{%- macro tabs(list, folder, prefix, label) -%}
+{#- 名冊：可以左右滑動的軸（home/tabs.css、tabs.js）。沒有 JS 時是跳到各作品的目錄，有 JS 時變成切換面板。只有一項時不輸出。
+    image 是小片的圖 { width, ratio 高除以寬 }，沒有寫就照封面 -#}
+{%- macro tabs(list, folder, prefix, label, image) -%}
 {%- if list | length > 1 %}
       <nav class="tabs" aria-label="{{ label }}">
 {%- for w in list %}
         <a class="tabs-item" href="#{{ prefix }}-{{ w.id }}" aria-label="{{ w.title }}{% if w.adult %}（成人向 18+）{% endif %}">
-<img src="/assets/images/{{ folder }}/{{ w.id }}-120.webp" width="120" height="{{ (120 * w.cover.height / w.cover.width) | round }}" alt="" loading="lazy" decoding="async"></a>
+{%- set width = image.width if image else 120 %}
+{%- set ratio = image.ratio if image else w.cover.height / w.cover.width %}
+<img src="/assets/images/{{ folder }}/{{ w.id }}-{{ width }}.webp" width="{{ width }}" height="{{ (width * ratio) | round }}" alt="" loading="lazy" decoding="async"></a>
 {%- endfor %}
       </nav>
 {%- endif %}

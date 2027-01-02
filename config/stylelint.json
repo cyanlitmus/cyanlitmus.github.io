@@ -78,7 +78,7 @@
       }
     ],
     "custom-property-pattern": [
-      "^(?:palette|color|font-family|font-size|line-height|space|z-index|duration|easing|animation|page|nav|section|back-to-top|logo|hero|tabs|badge|rating|table|footer|work|game|novel|about|contact|signal|art)-[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "^(?:palette|color|font-family|font-size|line-height|space|z-index|duration|easing|animation|page|nav|section|back-to-top|logo|hero|tabs|badge|rating|table|footer|work|game|novel|plugin|plugins|about|contact|signal|art)-[a-z0-9]+(?:-[a-z0-9]+)*$",
       {
         "message": "變數名稱要是 --元件-部位-修飾-屬性"
       }

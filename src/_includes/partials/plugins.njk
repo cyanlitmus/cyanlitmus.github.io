@@ -1,0 +1,67 @@
+{#- 首頁插件段落的場景。資料在 src/_data/plugins.js，檔案夾的先後在 src/home/plugin-folders.js -#}
+
+{%- macro pluginImage(p, className, alt) -%}
+{%- set base = "/assets/images/plugins/" + p.id -%}
+<img class="{{ className }}" src="{{ base }}-640.webp" srcset="{{ base }}-640.webp 640w, {{ base }}-1280.webp 1280w" sizes="(max-width: 719px) 64vw, (max-aspect-ratio: 1/1) 64vw, 41vw" width="640" height="400" alt="{{ alt }}" loading="lazy" decoding="async">
+{%- endmacro -%}
+
+{#- 檔案夾依名冊的順序輸出，前後由立體空間決定（home/plugins.css）。
+    一份檔案夾有背面（倒下後朝上，放灰階圖）、正面、墊在後面的灰階圖、印樣、前袋 -#}
+{%- macro pluginScene(plugins) -%}
+{%- set folders = plugins | pluginFolders -%}
+<div class="plugin-scene"><div class="plugin-stage"><div class="plugin-camera"><div class="plugin-world">
+        <div class="plugin-wall" aria-hidden="true"></div>
+        <div class="plugin-floor" aria-hidden="true">
+{%- for folder in folders %}
+          <div class="plugin-shadow {{ folder.states }}" style="--plugin-folder-order: {{ folder.order }}"></div>
+{%- endfor %}
+        </div>
+{%- for folder in folders %}
+{%- set p = folder.plugin %}
+        <div class="plugin-folder {{ folder.states }}{% if not p %} is-blank{% endif %}" style="--plugin-folder-order: {{ folder.order }}; --plugin-tab-offset: {{ folder.tabOffset }}%" aria-hidden="{{ 'false' if folder.order == 0 else 'true' }}">
+          <div class="plugin-sheet is-rear" aria-hidden="true">{% if p %}<div class="plugin-copy">{{ pluginImage(p, "plugin-image-gray", "") }}</div>{% endif %}<b class="plugin-tab" lang="en"><span>{{ folder.name }}</span></b></div>
+          <div class="plugin-sheet" aria-hidden="true"><b class="plugin-tab" lang="en"><span>{{ folder.name }}</span></b></div>
+{%- if p %}
+          <div class="plugin-proof">{{ pluginImage(p, "plugin-image-gray", "") }}</div>
+          <div class="plugin-print">{{ pluginImage(p, "plugin-image-gray", "") }}{{ pluginImage(p, "plugin-image-color", p.imageAlt) }}</div>
+          <div class="plugin-pocket"></div>
+{%- endif %}
+        </div>
+{%- endfor %}
+      </div></div></div><div class="plugin-paper" aria-hidden="true"></div></div>
+{%- endmacro -%}
+
+{#- 前往 GitHub 的按鈕是一隻趴著的黑貓：石墨的一段是身體，耳朵與尾巴在它後面露出來，眼睛睜開與瞇起各一組。
+    貓是本站自己畫的，不是 GitHub 的標誌 -#}
+{%- macro pluginCat(p, arrow) -%}
+<a class="plugin-link" href="{{ p.url }}"><svg class="plugin-cat-ears" viewBox="0 0 96 30" aria-hidden="true"><g class="plugin-cat-ear"><path d="M12 30 22 2 46 30Z"/><path class="is-inner" d="M21 30 25 13 38 30Z"/></g><g class="plugin-cat-ear"><path d="M56 30 80 2 90 30Z"/><path class="is-inner" d="M64 30 77 13 81 30Z"/></g></svg><svg class="plugin-cat-tail" viewBox="0 0 50 54" aria-hidden="true"><path d="M12 50C12 22 40 32 34 9"/></svg><span class="plugin-link-body"><svg class="plugin-cat-face" viewBox="0 0 96 54" aria-hidden="true"><g class="plugin-cat-eyes-open"><ellipse cx="35" cy="25" rx="4.8" ry="6.8"/><ellipse cx="67" cy="25" rx="4.8" ry="6.8"/></g><path class="plugin-cat-eyes-closed" d="M28 28q7-10 14 0M60 28q7-10 14 0"/><path class="plugin-cat-nose" d="M47 32h8l-4 4.500z"/><path class="plugin-cat-whiskers" d="M6 29l13 2M6 38l13-2M96 29l-13 2M96 38l-13-2"/></svg><span lang="en">GitHub<span class="visually-hidden">：{{ p.title }}</span></span></span><i>{{ arrow | safe }}</i></a>
+{%- endmacro -%}
+
+{#- 沒有公開的儲存庫時，同一隻貓睡著了：閉眼、耳朵放低、尾巴趴平，沒有箭頭。不能操作，所以不是連結 -#}
+{%- macro pluginCatAsleep() -%}
+<p class="plugin-link is-asleep"><svg class="plugin-cat-ears" viewBox="0 0 96 30" aria-hidden="true"><path class="plugin-cat-ear" d="M8 30 9 9 42 30Z"/><path class="plugin-cat-ear" d="M60 30 93 9 94 30Z"/></svg><svg class="plugin-cat-tail" viewBox="0 0 96 30" aria-hidden="true"><path d="M90 30C86 12 66 30 48 22S22 14 12 20"/></svg><span class="plugin-link-body"><span class="plugin-cat-label"><svg class="plugin-cat-face" viewBox="0 0 96 54" aria-hidden="true"><path class="plugin-cat-eyes-asleep" d="M28 24q7 9 14 0M60 24q7 9 14 0"/><path class="plugin-cat-nose" d="M47 33h8l-4 4.500z"/><path class="plugin-cat-whiskers" d="M6 31l13 1M6 39l13-2M96 31l-13 1M96 39l-13-2"/></svg>未公開程式碼</span><svg class="plugin-cat-snore" viewBox="0 0 40 30" aria-hidden="true"><path d="M2 18h9L2 28h9M20 3h14L20 18h14"/></svg></span></p>
+{%- endmacro -%}
+
+{#- 按鈕列：左邊是貓，右邊是在原地展開的詳細資訊，沒有 details 時不放。加號的直線在展開後收起，變成減號 -#}
+{%- macro pluginActions(p, arrow) -%}
+<div class="plugin-actions"><div>
+{%- if p.url %}{{ pluginCat(p, arrow) }}{% else %}{{ pluginCatAsleep() }}{% endif -%}
+{%- if p.details -%}
+<button class="plugin-toggle" type="button" aria-expanded="false" aria-controls="plugin-{{ p.id }}-details"><span>詳細資訊<span class="visually-hidden">：{{ p.title }}</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16"/><path class="plugin-toggle-bar" d="M12 4v16"/></svg></button>
+{%- endif -%}
+</div></div>
+{%- endmacro -%}
+
+{#- 詳細資訊。有 JS 時收起，由按鈕展開（home/plugins.js） -#}
+{%- macro pluginDetails(p) -%}
+<div class="plugin-details" id="plugin-{{ p.id }}-details" role="group" aria-label="詳細資訊：{{ p.title }}">
+{%- for section in p.details %}
+            <section>
+              <h4>{{ section.title }}</h4>
+{%- for text in section.text %}
+              <p>{{ text }}</p>
+{%- endfor %}
+            </section>
+{%- endfor %}
+          </div>
+{%- endmacro -%}

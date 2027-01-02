@@ -1,4 +1,4 @@
-// 檢查 src/_data 的作品、個人資料、技能、美術資產，以及圖檔。有問題時建置會失敗，錯的資料不會上線。
+// 檢查 src/_data 的作品、插件、個人資料、技能、美術資產，以及圖檔。有問題時建置會失敗，錯的資料不會上線。
 // 建置時由 config/eleventy.config.js 執行
 import { access, readdir } from "node:fs/promises";
 import sharp from "sharp";
@@ -66,6 +66,21 @@ const NOVEL = {
     excerpts: [(value) => isList(isText)(value) && value.length === 4, "四句文字"],
     blurred: TEXT,
   },
+};
+
+const PLUGIN = {
+  id: ID,
+  title: TEXT,
+  lines: TEXTS,
+  kind: TEXT,
+  host: TEXT,
+  language: TEXT,
+  license: TEXT,
+  source: TEXT,
+  description: TEXT,
+  "url?": LINK.url,
+  imageAlt: TEXT,
+  "details?": [{ title: TEXT, text: TEXTS }],
 };
 
 const PROFILE = {
@@ -168,9 +183,10 @@ const checkArtLinks = (art, works) => {
 };
 
 // 回傳問題的清單，沒有問題就是空的
-export const checkData = ({ works, profile, skills, art }) => {
+export const checkData = ({ works, plugins, profile, skills, art }) => {
   const problems = [
     ...checkShape(works, { games: [GAME], novels: [NOVEL] }, "works"),
+    ...checkShape(plugins, [PLUGIN], "plugins"),
     ...checkShape(profile, PROFILE, "profile"),
     ...checkShape(skills, SKILLS, "skills"),
     ...checkShape(art, ART, "art"),
@@ -186,6 +202,15 @@ export const checkData = ({ works, profile, skills, art }) => {
       .filter((id, i) => ids.indexOf(id) !== i)
       .forEach((id) => problems.push(`works.${type} 有兩部作品的 id 都是 ${id}`));
   }
+
+  const pluginIds = plugins.map(({ id }) => id);
+  pluginIds
+    .filter((id, i) => pluginIds.indexOf(id) !== i)
+    .forEach((id) => problems.push(`plugins 有兩個插件的 id 都是 ${id}`));
+  // 大標題照 lines 斷行，突片用 title，兩邊要是同一個名稱
+  plugins
+    .filter(({ title, lines }) => lines.join("") !== title.replaceAll(" ", ""))
+    .forEach(({ id }) => problems.push(`plugins[${id}] 的 lines 接起來和 title 不同`));
 
   const { novels } = works;
   const firstAdult = novels.findIndex(({ adult }) => adult);
@@ -248,6 +273,31 @@ export const checkCovers = async (works) => {
     }
     files.forEach((name) => problems.push(`${folder}/${name} 沒有作品使用`));
   }
+  return problems;
+};
+
+// 插件的圖，一律 16:10：名冊用的一張，場景用的兩張。tools/cover.mjs 也用這一組
+export const PLUGIN_IMAGE_RATIO = 1.6;
+export const PLUGIN_IMAGE_WIDTHS = [240, 640, 1280];
+
+export const checkPluginImages = async (plugins) => {
+  const folder = `${IMAGES}/plugins`;
+  const files = new Set(await readdir(folder));
+  const problems = [];
+  for (const { id } of plugins) {
+    for (const width of PLUGIN_IMAGE_WIDTHS) {
+      const name = `${id}-${width}.webp`;
+      if (!files.delete(name)) {
+        problems.push(`${folder}/${name} 不存在，用 npm run cover 產生`);
+        continue;
+      }
+      const size = await sharp(`${folder}/${name}`).metadata();
+      if (size.width !== width || size.height !== width / PLUGIN_IMAGE_RATIO) {
+        problems.push(`${folder}/${name} 實際是 ${size.width}×${size.height}，應該是 16:10`);
+      }
+    }
+  }
+  files.forEach((name) => problems.push(`${folder}/${name} 沒有插件使用`));
   return problems;
 };
 

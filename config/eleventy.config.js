@@ -4,7 +4,14 @@ import { readFileSync, statSync } from "node:fs";
 import { posix } from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
-import { checkArt, checkCovers, checkData, getTableNovels } from "../tools/check-data.mjs";
+import { createPluginFolders } from "../src/home/plugin-folders.js";
+import {
+  checkArt,
+  checkCovers,
+  checkData,
+  checkPluginImages,
+  getTableNovels,
+} from "../tools/check-data.mjs";
 import { findMissingCharacters } from "../tools/fonts.mjs";
 import { createNovelScene } from "../tools/novel-scene.mjs";
 
@@ -63,6 +70,12 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("novelScene", createNovelScene);
 
+  eleventyConfig.addFilter("pluginFolders", createPluginFolders);
+
+  eleventyConfig.addFilter("longestLineLength", (lines) =>
+    Math.max(...lines.map((line) => line.length)),
+  );
+
   // 結尾是冒號的一行是副標，不算在書名的長度裡
   eleventyConfig.addFilter("isLeadLine", (line) => line.endsWith("："));
   eleventyConfig.addFilter(
@@ -83,12 +96,16 @@ export default function (eleventyConfig) {
 
   // 資料寫錯就讓建置失敗，不會部署
   eleventyConfig.on("eleventy.before", async () => {
-    const [works, profile, skills, art] = await Promise.all(
-      ["works", "profile", "skills", "art"].map(readData),
+    const [works, plugins, profile, skills, art] = await Promise.all(
+      ["works", "plugins", "profile", "skills", "art"].map(readData),
     );
-    const problems = checkData({ works, profile, skills, art });
+    const problems = checkData({ works, plugins, profile, skills, art });
     if (!problems.length) {
-      problems.push(...(await checkCovers(works)), ...(await checkArt(art)));
+      problems.push(
+        ...(await checkCovers(works)),
+        ...(await checkPluginImages(plugins)),
+        ...(await checkArt(art)),
+      );
     }
     if (problems.length) {
       throw new Error(`資料有 ${problems.length} 個問題：\n  ${problems.join("\n  ")}`);

@@ -6,12 +6,13 @@ description: "柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL �
 ogDescription: "程式設計／敘事設計 ｜ Programming / Narrative design"
 ogType: website
 toTop: true
-styles: ["/home/home.css", "/home/hero.css", "/home/tabs.css", "/home/works.css", "/home/game.css", "/home/about.css", "/home/contact.css"]
+styles: ["/home/home.css", "/home/hero.css", "/home/tabs.css", "/home/works.css", "/home/game.css", "/home/plugins.css", "/home/about.css", "/home/contact.css"]
 scripts: ["/home/home.js"]
 ---
 {% from "partials/hero.njk" import thinArrow, gameButton, novelsButton %}
 {% from "partials/logo.njk" import logoShapes %}
 {% from "partials/signal-logo.njk" import signalLogo %}
+{% from "partials/plugins.njk" import pluginScene, pluginActions, pluginDetails %}
 {% from "partials/works.njk" import gameScene, gameConsole, novelScene, tabs %}
 {%- set tableNovels = works.novels | onTable %}
   <main id="main">
@@ -120,10 +121,25 @@ scripts: ["/home/home.js"]
     </section>
 
     <!-- ===== 插件 =====
-         內容還沒有公開，先放一句說明。有資料後改由 src/_data/ 產生 -->
-    <section class="plugins" id="plugins">
+         資料在 src/_data/plugins.js -->
+    <section class="plugins" id="plugins" data-tabs>
       <header class="section-heading"><h2>插件</h2><span lang="en">Plugins</span></header>
-      <p class="plugins-description">參與開發的程式插件，內容整理中。</p>
+      {{ pluginScene(plugins) }}
+      <div class="work-container">
+{%- for p in plugins %}
+        <article class="work" id="plugin-{{ p.id }}">
+          <div class="plugin-info" style="--plugin-title-length: {{ p.title | length }}; --plugin-title-line-length: {{ p.lines | longestLineLength }}">
+            <h3 lang="en">{% for line in p.lines %}<span class="plugin-title-line">{{ line }}</span>{% endfor %}</h3>
+            <p class="plugin-kind">{{ p.kind }}</p>
+            <p class="plugin-description">{{ p.description }}</p>
+            <dl>{% for row in [["環境", p.host], ["來源", p.source], ["語言", p.language], ["授權", p.license]] %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
+            {{ pluginActions(p, thinArrow("right")) }}
+          </div>
+          {% if p.details %}{{ pluginDetails(p) }}{% endif %}
+        </article>
+{%- endfor %}
+      </div>
+{{ tabs(plugins, "plugins", "plugin", "插件名冊 Plugin roster", { width: 240, ratio: 0.625 }) }}
     </section>
 
     <!-- ===== 關於 ===== -->

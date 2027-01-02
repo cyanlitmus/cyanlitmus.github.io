@@ -1,0 +1,1308 @@
+/* =========================================================
+   首頁：插件
+   ---------------------------------------------------------
+   一疊立在房間裡的檔案夾，往前翻。選中的立著、群青，前一份倒在前面，背面是它的灰階圖，其餘立在後面。
+   資料印在離鏡頭最近的一張紙上，房間從紙緣後面露出來。
+   狀態（is-selected 等）與先後（--plugin-folder-order）由 plugin-folders.js 決定，翻頁在 plugins.js，名冊在 tabs.css
+   ========================================================= */
+
+/* 段落用網址列收起時的高度（lvh），下一段才不會露出來。
+     --plugins-min-height 段落的高度   --plugins-bottom-offset 比一屏多出的高度，名冊讓開這一段
+     --plugin-info-width 資料欄的寬，說明、資料、按鈕與名冊的軸線都同寬
+     --plugin-title-size 名稱的字級   --plugin-kind-margin 種類上下的留白，都和小說相同
+     --plugin-details-width 詳細資訊的欄寬   --plugin-details-gap 它與資料欄的間距
+     --plugin-paper-duration 紙推開的時間，詳細資訊與房間跟著它
+     --plugin-link-height 按鈕的高度，外面的留白也要用，所以寫在段落上 */
+.plugins {
+  --plugins-min-height: max(var(--section-min-height), 100lvh - var(--nav-height));
+  --plugins-bottom-offset: calc(var(--plugins-min-height) - var(--section-min-height));
+  --plugin-info-width: clamp(300px, 31cqw, 620px);
+  --plugin-info-gap: clamp(10px, 2.1svh, 24px);
+  --plugin-title-size: min(4.2cqw, 7.8svh, 74px);
+  --plugin-kind-margin: clamp(20px, 3.2svh, 32px) 0 clamp(24px, 4.4svh, 44px);
+  --plugin-details-width: clamp(250px, 30cqw, 560px);
+  --plugin-details-gap: clamp(36px, 5cqw, 110px);
+  --plugin-paper-duration: 0.6s;
+  --plugin-link-height: clamp(44px, 6svh, 58px);
+  --tabs-item-height: clamp(40px, 5.6svh, 60px);
+  min-height: var(--plugins-min-height);
+}
+
+/* ---------- 場景 ----------
+   所有長度以 --plugin-unit 為單位，檔案夾寬 46、高 33。
+   空間的原點是選中那份的底邊中央，x 往右、y 往下、z 往鏡頭。
+   高度用 cqh（場景的高），所以單位只能在場景裡面使用 */
+.plugin-scene {
+  position: absolute;
+  inset: 0;
+  bottom: auto;
+  height: var(--plugins-min-height);
+  overflow: clip;
+  background: var(--palette-gray-30);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+/* 直式的場景由 flex 撐高，直接當容器會算不出 cqh，所以裡面再放一層 */
+.plugin-stage {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+
+.plugin-camera {
+  --plugin-unit: min(1.2cqw, 1.95cqh);
+  position: absolute;
+  inset: 0;
+  perspective: calc(var(--plugin-unit) * 150);
+  perspective-origin: 78cqw 0;
+}
+
+.plugin-world {
+  position: absolute;
+  left: 73cqw;
+  top: 82cqh;
+  transform: rotateX(-15deg) rotateY(-14deg);
+}
+
+.plugin-world,
+.plugin-folder {
+  transform-style: preserve-3d;
+}
+
+/* ---------- 牆與地 ----------
+   牆在選中那份後方 62 的位置，很寬的視窗也看不到兩端。地是場景的底色，這一層只放影子 */
+.plugin-wall {
+  position: absolute;
+  left: calc(var(--plugin-unit) * -420);
+  bottom: calc(var(--plugin-unit) * -0.3);
+  width: calc(var(--plugin-unit) * 560);
+  height: calc(var(--plugin-unit) * 110);
+  background: var(--palette-gray-40);
+  transform: translateZ(calc(var(--plugin-unit) * -62));
+}
+
+.plugin-floor {
+  position: absolute;
+  left: calc(var(--plugin-unit) * -32);
+  top: 0;
+  width: calc(var(--plugin-unit) * 64);
+  height: calc(var(--plugin-unit) * 104);
+  transform-origin: 0 0;
+  transform: translate3d(0, calc(var(--plugin-unit) * 0.3), calc(var(--plugin-unit) * -62))
+    rotateX(90deg);
+}
+
+/* 光從右前方來：立著的往左後方落，倒下後翻到前方，只在左緣與前緣露出一條。
+   右端收短，免得從檔案夾之間的縫隙露出碎角。
+     --plugin-folder-z 檔案夾底邊的前後位置，影子與檔案夾共用 */
+.plugin-shadow,
+.plugin-folder {
+  --plugin-folder-z: calc(-4 - 8.5 * var(--plugin-folder-order));
+}
+
+.plugin-shadow.is-selected,
+.plugin-folder.is-selected {
+  --plugin-folder-z: 0;
+}
+
+/* 倒下的疊在一起，越早倒下的越往前 */
+.plugin-shadow.is-fallen,
+.plugin-folder.is-fallen {
+  --plugin-folder-z: calc(0.4 - 2.3 * (var(--plugin-folder-order) + 1));
+}
+
+.plugin-shadow {
+  position: absolute;
+  left: calc(var(--plugin-unit) * 9);
+  top: calc(var(--plugin-unit) * 32);
+  width: calc(var(--plugin-unit) * 46);
+  height: calc(var(--plugin-unit) * 30);
+  background: var(--palette-gray-50);
+  clip-path: inset(0 calc(var(--plugin-unit) * 4) 0 0);
+  transform-origin: 50% 100%;
+  translate: 0 calc(var(--plugin-unit) * var(--plugin-folder-z));
+  transform: skewX(24deg) scaleY(0.5);
+}
+
+.plugin-shadow.is-fallen {
+  clip-path: inset(0);
+  translate: calc(var(--plugin-unit) * -1.2) calc(var(--plugin-unit) * var(--plugin-folder-z));
+  transform: skewX(0deg) scaleY(-1);
+}
+
+/* ---------- 檔案夾 ----------
+     --plugin-folder-color 整份的顏色   --plugin-tab-height 突片的高
+     --plugin-tab-offset 突片的位置（寫在每一份上） */
+.plugin-folder {
+  --plugin-folder-color: var(--palette-gray-10);
+  --plugin-tab-height: calc(var(--plugin-unit) * 3);
+  position: absolute;
+  left: calc(var(--plugin-unit) * -23);
+  top: calc(var(--plugin-unit) * -33);
+  width: calc(var(--plugin-unit) * 46);
+  height: calc(var(--plugin-unit) * 33);
+  transform-origin: 50% 100%;
+  transform: translateZ(calc(var(--plugin-unit) * var(--plugin-folder-z))) rotateX(13deg);
+  cursor: pointer;
+}
+
+.plugin-folder > * {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+
+/* 最近的一份比牆深，其餘兩種灰階交錯，都比牆亮，輪廓才分得開 */
+.plugin-folder.is-next {
+  --plugin-folder-color: var(--palette-gray-50);
+}
+
+.plugin-folder.is-even {
+  --plugin-folder-color: var(--palette-gray-20);
+}
+
+.plugin-folder.is-selected {
+  --plugin-folder-color: var(--color-background-brand);
+  transform: rotateX(11deg);
+  cursor: auto;
+}
+
+.plugin-folder.is-fallen {
+  --plugin-folder-color: var(--palette-gray-40);
+  transform: translateZ(calc(var(--plugin-unit) * var(--plugin-folder-z)))
+    rotateX(calc(-87.5deg + 0.6deg * var(--plugin-folder-order)));
+}
+
+.plugin-folder.is-blank {
+  pointer-events: none;
+}
+
+.plugin-folder.is-stored,
+.plugin-shadow.is-stored {
+  visibility: hidden;
+}
+
+/* 突片由名稱撐開，左右留白相等。名稱太長時前面的空格（::after）先縮短，不會超出檔案夾。
+   底下的本體是 ::before，和突片重疊一點，才不會露出縫隙 */
+.plugin-sheet {
+  display: flex;
+  align-items: flex-start;
+}
+
+.plugin-sheet::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--plugin-tab-height) - 0.5px) 0 0;
+  background: var(--plugin-folder-color);
+}
+
+.plugin-sheet::after {
+  content: "";
+  order: -1;
+  flex: 0 1 var(--plugin-tab-offset);
+}
+
+.plugin-tab {
+  --plugin-tab-slant: calc(var(--plugin-tab-height) * 0.4);
+  position: relative;
+  flex: none;
+  height: var(--plugin-tab-height);
+  padding: 0 calc(var(--plugin-tab-slant) + var(--plugin-unit) * 1.1);
+  display: flex;
+  align-items: center;
+  background: var(--plugin-folder-color);
+  clip-path: polygon(
+    var(--plugin-tab-slant) 0,
+    calc(100% - var(--plugin-tab-slant)) 0,
+    100% 100%,
+    0 100%
+  );
+  font-family: var(--font-family-latin);
+  font-weight: 700;
+  font-size: calc(var(--plugin-unit) * 1.55);
+  font-stretch: 106%;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.plugin-folder.is-selected .plugin-tab {
+  color: var(--color-text-inverse);
+}
+
+/* 背面：倒下後朝上，所以內容要倒過來放 */
+.plugin-sheet.is-rear {
+  flex-direction: row-reverse;
+  transform: rotateY(180deg);
+}
+
+.plugin-sheet.is-rear span {
+  rotate: 180deg;
+}
+
+.plugin-copy,
+.plugin-proof,
+.plugin-print {
+  background: var(--palette-gray-20);
+}
+
+.plugin-copy {
+  position: absolute;
+  inset: calc(var(--plugin-unit) * 4.3) calc(var(--plugin-unit) * 1.7)
+    calc(var(--plugin-unit) * 1.5);
+  rotate: 180deg;
+}
+
+.plugin-scene img {
+  position: absolute;
+  inset: calc(var(--plugin-unit) * 0.7);
+  width: calc(100% - var(--plugin-unit) * 1.4);
+  height: calc(100% - var(--plugin-unit) * 1.4);
+  object-fit: cover;
+}
+
+.plugin-image-gray {
+  filter: grayscale(1);
+}
+
+/* 倒下的一份淡化，不和印樣爭。立著時是原來的深淺 */
+.plugin-copy img {
+  opacity: 0.5;
+}
+
+/* 印樣與墊在後面的灰階圖，插在前袋裡。後者必須一直比印樣低（倒下時印樣只有 .1），往回翻時才不會跑到前面 */
+.plugin-folder > :is(.plugin-proof, .plugin-print) {
+  inset: calc(var(--plugin-unit) * 3.7) auto auto calc(var(--plugin-unit) * 1.7);
+  width: calc(var(--plugin-unit) * 42.5);
+  height: calc(var(--plugin-unit) * 27.2);
+}
+
+.plugin-proof {
+  transform: translate3d(
+      calc(var(--plugin-unit) * -0.4),
+      calc(var(--plugin-unit) * 0.3),
+      calc(var(--plugin-unit) * 0.05)
+    )
+    rotate(1.5deg);
+}
+
+.plugin-print {
+  transform: translateZ(calc(var(--plugin-unit) * 0.4));
+}
+
+.plugin-folder.is-fallen .plugin-print {
+  transform: translateZ(calc(var(--plugin-unit) * 0.1));
+}
+
+.plugin-folder.is-selected :is(.plugin-proof, .plugin-print) {
+  background: var(--color-layer);
+}
+
+.plugin-folder.is-selected .plugin-print {
+  transform: translate3d(
+      calc(var(--plugin-unit) * 3.4),
+      calc(var(--plugin-unit) * -0.5),
+      calc(var(--plugin-unit) * 0.4)
+    )
+    rotate(-3deg);
+}
+
+.plugin-folder:not(.is-selected) :is(.plugin-proof, .plugin-pocket) {
+  visibility: hidden;
+}
+
+.plugin-folder:not(.is-selected) .plugin-image-color {
+  opacity: 0;
+}
+
+/* 前袋：上緣內凹，兩端是 5:2。邊緣淺一點，看得出厚度 */
+.plugin-pocket,
+.plugin-pocket::before {
+  --plugin-pocket-depth: calc(var(--plugin-unit) * 3.4);
+  clip-path: polygon(
+    0 0,
+    16% 0,
+    calc(16% + var(--plugin-pocket-depth) * 0.4) var(--plugin-pocket-depth),
+    calc(78% - var(--plugin-pocket-depth) * 0.4) var(--plugin-pocket-depth),
+    78% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.plugin-folder > .plugin-pocket {
+  inset: auto 0 0;
+  height: calc(var(--plugin-unit) * 5.5);
+  background: var(--color-background-brand-subtle);
+  transform: translateZ(calc(var(--plugin-unit) * 0.6));
+}
+
+.plugin-pocket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  translate: 0 calc(var(--plugin-unit) * 0.22);
+  background: var(--plugin-folder-color);
+}
+
+@media (hover: hover) {
+  .plugin-folder.is-standing:hover {
+    transform: translateZ(calc(var(--plugin-unit) * var(--plugin-folder-z)))
+      translateY(calc(var(--plugin-unit) * -1.5)) rotateX(9deg);
+  }
+
+  .plugin-folder:not(.is-selected):hover .plugin-tab {
+    background: var(--color-background-accent);
+  }
+}
+
+/* ---------- 翻頁 ----------
+   --plugin-flip-duration 翻一份的時間。名冊頭尾相接，換到另一端的那一份藏在別份後面瞬間移動：
+   is-moving-last 等倒下的幾乎蓋住它就離開，再晚兩份會落在同一個位置而閃爍；is-moving-first 在前一份立起來之前 */
+@media (prefers-reduced-motion: no-preference) {
+  .plugin-world {
+    --plugin-flip-duration: 0.6s;
+  }
+
+  .plugin-folder {
+    transition: transform var(--plugin-flip-duration) var(--easing-standard);
+  }
+
+  .plugin-shadow {
+    transition:
+      translate var(--plugin-flip-duration) var(--easing-standard),
+      transform var(--plugin-flip-duration) var(--easing-standard),
+      clip-path var(--plugin-flip-duration) var(--easing-standard);
+  }
+
+  :is(.plugin-folder, .plugin-shadow).is-moving-last {
+    transition-duration: 0s;
+    transition-delay: calc(var(--plugin-flip-duration) * 0.8);
+  }
+
+  .plugin-folder.is-moving-last {
+    transition-property: transform, visibility;
+  }
+
+  :is(.plugin-folder, .plugin-shadow).is-moving-first {
+    transition-duration: 0s;
+    transition-delay: 0.12s;
+  }
+
+  .plugin-folder.is-moving-first {
+    transition-property: transform, visibility;
+  }
+
+  .plugin-tab,
+  .plugin-sheet::before {
+    transition: background-color var(--duration-fast);
+  }
+
+  .plugin-image-color {
+    transition: opacity var(--duration-fast);
+  }
+
+  .plugin-print {
+    transition: transform var(--duration-moderate) var(--easing-standard);
+  }
+
+  /* 立好之後印樣才往外偏 */
+  .plugin-folder.is-selected .plugin-print {
+    transition-delay: 0.3s;
+  }
+}
+
+/* ---------- 版面 ----------
+   橫式：資料印在左邊的紙上，場景鋪滿整段。全部疊在同一格，切換時高度不變。
+   空白的地方要能在場景上滑動，所以只有資料欄接收點按 */
+.plugins .work-container {
+  flex: 1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: calc(var(--section-heading-height) * -1);
+  pointer-events: none;
+}
+
+.plugins .work {
+  display: grid;
+  align-content: center;
+  min-height: var(--plugins-min-height);
+  padding: calc(var(--section-heading-height) + var(--space-12)) var(--page-padding-inline)
+    calc(var(--tabs-height) + var(--space-48) + var(--plugins-bottom-offset));
+}
+
+.plugins.is-live .work {
+  grid-area: 1 / 1;
+}
+
+.plugins.is-live .work:not(.is-active) {
+  visibility: hidden;
+}
+
+/* 最近的紙。兩條斜邊都是 5:2，中段內凹一階；底下一層群青往右錯開，露出邊緣。
+     --plugin-paper-right 上緣的右端   --plugin-paper-notch 內凹的深度   --plugin-paper-step 轉折的高度
+   斜邊每往下 1，往左 0.4，所以 28% 與 64% 的位置要扣掉高度的 0.112 與 0.256 */
+.plugin-paper {
+  --plugin-paper-right: calc(
+    var(--page-padding-inline) + var(--plugin-info-width) + 7.5cqw + var(--plugins-min-height) * 0.2
+  );
+  --plugin-paper-notch: clamp(18px, 2.2cqw, 40px);
+  --plugin-paper-step: 46px;
+}
+
+.plugin-paper::before,
+.plugin-paper::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(
+    0 0,
+    var(--plugin-paper-right) 0,
+    calc(var(--plugin-paper-right) - var(--plugins-min-height) * 0.112) 28%,
+    calc(
+        var(--plugin-paper-right) - var(--plugins-min-height) * 0.112 - var(--plugin-paper-step) *
+          0.4 - var(--plugin-paper-notch)
+      )
+      calc(28% + var(--plugin-paper-step)),
+    calc(var(--plugin-paper-right) - var(--plugins-min-height) * 0.256 - var(--plugin-paper-notch))
+      64%,
+    calc(
+        var(--plugin-paper-right) - var(--plugins-min-height) * 0.256 - var(--plugin-paper-step) *
+          0.4
+      )
+      calc(64% + var(--plugin-paper-step)),
+    calc(var(--plugin-paper-right) - var(--plugins-min-height) * 0.4) 100%,
+    0 100%
+  );
+}
+
+.plugin-paper::before {
+  translate: clamp(6px, 0.6cqw, 11px) 0;
+  background: var(--color-background-brand);
+}
+
+.plugin-paper::after {
+  background: var(--color-background);
+}
+
+/* ---------- 資料欄 ---------- */
+.plugin-info {
+  width: var(--plugin-info-width);
+  pointer-events: auto;
+}
+
+.plugins.is-live .work:not(.is-active) .plugin-info {
+  pointer-events: none;
+}
+
+/* 上方留出貓耳朵的高度 */
+.plugins .plugin-actions {
+  margin-top: calc(var(--plugin-info-gap) + var(--plugin-link-height) * 0.5);
+}
+
+/* 和小說的書名相同：比說明窄，四周留白，不畫線。太長時縮到欄寬。
+   字寬（em）由 plugins.js 量出，之前以字數估算，0.66 是 Archivo 寬體每個字的平均寬度 */
+.plugins h3 {
+  margin-left: -0.04em;
+  font-family: var(--font-family-latin);
+  font-weight: 800;
+  font-size: min(
+    var(--plugin-title-size),
+    var(--plugin-info-width) /
+      var(--plugin-title-line-width, calc(var(--plugin-title-line-length) * 0.66))
+  );
+  font-stretch: 118%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+
+.plugin-title-line {
+  display: block;
+}
+
+.plugins .plugin-title-ruler {
+  position: absolute;
+  visibility: hidden;
+  font-size: 100px;
+}
+
+.plugin-title-ruler .plugin-title-line {
+  width: max-content;
+}
+
+.plugin-kind {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin: var(--plugin-kind-margin);
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+
+/* 斜邊是 5:2，顏色和選中的檔案夾相同 */
+.plugin-kind::before {
+  content: "";
+  width: 22px;
+  height: 12px;
+  background: var(--color-background-brand);
+  clip-path: polygon(4.8px 0, 100% 0, calc(100% - 4.8px) 100%, 0 100%);
+}
+
+/* 至少留兩行，說明只有一行時，下面的資料不會移動 */
+.plugin-description {
+  min-height: calc(2 * var(--line-height-body));
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+  text-wrap: pretty;
+}
+
+.plugin-info dl {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-8);
+  margin-top: calc(var(--plugin-info-gap) * 1.4);
+}
+
+.plugin-info dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+
+.plugin-info dd {
+  font-weight: 800;
+  font-size: clamp(14px, 1.2cqw, 19px);
+  line-height: 1.5;
+}
+
+/* ---------- 按鈕 ----------
+   左邊是一隻趴著的黑貓，通往 GitHub；沒有公開的儲存庫時睡著了（is-asleep），只說明、不能操作。
+   右邊是外框的「詳細資訊」。
+   所有長度跟著高度，貓的圖以高 54 的按鈕繪製。
+   「詳細資訊」是 button，要先去掉瀏覽器的預設外觀 */
+.plugin-actions :where(button) {
+  border: 0;
+  padding: 0;
+  background: none;
+  font: inherit;
+  text-align: inherit;
+  cursor: pointer;
+}
+
+/* 沒有 JS 時詳細資訊直接列出，不需要按鈕 */
+.plugins:not(.is-collapsible) .plugin-actions button {
+  display: none;
+}
+
+.plugin-actions {
+  container-type: inline-size;
+  font-size: calc(var(--plugin-link-height) * 0.36);
+}
+
+.plugin-actions > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* 身體與箭頭各自裁切，焦點框、耳朵與尾巴才不會被裁掉。
+     --plugin-link-arrow-width 箭頭一段的寬，欄窄時先縮這一段 */
+.plugin-link {
+  --plugin-link-slant: calc(var(--plugin-link-height) * 0.4);
+  --plugin-link-arrow-width: clamp(
+    var(--plugin-link-height),
+    13cqw,
+    var(--plugin-link-height) * 1.7
+  );
+  --plugin-link-color: var(--color-background-signal);
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  height: var(--plugin-link-height);
+  color: var(--color-text-inverse);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.plugin-link:hover {
+  color: var(--color-text-inverse);
+}
+
+.plugin-link-body {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-right: calc(var(--plugin-link-slant) * -1);
+  padding: 0 calc(var(--plugin-link-slant) + 0.2em) 0 0.3em;
+  background: var(--color-background-inverse);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--plugin-link-slant) + 1px) 100%, 0 100%);
+}
+
+.plugin-link > i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--plugin-link-arrow-width);
+  background: var(--plugin-link-color);
+  color: var(--color-text-primary);
+  clip-path: polygon(
+    var(--plugin-link-slant) 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 6.4px) 100%,
+    0 100%
+  );
+}
+
+.plugin-link > i svg {
+  width: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* 耳朵與尾巴在身體後面，所以可以從上緣冒出來 */
+.plugin-cat-ears,
+.plugin-cat-tail {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  overflow: visible;
+}
+
+.plugin-cat-ears {
+  left: 0.3em;
+  height: calc(var(--plugin-link-height) * 0.5);
+}
+
+.plugin-cat-ear {
+  fill: var(--color-background-inverse);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.plugin-cat-ear .is-inner {
+  fill: var(--plugin-link-color);
+}
+
+.plugin-cat-tail {
+  right: calc(var(--plugin-link-arrow-width) + 3px);
+  bottom: calc(100% - 8px);
+  height: calc(var(--plugin-link-height) * 0.72);
+  fill: none;
+  stroke: var(--color-background-inverse);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transform-origin: 24% 100%;
+}
+
+.plugin-cat-face {
+  flex: none;
+  height: var(--plugin-link-height);
+  fill: var(--plugin-link-color);
+}
+
+.plugin-cat-nose {
+  fill: var(--color-text-inverse);
+}
+
+.plugin-cat-eyes-closed,
+.plugin-cat-whiskers {
+  fill: none;
+  stroke: var(--plugin-link-color);
+  stroke-width: 3.4;
+}
+
+.plugin-cat-whiskers {
+  stroke: var(--palette-gray-50);
+  stroke-width: 1.8;
+}
+
+.plugin-cat-eyes-closed {
+  visibility: hidden;
+}
+
+.plugin-link:not(.is-asleep):is(:hover, :active) {
+  --plugin-link-color: var(--color-background-accent);
+}
+
+.plugin-link:is(:hover, :active) .plugin-cat-eyes-open {
+  visibility: hidden;
+}
+
+.plugin-link:is(:hover, :active) .plugin-cat-eyes-closed {
+  visibility: visible;
+}
+
+.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-ear {
+  transform: rotate(-7deg) scaleY(1.12);
+}
+
+.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-ear + .plugin-cat-ear {
+  transform: rotate(7deg) scaleY(1.12);
+}
+
+.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-tail {
+  transform: rotate(16deg);
+}
+
+.plugin-link:hover > i svg {
+  translate: 5px 0;
+}
+
+/* 睡著的貓：石蕊青代表可以操作，所以這裡只有灰色，右端也沒有箭頭與切角 */
+.plugin-link.is-asleep {
+  --plugin-link-color: var(--palette-gray-40);
+  flex-shrink: 1;
+  min-width: min-content;
+}
+
+/* 放不下時 zZ 會換到第二行，被身體的高度藏起來，文字一直都在 */
+.is-asleep .plugin-link-body {
+  flex-shrink: 1;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  min-width: min-content;
+  margin-right: 0;
+  padding-right: 0.5em;
+  overflow: hidden;
+  clip-path: none;
+}
+
+.plugin-cat-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  white-space: nowrap;
+}
+
+.is-asleep .plugin-cat-tail {
+  right: 0.4em;
+  bottom: calc(100% - 3px);
+  height: calc(var(--plugin-link-height) * 0.42);
+  stroke-width: 9;
+}
+
+.plugin-cat-eyes-asleep,
+.plugin-cat-snore {
+  fill: none;
+  stroke: var(--plugin-link-color);
+  stroke-width: 3.4;
+}
+
+.plugin-cat-snore {
+  flex: none;
+  height: 1.3em;
+  margin-left: auto;
+}
+
+/* 次要按鈕：石墨框，右下角是 5:2 切角：底下一塊石墨，上面一塊底色往內縮 2px。
+   放不下時箭頭會換到第二行，被按鈕的高度藏起來，文字一直都在 */
+.plugin-toggle {
+  position: relative;
+  isolation: isolate;
+  flex: 0 1 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  min-width: min-content;
+  column-gap: 0.35em;
+  height: var(--plugin-link-height);
+  padding: 0 clamp(6px, 2.6cqw, 0.9em);
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-weight: 800;
+  font-size: 0.92em;
+  line-height: var(--plugin-link-height);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.plugin-toggle::before,
+.plugin-toggle::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--color-background-inverse);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 16px), calc(100% - 6.4px) 100%, 0 100%);
+}
+
+.plugin-toggle::after {
+  inset: 2px;
+  background: var(--color-background);
+}
+
+.plugin-toggle svg {
+  width: 1.3em;
+  height: var(--plugin-link-height);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.plugin-toggle:hover,
+.plugin-toggle:active {
+  color: var(--color-text-primary);
+}
+
+.plugin-toggle:hover::after,
+.plugin-toggle:active::after {
+  background: var(--color-background-accent);
+}
+
+.plugin-toggle:hover svg {
+  scale: 1.3;
+}
+
+[aria-expanded="true"] .plugin-toggle-bar {
+  transform: scaleY(0);
+}
+
+.plugin-toggle-bar {
+  transform-origin: 50% 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plugin-toggle svg,
+  .plugin-link > i svg {
+    transition:
+      translate var(--duration-fast) var(--easing-standard),
+      scale var(--duration-fast) var(--easing-standard);
+  }
+
+  .plugin-toggle-bar {
+    transition: transform var(--duration-fast) var(--easing-standard);
+  }
+
+  .plugin-cat-ear,
+  .plugin-cat-tail {
+    transition: transform var(--duration-fast) var(--easing-decelerate);
+  }
+}
+
+/* ---------- 詳細資訊 ----------
+   沒有 JS 時接在資料欄下面。有 JS 時由 plugins.js 加上 is-collapsible，平時收起，段落有 is-expanded 時展開。
+   橫式印在資料欄右邊，由名稱的上緣排到段落的底部。高度寫 0 再以 min-height 撐開，
+   列高才只由資料欄決定，展開時名稱與按鈕不會移動。太長時在欄內捲動 */
+.plugin-details {
+  display: grid;
+  align-content: start;
+  gap: var(--space-24);
+  width: var(--plugin-info-width);
+  margin-top: var(--space-32);
+  pointer-events: auto;
+}
+
+/* 沒有 JS 時會長過紙的斜邊，所以自己鋪一層底色 */
+.plugins:not(.is-collapsible) .plugin-details {
+  background: var(--color-background);
+}
+
+.plugin-details h4 {
+  margin: 0 0 var(--space-4);
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
+}
+
+.plugin-details p {
+  font-size: var(--font-size-body-small);
+  line-height: var(--line-height-body-small);
+  text-wrap: pretty;
+}
+
+.plugin-details p + p {
+  margin-top: var(--space-8);
+}
+
+.plugins.is-collapsible .work {
+  grid-template: 1fr auto 1fr / var(--plugin-info-width) var(--plugin-details-width);
+  column-gap: var(--plugin-details-gap);
+  align-content: normal;
+}
+
+.plugins.is-collapsible .plugin-info {
+  grid-area: 2 / 1;
+}
+
+.plugins.is-collapsible .plugin-details {
+  grid-area: 2 / 2 / span 2;
+  width: auto;
+  height: 0;
+  min-height: calc(100% + var(--tabs-height) + var(--space-16));
+  margin-top: 0;
+  overflow: hidden auto;
+  overscroll-behavior-y: contain;
+  scrollbar-width: thin;
+  visibility: hidden;
+  clip-path: inset(0 100% 0 0);
+}
+
+.plugins.is-expanded .is-active .plugin-details {
+  visibility: visible;
+  clip-path: inset(0);
+}
+
+/* 紙往右推，斜邊的最下端也在詳細資訊的右邊。房間離得遠，只讓開一點 */
+.plugins.is-expanded .plugin-paper {
+  --plugin-paper-right: calc(
+    var(--page-padding-inline) + var(--plugin-info-width) + var(--plugin-details-gap) * 1.6 +
+      var(--plugin-details-width) + var(--plugins-min-height) * 0.4
+  );
+}
+
+.plugins.is-expanded .plugin-stage {
+  translate: 12cqw 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plugin-paper::before,
+  .plugin-paper::after {
+    transition: clip-path var(--plugin-paper-duration) var(--easing-standard);
+  }
+
+  .plugin-stage {
+    transition: translate var(--plugin-paper-duration) var(--easing-standard);
+  }
+
+  /* 收起時文字先走，紙再蓋回來 */
+  .plugins.is-collapsible .plugin-details {
+    transition:
+      clip-path var(--duration-fast) var(--easing-standard),
+      visibility 0s var(--duration-fast);
+  }
+
+  .plugins.is-expanded .is-active .plugin-details {
+    transition:
+      clip-path var(--plugin-paper-duration) var(--easing-standard) 0.12s,
+      visibility 0s;
+  }
+}
+
+/* ---------- 名冊 ---------- 沒有 JS 時，名冊是插件的目錄，接在最後 */
+.plugins .tabs {
+  z-index: 3;
+  margin: var(--space-32) calc(var(--page-padding-inline) - var(--tabs-focus-width));
+}
+
+.plugins .tabs-item {
+  aspect-ratio: 1.6;
+}
+
+.plugins.is-live .tabs {
+  position: absolute;
+  left: calc(var(--page-padding-inline) - var(--tabs-focus-width));
+  bottom: calc(var(--space-32) + var(--plugins-bottom-offset));
+  width: calc(var(--plugin-info-width) + 2 * var(--tabs-focus-width));
+  max-width: none;
+  margin: 0;
+}
+
+/* 矮螢幕：縮減留白，段落也可以比其他段矮，800×600 才放得進一屏 */
+@media (min-width: 720px) and (max-height: 720px) and (min-aspect-ratio: 1/1) {
+  .plugins {
+    --section-min-height: max(520px, 100svh - var(--nav-height));
+    --plugin-info-gap: 9px;
+    --plugin-kind-margin: 10px 0 12px;
+    --tabs-item-height: 36px;
+  }
+
+  .plugins .work {
+    padding-bottom: calc(var(--tabs-height) + var(--space-40) + var(--plugins-bottom-offset));
+  }
+
+}
+
+/* ---------- 直式：場景、名冊、資料由上往下 ----------
+   鏡頭和橫式相同，檔案夾一樣超出右緣。最近的紙從左側斜進來，在場景下方鋪滿，成為資料欄。
+   環境、語言等資料印在左側的紙上，沿著斜邊排。
+     --plugin-tabs-space 名冊連同上下留白的高度   --plugin-paper-turn 斜邊往左退一階的位置，從場景的下緣往上算，資料排在它的上方
+     --plugin-paper-turn-right 斜邊在那個位置的右端
+     --plugin-fact-width 最下面一項資料的寬。紙上寬下窄，越上面的放得下越長的字   --plugin-fact-gap 資料的間距 */
+@media (max-width: 719px), (max-aspect-ratio: 1/1) {
+  .plugins {
+    --plugin-info-width: calc(100cqw - 2 * var(--page-padding-inline));
+    --plugin-info-gap: 14px;
+    --plugin-paper-turn: 13.5svh;
+    --plugin-paper-turn-right: calc(var(--page-padding-inline) + var(--plugin-fact-width) + 12px);
+    --plugin-fact-width: 84px;
+    --plugin-fact-gap: 2.2svh;
+    --plugin-title-size: min(8.7cqw, 54px);
+    --plugin-kind-margin: var(--space-12) 0 var(--space-16);
+    --plugin-tabs-margin: 12px;
+    --plugin-tabs-space: calc(var(--tabs-height) + 2 * var(--plugin-tabs-margin));
+    --tabs-item-height: clamp(40px, 5.6svh, 64px);
+  }
+
+  .plugin-scene {
+    position: relative;
+
+    /* --plugin-scene-height 展開前的高度（plugins.js），段落變高時場景才不會跟著縮放 */
+    flex: 1 0 var(--plugin-scene-height, 0px);
+    height: auto;
+    min-height: clamp(200px, 36svh, 600px);
+    margin-top: calc(var(--section-heading-height) * -1);
+  }
+
+  .plugin-camera {
+    --plugin-unit: min(1.38cqw, 1.9cqh);
+    perspective-origin: 72cqw 0;
+  }
+
+  .plugin-world {
+    /* 不小於第二個值，突片才不會被斜邊蓋住：突片離場景下緣約 15cqh + 31 單位，左端在原點左邊約 21 單位，
+       代入 5:2 的斜邊就是 6cqh + 33 單位 */
+    left: max(
+      69cqw,
+      var(--plugin-paper-turn-right) - var(--plugin-paper-turn) * 0.4 + 6cqh + var(--plugin-unit) *
+        33 + 12px
+    );
+    top: 85cqh;
+  }
+
+  /* 斜邊都是 5:2，在資料的下方往左退一階，下端對齊頁面邊距。下緣靠右抬高一階，兩階的方向相同。
+     高度用 cqh，所以紙自己是容器。
+       --plugin-paper-bottom 下緣左段露出的高度 */
+  .plugin-paper {
+    --plugin-paper-step: 22px;
+    --plugin-paper-bottom: 10px;
+    position: absolute;
+    inset: 0;
+    container-type: size;
+  }
+
+  .plugin-paper::before,
+  .plugin-paper::after {
+    --plugin-paper-lift: calc(var(--plugin-paper-bottom) + 24px);
+    clip-path: polygon(
+      0 0,
+      calc(var(--plugin-paper-turn-right) + (100cqh - var(--plugin-paper-turn)) * 0.4) 0,
+      var(--plugin-paper-turn-right) calc(100% - var(--plugin-paper-turn)),
+      calc(
+          var(--page-padding-inline) +
+            (var(--plugin-paper-turn) - var(--plugin-paper-step) - var(--plugin-paper-bottom)) * 0.4
+        )
+        calc(100% - var(--plugin-paper-turn) + var(--plugin-paper-step)),
+      var(--page-padding-inline) calc(100% - var(--plugin-paper-bottom)),
+      62% calc(100% - var(--plugin-paper-bottom)),
+      calc(62% + 24px * 0.4) calc(100% - var(--plugin-paper-lift)),
+      100% calc(100% - var(--plugin-paper-lift)),
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .plugin-paper::before {
+    translate: 6px -5px;
+  }
+
+  .plugins .work-container {
+    order: 2;
+    flex: none;
+    margin-top: 0;
+  }
+
+  /* 場景的高度不是整數時，下緣會露出一條細線，所以在接縫上蓋一條底色 */
+  .plugins .work-container::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 calc(100% + var(--plugin-tabs-space) - 3px);
+    height: 6px;
+    background: var(--color-background);
+  }
+
+  .plugins .work {
+    display: block;
+    align-content: normal;
+    min-height: 0;
+    padding: var(--space-4) var(--page-padding-inline)
+      calc(var(--space-24) + var(--plugins-bottom-offset));
+  }
+
+  /* 詳細資訊在按鈕下方往下展開 */
+  .plugins.is-collapsible .plugin-details {
+    display: none;
+    height: auto;
+    min-height: 0;
+    margin-top: var(--space-24);
+    overflow: visible;
+  }
+
+  .plugins.is-expanded .is-active .plugin-details {
+    display: grid;
+  }
+
+  .plugins.is-expanded .plugin-stage {
+    translate: none;
+  }
+
+  /* 排成一行，放不下時縮小 */
+  .plugins h3 {
+    font-size: min(
+      var(--plugin-title-size),
+      var(--plugin-info-width) / var(--plugin-title-width, calc(var(--plugin-title-length) * 0.66))
+    );
+  }
+
+  .plugin-title-line {
+    display: inline-block;
+  }
+
+  .plugin-description {
+    min-height: 0;
+  }
+
+  /* 從資料欄往上放進場景。沒有 JS 時每一份前後排列，資料留在原位 */
+  .plugins.is-live .plugin-info dl {
+    position: absolute;
+    left: var(--page-padding-inline);
+    bottom: calc(100% + var(--plugin-tabs-space) + var(--plugin-paper-turn) + 4px);
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--plugin-fact-gap);
+    margin: 0;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .plugins.is-live .plugin-info :is(dt, dd) {
+    line-height: 1.35;
+  }
+
+  .plugin-info dd {
+    font-size: var(--font-size-body-large);
+  }
+
+  /* 只有一份時沒有名冊 */
+  .plugins:not(:has(.tabs)) {
+    --plugin-tabs-space: 0px;
+  }
+
+  .plugins.is-live .tabs {
+    order: 1;
+    position: relative;
+    left: auto;
+    bottom: auto;
+    flex: none;
+    margin: var(--plugin-tabs-margin) calc(var(--page-padding-inline) - var(--tabs-focus-width));
+  }
+}
+
+/* 直式平板：按鈕不撐滿，讓開右下角的「回到頁首」 */
+@media (min-width: 720px) and (max-aspect-ratio: 1/1) {
+  .plugin-actions {
+    max-width: 440px;
+  }
+}
+
+/* 手機：種類與說明放大，左側的紙窄 */
+@media (max-width: 719px) {
+  .plugins {
+    --plugin-fact-width: 68px;
+    --plugin-fact-gap: 1.3svh;
+  }
+
+  .plugin-kind {
+    font-size: var(--font-size-body-small);
+  }
+
+  .plugin-description {
+    font-size: min(var(--font-size-body-large), 4.1cqw);
+    line-height: 1.6;
+  }
+}
+
+/* 矮的手機：縮減留白 */
+@media (max-width: 719px) and (max-height: 720px) {
+  .plugins {
+    --plugin-info-gap: 8px;
+    --plugin-paper-turn: 38px;
+    --plugin-fact-gap: clamp(5px, 5svh - 23px, 11px);
+    --plugin-kind-margin: 6px 0 8px;
+    --plugin-tabs-margin: 8px;
+    --tabs-item-height: 32px;
+  }
+
+  /* 場景至少放得下欄名牌與四項資料 */
+  .plugin-scene {
+    min-height: 232px;
+  }
+
+  /* 場景矮，檔案夾縮小，右緣才不會裁掉太多 */
+  .plugin-camera {
+    --plugin-unit: min(1.3cqw, 1.9cqh);
+  }
+
+  .plugins.is-live .plugin-info dt {
+    line-height: 14px;
+  }
+
+  .plugins.is-live .plugin-info dd {
+    font-size: 14px;
+    line-height: 18px;
+  }
+}
+
+/* ---------- 進場與切換 ----------
+   牆、地與後方的檔案夾一開始就在。名稱先到，前一份往前倒下，印樣由上往下露出，其他文字由左掃開。
+   切換時檔案夾照上面的翻頁，這裡只管文字。連結有焦點時不播，掃開的裁切會切到焦點框 */
+@keyframes plugin-folder-fall {
+  from {
+    transform: translateZ(calc(var(--plugin-unit) * 3)) rotateX(11deg);
+  }
+}
+
+@keyframes plugin-shadow-fall {
+  from {
+    translate: 0 calc(var(--plugin-unit) * 3);
+    transform: skewX(24deg) scaleY(0.5);
+  }
+}
+
+/* 和 wipe-right 相同，上方多留耳朵與尾巴的高度 */
+@keyframes plugin-link-wipe {
+  from {
+    clip-path: inset(-1.1em 105% -1em -1em);
+  }
+
+  to {
+    clip-path: inset(-2.6em -1em -1em);
+  }
+}
+
+@keyframes plugin-cat-rise {
+  from {
+    translate: 0 100%;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (max-width: 719px),
+  (prefers-reduced-motion: no-preference) and (max-aspect-ratio: 1/1) {
+  .plugins.is-expanded .is-active .plugin-details {
+    animation: wipe-down var(--duration-moderate) var(--easing-standard);
+  }
+}
+
+/* prettier-ignore */
+@media (prefers-reduced-motion: no-preference) {
+  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-title-line                     { --animation-delay-ratio: .05; --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-title-line + .plugin-title-line { --animation-delay-ratio: .17; }
+  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-kind                           { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins.is-entering .plugin-folder.is-previous                                           { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-folder-fall; }
+  .plugins.is-entering .plugin-shadow.is-previous                                           { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-shadow-fall; }
+  .plugins.is-entering .plugin-folder.is-selected .plugin-print                             { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
+  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-description                    { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-info dl                        { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-link:not(:focus-visible)        { --animation-delay-ratio: 1;   --animation-duration-ratio: .5; animation-name: plugin-link-wipe; }
+  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-toggle:not(:focus-visible) { --animation-delay-ratio: 1.15; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-cat-ears                       { --animation-delay-ratio: 1.45; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
+  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-cat-tail                       { --animation-delay-ratio: 1.55; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
+}

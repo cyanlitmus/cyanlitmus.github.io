@@ -7,6 +7,7 @@
 | 內容 | 檔案 |
 | --- | --- |
 | 遊戲與小說 | `src/_data/works.js` |
+| 插件 | `src/_data/plugins.js` |
 | 等級、自介、稱號、裝備、語言、學歷與經歷 | `src/_data/profile.js` |
 | 開發技能 | `src/_data/skills.js` |
 | 導覽選單、聯絡連結、社群分享預覽圖 | `src/_data/site.json` |
@@ -24,6 +25,15 @@
    - 小說在 `scene` 寫上作品色與場景的文字：有色的一行、四句灰色的短句、失焦的黑字。文字必須取自書名或簡介。
    - 遊戲段落的文字牆由 `screen` 產生，內容必須取自遊戲本身。
 4. 在 `src/_data/art.js` 的封面章節加一筆解說，以 `work` 對應作品的 `id`。
+5. 執行 `npm run build` 確認資料與圖片。
+
+## 新增插件
+
+1. 在 `src/_data/plugins.js` 加一筆。陣列的順序就是名冊與檔案夾的順序。還沒有公開的儲存庫時不寫 `url`，黑貓會睡著，並註明「未公開程式碼」。
+   - 較長的說明寫在 `details`，分段列出標題與段落，按下「詳細資訊」時展開。沒有 `details` 就沒有這顆按鈕。
+2. 將畫面截圖裁成 16:10、寬 1280px 以上，存成 `resources/originals/plugins/{id}-cover.png`。
+3. 執行 `npm run cover -- plugins {id}`，產生各種尺寸的圖。灰階由樣式產生，不需另外準備。
+4. 圖像或程式碼是別人的作品時，將來源與授權列於 [NOTICE.md](../NOTICE.md)。
 5. 執行 `npm run build` 確認資料與圖片。
 
 ## 字型缺字
