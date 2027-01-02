@@ -124,13 +124,11 @@
 .novel-columns {
   position: absolute;
   inset: 0;
-  color: var(--palette-gray-50);
   font-weight: 500;
   font-size: max(12px, var(--novel-unit) * 1.9);
 }
 
 .novel-columns.is-medium {
-  color: var(--palette-gray-40);
   font-weight: 700;
   font-size: calc(var(--novel-unit) * 5.6);
 }
@@ -160,6 +158,7 @@
   height: calc(var(--novel-column-length) * 1cqh);
   height: round(down, var(--novel-column-length) * 1cqh, 1em);
   overflow: clip;
+  color: var(--novel-column-color);
   transform: translateX(-50%);
 }
 
@@ -167,9 +166,17 @@
   height: auto;
 }
 
-/* 最左邊的字行會碰到資訊欄：is-outer 只有直式顯示，is-inner 另外在桌機顯示 */
-.novel-column.is-outer {
-  display: none;
+/* 字行往簡介的方向淡出：從資訊欄的右緣開始，到有色的那一行為止。
+   蓋一層由底色到透明的漸層，比 mask 少畫一張暫存圖 */
+.novel-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-background) calc(var(--page-padding-inline) + var(--novel-info-width)),
+    transparent calc(var(--novel-image-center) - var(--novel-unit) * 32)
+  );
+  pointer-events: none;
 }
 
 .novel-quote {
@@ -366,10 +373,6 @@
     --novel-info-padding-top: clamp(18px, 4svh, 40px);
   }
 
-  .novel-column.is-inner {
-    display: none;
-  }
-
   .novel-description {
     font-size: var(--font-size-body-small);
     line-height: 1.65;
@@ -396,8 +399,12 @@
     --novel-info-padding-top: var(--space-24);
   }
 
-  .novel-column:nth-child(n) {
-    display: block;
+  /* 簡介在下面，改成下緣淡出。從封面的下緣開始，封面才不會變淡 */
+  .novel-fade {
+    background: linear-gradient(
+      transparent calc(var(--novel-image-top) + var(--novel-image-height)),
+      var(--color-background)
+    );
   }
 
   /* 名冊在場景裡，切換時位置不變，所以高度可以跟著作品改變 */
