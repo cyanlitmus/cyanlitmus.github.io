@@ -6,6 +6,7 @@ import { pathToFileURL } from "node:url";
 import sharp from "sharp";
 import { checkArt, checkCovers, checkData, getTableNovels } from "../tools/check-data.mjs";
 import { findMissingCharacters } from "../tools/fonts.mjs";
+import { createNovelScene } from "../tools/novel-scene.mjs";
 
 // 加上修改時間：預覽時改了資料，才不會讀到 Node 記住的舊版本
 const readData = async (name) => {
@@ -60,22 +61,17 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("onTable", getTableNovels);
 
-  // 小說場景的一行字：簡介接成一串，從 start 起取一段，到底了就從頭接著取。
-  // length 是這一行佔場景高的百分比。字最小時一個字約佔 1.25%，多出的字由樣式截掉
-  eleventyConfig.addFilter("columnText", (synopsis, start, length) => {
-    // 直排時半形的點比一個字短，換成刪節號，每一行才能截在整個字的位置
-    const characters = [...synopsis.join("").replaceAll("<br>", "").replaceAll("......", "……")];
-    const count = Math.ceil(length / 1.25);
-    return Array.from(
-      { length: count },
-      (_, i) => characters[(start + i) % characters.length],
-    ).join("");
-  });
+  eleventyConfig.addFilter("novelScene", createNovelScene);
 
-  // 書名分兩行時較長的一行有幾個字：只在最後一個斷行處換行
-  eleventyConfig.addFilter("longestTitleLine", (lines) =>
-    Math.max(lines.slice(0, -1).join("").length, lines.at(-1).length),
+  // 結尾是冒號的一行是副標，不算在書名的長度裡
+  eleventyConfig.addFilter("isLeadLine", (line) => line.endsWith("："));
+  eleventyConfig.addFilter(
+    "titleLength",
+    (lines) => lines.filter((line) => !line.endsWith("：")).join("").length,
   );
+
+  // 簡介超過 200 字時，書名與簡介縮小一點，才放得進一個畫面
+  eleventyConfig.addFilter("isLongSynopsis", (synopsis) => synopsis.join("").length > 200);
 
   // 預覽時改了 CSS/JS 要重算
   // 設計規範頁的內容來自這些檔案，預覽時改了要重新產生

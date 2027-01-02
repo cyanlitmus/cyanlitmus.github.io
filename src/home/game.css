@@ -596,10 +596,6 @@
 }
 
 @media (max-width: 719px) {
-  .game {
-    --section-heading-height: 46px;
-  }
-
   .game-scene {
     min-height: min(96cqw, 60svh);
   }

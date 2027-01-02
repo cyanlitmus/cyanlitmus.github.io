@@ -61,39 +61,25 @@
             </div>
 {%- endmacro -%}
 
-{#- 小說的場景：封面立在直排的字行之間（home/works.css）。
-    一行字寫成 [中心離封面中心多遠, 上緣, 下緣, 灰階, 窄螢幕是否顯示]。距離的單位是封面高的 1/84，上、下緣是場景高的百分比。
-    灰階是色票 --palette-gray-* 的級數，越小越淺、越遠。間隔、起點、長度與深淺刻意不固定。
-    最後四行中字放作品挑出的句子，沒有下緣，長度由句子決定；其他文字從簡介依序截取。
-    文字放在屬性裡、由樣式顯示，才不會被選取或搜尋到 -#}
+{#- 小說場景的一行字。文字放在屬性裡、由樣式顯示，才不會被選取或搜尋到 -#}
+{%- macro novelLine(line, modifier) -%}
+<p class="novel-line{{ modifier }}" style="--novel-line-x: {{ line.x }}; --novel-line-y: {{ line.y }}; --novel-line-z: {{ line.z }}{% if line.opacity %}; --novel-line-opacity: {{ line.opacity }}{% endif %}{% if line.phone %}; --novel-line-phone-scale: {{ line.phone.scale }}; --novel-line-phone-opacity: {{ line.phone.opacity }}{% endif %}" data-text="{{ line.text }}"></p>
+{%- endmacro -%}
+
+{#- 小說的場景：封面立在直排的字行之間（home/works.css）。字行的位置與文字由 tools/novel-scene.mjs 算好，由後往前輸出 -#}
 {%- macro novelScene(w) -%}
-{%- set smallColumns = [
-  [-76, 8, 104, 30, true], [-69.5, 40, 104, 50], [-66, -2, 80, 40, true], [-59.5, 12, 104, 60], [-53, -2, 60, 40, true], [-49.5, 34, 104, 50],
-  [-46.9, -2, 76, 60], [-43.6, -2, 52, 50, true], [-43.6, 66, 104, 40, true], [-39.4, 24, 88, 60], [-28.9, -2, 104, 40],
-  [-22, -2, 104, 60, true], [-18.6, -2, 104, 30], [-7.4, -2, 104, 50], [-3.8, -2, 104, 30, true], [2.8, -2, 104, 60], [6.2, -2, 104, 40],
-  [17.2, -2, 104, 30, true], [22.4, -2, 104, 60], [29.4, -2, 47, 50], [29.4, 58, 104, 30], [32.9, 17, 104, 60, true], [44.8, 6, 80, 40],
-  [48.2, -2, 33, 60, true], [48.2, 45, 104, 30, true], [60.4, -2, 70, 50, true], [63.1, 20, 104, 30], [67.6, -2, 52, 60], [79.2, 10, 104, 40, true],
-  [82.7, -2, 60, 60], [88.5, 32, 104, 30, true], [100, -2, 76, 50, true], [103.6, 24, 104, 30]
-] -%}
-{%- set mediumColumns = [[-13, -9, 104, 40], [11.6, -5, 104, 30]] -%}
-{%- set excerptColumns = [[38.8, 11, 50], [54.2, 31, 30], [73.4, 5, 50], [94.2, 22, 40]] -%}
-<div class="novel-scene" style="--novel-scene-color: var(--palette-{{ w.scene.color }})">
-            <div class="novel-columns" aria-hidden="true">
-{%- for column in smallColumns %}
-              <p class="novel-column{% if not column[4] %} is-wide{% endif %}" style="--novel-column-offset: {{ column[0] }}; --novel-column-top: {{ column[1] }}; --novel-column-length: {{ column[2] - column[1] }}; --novel-column-color: var(--palette-gray-{{ column[3] }})" data-text="{{ w.synopsis | columnText(loop.index0 * 29, column[2] - column[1]) }}"></p>
+{%- set scene = w | novelScene -%}
+<div class="novel-scene">
+            <div class="novel-space" aria-hidden="true">
+{%- for line in scene.lines %}
+              {{ novelLine(line, " is-excerpt" if line.isExcerpt else "") }}
 {%- endfor %}
+              {{ novelLine(scene.blurred, " is-blurred") }}
             </div>
-            <div class="novel-columns is-medium" aria-hidden="true">
-{%- for column in mediumColumns %}
-              <p class="novel-column" style="--novel-column-offset: {{ column[0] }}; --novel-column-top: {{ column[1] }}; --novel-column-length: {{ column[2] - column[1] }}; --novel-column-color: var(--palette-gray-{{ column[3] }})" data-text="{{ w.synopsis | columnText(loop.index0 * 47, 40) }}"></p>
-{%- endfor %}
-{%- for column in excerptColumns %}
-              <p class="novel-column is-excerpt" style="--novel-column-offset: {{ column[0] }}; --novel-column-top: {{ column[1] }}; --novel-column-color: var(--palette-gray-{{ column[2] }})" data-text="{{ w.scene.excerpts[loop.index0] }}"></p>
-{%- endfor %}
-            </div>
-            <p class="novel-blurred" aria-hidden="true" data-text="{{ w.scene.blurred }}"></p>
             <div class="novel-fade" aria-hidden="true"></div>
-            <p class="novel-quote" aria-hidden="true" data-text="{{ w.scene.quote }}"></p>
+            <div class="novel-space" style="--novel-quote-length: {{ w.scene.quote | length }}" aria-hidden="true">
+              {{ novelLine(scene.quote, " is-quote") }}
+            </div>
             <div class="work-image">{{ workImage(w, "novels", "(min-width: 1280px) 49svh, (min-width: 720px) 37svh, 28svh") }}</div>
           </div>
 {%- endmacro -%}

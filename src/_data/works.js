@@ -29,7 +29,7 @@
 // scene     封面四周的字行（_includes/partials/works.njk 的 novelScene），文字都取自書名或簡介：
 //             color     作品色，取自封面：css/tokens.css 的 --palette-{color}
 //             quote     有顏色的那一行，約 8～16 字
-//             excerpts  灰色的中字，剛好四句，每句 12 字以內
+//             excerpts  灰色的短句，剛好四句，每句 12 字以內
 //             blurred   右緣失焦的黑字，四個字以上，看得到的是前兩三個字
 export default {
   games: [
@@ -140,7 +140,7 @@ export default {
       },
       scene: {
         color: "brown-80",
-        quote: "勉強再活著一下下。",
+        quote: "──請你，擁有我吧。",
         excerpts: ["如果你需要我的話，", "純愛，但並非戀愛", "該怎麼做，", "該喜歡什麼東西，"],
         blurred: "活下去不可",
       },

@@ -100,11 +100,11 @@ scripts: ["/home/home.js"]
       <header class="section-heading"><h2>小說</h2><span lang="en">Novels</span></header>
       <div class="work-container">
 {%- for w in works.novels %}
-        <article class="work" id="novel-{{ w.id }}">
+        <article class="work{% if w.synopsis | isLongSynopsis %} is-long{% endif %}" id="novel-{{ w.id }}" style="--novel-work-color: var(--palette-{{ w.scene.color }})">
           {{ novelScene(w) }}
           <div class="novel-info">
-            <div class="novel-header" style="--novel-title-length: {{ w.title | length }}; --novel-title-line-length: {{ w.lines | longestTitleLine }}">
-              <h3>{{ w.lines | join("<br>") | safe }}</h3>
+            <div class="novel-header">
+              <h3 style="--novel-title-length: {{ w.lines | titleLength }}">{% for line in w.lines %}<span class="novel-title-line{% if line | isLeadLine %} is-lead{% endif %}">{{ line }}</span>{% endfor %}</h3>
               <p class="novel-genre">{{ w.genre }}</p>
             </div>
             <div class="novel-description">
