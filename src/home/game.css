@@ -62,7 +62,7 @@
      --game-figure-width、--game-figure-left、--game-figure-top 封面的寬與左上角
      --game-door-left、--game-door-right 左、右門的邊在舞台頂端的位置，往下每 1 往左 .4
      --game-door-edge-width 門邊的寬   --game-push-distance 推開的距離
-   手扶在左門的邊上：拇指在門前，其他手指從門邊後面繞出來，中間的缺口在封面的 (.1502, .9231)。
+   手扶在左門的邊上：拇指在門前，虎口在門邊後面。拇指的上緣延伸到封面的 (.1599, .9303)，
    左門的邊必須通過這一點，所以位置由人物推算。人物與左門一起移動，手才不會離開門邊。
    右門要蓋住去背時切斷的手臂（封面 x .8、y 1.03 附近）。
    手的下緣在封面的 .993，人物的寬度以舞台的高度為上限，手才會留在畫面裡 */
@@ -76,7 +76,7 @@
   --game-door-edge-width: max(8px, 1cqw);
   --game-figure-top: calc(var(--game-figure-width) * 0.03);
   --game-door-left: calc(
-    var(--game-figure-left) + var(--game-figure-width) * 0.5194 + var(--game-figure-top) * 0.4
+    var(--game-figure-left) + var(--game-figure-width) * 0.532 + var(--game-figure-top) * 0.4
   );
   --game-push-distance: 0px;
   position: absolute;
@@ -111,6 +111,35 @@
   position: absolute;
   max-width: none;
   height: auto;
+}
+
+/* 同一張圖疊兩次。裁切寫在圖上，因為外層的 clip-path 用在進場。數值是圖的比例。
+   門前的一張挖掉門邊上的虎口，缺口的下緣順著拇指的上緣，切掉虎口的摺線；挖掉的部分由門後的一張補上。
+   兩張互相重疊一點，接縫才不會透出後面的顏色 */
+.game-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 60.7%,
+    14.06% 60.7%,
+    14.06% 63.07%,
+    14.54% 63.37%,
+    15.02% 63.47%,
+    15.5% 63.57%,
+    15.99% 63.65%,
+    16.47% 63.65%,
+    18.3% 60.5%,
+    0 60.5%
+  );
+}
+
+.game-figure.is-behind img {
+  clip-path: polygon(13.5% 60%, 20% 60%, 18.5% 64.2%, 14.3% 64.2%);
 }
 
 /* --game-look-x、--game-look-y 指標的位置，-1～1（game.js）。只移動遠處的翻印 */
@@ -273,7 +302,7 @@
 
 .game-wall-row {
   display: grid;
-  grid-template-columns: repeat(3, 7.2em);
+  grid-template-columns: 7.2em 7.7em 7.2em;
 }
 
 .game-wall-gauge {

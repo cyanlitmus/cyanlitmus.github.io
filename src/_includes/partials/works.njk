@@ -7,7 +7,13 @@
             sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{{ w.cover.alt }}" loading="lazy" decoding="async">
 {%- endmacro -%}
 
-{#- 遊戲的門：門縫、左門（文字牆）、人物、右門，由後往前。沒有去背圖時，封面放在門縫裡（home/game.css） -#}
+{#- 去背的人物。同一張圖疊兩次：is-behind 是門邊後面的虎口，另一張是門前的人物與拇指（home/game.css） -#}
+{%- macro gameFigure(w, sizes, isBehind) -%}
+{%- set base = "/assets/images/games/" + w.id + "-cutout-" -%}
+<div class="game-figure{% if isBehind %} is-behind{% endif %}"><img src="{{ base }}{{ w.cover.width }}.webp" srcset="{{ base }}340.webp 340w, {{ base }}{{ w.cover.width }}.webp {{ w.cover.width }}w, {{ base }}{{ w.cover.large }}.webp {{ w.cover.large }}w" sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{% if not isBehind %}{{ w.cover.alt }}{% endif %}" loading="lazy" decoding="async"></div>
+{%- endmacro -%}
+
+{#- 遊戲的門：門縫、虎口、左門（文字牆）、人物、右門，由後往前。沒有去背圖時，封面放在門縫裡（home/game.css） -#}
 {%- macro gameScene(w) -%}
 {%- set base = "/assets/images/games/" + w.id -%}
 {%- set sizes = "(min-width: 720px) 93svh, 106vw" -%}
@@ -19,9 +25,12 @@
               <img class="game-cover" src="{{ base }}-{{ w.cover.width }}.webp" srcset="{{ base }}-340.webp 340w, {{ base }}-{{ w.cover.width }}.webp {{ w.cover.width }}w, {{ base }}-{{ w.cover.large }}.webp {{ w.cover.large }}w" sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{{ w.cover.alt }}" loading="lazy" decoding="async">
 {%- endif %}
             </div>
+{%- if w.cover.cutout %}
+            {{ gameFigure(w, sizes, true) }}
+{%- endif %}
             <div class="game-door is-left" aria-hidden="true"><div>{% if w.screen %}{{ gameWall(w) }}{% endif %}</div></div>
 {%- if w.cover.cutout %}
-            <img class="game-figure" src="{{ base }}-cutout-{{ w.cover.width }}.webp" srcset="{{ base }}-cutout-340.webp 340w, {{ base }}-cutout-{{ w.cover.width }}.webp {{ w.cover.width }}w, {{ base }}-cutout-{{ w.cover.large }}.webp {{ w.cover.large }}w" sizes="{{ sizes }}" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="{{ w.cover.alt }}" loading="lazy" decoding="async">
+            {{ gameFigure(w, sizes, false) }}
 {%- endif %}
             <div class="game-door is-right" aria-hidden="true"><div></div></div>
           </div></div>
