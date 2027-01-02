@@ -1,101 +1,13 @@
 /* =========================================================
    首頁：遊戲與小說
    ---------------------------------------------------------
-   名冊（遊戲、小說共用）、小說的場景與版面、進場與切換作品的動畫。行為在 works.js。
-   遊戲的版面在 game.css
+   小說的場景與版面、進場與切換作品的動畫。行為在 works.js。
+   名冊在 tabs.css，遊戲的版面在 game.css
    ========================================================= */
 
-/* ---------- 名冊 ----------
-   一排印樣小片，一部一張，放在哪裡由各段決定。
-     --tabs-item-height 一張的高度   --tabs-item-selected-scale 選取的那張放大幾倍   --tabs-item-bar-height 下緣橫條的高度 */
 .game,
 .novel {
-  --tabs-item-height: clamp(56px, 8.8svh, 96px);
-  --tabs-item-selected-scale: 1.24;
-  --tabs-item-bar-height: 6px;
   --section-heading-height: 64px;
-}
-
-/* 遊戲的舞台要扣掉名冊的高度。只有一部時沒有名冊 */
-.game {
-  --tabs-height: calc(var(--tabs-item-height) * var(--tabs-item-selected-scale) + var(--space-48));
-}
-
-.game:not(:has(.tabs)) {
-  --tabs-height: 0px;
-}
-
-:is(.game, .novel):has(.is-many) {
-  --tabs-item-height: clamp(52px, 7svh, 72px);
-  --tabs-item-selected-scale: 1;
-}
-
-.tabs {
-  display: flex;
-  align-items: flex-end;
-  gap: var(--space-8);
-}
-
-.tabs-item {
-  position: relative;
-  flex: none;
-  height: var(--tabs-item-height, 90px);
-  aspect-ratio: 0.6264;
-  border: 2px solid var(--color-border-inverse);
-  background: var(--color-background-inverse);
-  color: var(--color-text-inverse);
-  text-decoration: none;
-}
-
-.tabs-item::after {
-  content: "";
-  position: absolute;
-  left: -2px;
-  right: -2px;
-  top: calc(100% + 2px);
-  height: var(--tabs-item-bar-height, 6px);
-}
-
-.tabs-item img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1);
-}
-
-.tabs-item:hover {
-  color: var(--color-text-inverse);
-  translate: 0 -4px;
-}
-
-.tabs-item:hover img,
-.tabs-item[aria-selected="true"] img {
-  filter: none;
-}
-
-.tabs-item:hover::after {
-  background: var(--color-background-accent);
-}
-
-.tabs-item[aria-selected="true"] {
-  height: calc(var(--tabs-item-height, 90px) * var(--tabs-item-selected-scale, 1.24));
-}
-
-.tabs-item[aria-selected="true"]::after {
-  background: var(--color-background-signal);
-}
-
-.tabs-item:focus-visible {
-  outline: 3px solid var(--color-focus);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 8px var(--color-background); /* 名冊後面可能是黑字，焦點框外面再墊一圈底色才看得見 */
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .tabs-item {
-    transition: translate var(--duration-fast) var(--easing-standard);
-  }
 }
 
 /* ---------- 小說：場景 ----------
@@ -215,6 +127,7 @@
 /* ---------- 小說：版面 ----------
    左邊是書名與簡介，右邊是封面。段落用網址列收起時的高度（lvh），下一段才不會露出來。
      --novel-min-height 段落的高度   --novel-info-width 書名與簡介的寬   --novel-info-padding-top 欄名牌到書名的距離
+     --novel-tabs-max-width 名冊最寬多少，超出的部分滑動來看
      --novel-title-length 書名的字數   --novel-title-line-length 分兩行時較長一行的字數（index.html 算好，寫在書名上） */
 .novel {
   --novel-min-height: max(var(--section-min-height), 100lvh - var(--nav-height));
@@ -293,29 +206,26 @@
 
 /* 沒有 JS 時，名冊是作品前後順序的目錄，接在最後 */
 .novel .tabs {
-  flex-wrap: wrap;
-  padding: var(--space-32) var(--page-padding-inline);
+  margin: var(--space-32) var(--page-padding-inline);
 }
 
+/* 靠右下角，讓開「回到頁首」。最寬到封面的右緣 */
 .novel.is-live .tabs {
   position: absolute;
   z-index: 3;
-  right: max(
-    var(--page-padding-inline),
-    var(--back-to-top-width) + 12px
-  ); /* 讓開右下角的「回到頁首」 */
-  bottom: calc(28px + var(--novel-min-height) - var(--section-min-height));
-  max-width: calc(
-    100cqw - var(--page-padding-inline) * 2 - var(--novel-info-width) - var(--space-32)
+  right: calc(
+    max(var(--page-padding-inline), var(--back-to-top-width) + 12px) - var(--tabs-focus-width)
   );
-  padding: 0;
-  justify-content: flex-end;
-  row-gap: calc(var(--space-8) + var(--tabs-item-bar-height));
+  bottom: calc(28px + var(--novel-min-height) - var(--section-min-height));
+  max-width: var(--novel-tabs-max-width);
+  margin: 0;
 }
 
-/* 多部時排在封面右邊的空白裡 */
-.novel.is-live .is-many {
-  max-width: 17cqw;
+@media (min-width: 1280px) {
+  .novel {
+    --tabs-item-height: clamp(56px, min(8.8svh, 5.3cqw), 96px);
+    --novel-tabs-max-width: 18cqw;
+  }
 }
 
 @media (min-width: 1280px) and (max-height: 900px) {
@@ -332,6 +242,8 @@
 /* 矮螢幕：書名改成一行，資訊欄加寬，封面往右讓 */
 @media (min-width: 1280px) and (max-height: 720px) {
   .novel {
+    --tabs-item-height: clamp(52px, 4.1cqw, 72px);
+    --novel-tabs-max-width: 15cqw;
     --novel-info-width: min(40cqw, 620px);
     --novel-info-padding-top: 18px;
     --novel-image-center: max(68cqw, 100cqw - 100cqh);
@@ -357,10 +269,6 @@
   .novel-description p + p {
     margin-top: 0.5em;
   }
-
-  .novel.is-live .is-many {
-    max-width: 14cqw;
-  }
 }
 
 /* 平板橫放：封面縮小，名冊排在封面下面 */
@@ -369,6 +277,7 @@
     --novel-image-height: min(64cqh, 54cqw);
     --novel-image-top: 7cqh;
     --novel-image-center: 74cqw;
+    --novel-tabs-max-width: 46cqw;
     --novel-info-width: 42cqw;
     --novel-info-padding-top: clamp(18px, 4svh, 40px);
   }
@@ -376,10 +285,6 @@
   .novel-description {
     font-size: var(--font-size-body-small);
     line-height: 1.65;
-  }
-
-  .novel.is-live .is-many {
-    max-width: 44cqw;
   }
 }
 
@@ -394,6 +299,7 @@
       (100cqh - var(--novel-image-height)) / 2
     );
     --novel-image-center: 42cqw;
+    --novel-tabs-max-width: 37cqw;
     --novel-quote-top: calc(var(--section-heading-height) + var(--novel-unit));
     --novel-info-width: calc(100cqw - 2 * var(--page-padding-inline));
     --novel-info-padding-top: var(--space-24);
@@ -429,58 +335,47 @@
     padding-top: var(--space-8);
   }
 
+  /* 字級不小於 12px，窄螢幕的字行卻跟著封面縮小間隔，全部顯示會擠在一起 */
+  .novel-column.is-wide {
+    display: none;
+  }
+
   .novel.is-live .tabs {
-    top: 0;
+    top: calc(var(--novel-scene-height) - 28px - var(--tabs-height));
+    right: calc(var(--page-padding-inline) - var(--tabs-focus-width));
     bottom: auto;
-    height: calc(var(--novel-scene-height) - 28px);
-    right: var(--page-padding-inline);
-    max-width: 37cqw;
-    align-content: flex-end;
   }
 }
 
-/* 手機：名冊在右緣直排 */
+/* 手機：名冊在場景的下緣，佔滿整行 */
 @media (max-width: 719px) {
   .novel {
     --section-heading-height: 46px;
-    --tabs-item-height: clamp(48px, 7.4svh, 64px);
+    --tabs-item-height: clamp(48px, 7svh, 64px);
     --tabs-item-bar-height: 4px;
-    --novel-scene-height: max(300px, 50svh);
+    --novel-scene-height: max(290px, 46svh);
     --novel-image-height: min(78cqh, 101cqw);
-    --novel-image-center: 45cqw;
+    --novel-image-center: 46cqw;
+    --novel-tabs-top: calc(var(--novel-scene-height) - var(--space-12));
+    --novel-tabs-max-width: none;
     --novel-info-padding-top: var(--space-20);
   }
 
+  .novel:has(.tabs) .novel-info {
+    padding-top: calc(var(--novel-tabs-top) + var(--tabs-height) + var(--space-16));
+  }
+
+  /* 書名上面已經有軸的線 */
+  .novel:has(.tabs) .novel-genre {
+    margin-top: var(--space-4);
+    padding-top: 0;
+    border: 0;
+  }
+
   .novel.is-live .tabs {
-    right: var(--space-16);
-    height: calc(var(--novel-scene-height) - 16px);
-    flex-flow: column nowrap;
-    justify-content: flex-end;
-    row-gap: calc(var(--space-4) + var(--tabs-item-bar-height));
-  }
-
-  /* 多部：直排放不下，改成場景下面的 6 欄，書名往下讓 */
-  .novel:has(.is-many) {
-    --tabs-item-height: calc(
-      (100cqw - 2 * var(--page-padding-inline) - 5 * var(--space-8)) / 6 / 0.6264
-    );
-    --novel-tabs-row-height: calc(
-      var(--tabs-item-height) + var(--space-8) + var(--tabs-item-bar-height)
-    );
-    --novel-info-padding-top: calc(
-      var(--space-16) * 2 + var(--novel-tabs-row-height) * var(--tabs-columns-6-row-count)
-    );
-  }
-
-  .novel.is-live .is-many {
-    top: calc(var(--novel-scene-height) + var(--space-16));
-    right: var(--page-padding-inline);
-    width: var(--novel-info-width);
-    height: auto;
-    max-width: none;
-    flex-flow: row wrap;
-    justify-content: flex-start;
-    row-gap: calc(var(--space-8) + var(--tabs-item-bar-height));
+    top: var(--novel-tabs-top);
+    left: calc(var(--page-padding-inline) - var(--tabs-focus-width));
+    width: auto;
   }
 }
 

@@ -33,14 +33,17 @@
   flex-direction: column;
 }
 
-/* 名冊在舞台下面自成一列，放不下時橫向捲動 */
+/* 名冊在舞台下面自成一列。--game-tabs-height 這一列的高度，舞台要扣掉它，只有一款時沒有名冊 */
+.game:has(.tabs) {
+  --tabs-axis-color: var(--color-border-inverse);
+  --game-tabs-height: calc(var(--tabs-height) + var(--space-32));
+}
+
 .game .tabs {
-  position: relative;
   z-index: 3;
   flex: none;
-  height: var(--tabs-height);
-  padding: 0 var(--page-padding-inline) var(--space-24);
-  overflow-x: auto;
+  max-width: calc(100% - 2 * var(--page-padding-inline));
+  margin: var(--space-8) var(--page-padding-inline) var(--space-24);
 }
 
 .game .tabs-item:focus-visible {
@@ -469,7 +472,7 @@
       var(--game-title-font-size) * 0.76 + 212px + var(--game-bottom-offset)
     );
     flex: none;
-    height: calc(var(--game-min-height) - var(--tabs-height));
+    height: calc(var(--game-min-height) - var(--game-tabs-height, 0px));
     container-type: size;
   }
 

@@ -221,8 +221,8 @@
             <figcaption><b>4 部</b>排成一列，選取的一張放大</figcaption>
           </figure>
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="十二部作品：名冊縮小並換行，排在封面旁邊">{{ stage(works.novels[0].id) }}{{ rosterRow(5, 58, 6.5, 0, false) }}{{ rosterRow(5, 67, 6.5, -1, false) }}{{ rosterRow(2, 76, 6.5, -1, false) }}</svg>
-            <figcaption><b>12 部</b>縮小並換行，仍排在封面旁邊</figcaption>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="十二部作品：名冊的大小不變，超出的部分在軸上滑動">{{ stage(works.novels[0].id) }}<g transform="translate(5)">{{ rosterRow(5, 76, 9, 2, true) }}</g></svg>
+            <figcaption><b>12 部</b>大小不變，左右滑動</figcaption>
           </figure>
         </div>
       </article>

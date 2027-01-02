@@ -6,13 +6,13 @@ description: "柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL �
 ogDescription: "程式設計／敘事設計 ｜ Programming / Narrative design"
 ogType: website
 toTop: true
-styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/game.css", "/home/about.css", "/home/contact.css"]
+styles: ["/home/home.css", "/home/hero.css", "/home/tabs.css", "/home/works.css", "/home/game.css", "/home/about.css", "/home/contact.css"]
 scripts: ["/home/home.js"]
 ---
 {% from "partials/hero.njk" import thinArrow, gameButton, novelsButton %}
 {% from "partials/logo.njk" import logoShapes %}
 {% from "partials/signal-logo.njk" import signalLogo %}
-{% from "partials/works.njk" import tabsCount, gameScene, gameConsole, novelScene, tabs %}
+{% from "partials/works.njk" import gameScene, gameConsole, novelScene, tabs %}
 {%- set tableNovels = works.novels | onTable %}
   <main id="main">
     <!-- ===== 首屏 ===== -->
@@ -96,7 +96,7 @@ scripts: ["/home/home.js"]
     </section>
 
     <!-- ===== 小說 ===== -->
-    <section class="novel" id="novels" data-tabs style="{{ tabsCount(works.novels) }}">
+    <section class="novel" id="novels" data-tabs>
       <header class="section-heading"><h2>小說</h2><span lang="en">Novels</span></header>
       <div class="work-container">
 {%- for w in works.novels %}
