@@ -354,10 +354,37 @@
 
 /* ---------- 翻頁 ----------
    --plugin-flip-duration 翻一份的時間。名冊頭尾相接，換到另一端的那一份藏在別份後面瞬間移動：
-   is-moving-last 等倒下的幾乎蓋住它就離開，再晚兩份會落在同一個位置而閃爍；is-moving-first 在前一份立起來之前 */
+   is-moving-last 等倒下的幾乎蓋住它就離開，再晚兩份會落在同一個位置而閃爍；is-moving-first 在前一份立起來之前。
+   後方的位置看得見，所以從前面那份的背後升起，離開時降下。用 translate，才不會蓋掉 transform 的位置 */
+@keyframes plugin-folder-rise {
+  from {
+    translate: 0 calc(var(--plugin-unit) * 10);
+  }
+}
+
+@keyframes plugin-folder-sink {
+  to {
+    translate: 0 calc(var(--plugin-unit) * 10);
+  }
+}
+
+@keyframes plugin-shadow-rise {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes plugin-shadow-sink {
+  to {
+    scale: 1 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .plugin-world {
     --plugin-flip-duration: 0.6s;
+    --plugin-moving-last-delay: calc(var(--plugin-flip-duration) * 0.8);
+    --plugin-moving-first-delay: 0.12s;
   }
 
   .plugin-folder {
@@ -373,19 +400,24 @@
 
   :is(.plugin-folder, .plugin-shadow).is-moving-last {
     transition-duration: 0s;
-    transition-delay: calc(var(--plugin-flip-duration) * 0.8);
+    transition-delay: var(--plugin-moving-last-delay);
+    animation: plugin-shadow-rise var(--duration-moderate) var(--easing-decelerate)
+      var(--plugin-moving-last-delay);
   }
 
   .plugin-folder.is-moving-last {
+    animation-name: plugin-folder-rise;
     transition-property: transform, visibility;
   }
 
   :is(.plugin-folder, .plugin-shadow).is-moving-first {
     transition-duration: 0s;
-    transition-delay: 0.12s;
+    transition-delay: var(--plugin-moving-first-delay);
+    animation: plugin-shadow-sink var(--plugin-moving-first-delay) var(--easing-accelerate);
   }
 
   .plugin-folder.is-moving-first {
+    animation-name: plugin-folder-sink;
     transition-property: transform, visibility;
   }
 
