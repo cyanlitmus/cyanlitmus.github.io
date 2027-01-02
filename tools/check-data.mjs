@@ -80,6 +80,7 @@ const PLUGIN = {
   description: TEXT,
   "url?": LINK.url,
   imageAlt: TEXT,
+  "details?": [{ title: TEXT, text: TEXTS }],
 };
 
 const PROFILE = {

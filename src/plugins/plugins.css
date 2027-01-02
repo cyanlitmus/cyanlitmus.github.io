@@ -1,0 +1,502 @@
+/* =========================================================
+   插件的詳細頁
+   ---------------------------------------------------------
+   從首頁抽出來的一份檔案夾，正對鏡頭攤開：上面是牆、檔案夾與全彩的印樣，
+   下面是最近的一張紙，印樣插在紙緣的內凹裡。
+   ========================================================= */
+
+main {
+  container: main / inline-size;
+}
+
+/* ---------- 檔案夾與印樣 ----------
+     --plugin-print-width 印樣的寬，其他尺寸都跟著它   --plugin-notch-depth 紙緣內凹的深度
+     --plugin-notch-offset 內凹的兩端離畫面邊緣多遠，比檔案夾寬一點，窄的畫面則收在檔案夾裡面
+     --plugin-link-height 按鈕的高度，外面的留白也要用，所以寫在整頁上 */
+.plugin-page {
+  --plugin-print-width: min(100cqw - 2 * var(--page-padding-inline) - 20px, 92svh, 1080px);
+  --plugin-notch-depth: clamp(20px, 3.4svh, 36px);
+  --plugin-notch-offset: max(16%, 50% - var(--plugin-print-width) * 0.56);
+  --plugin-link-height: clamp(44px, 6svh, 58px);
+}
+
+.plugin-cover {
+  --plugin-tab-height: clamp(24px, 4cqw, 40px);
+  display: grid;
+  justify-items: center;
+  padding-top: calc(var(--plugin-tab-height) * 2.9);
+  overflow: clip;
+  background: var(--palette-gray-30);
+}
+
+.plugin-cover-folder {
+  position: relative;
+  width: var(--plugin-print-width);
+  aspect-ratio: 1.6;
+}
+
+/* 突片的寬由名稱決定，兩端是 5:2。下一份在後方，露出上緣與突片 */
+.plugin-cover-sheet {
+  --plugin-folder-color: var(--color-background-brand);
+  position: absolute;
+  inset: calc(var(--plugin-print-width) * -0.018) calc(var(--plugin-print-width) * -0.03) -20%;
+  background: var(--plugin-folder-color);
+}
+
+.plugin-cover-sheet.is-next {
+  --plugin-folder-color: var(--palette-gray-50);
+  translate: calc(var(--plugin-print-width) * 0.03) calc(var(--plugin-tab-height) * -1.1);
+}
+
+.plugin-cover-sheet b {
+  position: absolute;
+  left: 4%;
+  bottom: calc(100% - 1px);
+  display: flex;
+  align-items: center;
+  height: var(--plugin-tab-height);
+  padding: 0 calc(var(--plugin-tab-height) * 0.8);
+  background: var(--plugin-folder-color);
+  clip-path: polygon(
+    calc(var(--plugin-tab-height) * 0.4) 0,
+    calc(100% - var(--plugin-tab-height) * 0.4) 0,
+    100% 100%,
+    0 100%
+  );
+  color: var(--color-text-inverse);
+  font-size: calc(var(--plugin-tab-height) * 0.48);
+  font-stretch: 106%;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.plugin-cover-sheet.is-next b {
+  left: auto;
+  right: 6%;
+  color: var(--color-text-primary);
+}
+
+.plugin-cover img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: clamp(4px, 0.7cqw, 9px) solid var(--color-layer);
+}
+
+/* 灰階的翻印墊在後面，露出左緣 */
+.plugin-cover .plugin-cover-proof {
+  rotate: 1.4deg;
+  translate: -1.2% 0.5%;
+  filter: grayscale(1);
+}
+
+.plugin-cover-print {
+  rotate: -1.2deg;
+}
+
+/* ---------- 最近的紙 ----------
+   和首頁直式的資料欄相同：上緣內凹，兩端是 5:2，邊緣一條群青 */
+.plugin-body {
+  position: relative;
+  margin-top: calc(var(--plugin-print-width) * -0.03 - var(--plugin-notch-depth));
+  padding-top: calc(var(--plugin-notch-depth) + clamp(24px, 4cqw, 56px));
+  background: linear-gradient(
+    var(--color-background-brand) calc(var(--plugin-notch-depth) + 8px),
+    var(--color-background) 0
+  );
+}
+
+.plugin-body,
+.plugin-body::before {
+  clip-path: polygon(
+    0 0,
+    var(--plugin-notch-offset) 0,
+    calc(var(--plugin-notch-offset) + var(--plugin-notch-depth) * 0.4) var(--plugin-notch-depth),
+    calc(100% - var(--plugin-notch-offset) - var(--plugin-notch-depth) * 0.4)
+      var(--plugin-notch-depth),
+    calc(100% - var(--plugin-notch-offset)) 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+}
+
+.plugin-body::before {
+  content: "";
+  position: absolute;
+  inset: 7px 0 0;
+  background: var(--color-background);
+}
+
+.plugin-body > .container {
+  position: relative;
+}
+
+/* 一行排完。0.66 是 Archivo 寬體每個字的平均寬度（em） */
+.plugin-body h1 {
+  padding-bottom: 0.14em;
+  border-bottom: 2px solid var(--color-border-strong);
+  font-weight: 800;
+  font-size: min(
+    112px,
+    min(100cqw - 2 * var(--page-padding-inline), 1200px) / (var(--plugin-title-length) * 0.66)
+  );
+  font-stretch: 118%;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.plugin-body-kind {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: var(--space-12);
+  font-weight: 700;
+}
+
+.plugin-body-kind span,
+.plugin-body-kind b {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+
+.plugin-body-kind span::before {
+  content: "";
+  width: 22px;
+  height: 12px;
+  background: var(--color-background-brand);
+  clip-path: polygon(4.8px 0, 100% 0, calc(100% - 4.8px) 100%, 0 100%);
+}
+
+.plugin-body-kind b {
+  gap: 0.4em;
+  font-family: var(--font-family-latin);
+  font-stretch: 112%;
+}
+
+.plugin-body-kind i {
+  width: 2px;
+  height: 0.9em;
+  background: currentColor;
+  transform: skewX(-21.8deg);
+}
+
+/* ---------- 內容 ---------- 窄的時候依序排列，寬的時候資料在右欄 */
+.plugin-body-content {
+  display: grid;
+  gap: var(--space-32) var(--space-64);
+  margin-top: var(--space-32);
+}
+
+.plugin-body-description {
+  max-width: var(--page-text-max-width);
+  font-weight: 500;
+  font-size: var(--font-size-body-large);
+  line-height: 1.7;
+}
+
+.plugin-body-facts dl {
+  border-top: 2px solid var(--color-border-strong);
+}
+
+.plugin-body-facts dl > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-16);
+  padding: var(--space-8) 0;
+  border-bottom: 1px solid var(--palette-gray-50);
+}
+
+.plugin-body-facts dt {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-body-small);
+}
+
+.plugin-body-facts dd {
+  font-weight: 800;
+}
+
+.plugin-body-facts .plugin-actions {
+  margin-top: calc(var(--space-16) + var(--plugin-link-height) * 0.5);
+}
+
+.plugin-body-details {
+  display: grid;
+  gap: var(--space-32);
+  max-width: var(--page-text-max-width);
+}
+
+.plugin-body-details h2 {
+  font-size: var(--font-size-heading-small);
+  line-height: 1.4;
+}
+
+.plugin-body-details p {
+  margin-top: var(--space-12);
+}
+
+@container main (min-width: 840px) {
+  .plugin-body-content {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    grid-template-rows: auto 1fr;
+    margin-top: var(--space-40);
+  }
+
+  .plugin-body-facts {
+    grid-area: 1 / 2 / span 2;
+  }
+}
+
+/* ---------- 按鈕 ----------
+   一隻趴著的黑貓，通往 GitHub。沒有儲存庫時沒有按鈕。
+   所有長度跟著高度，貓的圖以高 54 的按鈕繪製。
+   黑貓的圖形與樣式在詳細頁與首頁各有一份，改動時一併確認另一份：_includes/partials/plugins.njk、home/plugins.css */
+.plugin-actions {
+  container-type: inline-size;
+  font-size: calc(var(--plugin-link-height) * 0.36);
+}
+
+.plugin-actions > div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+/* 身體與箭頭各自裁切，焦點框、耳朵與尾巴才不會被裁掉。
+     --plugin-link-arrow-width 箭頭一段的寬，欄窄時先縮這一段 */
+.plugin-link {
+  --plugin-link-slant: calc(var(--plugin-link-height) * 0.4);
+  --plugin-link-arrow-width: clamp(
+    var(--plugin-link-height),
+    13cqw,
+    var(--plugin-link-height) * 1.7
+  );
+  --plugin-link-color: var(--color-background-signal);
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  height: var(--plugin-link-height);
+  color: var(--color-text-inverse);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.plugin-link:hover {
+  color: var(--color-text-inverse);
+}
+
+.plugin-link-body {
+  position: relative;
+  flex: 1 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  margin-right: calc(var(--plugin-link-slant) * -1);
+  padding: 0 calc(var(--plugin-link-slant) + 0.2em) 0 0.3em;
+  background: var(--color-background-inverse);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--plugin-link-slant) + 1px) 100%, 0 100%);
+}
+
+.plugin-link > i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--plugin-link-arrow-width);
+  background: var(--plugin-link-color);
+  color: var(--color-text-primary);
+  clip-path: polygon(
+    var(--plugin-link-slant) 0,
+    100% 0,
+    100% calc(100% - 16px),
+    calc(100% - 6.4px) 100%,
+    0 100%
+  );
+}
+
+.plugin-link > i svg {
+  width: 1.4em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+/* 耳朵與尾巴在身體後面，所以可以從上緣冒出來 */
+.plugin-cat-ears,
+.plugin-cat-tail {
+  position: absolute;
+  bottom: calc(100% - 1px);
+  overflow: visible;
+}
+
+.plugin-cat-ears {
+  left: 0.3em;
+  height: calc(var(--plugin-link-height) * 0.5);
+}
+
+.plugin-cat-ear {
+  fill: var(--color-background-inverse);
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.plugin-cat-ear .is-inner {
+  fill: var(--plugin-link-color);
+}
+
+.plugin-cat-tail {
+  right: calc(var(--plugin-link-arrow-width) + 3px);
+  bottom: calc(100% - 8px);
+  height: calc(var(--plugin-link-height) * 0.72);
+  fill: none;
+  stroke: var(--color-background-inverse);
+  stroke-width: 10;
+  stroke-linecap: round;
+  transform-origin: 24% 100%;
+}
+
+.plugin-cat-face {
+  flex: none;
+  height: var(--plugin-link-height);
+  fill: var(--plugin-link-color);
+}
+
+.plugin-cat-nose {
+  fill: var(--color-text-inverse);
+}
+
+.plugin-cat-eyes-closed,
+.plugin-cat-whiskers {
+  fill: none;
+  stroke: var(--plugin-link-color);
+  stroke-width: 3.4;
+}
+
+.plugin-cat-whiskers {
+  stroke: var(--palette-gray-50);
+  stroke-width: 1.8;
+}
+
+.plugin-cat-eyes-closed {
+  visibility: hidden;
+}
+
+.plugin-link:hover,
+.plugin-link:active {
+  --plugin-link-color: var(--color-background-accent);
+}
+
+.plugin-link:is(:hover, :active) .plugin-cat-eyes-open {
+  visibility: hidden;
+}
+
+.plugin-link:is(:hover, :active) .plugin-cat-eyes-closed {
+  visibility: visible;
+}
+
+.plugin-link:is(:hover, :active) .plugin-cat-ear {
+  transform: rotate(-7deg) scaleY(1.12);
+}
+
+.plugin-link:is(:hover, :active) .plugin-cat-ear + .plugin-cat-ear {
+  transform: rotate(7deg) scaleY(1.12);
+}
+
+.plugin-link:is(:hover, :active) .plugin-cat-tail {
+  transform: rotate(16deg);
+}
+
+.plugin-link:hover > i svg {
+  translate: 5px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plugin-link > i svg {
+    transition: translate var(--duration-fast) var(--easing-standard);
+  }
+
+  .plugin-cat-ear,
+  .plugin-cat-tail {
+    transition: transform var(--duration-fast) var(--easing-decelerate);
+  }
+}
+
+/* ---------- 上一份、下一份 ---------- */
+.plugin-pager {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: var(--space-64) 0 var(--space-48);
+}
+
+.plugin-pager a {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--space-12);
+  padding: var(--space-12) var(--space-16);
+  background: var(--palette-gray-20);
+  text-decoration: none;
+}
+
+.plugin-pager a:hover,
+.plugin-pager a:active {
+  background: var(--color-background-accent);
+  color: var(--color-text-primary);
+}
+
+.plugin-pager svg {
+  grid-row: span 2;
+  width: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.plugin-pager [rel="prev"] svg {
+  rotate: 180deg;
+}
+
+.plugin-pager [rel="next"] {
+  grid-template-columns: minmax(0, 1fr) auto;
+  text-align: right;
+}
+
+.plugin-pager [rel="next"] svg {
+  grid-column: 2;
+}
+
+.plugin-pager [rel="next"] :is(span, b) {
+  grid-column: 1;
+}
+
+.plugin-pager [rel="next"] span {
+  grid-row: 1;
+}
+
+.plugin-pager span {
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+
+.plugin-pager b {
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.plugin-pager [rel="prev"]:hover svg {
+  translate: -4px 0;
+}
+
+.plugin-pager [rel="next"]:hover svg {
+  translate: 4px 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plugin-pager svg {
+    transition: translate var(--duration-fast) var(--easing-standard);
+  }
+}

@@ -32,11 +32,18 @@
 {%- endmacro -%}
 
 {#- 前往 GitHub 的按鈕是一隻趴著的黑貓：石墨的一段是身體，耳朵與尾巴在它後面露出來，眼睛睜開與瞇起各一組。
-    貓是本站自己畫的，不是 GitHub 的標誌。沒有公開的儲存庫時，同一個位置改為說明 -#}
-{%- macro pluginLink(p, arrow) -%}
-{%- if p.url -%}
+    貓是本站自己畫的，不是 GitHub 的標誌。詳細頁（src/plugins/index.html）另有一份，改動時一併確認 -#}
+{%- macro pluginCat(p, arrow) -%}
 <a class="plugin-link" href="{{ p.url }}"><svg class="plugin-cat-ears" viewBox="0 0 96 30" aria-hidden="true"><g class="plugin-cat-ear"><path d="M12 30 22 2 46 30Z"/><path class="is-inner" d="M21 30 25 13 38 30Z"/></g><g class="plugin-cat-ear"><path d="M56 30 80 2 90 30Z"/><path class="is-inner" d="M64 30 77 13 81 30Z"/></g></svg><svg class="plugin-cat-tail" viewBox="0 0 50 54" aria-hidden="true"><path d="M12 50C12 22 40 32 34 9"/></svg><span class="plugin-link-body"><svg class="plugin-cat-face" viewBox="0 0 96 54" aria-hidden="true"><g class="plugin-cat-eyes-open"><ellipse cx="35" cy="25" rx="4.8" ry="6.8"/><ellipse cx="67" cy="25" rx="4.8" ry="6.8"/></g><path class="plugin-cat-eyes-closed" d="M28 28q7-10 14 0M60 28q7-10 14 0"/><path class="plugin-cat-nose" d="M47 32h8l-4 4.500z"/><path class="plugin-cat-whiskers" d="M6 29l13 2M6 38l13-2M96 29l-13 2M96 38l-13-2"/></svg><span lang="en">GitHub<span class="visually-hidden">：{{ p.title }}</span></span></span><i>{{ arrow | safe }}</i></a>
+{%- endmacro -%}
+
+{#- 首頁的按鈕列。沒有公開的儲存庫時，詳細資訊就是主要按鈕 -#}
+{%- macro pluginActions(p, arrow) -%}
+<div class="plugin-actions"><div>
+{%- if p.url -%}
+{{ pluginCat(p, arrow) }}<a class="plugin-details" href="/plugins/{{ p.id }}/"><span>詳細資訊<span class="visually-hidden">：{{ p.title }}</span></span>{{ arrow | safe }}</a>
 {%- else -%}
-<p class="plugin-link-empty">未公開原始碼</p>
+<a class="plugin-link" href="/plugins/{{ p.id }}/"><span class="plugin-link-body"><span>詳細資訊<span class="visually-hidden">：{{ p.title }}</span></span></span><i>{{ arrow | safe }}</i></a><p class="plugin-link-empty">未公開原始碼</p>
 {%- endif -%}
+</div></div>
 {%- endmacro -%}

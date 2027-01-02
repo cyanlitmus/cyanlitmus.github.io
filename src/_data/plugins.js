@@ -10,7 +10,8 @@
 // kind         種類，標題上方的一行
 // host、language、license、source  資料欄的環境、語言、授權、來源
 // description  一到兩句說明
-// url          儲存庫的網址，可省略。沒有時，按鈕的位置改為「未公開原始碼」
+// url          儲存庫的網址，可省略。沒有時，主要按鈕是「詳細資訊」，旁邊註明未公開
+// details      詳細頁（/plugins/{id}/）的分段說明，可省略。每段有 title 與 text，text 一個字串一個段落
 // imageAlt     圖的替代文字。圖是 16:10 的 assets/images/plugins/{id}-{寬度}.webp，由 npm run cover 產生
 export default [
   {
@@ -37,6 +38,25 @@ export default [
     description: "柯青的個人網站與作品集。以 Eleventy 建置的靜態網站，透過 GitHub Actions 部署。",
     url: "https://github.com/cyanlitmus/cyanlitmus.github.io",
     imageAlt: "本站首屏的截圖：攤在桌面上的作品印樣與 eraTCL 的角色",
+    details: [
+      {
+        title: "建置",
+        text: [
+          "需要 Node.js 24 以上版本。執行 npm install 安裝相依套件，npm start 啟動開發伺服器，npm run build 建置並輸出至 _site/。",
+          "內容在建置時就輸出為 HTML，停用 JavaScript 時仍可完整閱讀。",
+        ],
+      },
+      {
+        title: "部署",
+        text: [
+          "推送至 develop 分支後，由 GitHub Actions 建置並發布至 GitHub Pages。作品資料有誤時，建置會失敗，不會發布。",
+        ],
+      },
+      {
+        title: "授權",
+        text: ["程式碼採用 MIT License。文字內容與圖片之著作權為柯青 Climus 所有，保留一切權利。"],
+      },
+    ],
   },
   {
     id: "placeholder-movement",
