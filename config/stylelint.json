@@ -71,7 +71,7 @@
       {
         "width": ["720px", "1280px"],
         "height": ["480px", "600px", "720px", "900px"],
-        "aspect-ratio": ["1/1", "3/2", "3/4", "7/3"]
+        "aspect-ratio": ["1/1"]
       },
       {
         "message": "Breakpoint 只用 docs/DESIGN.md「切換版面」列出的數值；元件內部用 @container main"
@@ -85,6 +85,16 @@
     ]
   },
   "overrides": [
+    {
+      "files": ["src/home/hero.css"],
+      "rules": {
+        "media-feature-name-value-allowed-list": {
+          "width": ["720px", "1280px"],
+          "height": ["480px", "600px", "720px", "900px"],
+          "aspect-ratio": ["1/1", "3/2", "3/4", "7/3"]
+        }
+      }
+    },
     {
       "files": ["src/css/tokens.css"],
       "rules": {

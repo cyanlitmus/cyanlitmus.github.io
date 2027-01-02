@@ -488,7 +488,7 @@
   }
 }
 
-@media (width >= 720px) and (aspect-ratio >= 1/1) {
+@media (width >= 720px) and (aspect-ratio > 1/1) {
   /* --game-info-left 資料欄的左緣   --game-info-height 資料由標題上緣到底的高度，標題以下固定是 212px，再加上讓開的高度。
      右門的邊從標題的左上角旁邊通過，其餘位置都由它推算 */
   .game .work {
@@ -564,7 +564,7 @@
   }
 }
 
-@media (720px <= width < 1280px) and (aspect-ratio >= 1/1) {
+@media (720px <= width < 1280px) and (aspect-ratio > 1/1) {
   .game-content dd {
     font-size: var(--font-size-body);
   }

@@ -1007,7 +1007,7 @@
 }
 
 /* 矮螢幕：縮減留白，段落也可以比其他段矮，800×600 才放得進一屏 */
-@media (width >= 720px) and (height <= 720px) and (aspect-ratio >= 1/1) {
+@media (width >= 720px) and (height <= 720px) and (aspect-ratio > 1/1) {
   .plugins {
     --section-min-height: max(520px, 100svh - var(--nav-height));
     --plugin-info-gap: 9px;

@@ -895,7 +895,7 @@ html:not(.js) .hero-pause-button {
 
 /* ---------- 各種構圖 ---------- */
 /* 接近 4:3：封面往上移，避開名字旁的文字 */
-@media (1/1 <= aspect-ratio <= 3/2) {
+@media (1/1 < aspect-ratio <= 3/2) {
   .hero-table {
     --hero-table-clearance: 44em;
   }
@@ -1079,7 +1079,7 @@ html:not(.js) .hero-pause-button {
 
 /* 寬未滿 1280px 的橫式：人物的下緣對齊入口的下緣，大小由導覽到入口的高度決定。
    場景是名字與入口佔用的那幾列，底部就是入口的下緣 */
-@media (aspect-ratio >= 1/1) and (width < 1280px) {
+@media (aspect-ratio > 1/1) and (width < 1280px) {
   .hero {
     grid-template-columns: 100%;
   }
@@ -1109,7 +1109,7 @@ html:not(.js) .hero-pause-button {
   }
 }
 
-@media (1/1 <= aspect-ratio <= 3/2) and (width < 1280px) {
+@media (1/1 < aspect-ratio <= 3/2) and (width < 1280px) {
   .hero-table {
     --hero-table-width: 74;
   }
@@ -1180,7 +1180,7 @@ html:not(.js) .hero-pause-button {
 }
 
 /* 橫拿的手機：縮小名字與留白，入口維持可以按的大小 */
-@media (height <= 480px) and (aspect-ratio >= 1/1) {
+@media (height <= 480px) and (aspect-ratio > 1/1) {
   .hero {
     grid-template-rows: 1fr auto auto auto;
     min-height: max(340px, 100svh);
