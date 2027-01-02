@@ -4,11 +4,11 @@ import { access, readdir } from "node:fs/promises";
 import sharp from "sharp";
 
 const IMAGES = "src/assets/images";
+const ROSTER_WIDTH = 120;
 const SMALL_WIDTH = 340;
 
 const isText = (value) => typeof value === "string" && value.trim() !== "";
 const isInteger = (value) => Number.isInteger(value) && value > 0;
-const isPercent = (value) => /^\d+(?:\.\d+)?%$/.test(value);
 const isFlag = (value) => value === true;
 const isList = (isItem) => (value) =>
   Array.isArray(value) && value.length > 0 && value.every(isItem);
@@ -28,8 +28,7 @@ const TEXT = [isText, "文字，不可空白"];
 const TEXTS = [isList(isText), "至少一段文字"];
 const SIZE = [isInteger, "正整數"];
 
-const FACE = { zoom: [isPercent, "百分比"], x: [isPercent, "百分比"], y: [isPercent, "百分比"] };
-const COVER = { width: SIZE, height: SIZE, large: SIZE, alt: TEXT, "face?": FACE };
+const COVER = { width: SIZE, height: SIZE, large: SIZE, alt: TEXT };
 const LINK = { label: TEXT, url: [isHttps, "https:// 開頭的網址"] };
 const WORK = {
   id: ID,
@@ -57,7 +56,17 @@ const GAME = {
     commands: [isList(isNumberFirst), "至少一筆 [編號, 名稱]"],
   },
 };
-const NOVEL = { ...WORK, genre: TEXT, "adult?": [isFlag, "true，不是成人作品就不寫"] };
+const NOVEL = {
+  ...WORK,
+  genre: TEXT,
+  "adult?": [isFlag, "true，不是成人作品就不寫"],
+  scene: {
+    color: [(value) => /^[a-z]+(?:-\d+)?$/.test(value), "色票的名稱，例如 indigo-80"],
+    quote: TEXT,
+    excerpts: [(value) => isList(isText)(value) && value.length === 4, "四句文字"],
+    blurred: TEXT,
+  },
+};
 
 const PROFILE = {
   level: SIZE,
@@ -183,16 +192,24 @@ export const checkData = ({ works, profile, skills, art }) => {
   if (firstAdult >= 0 && novels.slice(firstAdult).some(({ adult }) => !adult)) {
     problems.push(`works.novels[${novels[firstAdult].id}] 是成人作品，要排在最後`);
   }
-  novels
-    .filter(({ adult, cover }) => adult && cover.face)
-    .forEach(({ id }) =>
-      problems.push(`works.novels[${id}] 是成人作品，名冊不放封面，不要寫 face`),
-    );
+  // 場景的文字不可以自己編，必須在書名或簡介裡找得到
+  for (const { id, title, synopsis, scene } of novels) {
+    const source = [title, ...synopsis].join("\n").replaceAll("<br>", "");
+    [scene.quote, ...scene.excerpts, scene.blurred]
+      .filter((text) => !source.includes(text))
+      .forEach((text) => problems.push(`works.novels[${id}].scene 的「${text}」不在書名或簡介裡`));
+  }
   return [...problems, ...checkArtLinks(art, works)];
 };
 
-// 封面的三種寬度。tools/cover.mjs 也用這一組
-export const getCoverWidths = ({ cover }) => [SMALL_WIDTH, cover.width, cover.large];
+// 封面的四種寬度，去背圖不需要名冊用的那一張。tools/cover.mjs 也用這一組。
+// 名冊的小片不到 70px 寬，直接縮小 340px 的圖會出現雜點
+export const getCoverWidths = ({ id, cover }, name) => [
+  ...(name === id ? [ROSTER_WIDTH] : []),
+  SMALL_WIDTH,
+  cover.width,
+  cover.large,
+];
 
 // 一部作品的圖檔名稱。去背圖和封面的尺寸相同
 export const getCoverNames = ({ id, cover }) => (cover.cutout ? [id, `${id}-cutout`] : [id]);
@@ -215,7 +232,7 @@ export const checkCovers = async (works) => {
         problems.push(`${folder}/${print} 不存在，用 npm run halftone 產生`);
       }
       const sizes = getCoverNames(work).flatMap((base) =>
-        getCoverWidths(work).map((width) => ({ width, name: `${base}-${width}.webp` })),
+        getCoverWidths(work, base).map((width) => ({ width, name: `${base}-${width}.webp` })),
       );
       for (const { width, name } of sizes) {
         if (!files.delete(name)) {

@@ -11,12 +11,12 @@ menu:
   - { id: requirements, zh: 要求 }
   - { id: values, zh: 數值 }
   - { id: components, zh: 元件 }
-styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css", "/home/contact.css", "/css/components.css", "/css/docs.css", "/design/design.css"]
+styles: ["/home/home.css", "/home/hero.css", "/home/tabs.css", "/home/about.css", "/home/contact.css", "/css/components.css", "/css/docs.css", "/design/design.css"]
 ---
 {# 準則以 docs/DESIGN.md 為準，這一頁是它的實例。概念的文字與要求的表格在建置時從那裡讀取。
    隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt。
    概念與圖例在 partials/design-concepts.njk；數值由 _data/tokens.js 讀 tokens.css；元件直接用首頁的樣式與片段 #}
-{% from "partials/works.njk" import tabsCount, tabs %}
+{% from "partials/works.njk" import tabs %}
 {% from "partials/hero.njk" import gameButton, novelsButton, thinArrow %}
 
 {%- macro colorCell(value, name) -%}
@@ -118,11 +118,9 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
 
       <article class="component">
         <h3>作品名冊</h3>
-        <p>在同一段裡切換作品。縮圖只取臉部，讓舞台上的封面保持主角；格子沿用 5:2 斜線。</p>
-        <div class="component-stage is-flush" inert>
-          <div class="novel" style="{{ tabsCount(works.novels) }}">
-{{ tabs(works.novels, "novels", "novel", "小說名冊") | replace('class="tabs-item"', 'class="tabs-item" aria-selected="true"', 1) | safe }}
-          </div>
+        <p>在同一段裡切換作品的軸，遊戲與小說共用。封面小片排在軸上，選取的一張放大、轉為彩色，並移到中間。作品再多，元件的高度都不變，超出的部分淡出，以滑動、拖曳或方向鍵移動。</p>
+        <div class="component-stage" inert>
+{{ tabs(works.novels | onTable, "novels", "novel", "小說名冊") | replace('class="tabs-item"', 'class="tabs-item" aria-selected="true"', 1) | safe }}
         </div>
       </article>
 

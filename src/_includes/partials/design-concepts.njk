@@ -43,33 +43,25 @@
 <path fill="url(#diagram-paper-dots)" d="M0 0h102.4v69H0z"/><circle class="diagram-signal" cx="72" cy="33" r="22"/><path class="diagram-indigo" d="M52 46h50.4v23H42.8z"/>{{ figureImage(51, 7, 66, true) }}{{ figureImage(58, 5, 66) }}{{ word("柯青", 5, 32, 14) }}{{ word("程式設計　敘事設計", 5, 38, 2.9) }}{{ action(5, 43, 15, 6.4, "diagram-signal") }}{{ word("eraTCL", 6.8, 47.2, 2.7) }}{{ arrow(17.6, 47.6, 2.7) }}
 {%- endmacro -%}
 
-{#- 作品的一段：左邊文字，右邊是錯位疊起的印樣，下面名冊。height：舞台的高度，cover：封面的檔名 -#}
-{%- macro stage(height, cover) -%}
-{%- set coverHeight = height - 12 -%}
-{%- set coverWidth = coverHeight * 0.627 -%}
-<circle class="diagram-signal" cx="{{ 132 - coverWidth }}" cy="{{ height / 2 }}" r="{{ height * 0.3 }}"/><path class="diagram-indigo" d="M{{ 122 - coverWidth }} 8h{{ coverWidth }}v{{ coverHeight }}h-{{ coverWidth }}z"/><path class="diagram-accent" d="M{{ 128 - coverWidth }} 7h{{ coverWidth }}v{{ coverHeight }}h-{{ coverWidth }}z"/>
-<image href="/assets/images/novels/{{ cover }}-340.webp" x="{{ 134 - coverWidth }}" y="6" width="{{ coverWidth }}" height="{{ coverHeight }}"/>
-<path class="diagram-ink" d="M8 15h32v7H8z"/><path class="diagram-text" d="M8 28h44v2H8zM8 33h48v2H8zM8 38h36v2H8z"/>
+{#- 作品的一段：左邊文字，右邊的封面立在直排的字行之間。cover：封面的檔名 -#}
+{%- macro stage(cover) -%}
+{%- for x in [58, 63, 70, 74, 79, 84, 88, 93, 97, 116, 121, 125, 131, 136, 140] -%}
+<path d="M{{ x }} {{ [0, 9, 0, 0, 22][loop.index0 % 5] }}V{{ [81, 64, 81, 50, 81][loop.index0 % 5] }}" stroke="var(--palette-gray-40)" stroke-width="1.1" stroke-dasharray="1.1 .5"/>
+{%- endfor -%}
+<path d="M66.5 9v44" stroke="var(--color-background-brand)" stroke-width="3.6" stroke-dasharray="3.4 .8"/>
+<image href="/assets/images/novels/{{ cover }}-340.webp" x="71" y="6.5" width="42.6" height="68"/>
+<path class="diagram-ink" d="M8 15h32v7H8z"/><path class="diagram-text" d="M8 28h38v2H8zM8 33h40v2H8zM8 38h30v2H8z"/>
 {%- endmacro -%}
 
-{#- 名冊的一列。每格往右傾 5:2，頭尾切直；selected：選中的那一格 -#}
-{%- macro rosterRow(count, top, height, selected, hasText) -%}
-{%- set cell = 134 / count -%}
-{%- set lean = height * 0.2 -%}
+{#- 名冊的一列，靠右排。selected：選取的那一張，isLarge：選取的那一張放大 -#}
+{%- macro rosterRow(count, bottom, height, selected, isLarge) -%}
+{%- set width = height * 0.627 -%}
 {%- for i in range(0, count) -%}
-{%- set left = i * cell -%}
-{%- set right = left + cell - 0.6 -%}
-{%- set topLeft = left if i == 0 else left + lean -%}
-{%- set bottomLeft = left if i == 0 else left - lean -%}
-{%- set topRight = right if loop.last else right + lean -%}
-{%- set bottomRight = right if loop.last else right - lean -%}
-<path class="{{ 'diagram-signal' if i == selected else 'diagram-ink' }}" d="M{{ topLeft }} {{ top }}H{{ topRight }}L{{ bottomRight }} {{ top + height }}H{{ bottomLeft }}z"/>
-<path class="diagram-face" d="M{{ topLeft }} {{ top }}h{{ height * 0.9 }}l{{ -height * 0.4 }} {{ height }}H{{ bottomLeft }}z"/>
-{%- set textX = left + height * 1.1 -%}
-<path class="{{ 'diagram-ink' if i == selected else 'diagram-paper' }}" d="M{{ textX }} {{ top + height * (0.3 if hasText else 0.4) }}h{{ cell * 0.42 }}v{{ height * 0.16 }}h{{ -cell * 0.42 }}z"/>
-{%- if hasText -%}
-<path class="{{ 'diagram-ink' if i == selected else 'diagram-text' }}" d="M{{ textX }} {{ top + height * 0.58 }}h{{ cell * 0.28 }}v{{ height * 0.1 }}h{{ -cell * 0.28 }}z"/>
-{%- endif -%}
+{%- set right = 140 - (count - 1 - i) * (width + 1) -%}
+{%- set scale = 1.24 if i == selected and isLarge else 1 -%}
+{%- set left = right - width - (width * 0.24 if i <= selected and isLarge else 0) -%}
+<path class="diagram-face" d="M{{ left }} {{ bottom - height * scale }}h{{ width * scale }}v{{ height * scale }}h-{{ width * scale }}z"/><path class="diagram-ink" d="M{{ left + 0.4 }} {{ bottom - height * scale + 0.4 }}h{{ width * scale - 0.8 }}v{{ height * scale - 0.8 }}h-{{ width * scale - 0.8 }}z"/>
+{%- if i == selected -%}<path class="diagram-signal" d="M{{ left }} {{ bottom }}h{{ width * scale }}v1h-{{ width * scale }}z"/>{%- endif -%}
 {%- endfor -%}
 {%- endmacro %}
 
@@ -123,7 +115,7 @@
         {{ conceptText("每個畫面有一個對焦點") }}
         <div class="diagram is-pairs">
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="封面最大，標題、內文與名冊都比它小">{{ stage(69, works.novels[0].id) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="封面最大，標題、內文與名冊都比它小">{{ stage(works.novels[0].id) }}{{ rosterRow(4, 76, 9, 0, true) }}</svg>
             <figcaption><b>建議</b>封面是對焦點，文字與名冊退後</figcaption>
           </figure>
           <figure>
@@ -221,16 +213,16 @@
         {{ conceptText("內容會一直增加") }}
         <div class="diagram is-three">
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="一部作品：沒有名冊，封面使用整個高度">{{ stage(81, works.novels[0].id) }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="一部作品：沒有名冊，封面使用整個高度">{{ stage(works.novels[0].id) }}</svg>
             <figcaption><b>1 部</b>不需要名冊</figcaption>
           </figure>
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="四部作品：名冊排成一列，寫出名稱與類型">{{ stage(69, works.novels[0].id) }}<path class="diagram-ink" d="M134 69.6h10V81h-10z"/>{{ rosterRow(4, 69.6, 11.4, 0, true) }}</svg>
-            <figcaption><b>4 部</b>排成一列，寫出名稱與類型</figcaption>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="四部作品：名冊排成一列，選取的一張放大">{{ stage(works.novels[0].id) }}{{ rosterRow(4, 76, 9, 0, true) }}</svg>
+            <figcaption><b>4 部</b>排成一列，選取的一張放大</figcaption>
           </figure>
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="十二部作品：名冊排成兩列，只留名稱">{{ stage(63.8, works.novels[0].id) }}<path class="diagram-ink" d="M134 64.4h10V81h-10z"/>{{ rosterRow(6, 64.4, 8, 0, false) }}{{ rosterRow(6, 73, 8, -1, false) }}</svg>
-            <figcaption><b>12 部</b>排成兩列，只留名稱</figcaption>
+            <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="十二部作品：名冊的大小不變，超出的部分在軸上滑動">{{ stage(works.novels[0].id) }}<g transform="translate(5)">{{ rosterRow(5, 76, 9, 2, true) }}</g></svg>
+            <figcaption><b>12 部</b>大小不變，左右滑動</figcaption>
           </figure>
         </div>
       </article>

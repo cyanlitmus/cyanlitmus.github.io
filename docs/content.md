@@ -18,9 +18,10 @@
 
 1. 在 `src/_data/works.js` 對應的陣列加一筆。`id` 使用小寫英文，成人作品排在最後。
 2. 將原圖存成 `resources/originals/{games 或 novels}/{id}-cover.png`。此目錄不納入版本控制。
-3. 執行 `npm run cover -- novels {id}`，產生三種尺寸的封面並移除中繼資料。
+3. 執行 `npm run cover -- novels {id}`，產生各種尺寸的封面並移除中繼資料。
    - 首屏的桌面放置名冊上的前三部小說，不含成人作品。要更換時調整陣列的順序。
    - 遊戲可以另外準備去背的人物，尺寸與封面的原圖相同，存成 `{id}-cover-cutout.png`，並在 `cover` 寫上 `cutout: true`。產生封面後再執行 `npm run halftone`，產生人物的網點版。
+   - 小說在 `scene` 寫上作品色與場景的文字：有色的一行、四句中字、失焦的黑字。文字必須取自書名或簡介。
    - 遊戲段落的文字牆由 `screen` 產生，內容必須取自遊戲本身。
 4. 在 `src/_data/art.js` 的封面章節加一筆解說，以 `work` 對應作品的 `id`。
 5. 執行 `npm run build` 確認資料與圖片。

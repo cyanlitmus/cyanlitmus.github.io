@@ -1,0 +1,137 @@
+/* =========================================================
+   首頁：作品名冊
+   ---------------------------------------------------------
+   一條可以左右滑動的軸，封面小片排在軸上，遊戲與小說共用。作品再多，元件的高度都不變，超出的部分滑動來看。
+   放在哪裡、最寬多少由各段決定。滑動與拖曳在 tabs.js，切換作品在 works.js
+   ========================================================= */
+
+/* --tabs-item-height 一張的高度   --tabs-item-selected-scale 選取的那張放大幾倍   --tabs-item-bar-height 選取的橫條的高度
+   --tabs-focus-width 焦點框需要的寬度，軸的四周留這麼多，焦點框才不會被裁掉   --tabs-axis-color 軸的顏色 */
+main {
+  --tabs-item-height: clamp(56px, 8.8svh, 96px);
+  --tabs-item-selected-scale: 1.24;
+  --tabs-item-bar-height: 6px;
+  --tabs-focus-width: 8px;
+  --tabs-axis-color: var(--color-border-strong);
+}
+
+/* 整個元件的高度。段落改了小片的大小，要在段落上重新計算 */
+.game,
+.novel,
+.tabs {
+  --tabs-height: calc(
+    var(--tabs-item-height) * var(--tabs-item-selected-scale) + var(--tabs-item-bar-height) +
+      var(--tabs-focus-width) + 2px
+  );
+}
+
+/* 軸是背景裡的一條線，滑動時留在原地 */
+.tabs {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-8);
+  width: max-content;
+  max-width: 100%;
+  height: var(--tabs-height);
+  padding: 0 var(--tabs-focus-width) calc(var(--tabs-item-bar-height) + 2px);
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  background: linear-gradient(var(--tabs-axis-color) 0 0) 50% 100% /
+    calc(100% - 2 * var(--tabs-focus-width)) 2px no-repeat;
+}
+
+/* 還有作品沒露出來的那一側淡出。狀態由 tabs.js 加上 */
+.tabs.is-overflow-start,
+.tabs.is-overflow-end {
+  --tabs-fade-start-width: 0px;
+  --tabs-fade-end-width: 0px;
+  mask: linear-gradient(
+    90deg,
+    transparent,
+    var(--color-text-primary) var(--tabs-fade-start-width),
+    var(--color-text-primary) calc(100% - var(--tabs-fade-end-width)),
+    transparent
+  );
+}
+
+.tabs.is-overflow-start {
+  --tabs-fade-start-width: 40px;
+}
+
+.tabs.is-overflow-end {
+  --tabs-fade-end-width: 40px;
+}
+
+:is(.is-overflow-start, .is-overflow-end) .tabs-item {
+  cursor: grab;
+}
+
+.tabs.is-dragging .tabs-item {
+  cursor: grabbing;
+}
+
+.tabs-item {
+  position: relative;
+  flex: none;
+  height: var(--tabs-item-height);
+  aspect-ratio: 0.6264;
+  border: 2px solid var(--color-border-inverse);
+  background: var(--color-background-inverse);
+  user-select: none;
+}
+
+/* 選取的橫條壓在軸上 */
+.tabs-item::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: calc(100% + 2px);
+  height: var(--tabs-item-bar-height);
+}
+
+.tabs-item img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1);
+  pointer-events: none;
+}
+
+.tabs-item:hover {
+  translate: 0 -4px;
+}
+
+.tabs-item:hover img,
+.tabs-item[aria-selected="true"] img {
+  filter: none;
+}
+
+.tabs-item:hover::after {
+  background: var(--color-background-accent);
+}
+
+.tabs-item[aria-selected="true"] {
+  height: calc(var(--tabs-item-height) * var(--tabs-item-selected-scale));
+}
+
+.tabs-item[aria-selected="true"]::after {
+  background: var(--color-background-signal);
+}
+
+/* 名冊後面可能是黑字，焦點框外面再墊一圈底色才看得見 */
+.tabs-item:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 var(--tabs-focus-width) var(--color-background);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tabs-item {
+    transition: translate var(--duration-fast) var(--easing-standard);
+  }
+}

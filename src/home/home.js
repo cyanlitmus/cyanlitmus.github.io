@@ -7,11 +7,13 @@ import { initGame } from "./game.js";
 import { initHero } from "./hero.js";
 import { initPigeon } from "./pigeon.js";
 import { initSignal } from "./signal.js";
+import { initTabs } from "./tabs.js";
 import { initWorks } from "./works.js";
 
 startFeatures([
   initHero,
   initWorks,
+  initTabs,
   initGame,
   initBadges,
   // 進場要等第一部作品選好，才知道要播哪些動畫

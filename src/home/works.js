@@ -1,4 +1,5 @@
-// 首頁的遊戲與小說：作品名縮放、名冊切換。樣式在 works.css
+// 首頁的遊戲與小說：作品名縮放、從名冊切換作品。樣式在 works.css，名冊的滑動在 tabs.js
+import { revealTab } from "./tabs.js";
 
 // ===== 遊戲名稱：預設字級剛好讓 eraTCL 撐滿欄寬，其他名稱依實際長度縮放；中文太長時排成兩行 =====
 const initGameTitles = () => {
@@ -95,8 +96,9 @@ export const initWorks = () => {
       });
 
       if (shouldFocus) {
-        tabItems[i].focus();
+        tabItems[i].focus({ preventScroll: true });
       }
+      revealTab(tabItems[i], { isInstant });
       const requestId = ++latestRequestId;
       // 圖最多等 0.7 秒
       if (!isInstant) {
