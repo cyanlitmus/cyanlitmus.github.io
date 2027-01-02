@@ -30,14 +30,12 @@
   isolation: isolate;
 }
 
-/* 停在頁首時導覽列透明，捲動或打開選單後恢復底色（is-scrolled 由 hero.js 加上）。手機保留底線 */
-.js .nav:has(+ main > .hero):not(.is-scrolled, .is-open) {
-  background: none;
-}
-
+/* 停在頁首時導覽列透明，捲動後恢復底色與底線（is-scrolled 由 hero.js 加上）。
+   手機保留底線，所以也保留底色：只有線時，桌面的印樣會從線的後面穿過去 */
 @media (min-width: 720px) {
-  .js .nav:has(+ main > .hero):not(.is-scrolled, .is-open) {
+  .js .nav:has(+ main > .hero):not(.is-scrolled) {
     border-color: transparent;
+    background: none;
   }
 }
 

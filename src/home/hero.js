@@ -226,7 +226,7 @@ const initPauseButton = (hero) => {
 };
 
 // ===== 導覽列的底色 =====
-// 停在頁首時透明，桌面才會延伸到頂端
+// 720px 以上停在頁首時透明，桌面才會延伸到頂端（hero.css）
 const initNavBackground = () => {
   const nav = document.querySelector(".nav");
   const updateBackground = () => nav.classList.toggle("is-scrolled", scrollY > 0);
