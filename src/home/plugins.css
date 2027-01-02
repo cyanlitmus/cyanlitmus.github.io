@@ -706,7 +706,7 @@
   height: calc(var(--plugin-link-height) * 0.5);
 }
 
-/* 外耳與內耳是分開的圖形，用同一個旋轉中心（耳朵底邊的中點，viewBox 座標）才會一起動 */
+/* 外耳與內耳是分開的圖形，用同一個旋轉中心（耳朵與身體交界的中點，viewBox 座標）才會一起動 */
 .plugin-cat-ear {
   fill: var(--color-background-inverse);
   transform-origin: 29px 30px;
@@ -766,7 +766,7 @@
 }
 
 .plugin-link:is(:hover, :active) .plugin-cat-eyes-closed {
-  visibility: visible;
+  visibility: inherit; /* 不用 visible：整份藏起來時，眼睛會單獨留在畫面上 */
 }
 
 .plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-ear {
