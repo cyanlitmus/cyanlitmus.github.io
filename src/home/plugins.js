@@ -1,6 +1,7 @@
 // 首頁的插件：檔案夾跟著名冊翻頁，也可以點檔案夾或在場景上左右滑動；按鈕在原地展開詳細資訊。
-// 選取、鍵盤與文字的切換在 works.js，檔案夾的先後在 plugin-folders.js，樣式在 plugins.css
+// 選取、鍵盤與文字的切換在 works.js，名稱的量測在 work-titles.js，檔案夾的先後在 plugin-folders.js，樣式在 plugins.css
 import { FOLDER_STATES, getFolderOrder, hasFolderState } from "./plugin-folders.js";
+import { initWorkTitles } from "./work-titles.js";
 
 const SWIPE_THRESHOLD = 40; // px，左右移動超過才算翻頁
 
@@ -72,23 +73,13 @@ const initPointer = (scene, { selectFolder, selectNext }) => {
   });
 };
 
-// 名稱放不下時縮小：量出字寬是字級的幾倍，實際的字級由樣式以欄寬去除，視窗改變時不必重算。
-// 沒顯示的作品量不到，所以放一份看不見的來量。量好之前，樣式以字數估算
-const initTitles = async (section) => {
-  await document.fonts.ready;
-  section.querySelectorAll("h3").forEach((title) => {
-    const ruler = title.cloneNode(true);
-    ruler.className = "plugin-title-ruler";
-    section.append(ruler);
-    const fontSize = parseFloat(getComputedStyle(ruler).fontSize);
-    const widths = [...ruler.children].map((line) => line.getBoundingClientRect().width / fontSize);
-    ruler.remove();
-    title.style.setProperty("--plugin-title-line-width", Math.max(...widths).toFixed(3));
-    title.style.setProperty(
-      "--plugin-title-width",
-      widths.reduce((sum, width) => sum + width, 0).toFixed(3),
-    );
-  });
+// 名稱放不下時縮小：寬的版面分行，看最長的一行；直式排成一行，看總長
+const setTitleWidths = (title, widths) => {
+  title.style.setProperty("--plugin-title-line-width", Math.max(...widths).toFixed(3));
+  title.style.setProperty(
+    "--plugin-title-width",
+    widths.reduce((sum, width) => sum + width, 0).toFixed(3),
+  );
 };
 
 // 詳細資訊：展開的是整段（紙往右推），所以換到另一份時維持展開
@@ -155,7 +146,8 @@ const initDetails = (section) => {
   addEventListener("resize", () => {
     if (isExpanded() && innerWidth !== viewportWidth) {
       fixSceneHeight();
-      setExpanded(true);
+      section.classList.add("is-expanded"); // 量高度時暫時收起，其餘的狀態沒有變
+      updateScrollFocus();
     }
     viewportWidth = innerWidth;
   });
@@ -163,7 +155,7 @@ const initDetails = (section) => {
 
 export const initPlugins = () => {
   const section = document.querySelector(".plugins");
-  initTitles(section);
+  initWorkTitles(section, setTitleWidths);
   initDetails(section);
   const tabItems = [...section.querySelectorAll(".tabs-item")];
   // 只有一份時沒有名冊，也不必翻

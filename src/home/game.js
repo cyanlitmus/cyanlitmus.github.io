@@ -1,5 +1,6 @@
-// 首頁的遊戲：時刻與兩個指令。畫面在 game.css，文字牆的內容在 works.njk
+// 首頁的遊戲：時刻、兩個指令與作品名的字寬。畫面在 game.css，文字牆的內容在 works.njk，切換作品在 works.js
 import { reducedMotionQuery } from "../js/runtime.js";
+import { initWorkTitles } from "./work-titles.js";
 
 const MINUTES_PER_DAY = 1440;
 const REST_MINUTES = 30; // 遊戲裡「休息」經過的時間（eraTCL 的 COM_MINUTES700）
@@ -80,8 +81,12 @@ const initGameParallax = (section) => {
   });
 };
 
+const setTitleWidth = (title, [width]) =>
+  title.style.setProperty("--game-title-width", width.toFixed(3));
+
 export const initGame = () => {
   const section = document.querySelector(".game");
   section.querySelectorAll(".work").forEach(initGameConsole);
   initGameParallax(section);
+  initWorkTitles(section, setTitleWidth);
 };

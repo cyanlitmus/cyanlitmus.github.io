@@ -27,8 +27,18 @@ const initDrag = (tabList) => {
     startScrollLeft = tabList.scrollLeft;
   });
 
+  const endDrag = () => {
+    isPressed = false;
+    tabList.classList.remove("is-dragging");
+  };
+
   tabList.addEventListener("pointermove", (event) => {
     if (!isPressed) {
+      return;
+    }
+    // 還沒開始拖曳就移出名冊、在外面放開時，收不到 pointerup
+    if (!event.buttons) {
+      endDrag();
       return;
     }
     const distance = event.clientX - startX;
@@ -43,10 +53,6 @@ const initDrag = (tabList) => {
     tabList.scrollTo({ left: startScrollLeft - distance, behavior: "instant" });
   });
 
-  const endDrag = () => {
-    isPressed = false;
-    tabList.classList.remove("is-dragging");
-  };
   tabList.addEventListener("pointerup", endDrag);
   tabList.addEventListener("pointercancel", endDrag);
   // 小片是連結，預設會被當成檔案拖走

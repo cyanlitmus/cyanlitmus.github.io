@@ -9,7 +9,7 @@
      is-games-focused、is-novels-focused  焦點在遊戲或小說的印樣
      is-paused                            訪客暫停了電波
 
-   目錄：版面 → 桌面 → 印樣的位置 → 對焦 → 名字 → 入口 → 暫停 → 黑底按鈕 → 隱藏的入口 → 各種構圖 → 入場動畫
+   目錄：版面 → 桌面 → 印樣的位置 → 對焦 → 名字 → 入口 → 暫停 → 外框按鈕 → 隱藏的入口 → 各種構圖 → 入場動畫
    ========================================================= */
 
 /* ---------- 版面 ---------- */
@@ -704,7 +704,7 @@
   transform: translate(8.5%, -10%);
 }
 
-/* 小說：每部封面一個斜窗，取景和名冊相同（works.js 的 face） */
+/* 小說：每部封面一個斜窗，取景對準臉的高度 */
 .hero-button-novels .hero-button-image {
   display: flex;
   width: calc(var(--hero-button-height) * 1.85);
@@ -733,19 +733,13 @@
 }
 
 .hero-button-novels img {
-  --hero-button-image-scale: 150%;
-  --hero-button-image-position-x: 50%;
-  --hero-button-image-position-y: 30%;
   position: absolute;
   left: 50%;
   top: 50%;
-  width: var(--hero-button-image-scale);
+  width: 150%;
   max-width: none;
   height: auto;
-  transform: translate(
-    calc(var(--hero-button-image-position-x) * -1),
-    calc(var(--hero-button-image-position-y) * -1)
-  );
+  transform: translate(-50%, -30%);
   filter: grayscale(1) contrast(0.9);
   transition: filter var(--duration-moderate) linear;
 }
@@ -1530,7 +1524,7 @@ html:not(.js) .hero-pause-button {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 4px;
+    gap: var(--space-4);
     min-height: 48px;
     padding-left: 0;
   }
@@ -1561,6 +1555,7 @@ html:not(.js) .hero-pause-button {
     display: grid;
     place-items: center;
     height: var(--hero-button-badge-height);
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- 配合色塊的大小微調，間距級距沒有 6px */
     padding-inline: calc(var(--hero-button-badge-height) * 0.6) 6px;
     clip-path: polygon(calc(var(--hero-button-badge-height) * 0.4) 0, 100% 0, 100% 100%, 0 100%);
     background: var(--color-background-signal);

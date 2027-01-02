@@ -5,7 +5,7 @@
    ========================================================= */
 
 /* ---------- 關於：狀態畫面 ----------
-   整句「柯青，Lv.23的村人A。」站在地平線上，下面是深紫的狀態欄 */
+   整句「柯青，Lv.23的村人A。」站在地平線上，下面是群青的狀態欄 */
 .about-title b {
   font-weight: 800;
   line-height: 0.74;
@@ -49,6 +49,12 @@
 .about-skills dd,
 .about-drops dd {
   font-weight: 900;
+}
+
+/* 聯絡的電波會往上飛進這一段，文字要在它上面（contact.css 的 .signal-wave） */
+.about :is(.about-title, .about-description, dl > div) {
+  position: relative;
+  z-index: 1;
 }
 
 /* 稱號：斜切字磚，一次選一個。說明疊在同一格，先保留最長那則的高度 */
@@ -110,7 +116,7 @@
 }
 
 @keyframes chip-open {
-  /* 沿著自己的斜邊展開，終點就是字磚原本的裁切。寬度為 0 時的處理同 field-open */
+  /* 沿著自己的斜邊展開，終點就是字磚原本的裁切。寬度為 0 時仍會透出一條細線，展開前先藏起來 */
   from {
     clip-path: polygon(var(--badge-skew-offset) 0, var(--badge-skew-offset) 0, 0 100%, 0 100%);
     opacity: 0;
@@ -266,10 +272,7 @@
 
   /* 短文只在標點換行，不會把詞拆開；一句超過一行時才從中間斷 */
   .about-description,
-  .badge-description p,
-  .game-content > p,
-  .contact-description,
-  .developer-link p {
+  .badge-description p {
     word-break: keep-all;
     overflow-wrap: anywhere;
   }
@@ -426,6 +429,18 @@
   .about-equipment dd::after {
     left: calc(50% - 26px);
     width: 6px;
+  }
+}
+
+/* 高的視窗（直式平板、直放的螢幕）：內文跟著高度放大一點。聯絡的說明也是（contact.css） */
+@media (720px <= width < 1280px) and (aspect-ratio <= 1/1) {
+  .about-content {
+    font-size: clamp(17px, 1.5svh, 28px);
+    line-height: 1.7;
+  }
+
+  .about-content dt {
+    font-size: clamp(14px, 1.2svh, 21px);
   }
 }
 

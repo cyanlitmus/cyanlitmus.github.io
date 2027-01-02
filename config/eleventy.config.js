@@ -45,7 +45,7 @@ export default function (eleventyConfig) {
   // 各資料夾裡的 CSS、JS、圖。[a-z]* 只取字母開頭的資料夾：底線開頭的 _data、_includes 是建置用的，不公開
   eleventyConfig.addPassthroughCopy("src/[a-z]*/**/*.{css,js,png,ico,svg}");
 
-  // 快取版本號：依檔案內容自動產生，例如 /css/style.css?v=3f9a1c2e
+  // 快取版本號：依檔案內容自動產生，例如 /css/site.css?v=3f9a1c2e
   // 內容沒變，網址就不變；內容一改，訪客的瀏覽器就會抓新檔，不必再手動改 ?v=
   const hashes = new Map();
   const addVersion = (url) => {

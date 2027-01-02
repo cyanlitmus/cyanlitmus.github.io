@@ -135,4 +135,11 @@ main {
   .tabs-item {
     transition: translate var(--duration-fast) var(--easing-standard);
   }
+
+  /* 進場：各段的文字都到了才掃開。時間表的寫法見 home.css */
+  .is-entering .tabs {
+    --animation-delay-ratio: 1.1;
+    --animation-duration-ratio: 0.5;
+    animation-name: wipe-right;
+  }
 }

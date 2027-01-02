@@ -7,7 +7,7 @@
    ========================================================= */
 
 /*   --plugin-info-width 資料欄的寬，說明、資料、按鈕與名冊的軸線都同寬
-     --plugin-title-size 名稱的字級   --plugin-kind-margin 種類上下的留白，都和小說相同
+     --plugin-title-size 名稱的字級，和小說相同
      --plugin-details-width 詳細資訊的欄寬   --plugin-details-gap 它與資料欄的間距
      --plugin-paper-duration 紙推開的時間，詳細資訊與房間跟著它
      --plugin-link-height 按鈕的高度，外面的留白也要用，所以寫在段落上 */
@@ -15,7 +15,6 @@
   --plugin-info-width: clamp(300px, 31cqw, 620px);
   --plugin-info-gap: clamp(10px, 2.1svh, 24px);
   --plugin-title-size: min(4.2cqw, 7.8svh, 74px);
-  --plugin-kind-margin: clamp(20px, 3.2svh, 32px) 0 clamp(24px, 4.4svh, 44px);
   --plugin-details-width: clamp(250px, 30cqw, 560px);
   --plugin-details-gap: clamp(36px, 5cqw, 110px);
   --plugin-paper-duration: 0.6s;
@@ -169,7 +168,7 @@
     rotateX(calc(-87.5deg + 0.6deg * var(--plugin-folder-order)));
 }
 
-.plugin-folder.is-blank {
+.plugin-folder-blank {
   pointer-events: none;
 }
 
@@ -226,12 +225,12 @@
 }
 
 /* 背面：倒下後朝上，所以內容要倒過來放 */
-.plugin-sheet.is-rear {
+.plugin-sheet-rear {
   flex-direction: row-reverse;
   transform: rotateY(180deg);
 }
 
-.plugin-sheet.is-rear span {
+.plugin-sheet-rear span {
   rotate: 180deg;
 }
 
@@ -248,7 +247,7 @@
   rotate: 180deg;
 }
 
-.plugin-scene img {
+.plugin-scene :is(.plugin-copy, .plugin-print) img {
   position: absolute;
   inset: calc(var(--plugin-unit) * 0.7);
   width: calc(100% - var(--plugin-unit) * 1.4);
@@ -272,7 +271,11 @@
   height: calc(var(--plugin-unit) * 27.2);
 }
 
+/* 白邊是圖片自己的內距，底色是純白，所以不受灰階影響 */
 .plugin-proof {
+  padding: calc(var(--plugin-unit) * 0.7);
+  object-fit: cover;
+  filter: grayscale(1);
   transform: translate3d(
       calc(var(--plugin-unit) * -0.4),
       calc(var(--plugin-unit) * 0.3),
@@ -306,8 +309,13 @@
   visibility: hidden;
 }
 
+/* 選中時由灰階轉為彩色 */
+.plugin-image-color {
+  filter: grayscale(0);
+}
+
 .plugin-folder:not(.is-selected) .plugin-image-color {
-  opacity: 0;
+  filter: grayscale(1);
 }
 
 /* 前袋：上緣內凹，兩端是 5:2。邊緣淺一點，看得出厚度 */
@@ -427,7 +435,7 @@
   }
 
   .plugin-image-color {
-    transition: opacity var(--duration-fast);
+    transition: filter var(--duration-fast);
   }
 
   .plugin-print {
@@ -526,7 +534,7 @@
 }
 
 /* 和小說的書名相同：比說明窄，四周留白，不畫線。太長時縮到欄寬。
-   字寬（em）由 plugins.js 量出，之前以字數估算，0.66 是 Archivo 寬體每個字的平均寬度 */
+   字寬（em）由 work-titles.js 量出，之前以字數估算，0.66 是 Archivo 寬體每個字的平均寬度 */
 .plugins h3 {
   margin-left: -0.04em;
   font-family: var(--font-family-latin);
@@ -547,36 +555,6 @@
   display: block;
 }
 
-.plugins .plugin-title-ruler {
-  position: absolute;
-  visibility: hidden;
-  font-size: 100px;
-}
-
-.plugin-title-ruler .plugin-title-line {
-  width: max-content;
-}
-
-.plugin-kind {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  margin: var(--plugin-kind-margin);
-  color: var(--color-text-secondary);
-  font-weight: 700;
-  font-size: var(--font-size-label);
-  line-height: var(--line-height-label);
-}
-
-/* 斜邊是 5:2，顏色和選中的檔案夾相同 */
-.plugin-kind::before {
-  content: "";
-  width: 22px;
-  height: 12px;
-  background: var(--color-background-brand);
-  clip-path: polygon(4.8px 0, 100% 0, calc(100% - 4.8px) 100%, 0 100%);
-}
-
 /* 至少留兩行，說明只有一行時，下面的資料不會移動 */
 .plugin-description {
   min-height: calc(2 * var(--line-height-body));
@@ -585,11 +563,13 @@
   text-wrap: pretty;
 }
 
+/* 標題一列、內容一列，每一項占一欄 */
 .plugin-info dl {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
   justify-content: space-between;
-  gap: var(--space-4) var(--space-8);
+  gap: 0 var(--space-8);
   margin-top: calc(var(--plugin-info-gap) * 1.4);
 }
 
@@ -606,7 +586,7 @@
 }
 
 /* ---------- 按鈕 ----------
-   左邊是一隻趴著的黑貓，通往 GitHub；沒有公開的儲存庫時睡著了（is-asleep），只說明、不能操作。
+   左邊是一隻趴著的黑貓，通往 GitHub；沒有公開的儲存庫時睡著了（plugin-link-asleep），只說明、不能操作。
    右邊是外框的「詳細資訊」。
    所有長度跟著高度，貓的圖以高 54 的按鈕繪製。
    「詳細資訊」是 button，要先去掉瀏覽器的預設外觀 */
@@ -627,9 +607,6 @@
 .plugin-actions {
   container-type: inline-size;
   font-size: calc(var(--plugin-link-height) * 0.36);
-}
-
-.plugin-actions > div {
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -706,13 +683,17 @@
   height: calc(var(--plugin-link-height) * 0.5);
 }
 
+/* 外耳與內耳是分開的圖形，用同一個旋轉中心（耳朵與身體交界的中點，viewBox 座標）才會一起動 */
 .plugin-cat-ear {
   fill: var(--color-background-inverse);
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+  transform-origin: 29px 30px;
 }
 
-.plugin-cat-ear .is-inner {
+.plugin-cat-ear-right {
+  transform-origin: 73px 30px;
+}
+
+.plugin-cat-ear-inner {
   fill: var(--plugin-link-color);
 }
 
@@ -753,7 +734,7 @@
   visibility: hidden;
 }
 
-.plugin-link:not(.is-asleep):is(:hover, :active) {
+.plugin-link:not(.plugin-link-asleep):is(:hover, :active) {
   --plugin-link-color: var(--color-background-accent);
 }
 
@@ -762,18 +743,18 @@
 }
 
 .plugin-link:is(:hover, :active) .plugin-cat-eyes-closed {
-  visibility: visible;
+  visibility: inherit; /* 不用 visible：整份藏起來時，眼睛會單獨留在畫面上 */
 }
 
-.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-ear {
+.plugin-link:not(.plugin-link-asleep):is(:hover, :active) .plugin-cat-ear {
   transform: rotate(-7deg) scaleY(1.12);
 }
 
-.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-ear + .plugin-cat-ear {
+.plugin-link:not(.plugin-link-asleep):is(:hover, :active) .plugin-cat-ear-right {
   transform: rotate(7deg) scaleY(1.12);
 }
 
-.plugin-link:not(.is-asleep):is(:hover, :active) .plugin-cat-tail {
+.plugin-link:not(.plugin-link-asleep):is(:hover, :active) .plugin-cat-tail {
   transform: rotate(16deg);
 }
 
@@ -782,14 +763,14 @@
 }
 
 /* 睡著的貓：石蕊青代表可以操作，所以這裡只有灰色，右端也沒有箭頭與切角 */
-.plugin-link.is-asleep {
+.plugin-link-asleep {
   --plugin-link-color: var(--palette-gray-40);
   flex-shrink: 1;
   min-width: min-content;
 }
 
 /* 放不下時 zZ 會換到第二行，被身體的高度藏起來，文字一直都在 */
-.is-asleep .plugin-link-body {
+.plugin-link-asleep .plugin-link-body {
   flex-shrink: 1;
   flex-wrap: wrap;
   align-content: flex-start;
@@ -807,7 +788,7 @@
   white-space: nowrap;
 }
 
-.is-asleep .plugin-cat-tail {
+.plugin-link-asleep .plugin-cat-tail {
   right: 0.4em;
   bottom: calc(100% - 3px);
   height: calc(var(--plugin-link-height) * 0.42);
@@ -917,9 +898,6 @@
    橫式印在資料欄右邊，由名稱的上緣排到段落的底部。高度寫 0 再以 min-height 撐開，
    列高才只由資料欄決定，展開時名稱與按鈕不會移動。太長時在欄內捲動 */
 .plugin-details {
-  display: grid;
-  align-content: start;
-  gap: var(--space-24);
   width: var(--plugin-info-width);
   margin-top: var(--space-32);
   pointer-events: auto;
@@ -931,9 +909,13 @@
 }
 
 .plugin-details h4 {
-  margin: 0 0 var(--space-4);
+  margin: var(--space-24) 0 var(--space-4);
   font-size: var(--font-size-body-small);
   line-height: var(--line-height-body-small);
+}
+
+.plugin-details h4:first-child {
+  margin-top: 0;
 }
 
 .plugin-details p {
@@ -1033,7 +1015,7 @@
 @media (width >= 720px) and (height <= 720px) and (aspect-ratio > 1/1) {
   .plugins {
     --plugin-info-gap: 9px;
-    --plugin-kind-margin: 10px 0 12px;
+    --work-kind-margin: 10px 0 12px;
     --tabs-item-height: 36px;
   }
 
@@ -1046,7 +1028,7 @@
 @media (width >= 720px) and (height <= 480px) and (aspect-ratio > 1/1) {
   .plugins {
     --plugin-info-gap: 6px;
-    --plugin-kind-margin: 2px 0 4px;
+    --work-kind-margin: 2px 0 4px;
     --tabs-item-height: 28px;
   }
 
@@ -1089,7 +1071,7 @@
     --plugin-fact-width: 84px;
     --plugin-fact-gap: 2.2svh;
     --plugin-title-size: min(8.7cqw, 54px);
-    --plugin-kind-margin: var(--space-12) 0 var(--space-16);
+    --work-kind-margin: var(--space-12) 0 var(--space-16);
     --plugin-tabs-margin: 12px;
     --plugin-tabs-space: calc(var(--tabs-height) + 2 * var(--plugin-tabs-margin));
     --tabs-item-height: clamp(40px, 5.6svh, 64px);
@@ -1193,7 +1175,7 @@
   }
 
   .plugins.is-expanded .is-active .plugin-details {
-    display: grid;
+    display: block;
   }
 
   .plugins.is-expanded .plugin-stage {
@@ -1221,12 +1203,14 @@
     position: absolute;
     left: var(--page-padding-inline);
     bottom: calc(100% + var(--plugin-tabs-space) + var(--plugin-paper-turn) + 4px);
-    flex-direction: column;
-    flex-wrap: nowrap;
-    gap: var(--plugin-fact-gap);
+    display: block;
     margin: 0;
     white-space: nowrap;
     pointer-events: none;
+  }
+
+  .plugins.is-live .plugin-info dd + dt {
+    margin-top: var(--plugin-fact-gap);
   }
 
   .plugins.is-live .plugin-info :is(dt, dd) {
@@ -1266,7 +1250,7 @@
     --plugin-fact-gap: clamp(5px, 5svh - 23px, 1.3svh);
     --plugin-info-gap: clamp(8px, 8svh - 45px, 14px);
     --plugin-paper-turn: clamp(38px, 80svh - 496px, 13.5svh);
-    --plugin-kind-margin: clamp(6px, 8svh - 47px, 12px) 0 clamp(8px, 10svh - 58px, 16px);
+    --work-kind-margin: clamp(6px, 8svh - 47px, 12px) 0 clamp(8px, 10svh - 58px, 16px);
     --plugin-tabs-margin: clamp(8px, 5svh - 25px, 12px);
     --tabs-item-height: clamp(32px, 12svh - 48px, min(5.6svh, 64px));
   }
@@ -1288,10 +1272,6 @@
   .plugins.is-live .plugin-info dd {
     font-size: clamp(14px, 3svh - 6px, 16px);
     line-height: clamp(18px, 5svh - 15px, 22px);
-  }
-
-  .plugin-kind {
-    font-size: var(--font-size-body-small);
   }
 
   .plugin-description {
@@ -1342,16 +1322,16 @@
 
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-title-line                     { --animation-delay-ratio: .05; --animation-duration-ratio: .5; animation-name: wipe-right; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-title-line + .plugin-title-line { --animation-delay-ratio: .17; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-kind                           { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .plugins.is-entering .plugin-folder.is-previous                                           { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-folder-fall; }
-  .plugins.is-entering .plugin-shadow.is-previous                                           { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-shadow-fall; }
-  .plugins.is-entering .plugin-folder.is-selected .plugin-print                             { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-description                    { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-info dl                        { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-link:not(:focus-visible)        { --animation-delay-ratio: 1;   --animation-duration-ratio: .5; animation-name: plugin-link-wipe; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-toggle:not(:focus-visible) { --animation-delay-ratio: 1.15; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-cat-ears                       { --animation-delay-ratio: 1.45; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-cat-tail                       { --animation-delay-ratio: 1.55; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-title-line                     { --animation-delay-ratio: .05; --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-title-line + .plugin-title-line { --animation-delay-ratio: .17; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .work-kind                             { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins.is-entering .plugin-folder.is-previous                                            { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-folder-fall; }
+  .plugins.is-entering .plugin-shadow.is-previous                                            { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-shadow-fall; }
+  .plugins.is-entering .plugin-folder.is-selected .plugin-print                              { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-description                    { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-info dl                        { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-link:not(:focus-visible)        { --animation-delay-ratio: 1;   --animation-duration-ratio: .5; animation-name: plugin-link-wipe; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-toggle:not(:focus-visible) { --animation-delay-ratio: 1.15; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-cat-ears                       { --animation-delay-ratio: 1.45; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-cat-tail                       { --animation-delay-ratio: 1.55; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
 }

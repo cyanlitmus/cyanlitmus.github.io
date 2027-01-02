@@ -22,13 +22,13 @@
 {#- 寬螢幕的畫面，144×81。layers：要畫的圖層，順序固定由後往前 -#}
 {%- macro sceneWide(layers) -%}
 {%- if "paper" in layers -%}<path fill="url(#diagram-paper-dots)" d="M0 0h144v81H0z"/>{%- endif -%}
-{%- if "giant" in layers -%}{{ word("CL", 52, 58, 64, "is-giant") }}{%- endif -%}
+{%- if "giant" in layers -%}{{ word("CL", 52, 58, 64, "diagram-word-giant") }}{%- endif -%}
 {%- if "plate" in layers -%}<circle class="diagram-signal" cx="103" cy="38" r="25"/><path class="diagram-indigo" d="M78 53h66v28H66.8z"/>{%- endif -%}
 {%- if "reprint" in layers -%}{{ figureImage(79, 8, 78, true) }}{%- endif -%}
 {%- if "subject" in layers -%}{{ figureImage(88, 6, 78) }}{%- endif -%}
 {%- if "front" in layers -%}<path class="diagram-ink" filter="url(#diagram-blur)" d="M142 50h14v36h-28.4z"/>{%- endif -%}
 {%- if "name" in layers -%}{{ word("柯青", 7, 38, 16) }}{{ word("程式設計　敘事設計", 7, 45, 3.4) }}{%- endif -%}
-{%- if "action" in layers -%}{{ action(7, 50, 17, 7, "diagram-signal") }}{{ word("eraTCL", 9, 54.6, 3) }}{{ arrow(21.3, 55, 3) }}{{ action(25.5, 50, 11, 7, "diagram-ink") }}{{ word("小說", 28, 54.6, 3, "is-inverse") }}<path class="diagram-line" d="M7 72h55"/>{{ word("eraTCL　2026–　Emuera", 7, 75.6, 2.2, "is-tiny") }}{%- endif -%}
+{%- if "action" in layers -%}{{ action(7, 50, 17, 7, "diagram-signal") }}{{ word("eraTCL", 9, 54.6, 3) }}{{ arrow(21.3, 55, 3) }}{{ action(25.5, 50, 11, 7, "diagram-ink") }}{{ word("小說", 28, 54.6, 3, "diagram-word-inverse") }}<path class="diagram-line" d="M7 72h55"/>{{ word("eraTCL　2026–　Emuera", 7, 75.6, 2.2, "diagram-word-tiny") }}{%- endif -%}
 {%- endmacro -%}
 
 {%- set allLayers = ["paper", "giant", "plate", "reprint", "subject", "front", "name", "action"] -%}
@@ -84,7 +84,7 @@
       <svg class="diagram-defs" aria-hidden="true">
         <defs>
           <pattern id="diagram-paper-dots" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle class="diagram-dot" cx=".8" cy=".8" r=".14"/></pattern>
-          <pattern id="diagram-giant-dots" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle class="diagram-dot is-giant" cx=".5" cy=".5" r=".3"/></pattern>
+          <pattern id="diagram-giant-dots" width="1" height="1" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle class="diagram-dot diagram-dot-giant" cx=".5" cy=".5" r=".3"/></pattern>
           <pattern id="diagram-reprint-dots" width=".8" height=".8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><circle class="diagram-mask" cx=".4" cy=".4" r=".34"/></pattern>
           <mask id="diagram-reprint-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="100"><path fill="url(#diagram-reprint-dots)" d="M0 0h160v100H0z"/></mask>
           <filter id="diagram-reprint" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feFlood class="diagram-flood"/><feComposite in2="SourceAlpha" operator="in"/></filter>
@@ -96,7 +96,7 @@
 
       <article class="concept">
         {{ conceptText("網站是疊起來的印樣") }}
-        <ol class="diagram is-four">
+        <ol class="diagram diagram-columns-four">
           {%- for step in [
             { name: "紙與巨字", layers: ["paper", "giant"] },
             { name: "色版", layers: ["paper", "giant", "plate"] },
@@ -113,7 +113,7 @@
 
       <article class="concept">
         {{ conceptText("每個畫面有一個對焦點") }}
-        <div class="diagram is-pairs">
+        <div class="diagram diagram-pairs">
           <figure>
             <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="封面最大，標題、內文與名冊都比它小">{{ stage(works.novels[0].id) }}{{ rosterRow(4, 76, 9, 0, true) }}</svg>
             <figcaption><b>建議</b>封面是對焦點，文字與名冊退後</figcaption>
@@ -141,13 +141,13 @@
 
       <article class="concept">
         {{ conceptText("文字也是圖像") }}
-        <div class="diagram is-two">
+        <div class="diagram diagram-columns-two">
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 54" role="img" aria-label="極大的 eraTCL，下面是一行極小的作品資料"><path fill="url(#diagram-paper-dots)" d="M0 0h144v54H0z"/>{{ word("eraTCL", 5, 37, 30, "is-giant") }}<path class="diagram-line" d="M7 45h130"/>{{ word("2026–", 7, 49, 2.6, "is-tiny") }}{{ word("Emuera", 40, 49, 2.6, "is-tiny") }}{{ word("#And this, they called making love.", 88, 49, 2.6, "is-tiny") }}</svg>
+            <svg class="diagram-frame" viewBox="0 0 144 54" role="img" aria-label="極大的 eraTCL，下面是一行極小的作品資料"><path fill="url(#diagram-paper-dots)" d="M0 0h144v54H0z"/>{{ word("eraTCL", 5, 37, 30, "diagram-word-giant") }}<path class="diagram-line" d="M7 45h130"/>{{ word("2026–", 7, 49, 2.6, "diagram-word-tiny") }}{{ word("Emuera", 40, 49, 2.6, "diagram-word-tiny") }}{{ word("#And this, they called making love.", 88, 49, 2.6, "diagram-word-tiny") }}</svg>
             <figcaption><b>建議</b>作品名、年份、引擎與標語</figcaption>
           </figure>
           <figure>
-            <svg class="diagram-frame" viewBox="0 0 144 54" role="img" aria-label="極大的 03，下面是一行極小的編號、代碼與條碼"><path fill="url(#diagram-paper-dots)" d="M0 0h144v54H0z"/>{{ word("03", 5, 37, 30, "is-giant") }}<path class="diagram-line" d="M7 45h130"/>{{ word("NO.003-A7", 7, 49, 2.6, "is-tiny") }}{{ word("SECTOR 12", 40, 49, 2.6, "is-tiny") }}<path class="diagram-ink" d="M112 47h1v4h-1zM114 47h2v4h-2zM117 47h.6v4h-.6zM119 47h1.6v4H119zM122 47h.6v4h-.6zM124 47h2v4h-2zM127 47h1v4h-1zM129.4 47h.6v4h-.6zM131 47h2v4h-2zM134 47h1v4h-1z"/></svg>
+            <svg class="diagram-frame" viewBox="0 0 144 54" role="img" aria-label="極大的 03，下面是一行極小的編號、代碼與條碼"><path fill="url(#diagram-paper-dots)" d="M0 0h144v54H0z"/>{{ word("03", 5, 37, 30, "diagram-word-giant") }}<path class="diagram-line" d="M7 45h130"/>{{ word("NO.003-A7", 7, 49, 2.6, "diagram-word-tiny") }}{{ word("SECTOR 12", 40, 49, 2.6, "diagram-word-tiny") }}<path class="diagram-ink" d="M112 47h1v4h-1zM114 47h2v4h-2zM117 47h.6v4h-.6zM119 47h1.6v4H119zM122 47h.6v4h-.6zM124 47h2v4h-2zM127 47h1v4h-1zM129.4 47h.6v4h-.6zM131 47h2v4h-2zM134 47h1v4h-1z"/></svg>
             <figcaption><b>可以</b>虛構的編號、代碼與條碼</figcaption>
           </figure>
         </div>
@@ -155,7 +155,7 @@
 
       <article class="concept">
         {{ conceptText("石蕊遇到操作才變色") }}
-        <div class="diagram is-two">
+        <div class="diagram diagram-columns-two">
           <figure>
             <svg class="diagram-frame" viewBox="0 0 144 40" role="img" aria-label="石蕊青的按鈕">{{ action(42, 9, 60, 22, "diagram-signal") }}{{ word("eraTCL", 51, 23.3, 9) }}{{ arrow(92, 25, 10) }}</svg>
             <figcaption><b>平時</b>石蕊青是信號</figcaption>
@@ -166,17 +166,17 @@
           </figure>
         </div>
         <ul class="color-share">
-          <li style="flex-grow: 60"><i class="is-paper"></i><b>紙白</b>底色</li>
-          <li style="flex-grow: 14"><i class="is-ink"></i><b>石墨</b>文字與結構</li>
-          <li style="flex-grow: 12"><i class="is-indigo"></i><b>群青</b>深色色版</li>
-          <li style="flex-grow: 9"><i class="is-signal"></i><b>石蕊青</b>信號</li>
-          <li style="flex-grow: 5"><i class="is-accent"></i><b>石蕊紅</b>反應與翻印</li>
+          <li style="flex-grow: 60"><i class="color-share-paper"></i><b>紙白</b>底色</li>
+          <li style="flex-grow: 14"><i class="color-share-ink"></i><b>石墨</b>文字與結構</li>
+          <li style="flex-grow: 12"><i class="color-share-indigo"></i><b>群青</b>深色色版</li>
+          <li style="flex-grow: 9"><i class="color-share-signal"></i><b>石蕊青</b>信號</li>
+          <li style="flex-grow: 5"><i class="color-share-accent"></i><b>石蕊紅</b>反應與翻印</li>
         </ul>
       </article>
 
       <article class="concept">
         {{ conceptText("每一段都是完整的畫面") }}
-        <div class="diagram is-scaled">
+        <div class="diagram diagram-scaled">
           <figure>
             <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="寬螢幕的首屏：所有圖層，名字在左，人物在右">{{ sceneWide(allLayers) }}</svg>
             <figcaption><b>寬螢幕</b>七個圖層都在</figcaption>
@@ -194,7 +194,7 @@
 
       <article class="concept">
         {{ conceptText("動態跟著閱讀順序") }}
-        <ol class="diagram is-four">
+        <ol class="diagram diagram-columns-four">
           {%- for step in [
             { name: "名字", layers: ["paper", "name"] },
             { name: "巨字與色版", layers: ["paper", "giant", "plate", "name"] },
@@ -211,7 +211,7 @@
 
       <article class="concept">
         {{ conceptText("內容會一直增加") }}
-        <div class="diagram is-three">
+        <div class="diagram diagram-columns-three">
           <figure>
             <svg class="diagram-frame" viewBox="0 0 144 81" role="img" aria-label="一部作品：沒有名冊，封面使用整個高度">{{ stage(works.novels[0].id) }}</svg>
             <figcaption><b>1 部</b>不需要名冊</figcaption>

@@ -6,7 +6,7 @@ description: "柯青 Climus（CyanLitmus）的作品集：獨立遊戲 eraTCL �
 ogDescription: "程式設計／敘事設計 ｜ Programming / Narrative design"
 ogType: website
 toTop: true
-styles: ["/home/home.css", "/home/hero.css", "/home/tabs.css", "/home/works.css", "/home/game.css", "/home/plugins.css", "/home/about.css", "/home/contact.css"]
+styles: ["/home/home.css", "/home/hero.css", "/home/tabs.css", "/home/novel.css", "/home/game.css", "/home/plugins.css", "/home/about.css", "/home/contact.css"]
 scripts: ["/home/home.js"]
 ---
 {% from "partials/hero.njk" import thinArrow, gameButton, novelsButton %}
@@ -101,12 +101,12 @@ scripts: ["/home/home.js"]
       <header class="section-heading"><h2>小說</h2><span lang="en">Novels</span></header>
       <div class="work-container">
 {%- for w in works.novels %}
-        <article class="work{% if w.synopsis | isLongSynopsis %} is-long{% endif %}" id="novel-{{ w.id }}" style="--novel-work-color: var(--palette-{{ w.scene.color }})">
+        <article class="work{% if w.synopsis | isLongSynopsis %} work-long{% endif %}" id="novel-{{ w.id }}" style="--novel-work-color: var(--palette-{{ w.scene.color }})">
           {{ novelScene(w) }}
           <div class="novel-info">
             <div class="novel-header">
-              <h3 style="--novel-title-length: {{ w.lines | titleLength }}">{% for line in w.lines %}<span class="novel-title-line{% if line | isLeadLine %} is-lead{% endif %}">{{ line }}</span>{% endfor %}</h3>
-              <p class="novel-genre">{{ w.genre }}</p>
+              <h3 style="--novel-title-length: {{ w.lines | titleLength }}">{% for line in w.lines %}<span class="novel-title-line{% if line | isLeadLine %} novel-title-line-lead{% endif %}">{{ line }}</span>{% endfor %}</h3>
+              <p class="work-kind">{{ w.genre }}</p>
             </div>
             <div class="novel-description">
 {%- for p in w.synopsis %}
@@ -130,9 +130,9 @@ scripts: ["/home/home.js"]
         <article class="work" id="plugin-{{ p.id }}">
           <div class="plugin-info" style="--plugin-title-length: {{ p.title | length }}; --plugin-title-line-length: {{ p.lines | longestLineLength }}">
             <h3 lang="en">{% for line in p.lines %}<span class="plugin-title-line">{{ line }}</span>{% endfor %}</h3>
-            <p class="plugin-kind">{{ p.kind }}</p>
+            <p class="work-kind">{{ p.kind }}</p>
             <p class="plugin-description">{{ p.description }}</p>
-            <dl>{% for row in [["環境", p.host], ["來源", p.source], ["語言", p.language], ["授權", p.license]] %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
+            <dl>{% for row in [["環境", p.host], ["來源", p.source], ["語言", p.language], ["授權", p.license]] %}<dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd>{% endfor %}</dl>
             {{ pluginActions(p, thinArrow("right")) }}
           </div>
           {% if p.details %}{{ pluginDetails(p) }}{% endif %}

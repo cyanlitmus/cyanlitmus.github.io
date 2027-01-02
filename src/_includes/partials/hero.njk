@@ -30,7 +30,7 @@
             <span class="hero-button-face">
               <span class="hero-button-image" aria-hidden="true">
 {%- for w in novels %}
-                <span><img src="/assets/images/novels/{{ w.id }}-340.webp" width="340" height="{{ (340 * w.cover.height / w.cover.width) | round }}" alt="" decoding="async"{% if w.cover.face %} style="--hero-button-image-scale: {{ w.cover.face.zoom }}; --hero-button-image-position-x: {{ w.cover.face.x }}; --hero-button-image-position-y: {{ w.cover.face.y }}"{% endif %}></span>
+                <span><img src="/assets/images/novels/{{ w.id }}-340.webp" width="340" height="{{ (340 * w.cover.height / w.cover.width) | round }}" alt="" decoding="async"></span>
 {%- endfor %}
               </span>
               <span class="hero-button-text">

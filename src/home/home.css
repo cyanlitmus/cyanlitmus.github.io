@@ -2,7 +2,7 @@
    首頁：各段共用
    ---------------------------------------------------------
    展開動畫、區段版面與欄名牌、進場的狀態、開發技能頁入口。
-   首屏在 hero.css，遊戲在 game.css，名冊在 tabs.css，小說在 works.css，插件在 plugins.css，關於在 about.css，聯絡在 contact.css。
+   首屏在 hero.css，遊戲在 game.css，名冊在 tabs.css，小說在 novel.css，插件在 plugins.css，關於在 about.css，聯絡在 contact.css。
    尺寸：手機未滿 720px｜平板 720px 起｜桌機 1280px 起。
    構圖：橫式 (width >= 720px) and (aspect-ratio > 1/1)｜直式 (width < 720px), (aspect-ratio <= 1/1)。兩者互為相反，要一起改。首屏只看寬高比。
    main 是容器：版面寬度用 cqw（扣掉捲軸後的內容寬），不用 vw。
@@ -151,8 +151,49 @@ main {
   }
 }
 
-/* 作品進場，和首屏同一套邏輯：作品名先到，斜線劈下，封面由上往下露出，其他文字由左掃開，前後重疊。
-     is-entering 第一次捲到這一段（完整版，再加上欄名牌和名冊）；is-swapping 從名冊換作品（順序和速度都一樣）
+/* ---------- 作品的種類 ----------
+   小說與插件共用，名稱下面的一行，前面有一塊 5:2 斜邊的標記。預設值寫在這裡，各段只寫自己不同的地方。
+     --work-kind-margin 上下的留白   --work-kind-color 標記的顏色 */
+.work-kind {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin: var(--work-kind-margin, clamp(20px, 3.2svh, 32px) 0 clamp(24px, 4.4svh, 44px));
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+
+.work-kind::before {
+  content: "";
+  width: 22px;
+  height: 12px;
+  background: var(--work-kind-color, var(--color-background-brand));
+  clip-path: polygon(4.8px 0, 100% 0, calc(100% - 4.8px) 100%, 0 100%);
+}
+
+@media (width < 720px) {
+  .work-kind {
+    font-size: var(--font-size-body-small);
+  }
+}
+
+/* 量作品名字寬用的複本（work-titles.js），量完就移除。字級放大，量得比較準。加上 is-live 才蓋得過各段 h3 的字級 */
+[data-tabs].is-live > .work-title-ruler {
+  position: absolute;
+  visibility: hidden;
+  width: max-content;
+  font-size: 100px;
+}
+
+.work-title-ruler > * {
+  width: max-content;
+}
+
+/* 作品進場，和首屏同一套邏輯：作品名先到，封面由上往下露出，其他文字由左掃開，前後重疊。
+     is-entering 第一次捲到這一段（完整版，再加上欄名牌和名冊）；is-swapping 從名冊換作品（順序和速度都一樣）。
+     is-entering 加在段落上，is-swapping 只加在換上的那一部作品上：下面的規則用了 *，加在段落上的話，沒顯示的作品也要重算樣式
      is-waiting 這一段不在畫面中間、或段落裡的這個部分還沒捲到，暫停（entrance.js）。時間都乘上 --animation-duration，寬螢幕移動的距離長，稍慢。
      自己捲到的播得快，方便瀏覽；點連結過來的（is-navigated）播得慢而完整 */
 :is(.is-entering, .is-swapping) {
@@ -182,7 +223,7 @@ main {
 
 @media (prefers-reduced-motion: no-preference) {
   /* 時間表的寫法和首屏相同：每個元件寫 動畫名稱、--animation-delay-ratio 開始、--animation-duration-ratio 長度，
-     兩個比例都乘上 --animation-duration。其餘設定由這一條統一給。各段的時間表在 game.css、works.css、plugins.css、about.css、contact.css */
+     兩個比例都乘上 --animation-duration。其餘設定由這一條統一給。各段的時間表在 game.css、novel.css、plugins.css、about.css、contact.css */
   :is(.is-entering, .is-swapping) *,
   :is(.is-entering, .is-swapping) ::before,
   :is(.is-entering, .is-swapping) ::after {
@@ -273,16 +314,18 @@ main {
   text-decoration: none;
 }
 
+/* 平時往右收起整條的 8%，滑過時推出來。右側超出的部分會被裁掉。百分比以自己的寬計算，所以除以 42 */
 .developer-link::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   right: -10%;
-  width: 34%;
+  width: 42%;
   background: var(--color-background-inverse);
+  translate: calc(100% * 8 / 42);
   transform: skewX(-21.8deg);
-  transition: width var(--duration-moderate) var(--easing-standard);
+  transition: translate var(--duration-moderate) var(--easing-standard);
 }
 
 .developer-link svg {
@@ -321,7 +364,7 @@ main {
 }
 
 .developer-link:is(:hover, :focus-visible)::after {
-  width: 42%;
+  translate: none;
 }
 
 .developer-link:is(:hover, :focus-visible) svg {
@@ -340,7 +383,7 @@ main {
 
   .developer-link::after {
     right: -14%;
-    width: 42%;
+    translate: none;
   }
 
   .developer-link svg {
@@ -348,8 +391,11 @@ main {
     width: 48px;
   }
 
+  /* 只在標點換行，一句超過一行時才從中間斷 */
   .developer-link p {
     max-width: 56vw;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 }
 

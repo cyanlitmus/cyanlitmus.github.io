@@ -21,14 +21,14 @@ scripts: ["/art/art.js"]
 
 {#- 標誌的下載按鈕：檔案由 logo-export.js 產生，沒有 JS 時不顯示 -#}
 {%- macro downloads(variant, colorway) -%}
-<span class="art-downloads is-scripted"><button type="button" data-variant="{{ variant }}" data-colorway="{{ colorway }}">SVG</button><button type="button" data-variant="{{ variant }}" data-colorway="{{ colorway }}" data-png-size="1024">PNG</button></span>
+<span class="art-downloads"><button type="button" data-variant="{{ variant }}" data-colorway="{{ colorway }}">SVG</button><button type="button" data-variant="{{ variant }}" data-colorway="{{ colorway }}" data-png-size="1024">PNG</button></span>
 {%- endmacro -%}
 
 {#- 一項資產。work 是封面對應的作品，folder 是它的圖檔資料夾 -#}
 {%- macro artItem(item, work, folder) -%}
 {%- set image = "/assets/images/" + folder + "/" + work.id + "-" + work.cover.width + ".webp" if work else item.image -%}
       <article class="art-item" id="{{ item.id }}" data-status="{{ item.status }}">
-        <div class="art-preview is-{{ item.id }}">
+        <div class="art-preview art-preview-{{ item.id }}">
 {%- if work and work.adult %}
           <b class="art-adult" lang="en">18+</b>
 {%- elif work %}
@@ -71,7 +71,7 @@ scripts: ["/art/art.js"]
     <div class="container">
       <h1>美術資產集<span lang="en">CLIMUS — ART ASSETS</span></h1>
       <p>網站使用的標誌、主視覺、封面與圖形，以及每一項的由來與用法。色票與元件見<a href="/design/">設計規範</a>，文字的大小見<a href="/design/typography/">字級規範</a>。<br>著作權為柯青 Climus 所有，未經同意不得使用。</p>
-      <div class="art-filter is-scripted" role="group" aria-label="依狀態顯示">
+      <div class="art-filter" role="group" aria-label="依狀態顯示">
 {%- for status in [{ id: "current", zh: "現行" }, { id: "legacy", zh: "舊版" }] %}
 {%- set count = 0 %}{% for chapter in art %}{% for item in chapter.items %}{% if item.status == status.id %}{% set count = count + 1 %}{% endif %}{% endfor %}{% endfor %}
         <button type="button" aria-pressed="false" data-filter="{{ status.id }}">{{ status.zh }} {{ count }}</button>
@@ -157,23 +157,23 @@ scripts: ["/art/art.js"]
           <figcaption><b>主案</b> <span lang="en">Primary</span><p>淺色底的標準用法。</p>{{ downloads("logo", "primary") }}</figcaption>
         </figure>
         <figure class="art-colorway">
-          <div class="art-preview is-graphite"><div class="art-mark">{{ logo() }}</div></div>
+          <div class="art-preview art-preview-graphite"><div class="art-mark">{{ logo() }}</div></div>
           <figcaption><b>石墨底</b> <span lang="en">On graphite</span><p>深色底的標準用法，也用於網站圖示。</p>{{ downloads("logo", "graphite") }}</figcaption>
         </figure>
         <figure class="art-colorway">
-          <div class="art-preview is-indigo"><div class="art-mark">{{ logo() }}</div></div>
+          <div class="art-preview art-preview-indigo"><div class="art-mark">{{ logo() }}</div></div>
           <figcaption><b>群青底</b> <span lang="en">On indigo</span><p>放在群青色版上時使用。</p>{{ downloads("logo", "indigo") }}</figcaption>
         </figure>
         <figure class="art-colorway">
-          <div class="art-preview is-reaction"><div class="art-mark">{{ logo() }}</div></div>
+          <div class="art-preview art-preview-reaction"><div class="art-mark">{{ logo() }}</div></div>
           <figcaption><b>反應</b> <span lang="en">Reaction</span><p>只用於滑鼠移上與按下，不作為靜態標誌。</p>{{ downloads("logo", "reaction") }}</figcaption>
         </figure>
         <figure class="art-colorway">
-          <div class="art-preview is-mono"><div class="art-mark">{{ logo() }}</div></div>
+          <div class="art-preview art-preview-mono"><div class="art-mark">{{ logo() }}</div></div>
           <figcaption><b>單色黑</b> <span lang="en">Mono</span><p>印刷、印章。</p>{{ downloads("logo", "mono") }}</figcaption>
         </figure>
         <figure class="art-colorway">
-          <div class="art-preview is-graphite is-reversed"><div class="art-mark">{{ logo() }}</div></div>
+          <div class="art-preview art-preview-graphite art-preview-reversed"><div class="art-mark">{{ logo() }}</div></div>
           <figcaption><b>反白</b> <span lang="en">Reversed</span><p>深色底的單色印刷。</p>{{ downloads("logo", "reversed") }}</figcaption>
         </figure>
       </div>
@@ -182,7 +182,7 @@ scripts: ["/art/art.js"]
       <div class="art-lockups">
         <div class="art-preview">{{ lockup("horizontal", "CYANLITMUS") }}</div>
         <div class="art-preview">{{ lockup("vertical") }}</div>
-        <div class="art-preview is-indigo">{{ lockup("horizontal", "INDIE GAMES · FICTION") }}</div>
+        <div class="art-preview art-preview-indigo">{{ lockup("horizontal", "INDIE GAMES · FICTION") }}</div>
       </div>
 
       <h3 class="art-subtitle">尺寸測試</h3>

@@ -41,14 +41,15 @@ export const initPigeon = () => {
       top: `${rect.top - 18}px`,
     });
     document.body.appendChild(speech);
-    speech.animate(
-      [
-        { transform: "translateY(6px) scale(.6)", opacity: 0 },
-        { transform: "translateY(-4px) scale(1)", opacity: 1, offset: 0.3 },
-        { transform: "translateY(-18px)", opacity: 0 },
-      ],
-      { duration: 900, easing: "ease-out" },
-    ).onfinish = () => speech.remove();
+    const keyframes = reducedMotionQuery.matches
+      ? [{ opacity: 1 }, { opacity: 1, offset: 0.7 }, { opacity: 0 }]
+      : [
+          { transform: "translateY(6px) scale(.6)", opacity: 0 },
+          { transform: "translateY(-4px) scale(1)", opacity: 1, offset: 0.3 },
+          { transform: "translateY(-18px)", opacity: 0 },
+        ];
+    speech.animate(keyframes, { duration: 900, easing: "ease-out" }).onfinish = () =>
+      speech.remove();
   };
 
   const releasePigeon = async () => {
@@ -77,6 +78,12 @@ export const initPigeon = () => {
       showSpeech(pigeon);
       const x = pigeon.getBoundingClientRect().left;
       animations.forEach((animation) => animation.cancel());
+      // 減少動態：不拍翅膀，直接離開
+      if (reducedMotionQuery.matches) {
+        removePigeon();
+        return;
+      }
+
       pigeon
         .querySelector(".pigeon-wing")
         .animate(
