@@ -1,4 +1,4 @@
-// 首頁的遊戲、小說與插件：作品名縮放、從名冊切換作品、小說進場的先後。樣式在 works.css，名冊的滑動在 tabs.js
+// 首頁的遊戲、小說與插件：作品名縮放、從名冊切換作品、小說進場的先後。樣式在 game.css、novel.css、plugins.css，名冊的滑動在 tabs.js
 import { revealTab } from "./tabs.js";
 
 // ===== 遊戲名稱：預設字級剛好讓 eraTCL 撐滿欄寬，其他名稱依實際長度縮放；中文太長時排成兩行 =====
@@ -34,7 +34,7 @@ const initGameTitles = () => {
 };
 
 // ===== 小說的進場：字行與簡介各自開始，順序每次隨機 =====
-// 時間切成等分再打散，順序隨機、節奏仍然平均。數值是 --animation-delay-ratio（home.css），範圍配合 works.css 的時間表
+// 時間切成等分再打散，順序隨機、節奏仍然平均。數值是 --animation-delay-ratio（home.css），範圍配合 novel.css 的時間表
 const shuffleDelays = (elements, start, end) => {
   const shuffled = [...elements];
   for (let i = shuffled.length - 1; i > 0; i--) {

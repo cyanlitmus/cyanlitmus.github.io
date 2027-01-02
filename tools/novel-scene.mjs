@@ -1,14 +1,14 @@
-// 小說場景的字行：算出每一行在空間裡的位置與文字，建置時寫進頁面。樣式在 src/home/works.css
+// 小說場景的字行：算出每一行在空間裡的位置與文字，建置時寫進頁面。樣式在 src/home/novel.css
 //
 // 距離的單位是封面高的 1/84，原點是封面的中心，x 往右、y 往下，z 往鏡頭。
 
-// 鏡頭：--novel-camera-distance 與 --novel-camera-tilt（works.css）的數值相同，要一起改
+// 鏡頭：--novel-camera-distance 與 --novel-camera-tilt（novel.css）的數值相同，要一起改
 const CAMERA_DISTANCE = 110;
 const CAMERA_TILT = (16 * Math.PI) / 180;
 const TILT_COS = Math.cos(CAMERA_TILT);
 const TILT_SIN = Math.sin(CAMERA_TILT);
 
-// 字級，和 works.css 的 --novel-line-size 相同
+// 字級，和 novel.css 的 --novel-line-size 相同
 const LINE_SIZE = 5.6;
 
 // 一行字寫成 { x, z, top, bottom }。x、top、bottom 是希望在畫面上看到的位置，z 是離鏡頭的距離。
