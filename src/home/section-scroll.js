@@ -38,6 +38,10 @@ export const initSectionScroll = () => {
   // 應該對齊到哪裡。不必修正時傳回目前的位置
   const getTargetY = () => {
     const y = scrollY;
+    // 手指橫向滑動名冊或場景時，頁面沒有移動
+    if (y === restY) {
+      return y;
+    }
     const ranges = getRestRanges();
     if (ranges.some(({ start, end }) => y >= start - TOLERANCE_PX && y <= end + TOLERANCE_PX)) {
       return y;
