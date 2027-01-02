@@ -29,7 +29,7 @@
 
 ## 新增插件
 
-1. 在 `src/_data/plugins.js` 加一筆。陣列的順序就是名冊與檔案夾的順序。還沒有公開的儲存庫時不寫 `url`，畫面不會出現按鈕。
+1. 在 `src/_data/plugins.js` 加一筆。陣列的順序就是名冊與檔案夾的順序。還沒有公開的儲存庫時不寫 `url`，按鈕的位置會改為「未公開原始碼」。
 2. 將畫面截圖裁成 16:10、寬 1280px 以上，存成 `resources/originals/plugins/{id}-cover.png`。
 3. 執行 `npm run cover -- plugins {id}`，產生各種尺寸的圖。灰階由樣式產生，不需另外準備。
 4. 圖像或程式碼是別人的作品時，將來源與授權列於 [NOTICE.md](../NOTICE.md)。

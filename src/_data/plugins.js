@@ -10,7 +10,7 @@
 // kind         種類，標題上方的一行
 // host、language、license、source  資料欄的環境、語言、授權、來源
 // description  一到兩句說明
-// url          儲存庫的網址，可省略。沒有時不顯示按鈕
+// url          儲存庫的網址，可省略。沒有時，按鈕的位置改為「未公開原始碼」
 // imageAlt     圖的替代文字。圖是 16:10 的 assets/images/plugins/{id}-{寬度}.webp，由 npm run cover 產生
 export default [
   {

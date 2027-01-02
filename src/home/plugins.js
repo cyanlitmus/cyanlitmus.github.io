@@ -72,8 +72,28 @@ const initPointer = (scene, { selectFolder, selectNext }) => {
   });
 };
 
+// 名稱撐滿欄寬：量出字寬是字級的幾倍，實際的字級由樣式以欄寬去除，視窗改變時不必重算。
+// 沒顯示的作品量不到，所以放一份看不見的來量。量好之前，樣式以字數估算
+const initTitles = async (section) => {
+  await document.fonts.ready;
+  section.querySelectorAll("h3").forEach((title) => {
+    const ruler = title.cloneNode(true);
+    ruler.className = "plugin-title-ruler";
+    section.append(ruler);
+    const fontSize = parseFloat(getComputedStyle(ruler).fontSize);
+    const widths = [...ruler.children].map((line) => line.getBoundingClientRect().width / fontSize);
+    ruler.remove();
+    title.style.setProperty("--plugin-title-line-width", Math.max(...widths).toFixed(3));
+    title.style.setProperty(
+      "--plugin-title-width",
+      widths.reduce((sum, width) => sum + width, 0).toFixed(3),
+    );
+  });
+};
+
 export const initPlugins = () => {
   const section = document.querySelector(".plugins");
+  initTitles(section);
   const tabItems = [...section.querySelectorAll(".tabs-item")];
   // 只有一份時沒有名冊，也不必翻
   if (tabItems.length) {

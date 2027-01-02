@@ -12,7 +12,7 @@ scripts: ["/home/home.js"]
 {% from "partials/hero.njk" import thinArrow, gameButton, novelsButton %}
 {% from "partials/logo.njk" import logoShapes %}
 {% from "partials/signal-logo.njk" import signalLogo %}
-{% from "partials/plugins.njk" import pluginScene %}
+{% from "partials/plugins.njk" import pluginScene, pluginLink %}
 {% from "partials/works.njk" import gameScene, gameConsole, novelScene, tabs %}
 {%- set tableNovels = works.novels | onTable %}
   <main id="main">
@@ -129,13 +129,11 @@ scripts: ["/home/home.js"]
 {%- for p in plugins %}
         <article class="work" id="plugin-{{ p.id }}">
           <div class="plugin-info" style="--plugin-title-length: {{ p.title | length }}; --plugin-title-line-length: {{ p.lines | longestLineLength }}">
-            <p class="plugin-kind">{{ p.kind }}</p>
             <h3 lang="en">{% for line in p.lines %}<span class="plugin-title-line">{{ line }}</span>{% endfor %}</h3>
+            <p class="plugin-kind"><span>{{ p.kind }}</span><b class="plugin-number" aria-hidden="true">{{ loop.index }}<i></i>{{ plugins | length }}</b></p>
             <p class="plugin-description">{{ p.description }}</p>
             <dl>{% for row in [["環境", p.host], ["語言", p.language], ["授權", p.license], ["來源", p.source]] %}<div><dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd></div>{% endfor %}</dl>
-{%- if p.url %}
-            <a class="plugin-link" href="{{ p.url }}"><span lang="en">GitHub<span class="visually-hidden">：{{ p.title }}</span></span><i>{{ thinArrow("right") }}</i></a>
-{%- endif %}
+            {{ pluginLink(p, thinArrow("right")) }}
           </div>
         </article>
 {%- endfor %}
