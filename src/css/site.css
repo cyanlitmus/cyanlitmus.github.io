@@ -248,7 +248,7 @@ main:not(.container) {
   display: flex;
   align-items: center;
   min-width: 44px;
-  height: 56px;
+  height: calc(var(--nav-height) - 2px);
 }
 
 .nav-title {
@@ -292,7 +292,7 @@ main:not(.container) {
   transition: transform var(--duration-fast) var(--easing-standard);
 }
 
-/* 離開這一頁的連結：黑線隔開，加上箭頭 */
+/* 離開這一頁的連結：加上箭頭。手機另外以黑線隔開，寬螢幕靠右 */
 .nav-menu-page a {
   gap: var(--space-4);
 }
@@ -331,7 +331,7 @@ main:not(.container) {
   }
 
   .nav-menu a {
-    height: 56px;
+    height: calc(var(--nav-height) - 2px);
     padding: 0 var(--space-8);
     font-size: var(--font-size-body-small);
   }
@@ -533,15 +533,21 @@ main:not(.container) {
   }
 
   .nav-logo {
-    gap: var(--space-12);
+    gap: var(--space-8);
   }
 
   .nav-logo .logo {
-    width: 40px;
+    width: 32px;
   }
 
+  .nav-title {
+    font-size: var(--font-size-body);
+  }
+
+  /* 佔滿名字到圖示之間：段落從左邊排起，離開這一頁的連結推到右邊 */
   .nav-menu {
-    margin-left: auto;
+    flex: 1;
+    margin-left: clamp(var(--space-12), 2.4vw, var(--space-40));
   }
 
   .nav-menu ul {
@@ -581,19 +587,7 @@ main:not(.container) {
   }
 
   .nav-menu-page {
-    position: relative;
-    margin-left: var(--space-8);
-    padding-left: var(--space-8);
-  }
-
-  .nav-menu-page::before {
-    content: "";
-    position: absolute;
-    left: 0;
-    top: 30%;
-    bottom: 30%;
-    width: 2px;
-    background: var(--color-border-strong);
+    margin-left: auto;
   }
 
   .nav .repository-links {
