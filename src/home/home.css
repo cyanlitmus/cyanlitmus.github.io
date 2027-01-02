@@ -351,8 +351,11 @@ main {
     width: 48px;
   }
 
+  /* 只在標點換行，一句超過一行時才從中間斷 */
   .developer-link p {
     max-width: 56vw;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 }
 

@@ -51,6 +51,12 @@
   font-weight: 900;
 }
 
+/* 聯絡的電波會往上飛進這一段，文字要在它上面（contact.css 的 .signal-wave） */
+.about :is(.about-title, .about-description, dl > div) {
+  position: relative;
+  z-index: 1;
+}
+
 /* 稱號：斜切字磚，一次選一個。說明疊在同一格，先保留最長那則的高度 */
 .badge-list {
   display: flex;
@@ -266,10 +272,7 @@
 
   /* 短文只在標點換行，不會把詞拆開；一句超過一行時才從中間斷 */
   .about-description,
-  .badge-description p,
-  .game-content > p,
-  .contact-description,
-  .developer-link p {
+  .badge-description p {
     word-break: keep-all;
     overflow-wrap: anywhere;
   }

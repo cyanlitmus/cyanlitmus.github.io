@@ -522,7 +522,6 @@
   .novel :is(.is-entering .is-active, .is-swapping) .work-image            { --animation-delay-ratio: .7;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
   .novel :is(.is-entering .is-active, .is-swapping) .novel-line.is-blurred { --animation-delay-ratio: .9;  --animation-duration-ratio: .7; animation-name: novel-blurred-enter; overflow-y: visible; }
   .novel :is(.is-entering .is-active, .is-swapping) .novel-line.is-blurred::before { animation-name: none; }
-  .is-entering .tabs                                                       { --animation-delay-ratio: 1.1; --animation-duration-ratio: .5; animation-name: wipe-right; }
 }
 
 /* 由上往下寫出來：字行是往下滑的窗口，裡面的字反向移動，看起來停在原位。

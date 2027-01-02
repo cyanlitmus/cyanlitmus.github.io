@@ -675,8 +675,11 @@
     padding-top: clamp(8px, 5svh - 25px, 12px);
   }
 
+  /* 只在標點換行，一句超過一行時才從中間斷 */
   .game-content > p {
     margin-top: clamp(4px, 5svh - 29px, 8px);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   .game h3[lang="en"] {

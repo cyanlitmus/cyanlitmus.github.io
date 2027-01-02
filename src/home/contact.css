@@ -284,7 +284,7 @@
   position: absolute;
 }
 
-/* 電波：在文字下面，往上可以飛出聯絡區，所以「關於」的文字也要在它上面 */
+/* 電波：在文字下面，往上可以飛出聯絡區，所以「關於」的文字也要在它上面（about.css） */
 .signal-wave {
   position: absolute;
   z-index: -1;
@@ -298,11 +298,6 @@
   position: absolute;
   left: 0;
   top: 0;
-}
-
-.about :is(.about-title, .about-description, dl > div) {
-  position: relative;
-  z-index: 1;
 }
 
 @media (width < 720px) {
@@ -338,6 +333,10 @@
     padding-bottom: calc(
       29 * var(--signal-logo-scale) + clamp(8px, 9svh - 50px, 40px)
     ); /* 充能的訊號弧會長到這裡 */
+
+    /* 只在標點換行，一句超過一行時才從中間斷 */
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   /* 整個標誌放進畫面，再依螢幕高度收小。C 的左緣對齊內文，天線的上方和右邊留空間給電波 */
