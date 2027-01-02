@@ -701,15 +701,15 @@
 
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
-  .game:is(.is-entering, .is-swapping) .is-active h3                                { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: rise; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-horizon                     { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: grow-x; transform-origin: left; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-door.is-left                { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: game-door-open; }
-  .game:is(.is-entering, .is-swapping) .is-active :is(.game-figure, .game-cover)    { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
-  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(1) { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(2) { --animation-delay-ratio: .73; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-tagline > span:nth-child(3) { --animation-delay-ratio: .81; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-content                     { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
-  .game:is(.is-entering, .is-swapping) .is-active .game-console                     { --animation-delay-ratio: 1;   --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .game :is(.is-entering .is-active, .is-swapping) h3                                { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: rise; }
+  .game :is(.is-entering .is-active, .is-swapping) .game-horizon                     { --animation-delay-ratio: .1;  --animation-duration-ratio: .5; animation-name: grow-x; transform-origin: left; }
+  .game :is(.is-entering .is-active, .is-swapping) .game-door.is-left                { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: game-door-open; }
+  .game :is(.is-entering .is-active, .is-swapping) :is(.game-figure, .game-cover)    { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
+  .game :is(.is-entering .is-active, .is-swapping) .game-tagline > span:nth-child(1) { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game :is(.is-entering .is-active, .is-swapping) .game-tagline > span:nth-child(2) { --animation-delay-ratio: .73; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game :is(.is-entering .is-active, .is-swapping) .game-tagline > span:nth-child(3) { --animation-delay-ratio: .81; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .game :is(.is-entering .is-active, .is-swapping) .game-content                     { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .game :is(.is-entering .is-active, .is-swapping) .game-console                     { --animation-delay-ratio: 1;   --animation-duration-ratio: .5; animation-name: wipe-right; }
 }
 
 @media (prefers-reduced-motion: reduce) {

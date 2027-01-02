@@ -524,18 +524,18 @@
    字行與簡介每一行的開始時間由 works.js 隨機決定 */
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-title-line      { --animation-delay-ratio: .05; --animation-duration-ratio: .5; animation-name: wipe-right; }
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-title-line:nth-child(2) { --animation-delay-ratio: .17; }
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-title-line:nth-child(n + 3) { --animation-delay-ratio: .29; }
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-line            { --animation-duration-ratio: .65; animation-name: novel-line-enter; overflow-y: clip; }
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-line::before    { display: block; animation-name: novel-line-text-enter; }
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-genre           { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-description span { --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-line.is-quote   { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; }
-  .novel:is(.is-entering, .is-swapping) .is-active .work-image            { --animation-delay-ratio: .7;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-line.is-blurred { --animation-delay-ratio: .9;  --animation-duration-ratio: .7; animation-name: novel-blurred-enter; overflow-y: visible; }
-  .novel:is(.is-entering, .is-swapping) .is-active .novel-line.is-blurred::before { animation-name: none; }
-  .is-entering .tabs                                                      { --animation-delay-ratio: 1.1; --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-title-line      { --animation-delay-ratio: .05; --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-title-line:nth-child(2) { --animation-delay-ratio: .17; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-title-line:nth-child(n + 3) { --animation-delay-ratio: .29; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-line            { --animation-duration-ratio: .65; animation-name: novel-line-enter; overflow-y: clip; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-line::before    { display: block; animation-name: novel-line-text-enter; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-genre           { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-description span { --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-line.is-quote   { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; }
+  .novel :is(.is-entering .is-active, .is-swapping) .work-image            { --animation-delay-ratio: .7;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-line.is-blurred { --animation-delay-ratio: .9;  --animation-duration-ratio: .7; animation-name: novel-blurred-enter; overflow-y: visible; }
+  .novel :is(.is-entering .is-active, .is-swapping) .novel-line.is-blurred::before { animation-name: none; }
+  .is-entering .tabs                                                       { --animation-delay-ratio: 1.1; --animation-duration-ratio: .5; animation-name: wipe-right; }
 }
 
 /* 由上往下寫出來：字行是往下滑的窗口，裡面的字反向移動，看起來停在原位。

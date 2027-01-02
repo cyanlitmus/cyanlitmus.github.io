@@ -1342,16 +1342,16 @@
 
 /* prettier-ignore */
 @media (prefers-reduced-motion: no-preference) {
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-title-line                     { --animation-delay-ratio: .05; --animation-duration-ratio: .5; animation-name: wipe-right; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-title-line + .plugin-title-line { --animation-delay-ratio: .17; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-kind                           { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .plugins.is-entering .plugin-folder.is-previous                                           { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-folder-fall; }
-  .plugins.is-entering .plugin-shadow.is-previous                                           { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-shadow-fall; }
-  .plugins.is-entering .plugin-folder.is-selected .plugin-print                             { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-description                    { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-info dl                        { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-link:not(:focus-visible)        { --animation-delay-ratio: 1;   --animation-duration-ratio: .5; animation-name: plugin-link-wipe; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-toggle:not(:focus-visible) { --animation-delay-ratio: 1.15; --animation-duration-ratio: .4; animation-name: wipe-right; }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-cat-ears                       { --animation-delay-ratio: 1.45; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
-  .plugins:is(.is-entering, .is-swapping) .is-active .plugin-cat-tail                       { --animation-delay-ratio: 1.55; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-title-line                     { --animation-delay-ratio: .05; --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-title-line + .plugin-title-line { --animation-delay-ratio: .17; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-kind                           { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins.is-entering .plugin-folder.is-previous                                            { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-folder-fall; }
+  .plugins.is-entering .plugin-shadow.is-previous                                            { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-shadow-fall; }
+  .plugins.is-entering .plugin-folder.is-selected .plugin-print                              { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-description                    { --animation-delay-ratio: .65; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-info dl                        { --animation-delay-ratio: .9;  --animation-duration-ratio: .5; animation-name: wipe-right; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-link:not(:focus-visible)        { --animation-delay-ratio: 1;   --animation-duration-ratio: .5; animation-name: plugin-link-wipe; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-toggle:not(:focus-visible) { --animation-delay-ratio: 1.15; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-cat-ears                       { --animation-delay-ratio: 1.45; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
+  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-cat-tail                       { --animation-delay-ratio: 1.55; --animation-duration-ratio: .35; animation-name: plugin-cat-rise; animation-timing-function: var(--easing-decelerate); }
 }
