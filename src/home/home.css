@@ -73,16 +73,20 @@ main {
 }
 
 /* ---------- 各段共用 ----------
-   每一段至少佔滿一屏（--section-min-height），下一段不會露出來。區段名是左上角的黑色欄名牌，右緣是 5:2 斜邊 */
+   每一段至少佔滿一屏，下一段不會露出來。區段名是左上角的黑色欄名牌，右緣是 5:2 斜邊。
+   手機的網址列收起後畫面變高，一屏（svh）就填不滿，所以段落用收起時的高度（lvh）。
+     --section-height 段落的高度   --section-bottom-offset 比一屏多出的高度，靠底的內容讓開這一段，網址列展開時才不會被切掉 */
 .game,
 .novel,
 .plugins,
 .about,
 .contact {
+  --section-height: max(var(--section-min-height), 100lvh - var(--nav-height));
+  --section-bottom-offset: calc(var(--section-height) - var(--section-min-height));
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: var(--section-min-height);
+  min-height: var(--section-height);
   overflow: clip;
 }
 

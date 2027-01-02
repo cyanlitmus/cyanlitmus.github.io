@@ -307,7 +307,7 @@
 
 @media (width < 720px) {
   .contact-email {
-    margin: var(--space-32) var(--page-padding-inline) 0;
+    margin: clamp(14px, 10svh - 48px, 32px) var(--page-padding-inline) 0;
     padding-bottom: var(--space-8);
     font-size: calc((100cqw - 2 * var(--page-padding-inline)) * 0.1296);
     line-height: 1;
@@ -334,21 +334,23 @@
 
   .contact-description {
     order: 1;
-    margin: var(--space-20) var(--page-padding-inline) 0;
-    padding-bottom: calc(29 * var(--signal-logo-scale) + 40px); /* 充能的訊號弧會長到這裡 */
+    margin: clamp(10px, 7svh - 36px, 20px) var(--page-padding-inline) 0;
+    padding-bottom: calc(
+      29 * var(--signal-logo-scale) + clamp(8px, 9svh - 50px, 40px)
+    ); /* 充能的訊號弧會長到這裡 */
   }
 
   /* 整個標誌放進畫面，再依螢幕高度收小。C 的左緣對齊內文，天線的上方和右邊留空間給電波 */
   .contact {
     --signal-logo-scale: min(
       (100cqw - 2 * var(--page-padding-inline)) / 360,
-      max(0.82px, 40svh / 372)
+      max(0.66px, min(40svh, 50svh - 70px) / 372)
     );
   }
 
   .signal {
     order: 2;
-    margin: auto 0 var(--space-32)
+    margin: auto 0 calc(clamp(12px, 10svh - 54px, 32px) + var(--section-bottom-offset))
       calc(var(--page-padding-inline) - 48.5 * var(--signal-logo-scale));
   }
 
@@ -362,7 +364,7 @@
 @media (width >= 720px) {
   .contact {
     --contact-min-height: calc(
-      var(--section-min-height) - var(--contact-bottom-offset, 272px)
+      var(--section-height) - var(--contact-bottom-offset, 272px)
     ); /* 這一段的最小高度。--contact-bottom-offset 是下面的色帶加頁尾，由 contact.js 量 */
     --signal-margin-bottom: clamp(20px, 4svh, 44px); /* 標誌到底的距離 */
     --signal-margin-top: 10px; /* 訊號弧上方至少留的距離 */
@@ -423,7 +425,7 @@
             (100cqw - 2 * var(--page-padding-inline)) * 0.14 - 178px
         ) /
         401,
-      min(1.12px, 0.128cqw)
+      min(1.6px, 0.128cqw)
     );
     grid-template-areas: "plate plate" "mail mail" "acts acts" "note toy";
     grid-template-rows: auto auto auto 1fr;
@@ -481,6 +483,22 @@
     .contact-description {
       padding-top: var(--space-20);
     }
+  }
+}
+
+/* 矮螢幕：自己一屏，色帶與頁尾接在下面 */
+@media (width >= 720px) and (height <= 600px) {
+  .contact {
+    --contact-min-height: var(--section-height);
+  }
+}
+
+/* 橫放的手機：內文和直放時一樣大 */
+@media (720px <= width < 1280px) and (height <= 480px) {
+  .contact .contact-description {
+    padding-top: var(--space-12);
+    font-size: 13px;
+    line-height: 1.6;
   }
 }
 

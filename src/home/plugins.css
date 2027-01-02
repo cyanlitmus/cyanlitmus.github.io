@@ -6,16 +6,12 @@
    狀態（is-selected 等）與先後（--plugin-folder-order）由 plugin-folders.js 決定，翻頁在 plugins.js，名冊在 tabs.css
    ========================================================= */
 
-/* 段落用網址列收起時的高度（lvh），下一段才不會露出來。
-     --plugins-min-height 段落的高度   --plugins-bottom-offset 比一屏多出的高度，名冊讓開這一段
-     --plugin-info-width 資料欄的寬，說明、資料、按鈕與名冊的軸線都同寬
+/*   --plugin-info-width 資料欄的寬，說明、資料、按鈕與名冊的軸線都同寬
      --plugin-title-size 名稱的字級   --plugin-kind-margin 種類上下的留白，都和小說相同
      --plugin-details-width 詳細資訊的欄寬   --plugin-details-gap 它與資料欄的間距
      --plugin-paper-duration 紙推開的時間，詳細資訊與房間跟著它
      --plugin-link-height 按鈕的高度，外面的留白也要用，所以寫在段落上 */
 .plugins {
-  --plugins-min-height: max(var(--section-min-height), 100lvh - var(--nav-height));
-  --plugins-bottom-offset: calc(var(--plugins-min-height) - var(--section-min-height));
   --plugin-info-width: clamp(300px, 31cqw, 620px);
   --plugin-info-gap: clamp(10px, 2.1svh, 24px);
   --plugin-title-size: min(4.2cqw, 7.8svh, 74px);
@@ -25,7 +21,6 @@
   --plugin-paper-duration: 0.6s;
   --plugin-link-height: clamp(44px, 6svh, 58px);
   --tabs-item-height: clamp(40px, 5.6svh, 60px);
-  min-height: var(--plugins-min-height);
 }
 
 /* ---------- 場景 ----------
@@ -36,7 +31,7 @@
   position: absolute;
   inset: 0;
   bottom: auto;
-  height: var(--plugins-min-height);
+  height: var(--section-height);
   overflow: clip;
   background: var(--palette-gray-30);
   touch-action: pan-y;
@@ -428,9 +423,9 @@
 .plugins .work {
   display: grid;
   align-content: center;
-  min-height: var(--plugins-min-height);
+  min-height: var(--section-height);
   padding: calc(var(--section-heading-height) + var(--space-12)) var(--page-padding-inline)
-    calc(var(--tabs-height) + var(--space-48) + var(--plugins-bottom-offset));
+    calc(var(--tabs-height) + var(--space-48) + var(--section-bottom-offset));
 }
 
 .plugins.is-live .work {
@@ -446,7 +441,7 @@
    斜邊每往下 1，往左 0.4，所以 28% 與 64% 的位置要扣掉高度的 0.112 與 0.256 */
 .plugin-paper {
   --plugin-paper-right: calc(
-    var(--page-padding-inline) + var(--plugin-info-width) + 7.5cqw + var(--plugins-min-height) * 0.2
+    var(--page-padding-inline) + var(--plugin-info-width) + 7.5cqw + var(--section-height) * 0.2
   );
   --plugin-paper-notch: clamp(18px, 2.2cqw, 40px);
   --plugin-paper-step: 46px;
@@ -460,20 +455,16 @@
   clip-path: polygon(
     0 0,
     var(--plugin-paper-right) 0,
-    calc(var(--plugin-paper-right) - var(--plugins-min-height) * 0.112) 28%,
+    calc(var(--plugin-paper-right) - var(--section-height) * 0.112) 28%,
     calc(
-        var(--plugin-paper-right) - var(--plugins-min-height) * 0.112 - var(--plugin-paper-step) *
-          0.4 - var(--plugin-paper-notch)
+        var(--plugin-paper-right) - var(--section-height) * 0.112 - var(--plugin-paper-step) * 0.4 -
+          var(--plugin-paper-notch)
       )
       calc(28% + var(--plugin-paper-step)),
-    calc(var(--plugin-paper-right) - var(--plugins-min-height) * 0.256 - var(--plugin-paper-notch))
-      64%,
-    calc(
-        var(--plugin-paper-right) - var(--plugins-min-height) * 0.256 - var(--plugin-paper-step) *
-          0.4
-      )
+    calc(var(--plugin-paper-right) - var(--section-height) * 0.256 - var(--plugin-paper-notch)) 64%,
+    calc(var(--plugin-paper-right) - var(--section-height) * 0.256 - var(--plugin-paper-step) * 0.4)
       calc(64% + var(--plugin-paper-step)),
-    calc(var(--plugin-paper-right) - var(--plugins-min-height) * 0.4) 100%,
+    calc(var(--plugin-paper-right) - var(--section-height) * 0.4) 100%,
     0 100%
   );
 }
@@ -955,7 +946,7 @@
 .plugins.is-expanded .plugin-paper {
   --plugin-paper-right: calc(
     var(--page-padding-inline) + var(--plugin-info-width) + var(--plugin-details-gap) * 1.6 +
-      var(--plugin-details-width) + var(--plugins-min-height) * 0.4
+      var(--plugin-details-width) + var(--section-height) * 0.4
   );
 }
 
@@ -1000,23 +991,54 @@
 .plugins.is-live .tabs {
   position: absolute;
   left: calc(var(--page-padding-inline) - var(--tabs-focus-width));
-  bottom: calc(var(--space-32) + var(--plugins-bottom-offset));
+  bottom: calc(var(--space-32) + var(--section-bottom-offset));
   width: calc(var(--plugin-info-width) + 2 * var(--tabs-focus-width));
   max-width: none;
   margin: 0;
 }
 
-/* 矮螢幕：縮減留白，段落也可以比其他段矮，800×600 才放得進一屏 */
+/* 矮螢幕：縮減留白 */
 @media (width >= 720px) and (height <= 720px) and (aspect-ratio > 1/1) {
   .plugins {
-    --section-min-height: max(520px, 100svh - var(--nav-height));
     --plugin-info-gap: 9px;
     --plugin-kind-margin: 10px 0 12px;
     --tabs-item-height: 36px;
   }
 
   .plugins .work {
-    padding-bottom: calc(var(--tabs-height) + var(--space-40) + var(--plugins-bottom-offset));
+    padding-bottom: calc(var(--tabs-height) + var(--space-40) + var(--section-bottom-offset));
+  }
+}
+
+/* 橫放的手機：名冊貼近底邊 */
+@media (width >= 720px) and (height <= 480px) and (aspect-ratio > 1/1) {
+  .plugins {
+    --plugin-info-gap: 6px;
+    --plugin-kind-margin: 2px 0 4px;
+    --tabs-item-height: 28px;
+  }
+
+  .plugin-description {
+    min-height: 40px;
+    font-size: 13px;
+    line-height: 20px;
+  }
+
+  .plugin-info dt {
+    line-height: 16px;
+  }
+
+  .plugin-info dd {
+    line-height: 18px;
+  }
+
+  .plugins .work {
+    padding-top: calc(var(--section-heading-height) + var(--space-4));
+    padding-bottom: calc(var(--tabs-height) + var(--space-12) + var(--section-bottom-offset));
+  }
+
+  .plugins.is-live .tabs {
+    bottom: calc(var(--space-8) + var(--section-bottom-offset));
   }
 }
 
@@ -1123,7 +1145,7 @@
     align-content: normal;
     min-height: 0;
     padding: var(--space-4) var(--page-padding-inline)
-      calc(var(--space-24) + var(--plugins-bottom-offset));
+      calc(var(--space-24) + var(--section-bottom-offset));
   }
 
   /* 詳細資訊在按鈕下方往下展開 */
@@ -1202,11 +1224,35 @@
   }
 }
 
-/* 手機：種類與說明放大，左側的紙窄 */
+/* 手機：種類與說明放大，左側的紙窄。矮的手機縮減留白，用 svh 連續縮放，網址列伸縮時才不會跳動 */
 @media (width < 720px) {
   .plugins {
     --plugin-fact-width: 68px;
-    --plugin-fact-gap: 1.3svh;
+    --plugin-fact-gap: clamp(5px, 5svh - 23px, 1.3svh);
+    --plugin-info-gap: clamp(8px, 8svh - 45px, 14px);
+    --plugin-paper-turn: clamp(38px, 80svh - 496px, 13.5svh);
+    --plugin-kind-margin: clamp(6px, 8svh - 47px, 12px) 0 clamp(8px, 10svh - 58px, 16px);
+    --plugin-tabs-margin: clamp(8px, 5svh - 25px, 12px);
+    --tabs-item-height: clamp(32px, 12svh - 48px, min(5.6svh, 64px));
+  }
+
+  /* 場景至少放得下欄名牌與四項資料 */
+  .plugin-scene {
+    min-height: clamp(232px, min(36svh, 45svh - 67px), 600px);
+  }
+
+  /* 場景矮，檔案夾縮小，右緣才不會裁掉太多 */
+  .plugin-camera {
+    --plugin-unit: min(1.38cqw, 1.9cqh, 0.65cqw + 0.383svh);
+  }
+
+  .plugins.is-live .plugin-info dt {
+    line-height: clamp(14px, 3svh - 6px, 16px);
+  }
+
+  .plugins.is-live .plugin-info dd {
+    font-size: clamp(14px, 3svh - 6px, 16px);
+    line-height: clamp(18px, 5svh - 15px, 22px);
   }
 
   .plugin-kind {
@@ -1216,37 +1262,6 @@
   .plugin-description {
     font-size: min(var(--font-size-body-large), 4.1cqw);
     line-height: 1.6;
-  }
-}
-
-/* 矮的手機：縮減留白 */
-@media (width < 720px) and (height <= 720px) {
-  .plugins {
-    --plugin-info-gap: 8px;
-    --plugin-paper-turn: 38px;
-    --plugin-fact-gap: clamp(5px, 5svh - 23px, 11px);
-    --plugin-kind-margin: 6px 0 8px;
-    --plugin-tabs-margin: 8px;
-    --tabs-item-height: 32px;
-  }
-
-  /* 場景至少放得下欄名牌與四項資料 */
-  .plugin-scene {
-    min-height: 232px;
-  }
-
-  /* 場景矮，檔案夾縮小，右緣才不會裁掉太多 */
-  .plugin-camera {
-    --plugin-unit: min(1.3cqw, 1.9cqh);
-  }
-
-  .plugins.is-live .plugin-info dt {
-    line-height: 14px;
-  }
-
-  .plugins.is-live .plugin-info dd {
-    font-size: 14px;
-    line-height: 18px;
   }
 }
 
