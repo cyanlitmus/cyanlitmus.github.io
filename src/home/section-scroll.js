@@ -1,13 +1,13 @@
-// 首頁的捲動：停下來時，沿著捲動的方向移到完整的段落
+// 首頁的捲動：停下來時離段落的邊緣很近，就對齊它
 import { reducedMotionQuery } from "../js/runtime.js";
 
-// 捲動本身交給瀏覽器，這裡只補上停下來之後剩的距離。
+// 捲動本身交給瀏覽器，這裡只修正停下來之後的一小段誤差，離得遠就停在原處。
 // 不用 CSS scroll snap：滾輪一次只移動一小段，會一直被吸回原位。
 // 只處理滾輪、觸控與鍵盤。拖捲軸、頁內連結、搜尋與 Tab 移動焦點都停在原處
 export const initSectionScroll = () => {
   const REST_MS = 140; // 這麼久沒有動靜，才算停下來
-  const REDUCED_MOTION_REST_MS = 500; // 減少動態時是直接跳過去，等久一點，慢慢滾才不會連跳好幾段
-  const OVERSHOOT_RATIO = 0.3; // 剛經過的段落，超過不到畫面高的這個比例就退回去，不再往下一段
+  // 最多修正畫面高的這個比例。滾輪一格約 100px，經過邊緣時一定會停在 50px 以內，所以這個範圍足夠對齊
+  const MAX_DISTANCE_RATIO = 0.08;
   const TOLERANCE_PX = 2; // 段落的位置不一定是整數
   const SCROLL_KEYS = [" ", "PageUp", "PageDown", "ArrowUp", "ArrowDown"];
 
@@ -18,9 +18,7 @@ export const initSectionScroll = () => {
   let restTimer = 0;
   let isUserScroll = false;
   let isTouching = false;
-  let isScrollingDown = true;
-  let previousY = scrollY;
-  let restY = scrollY; // 上一次停好的位置
+  let restY = scrollY; // 這次捲動從哪裡開始
 
   // 每一段可以停的範圍。剛好一屏的段落只有一個位置；比畫面高的，從上緣到下緣對齊畫面都可以停
   const getRestRanges = () => {
@@ -37,24 +35,23 @@ export const initSectionScroll = () => {
     return [...ranges, { start: maxY, end: maxY }]; // 最後是頁尾
   };
 
-  // 應該移到哪裡。已經停在段落上就不動
+  // 應該對齊到哪裡。不必修正時傳回目前的位置
   const getTargetY = () => {
     const y = scrollY;
     const ranges = getRestRanges();
-    const nextIndex = ranges.findIndex(({ end }) => y <= end + TOLERANCE_PX);
-    const next = ranges[nextIndex];
-    if (!next || y >= next.start - TOLERANCE_PX) {
+    if (ranges.some(({ start, end }) => y >= start - TOLERANCE_PX && y <= end + TOLERANCE_PX)) {
       return y;
     }
 
-    const previousEnd = ranges[nextIndex - 1].end;
-    const overshoot = innerHeight * OVERSHOOT_RATIO;
-    if (isScrollingDown) {
-      const hasPassedPrevious = restY < previousEnd - TOLERANCE_PX;
-      return hasPassedPrevious && y - previousEnd < overshoot ? previousEnd : next.start;
-    }
-    const hasPassedNext = restY > next.start + TOLERANCE_PX;
-    return hasPassedNext && next.start - y < overshoot ? next.start : previousEnd;
+    // 只看這次捲動正要到達、或剛經過的邊緣。出發的那一段不算，小步離開時才不會被拉回去
+    const isAhead = (edge) =>
+      y > restY ? edge > restY + TOLERANCE_PX : edge < restY - TOLERANCE_PX;
+    const maxDistance = innerHeight * MAX_DISTANCE_RATIO;
+    const [nearestEdge] = ranges
+      .flatMap(({ start, end }) => [start, end])
+      .filter((edge) => isAhead(edge) && Math.abs(edge - y) <= maxDistance)
+      .sort((first, second) => Math.abs(first - y) - Math.abs(second - y));
+    return nearestEdge ?? y;
   };
 
   const settle = () => {
@@ -72,16 +69,12 @@ export const initSectionScroll = () => {
 
   const waitForRest = () => {
     clearTimeout(restTimer);
-    restTimer = setTimeout(settle, reducedMotionQuery.matches ? REDUCED_MOTION_REST_MS : REST_MS);
+    restTimer = setTimeout(settle, REST_MS);
   };
 
   addEventListener(
     "scroll",
     () => {
-      if (scrollY !== previousY) {
-        isScrollingDown = scrollY > previousY;
-      }
-      previousY = scrollY;
       if (isUserScroll) {
         waitForRest();
       } else {
