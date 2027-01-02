@@ -1,4 +1,5 @@
 // 首頁的遊戲、小說與插件：作品名縮放、從名冊切換作品、小說進場的先後。樣式在 game.css、novel.css、plugins.css，名冊的滑動在 tabs.js
+import { loadImages, waitForImages } from "./images.js";
 import { revealTab } from "./tabs.js";
 
 // ===== 遊戲名稱：預設字級剛好讓 eraTCL 撐滿欄寬，其他名稱依實際長度縮放；中文太長時排成兩行 =====
@@ -90,17 +91,7 @@ export const initWorks = () => {
 
     // 封面預載：沒顯示的作品原本不會載入，第一次切換時圖還沒到，動畫會播在空白上。
     // 在頁面載入完、瀏覽器閒下來時才抓並先解碼，避免和捲動搶資源。訪客開了「省數據」就不預載
-    const coverImages = tabPanels.map((tabPanel) => [
-      ...tabPanel.querySelectorAll(".work-image img, .game-scene img"),
-    ]);
-
-    const loadImages = (images) =>
-      Promise.all(
-        images.map((image) => {
-          image.loading = "eager";
-          return image.decode().catch(() => {});
-        }),
-      );
+    const coverImages = tabPanels.map((tabPanel) => [...tabPanel.querySelectorAll("img")]);
 
     const requestIdle = window.requestIdleCallback || ((callback) => setTimeout(callback, 1500));
     if (!(navigator.connection && navigator.connection.saveData)) {
@@ -121,12 +112,8 @@ export const initWorks = () => {
       }
       revealTab(tabItems[i], { isInstant });
       const requestId = ++latestRequestId;
-      // 圖最多等 0.7 秒
       if (!isInstant) {
-        await Promise.race([
-          loadImages(coverImages[i]),
-          new Promise((resolve) => setTimeout(resolve, 700)),
-        ]);
+        await waitForImages(coverImages[i]);
       }
       // 等待中又切到別部：以最後一次為準
       if (requestId !== latestRequestId) {

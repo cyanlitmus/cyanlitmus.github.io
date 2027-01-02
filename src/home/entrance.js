@@ -1,5 +1,6 @@
 // 首頁各段的進場動畫。等級數字也在這裡，和「關於」的進場共用時間
 import { reducedMotionQuery } from "../js/runtime.js";
+import { waitForImages } from "./images.js";
 import { createMenuGuide } from "./menu-guide.js";
 
 // 關於的等級從 1 數到 Lv. 後面的數字。慢、快、慢：開頭和最後幾級看得清楚，中間連跳。
@@ -45,7 +46,7 @@ const createCounter = (element, clock) => {
 const enterOnScroll = (section, onComplete) => {
   const coverImages = [
     ...section.querySelectorAll(
-      ".is-active .work-image img, .is-active .game-scene img, .plugin-folder:is(.is-selected, .is-previous) img",
+      ".work.is-active img, .plugin-folder:is(.is-selected, .is-previous) img",
     ),
   ];
   const levelElement = section.querySelector(".about-title b"); // 只有「關於」有
@@ -167,25 +168,14 @@ const enterOnScroll = (section, onComplete) => {
     { rootMargin: "-25% 0px" },
   );
 
-  // 封面是延遲載入，而且一開始被裁切藏住，瀏覽器可能不會去抓。快捲到時主動載入，載好（或等滿 0.8 秒）才開演
+  // 封面是延遲載入，而且一開始被裁切藏住，瀏覽器可能不會去抓。快捲到時主動載入，載好才開演
   const preloadObserver = new IntersectionObserver(
     async (entries) => {
       if (!entries.at(-1).isIntersecting) {
         return;
       }
       preloadObserver.disconnect();
-      if (coverImages.length) {
-        await Promise.race([
-          Promise.all(
-            coverImages.map((image) => {
-              image.loading = "eager";
-              return image.decode().catch(() => {});
-            }),
-          ),
-          new Promise((resolve) => setTimeout(resolve, 800)),
-        ]);
-      }
-
+      await waitForImages(coverImages);
       isReady = true;
       updatePlayback();
     },
