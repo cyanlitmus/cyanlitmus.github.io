@@ -140,7 +140,10 @@ export const initWorks = () => {
       // 插件的檔案夾跟著翻頁（plugins.js）
       section.dispatchEvent(new CustomEvent("tabchange", { detail: { index: i } }));
 
-      fitTitleFontSizes();
+      // 量寬度會讓瀏覽器立刻重新排版，所以只有切換遊戲時才量
+      if (section.classList.contains("game")) {
+        fitTitleFontSizes();
+      }
       if (isInstant) {
         return;
       }
