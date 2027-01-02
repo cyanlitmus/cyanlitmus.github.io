@@ -72,7 +72,7 @@ const initPointer = (scene, { selectFolder, selectNext }) => {
   });
 };
 
-// 名稱撐滿欄寬：量出字寬是字級的幾倍，實際的字級由樣式以欄寬去除，視窗改變時不必重算。
+// 名稱放不下時縮小：量出字寬是字級的幾倍，實際的字級由樣式以欄寬去除，視窗改變時不必重算。
 // 沒顯示的作品量不到，所以放一份看不見的來量。量好之前，樣式以字數估算
 const initTitles = async (section) => {
   await document.fonts.ready;
@@ -99,14 +99,12 @@ const initDetails = (section) => {
   const isExpanded = () => section.classList.contains("is-expanded");
   let viewportWidth = innerWidth;
 
-  // 直式的場景填滿剩下的高度。先量出沒有展開時的高度並固定，展開時才不會縮放
+  // 直式的場景填滿剩下的高度。先量出收起時的高度並固定，展開時才不會縮放。
+  // 每一份疊在同一格，收起時的高度都相同，所以換到另一份時不必重量
   const fixSceneHeight = () => {
-    const details = getDetails();
-    details.style.display = "none";
+    section.classList.remove("is-expanded");
     scene.style.removeProperty("--plugin-scene-height");
     const { height } = scene.getBoundingClientRect();
-    details.style.display = "";
-    void details.offsetWidth; // 先讓瀏覽器套用，接著的展開才有過程
     scene.style.setProperty("--plugin-scene-height", `${height}px`);
   };
 
@@ -121,9 +119,9 @@ const initDetails = (section) => {
   };
 
   const setExpanded = (shouldExpand) => {
-    if (shouldExpand) {
+    if (shouldExpand && !isExpanded()) {
       fixSceneHeight();
-    } else {
+    } else if (!shouldExpand) {
       scene.style.removeProperty("--plugin-scene-height");
     }
     section.classList.toggle("is-expanded", shouldExpand);
@@ -156,6 +154,7 @@ const initDetails = (section) => {
   // 只看寬度：手機的網址列收放也會觸發，那時不必重量
   addEventListener("resize", () => {
     if (isExpanded() && innerWidth !== viewportWidth) {
+      fixSceneHeight();
       setExpanded(true);
     }
     viewportWidth = innerWidth;
