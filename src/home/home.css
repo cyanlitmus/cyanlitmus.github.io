@@ -87,6 +87,9 @@ main {
   display: flex;
   flex-direction: column;
   min-height: var(--section-height);
+  scroll-margin-bottom: calc(
+    var(--section-bottom-offset) * -1
+  ); /* 這段空白不算內容，section-scroll.js 也讀這個值 */
   overflow: clip;
 }
 
