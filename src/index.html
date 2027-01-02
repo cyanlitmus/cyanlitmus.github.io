@@ -106,7 +106,7 @@ scripts: ["/home/home.js"]
           <div class="novel-info">
             <div class="novel-header">
               <h3 style="--novel-title-length: {{ w.lines | titleLength }}">{% for line in w.lines %}<span class="novel-title-line{% if line | isLeadLine %} is-lead{% endif %}">{{ line }}</span>{% endfor %}</h3>
-              <p class="novel-genre">{{ w.genre }}</p>
+              <p class="work-kind">{{ w.genre }}</p>
             </div>
             <div class="novel-description">
 {%- for p in w.synopsis %}
@@ -130,7 +130,7 @@ scripts: ["/home/home.js"]
         <article class="work" id="plugin-{{ p.id }}">
           <div class="plugin-info" style="--plugin-title-length: {{ p.title | length }}; --plugin-title-line-length: {{ p.lines | longestLineLength }}">
             <h3 lang="en">{% for line in p.lines %}<span class="plugin-title-line">{{ line }}</span>{% endfor %}</h3>
-            <p class="plugin-kind">{{ p.kind }}</p>
+            <p class="work-kind">{{ p.kind }}</p>
             <p class="plugin-description">{{ p.description }}</p>
             <dl>{% for row in [["環境", p.host], ["來源", p.source], ["語言", p.language], ["授權", p.license]] %}<dt>{{ row[0] }}</dt><dd>{{ row[1] }}</dd>{% endfor %}</dl>
             {{ pluginActions(p, thinArrow("right")) }}

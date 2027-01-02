@@ -151,6 +151,34 @@ main {
   }
 }
 
+/* ---------- 作品的種類 ----------
+   小說與插件共用，名稱下面的一行，前面有一塊 5:2 斜邊的標記。預設值寫在這裡，各段只寫自己不同的地方。
+     --work-kind-margin 上下的留白   --work-kind-color 標記的顏色 */
+.work-kind {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  margin: var(--work-kind-margin, clamp(20px, 3.2svh, 32px) 0 clamp(24px, 4.4svh, 44px));
+  color: var(--color-text-secondary);
+  font-weight: 700;
+  font-size: var(--font-size-label);
+  line-height: var(--line-height-label);
+}
+
+.work-kind::before {
+  content: "";
+  width: 22px;
+  height: 12px;
+  background: var(--work-kind-color, var(--color-background-brand));
+  clip-path: polygon(4.8px 0, 100% 0, calc(100% - 4.8px) 100%, 0 100%);
+}
+
+@media (width < 720px) {
+  .work-kind {
+    font-size: var(--font-size-body-small);
+  }
+}
+
 /* 量作品名字寬用的複本（work-titles.js），量完就移除。字級放大，量得比較準。加上 is-live 才蓋得過各段 h3 的字級 */
 [data-tabs].is-live > .work-title-ruler {
   position: absolute;

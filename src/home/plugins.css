@@ -7,7 +7,7 @@
    ========================================================= */
 
 /*   --plugin-info-width 資料欄的寬，說明、資料、按鈕與名冊的軸線都同寬
-     --plugin-title-size 名稱的字級   --plugin-kind-margin 種類上下的留白，都和小說相同
+     --plugin-title-size 名稱的字級，和小說相同
      --plugin-details-width 詳細資訊的欄寬   --plugin-details-gap 它與資料欄的間距
      --plugin-paper-duration 紙推開的時間，詳細資訊與房間跟著它
      --plugin-link-height 按鈕的高度，外面的留白也要用，所以寫在段落上 */
@@ -15,7 +15,6 @@
   --plugin-info-width: clamp(300px, 31cqw, 620px);
   --plugin-info-gap: clamp(10px, 2.1svh, 24px);
   --plugin-title-size: min(4.2cqw, 7.8svh, 74px);
-  --plugin-kind-margin: clamp(20px, 3.2svh, 32px) 0 clamp(24px, 4.4svh, 44px);
   --plugin-details-width: clamp(250px, 30cqw, 560px);
   --plugin-details-gap: clamp(36px, 5cqw, 110px);
   --plugin-paper-duration: 0.6s;
@@ -556,26 +555,6 @@
   display: block;
 }
 
-.plugin-kind {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  margin: var(--plugin-kind-margin);
-  color: var(--color-text-secondary);
-  font-weight: 700;
-  font-size: var(--font-size-label);
-  line-height: var(--line-height-label);
-}
-
-/* 斜邊是 5:2，顏色和選中的檔案夾相同 */
-.plugin-kind::before {
-  content: "";
-  width: 22px;
-  height: 12px;
-  background: var(--color-background-brand);
-  clip-path: polygon(4.8px 0, 100% 0, calc(100% - 4.8px) 100%, 0 100%);
-}
-
 /* 至少留兩行，說明只有一行時，下面的資料不會移動 */
 .plugin-description {
   min-height: calc(2 * var(--line-height-body));
@@ -1036,7 +1015,7 @@
 @media (width >= 720px) and (height <= 720px) and (aspect-ratio > 1/1) {
   .plugins {
     --plugin-info-gap: 9px;
-    --plugin-kind-margin: 10px 0 12px;
+    --work-kind-margin: 10px 0 12px;
     --tabs-item-height: 36px;
   }
 
@@ -1049,7 +1028,7 @@
 @media (width >= 720px) and (height <= 480px) and (aspect-ratio > 1/1) {
   .plugins {
     --plugin-info-gap: 6px;
-    --plugin-kind-margin: 2px 0 4px;
+    --work-kind-margin: 2px 0 4px;
     --tabs-item-height: 28px;
   }
 
@@ -1092,7 +1071,7 @@
     --plugin-fact-width: 84px;
     --plugin-fact-gap: 2.2svh;
     --plugin-title-size: min(8.7cqw, 54px);
-    --plugin-kind-margin: var(--space-12) 0 var(--space-16);
+    --work-kind-margin: var(--space-12) 0 var(--space-16);
     --plugin-tabs-margin: 12px;
     --plugin-tabs-space: calc(var(--tabs-height) + 2 * var(--plugin-tabs-margin));
     --tabs-item-height: clamp(40px, 5.6svh, 64px);
@@ -1271,7 +1250,7 @@
     --plugin-fact-gap: clamp(5px, 5svh - 23px, 1.3svh);
     --plugin-info-gap: clamp(8px, 8svh - 45px, 14px);
     --plugin-paper-turn: clamp(38px, 80svh - 496px, 13.5svh);
-    --plugin-kind-margin: clamp(6px, 8svh - 47px, 12px) 0 clamp(8px, 10svh - 58px, 16px);
+    --work-kind-margin: clamp(6px, 8svh - 47px, 12px) 0 clamp(8px, 10svh - 58px, 16px);
     --plugin-tabs-margin: clamp(8px, 5svh - 25px, 12px);
     --tabs-item-height: clamp(32px, 12svh - 48px, min(5.6svh, 64px));
   }
@@ -1293,10 +1272,6 @@
   .plugins.is-live .plugin-info dd {
     font-size: clamp(14px, 3svh - 6px, 16px);
     line-height: clamp(18px, 5svh - 15px, 22px);
-  }
-
-  .plugin-kind {
-    font-size: var(--font-size-body-small);
   }
 
   .plugin-description {
@@ -1349,7 +1324,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .plugins :is(.is-entering .is-active, .is-swapping) .plugin-title-line                     { --animation-delay-ratio: .05; --animation-duration-ratio: .5; animation-name: wipe-right; }
   .plugins :is(.is-entering .is-active, .is-swapping) .plugin-title-line + .plugin-title-line { --animation-delay-ratio: .17; }
-  .plugins :is(.is-entering .is-active, .is-swapping) .plugin-kind                           { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .plugins :is(.is-entering .is-active, .is-swapping) .work-kind                             { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
   .plugins.is-entering .plugin-folder.is-previous                                            { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-folder-fall; }
   .plugins.is-entering .plugin-shadow.is-previous                                            { --animation-delay-ratio: .2;  --animation-duration-ratio: .7; animation-name: plugin-shadow-fall; }
   .plugins.is-entering .plugin-folder.is-selected .plugin-print                              { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }

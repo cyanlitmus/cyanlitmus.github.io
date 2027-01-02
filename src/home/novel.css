@@ -183,28 +183,12 @@
   letter-spacing: 0;
 }
 
-.novel-genre {
-  display: flex;
-  align-items: center;
-  gap: var(--space-12);
-  margin: clamp(20px, 3.2svh, 32px) 0 clamp(24px, 4.4svh, 44px);
-  color: var(--color-text-secondary);
-  font-weight: 700;
-  font-size: var(--font-size-label);
-  line-height: var(--line-height-label);
+.novel .work-kind {
+  --work-kind-color: var(--novel-work-color);
 }
 
-/* 作品色的標記，斜邊是 5:2 */
-.novel-genre::before {
-  content: "";
-  width: 22px;
-  height: 12px;
-  background: var(--novel-work-color);
-  clip-path: polygon(4.8px 0, 100% 0, calc(100% - 4.8px) 100%, 0 100%);
-}
-
-.is-long .novel-genre {
-  margin: clamp(14px, 2.4svh, 24px) 0 clamp(16px, 3.2svh, 32px);
+.is-long {
+  --work-kind-margin: clamp(14px, 2.4svh, 24px) 0 clamp(16px, 3.2svh, 32px);
 }
 
 /* 左右對齊；欄寬取整數個字，字距才不會被拉開；行首的「不留半格空白 */
@@ -321,9 +305,9 @@
     padding: calc(var(--section-heading-height) + var(--space-8)) 0 var(--space-12);
   }
 
-  .novel-genre,
-  .is-long .novel-genre {
-    margin: var(--space-8) 0 var(--space-8);
+  .novel,
+  .is-long {
+    --work-kind-margin: var(--space-8) 0;
   }
 
   .novel-description,
@@ -486,10 +470,9 @@
     display: inline-block;
   }
 
-  .novel-genre,
-  .is-long .novel-genre {
-    margin: clamp(8px, 5svh - 25px, 12px) 0 clamp(8px, 10svh - 58px, 16px);
-    font-size: var(--font-size-body-small);
+  .novel,
+  .is-long {
+    --work-kind-margin: clamp(8px, 5svh - 25px, 12px) 0 clamp(8px, 10svh - 58px, 16px);
   }
 
   .novel-description,
@@ -515,7 +498,7 @@
   .novel :is(.is-entering .is-active, .is-swapping) .novel-title-line:nth-child(n + 3) { --animation-delay-ratio: .29; }
   .novel :is(.is-entering .is-active, .is-swapping) .novel-line            { --animation-duration-ratio: .65; animation-name: novel-line-enter; overflow-y: clip; }
   .novel :is(.is-entering .is-active, .is-swapping) .novel-line::before    { display: block; animation-name: novel-line-text-enter; }
-  .novel :is(.is-entering .is-active, .is-swapping) .novel-genre           { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
+  .novel :is(.is-entering .is-active, .is-swapping) .work-kind             { --animation-delay-ratio: .35; --animation-duration-ratio: .4; animation-name: wipe-right; }
   .novel :is(.is-entering .is-active, .is-swapping) .novel-description span { --animation-duration-ratio: .4; animation-name: wipe-right; }
   .novel :is(.is-entering .is-active, .is-swapping) .novel-line.is-quote   { --animation-delay-ratio: .5;  --animation-duration-ratio: .8; }
   .novel :is(.is-entering .is-active, .is-swapping) .work-image            { --animation-delay-ratio: .7;  --animation-duration-ratio: .8; animation-name: wipe-down; animation-timing-function: var(--easing-gradual); }
