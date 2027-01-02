@@ -27,7 +27,7 @@
   background: var(--color-background-accent);
 }
 
-/* 三個同樣大小的方塊，和封面的入口同一套：主要動作黑底，其餘黑框 */
+/* 三個同樣大小的方塊，主要動作是石蕊青色塊，其餘是外框 */
 .contact-actions {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

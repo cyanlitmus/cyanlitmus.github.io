@@ -9,8 +9,8 @@ export const initActiveLink = () => {
   if (!navLinks.length) {
     return;
   }
-  let selectedIndex = -1;
-  let activeIndex = -1; // 點選的、目前標出的是第幾項。-1：沒有
+  let selectedIndex = -1; // 點選的是第幾項。-1：沒有
+  let activeIndex = -1; // 目前標出的是第幾項。-1：沒有
   const updateActiveLink = () => {
     const readingLine = innerHeight * 0.4; // 段落的上緣高過這條線，就算正在讀
     let currentIndex = selectedIndex;

@@ -52,9 +52,9 @@ const enterOnScroll = (section, onComplete) => {
   const levelElement = section.querySelector(".about-title b"); // 只有「關於」有
   const levelText = levelElement && levelElement.textContent;
   let levelCounter = null; // 開演時才建立
-  let isReady = false;
-  let isInView = false;
-  let isHeld = false; // 封面載好、在畫面中間、還在往頁內連結的目標捲動
+  let isReady = false; // 封面載好了
+  let isInView = false; // 在畫面中間
+  let isHeld = false; // 還在往頁內連結的目標捲動
   let isPlaying = false;
   let hasStarted = false;
   let isFinished = false;

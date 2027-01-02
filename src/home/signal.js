@@ -38,7 +38,7 @@ export const initSignal = () => {
     "--palette-gray-60",
   ].map((name) => rootStyle.getPropertyValue(name).trim());
   const COMBO_INTERVAL_MS = 450; // 兩次按壓短於這個時間算連點
-  let palette = [ROSE_50, INDIGO_80, GRAPHITE]; // 回答之後換成 [PINK, PAPER, INK]（群青底上看得見）
+  let palette = [ROSE_50, INDIGO_80, GRAPHITE]; // 發射與接收的圖形輪流使用的顏色。回答之後背景變成群青，群青換成紙白才看得見
   let pressCount = 0;
   let comboCount = 0;
   let lastPressTime = 0;
@@ -532,7 +532,7 @@ export const initSignal = () => {
     setTimeout(startAutoSend, delay + 1600);
   };
 
-  // 持續發送：畫面上看得到標誌時，每 2.4 秒自己送一道，九道是一輪。會一直動的東西要能停（MOT-2），所以按鈕暫時變成停止鈕
+  // 持續發送：畫面上看得到標誌時，每 2.4 秒自己送一道，九道是一輪。會一直動的東西要能停，所以按鈕暫時變成停止鈕
   const launchLabel = signalButton.textContent;
   const startAutoSend = () => {
     let step = 0;

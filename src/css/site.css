@@ -168,7 +168,7 @@ a:hover {
   outline: none;
 }
 
-/* 只給讀屏器：畫面上看不到。側欄的程式碼託管連結只顯示圖示，文字也用它 */
+/* 只給讀屏器：畫面上看不到。導覽的程式碼託管連結只顯示圖示，文字也用它 */
 .visually-hidden,
 .nav .repository-links span {
   position: absolute;

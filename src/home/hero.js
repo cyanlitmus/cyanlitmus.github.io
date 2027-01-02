@@ -242,9 +242,9 @@ const initHiddenLinks = () => {
   const RESET_DELAY_MS = 3000;
 
   const hiddenLinks = document.querySelector(".hero-hidden-links");
-  let imageClickCount = 0;
-  let titleClickCount = 0;
-  let lastClickTime = 0; // 人物、名字各點了幾下，上一下的時間
+  let imageClickCount = 0; // 人物點了幾下
+  let titleClickCount = 0; // 名字點了幾下
+  let lastClickTime = 0; // 上一下的時間
   const resetClicks = () => {
     imageClickCount = titleClickCount = 0;
   };
