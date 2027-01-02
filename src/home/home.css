@@ -273,16 +273,18 @@ main {
   text-decoration: none;
 }
 
+/* 平時往右收起整條的 8%，滑過時推出來。右側超出的部分會被裁掉。百分比以自己的寬計算，所以除以 42 */
 .developer-link::after {
   content: "";
   position: absolute;
   top: 0;
   bottom: 0;
   right: -10%;
-  width: 34%;
+  width: 42%;
   background: var(--color-background-inverse);
+  translate: calc(100% * 8 / 42);
   transform: skewX(-21.8deg);
-  transition: width var(--duration-moderate) var(--easing-standard);
+  transition: translate var(--duration-moderate) var(--easing-standard);
 }
 
 .developer-link svg {
@@ -321,7 +323,7 @@ main {
 }
 
 .developer-link:is(:hover, :focus-visible)::after {
-  width: 42%;
+  translate: none;
 }
 
 .developer-link:is(:hover, :focus-visible) svg {
@@ -340,7 +342,7 @@ main {
 
   .developer-link::after {
     right: -14%;
-    width: 42%;
+    translate: none;
   }
 
   .developer-link svg {
