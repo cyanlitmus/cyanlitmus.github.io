@@ -155,7 +155,8 @@ const initDetails = (section) => {
   addEventListener("resize", () => {
     if (isExpanded() && innerWidth !== viewportWidth) {
       fixSceneHeight();
-      setExpanded(true);
+      section.classList.add("is-expanded"); // 量高度時暫時收起，其餘的狀態沒有變
+      updateScrollFocus();
     }
     viewportWidth = innerWidth;
   });
