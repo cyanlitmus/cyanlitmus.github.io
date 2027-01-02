@@ -1,0 +1,82 @@
+// 首頁的插件：檔案夾跟著名冊翻頁，也可以點檔案夾或在場景上左右滑動。
+// 選取、鍵盤與文字的切換在 works.js，檔案夾的先後在 plugin-folders.js，樣式在 plugins.css
+import { FOLDER_STATES, getFolderOrder, hasFolderState } from "./plugin-folders.js";
+
+const SWIPE_THRESHOLD = 40; // px，左右移動超過才算翻頁
+
+const setFolderOrder = (element, order) => {
+  FOLDER_STATES.forEach((state) => element.classList.toggle(state, hasFolderState(state, order)));
+  element.style.setProperty("--plugin-folder-order", order);
+};
+
+const initFolders = (section, tabItems) => {
+  const folders = [...section.querySelectorAll(".plugin-folder")];
+  const shadows = [...section.querySelectorAll(".plugin-shadow")];
+  const count = tabItems.length;
+  let currentIndex = 0;
+
+  section.addEventListener("tabchange", ({ detail }) => {
+    const step = (detail.index - currentIndex + count) % count;
+    const isForward = step > 0 && step <= count / 2;
+    folders.forEach((folder, index) => {
+      const previousOrder = getFolderOrder(index, currentIndex, count);
+      const order = getFolderOrder(index, detail.index, count);
+      // 名冊頭尾相接，有一份要從最前面換到最後面，或反過來。往後翻時等剛倒下的蓋住它再換，往回翻時先換好
+      const isHiddenLast = isForward && previousOrder < 0 && order > 0;
+      const isHiddenFirst = !isForward && previousOrder > 0 && order < 0;
+      [folder, shadows[index]].forEach((element) => {
+        element.classList.toggle("is-moving-last", isHiddenLast);
+        element.classList.toggle("is-moving-first", isHiddenFirst);
+        setFolderOrder(element, order);
+      });
+      folder.setAttribute("aria-hidden", String(order !== 0));
+    });
+    currentIndex = detail.index;
+  });
+
+  return {
+    selectFolder: (folder) => tabItems[folders.indexOf(folder)]?.click(),
+    selectNext: (step) => tabItems[(currentIndex + step + count) % count].click(),
+  };
+};
+
+// 點按也在放開時判斷，不用 click：剛滑動完的點按，手機的瀏覽器可能不會送出 click
+const initPointer = (scene, { selectFolder, selectNext }) => {
+  let start = null; // 按下的位置與檔案夾
+
+  scene.addEventListener("dragstart", (event) => event.preventDefault());
+  scene.addEventListener("pointerdown", (event) => {
+    start =
+      event.isPrimary && event.button === 0
+        ? { x: event.clientX, folder: event.target.closest(".plugin-folder:not(.is-selected)") }
+        : null;
+  });
+
+  // 可能在場景外放開，所以聽整個視窗
+  addEventListener("pointerup", (event) => {
+    if (!start) {
+      return;
+    }
+    const { x, folder } = start;
+    start = null;
+    const distance = event.clientX - x;
+    if (Math.abs(distance) >= SWIPE_THRESHOLD) {
+      selectNext(distance < 0 ? 1 : -1);
+    } else if (folder) {
+      selectFolder(folder);
+    }
+  });
+  // 觸控變成上下捲動時，瀏覽器會取消
+  addEventListener("pointercancel", () => {
+    start = null;
+  });
+};
+
+export const initPlugins = () => {
+  const section = document.querySelector(".plugins");
+  const tabItems = [...section.querySelectorAll(".tabs-item")];
+  // 只有一份時沒有名冊，也不必翻
+  if (tabItems.length) {
+    initPointer(section.querySelector(".plugin-scene"), initFolders(section, tabItems));
+  }
+};

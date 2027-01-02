@@ -1,4 +1,4 @@
-// 首頁的遊戲與小說：作品名縮放、從名冊切換作品、小說進場的先後。樣式在 works.css，名冊的滑動在 tabs.js
+// 首頁的遊戲、小說與插件：作品名縮放、從名冊切換作品、小說進場的先後。樣式在 works.css，名冊的滑動在 tabs.js
 import { revealTab } from "./tabs.js";
 
 // ===== 遊戲名稱：預設字級剛好讓 eraTCL 撐滿欄寬，其他名稱依實際長度縮放；中文太長時排成兩行 =====
@@ -52,7 +52,7 @@ const shuffleNovelEntrance = (work) => {
   shuffleDelays(work.querySelectorAll(".novel-description span"), 0.4, 0.65);
 };
 
-// ===== 作品名冊（遊戲、小說共用；舞台一次放一部，預設第一部） =====
+// ===== 作品名冊（遊戲、小說、插件共用；舞台一次放一部，預設第一部） =====
 // 沒有 JS 時，名冊是跳到各作品的目錄，作品依序列出
 export const initWorks = () => {
   const fitTitleFontSizes = initGameTitles();
@@ -136,6 +136,9 @@ export const initWorks = () => {
       tabPanels.forEach((tabPanel, itemIndex) => {
         tabPanel.classList.toggle("is-active", itemIndex === i);
       });
+
+      // 插件的檔案夾跟著翻頁（plugins.js）
+      section.dispatchEvent(new CustomEvent("tabchange", { detail: { index: i } }));
 
       fitTitleFontSizes();
       if (isInstant) {

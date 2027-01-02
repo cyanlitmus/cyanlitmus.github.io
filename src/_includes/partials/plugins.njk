@@ -1,0 +1,32 @@
+{#- 首頁插件段落的場景。資料在 src/_data/plugins.js，檔案夾的先後在 src/home/plugin-folders.js -#}
+
+{%- macro pluginImage(p, className, alt) -%}
+{%- set base = "/assets/images/plugins/" + p.id -%}
+<img class="{{ className }}" src="{{ base }}-640.webp" srcset="{{ base }}-640.webp 640w, {{ base }}-1280.webp 1280w" sizes="(max-width: 719px) 66vw, (max-aspect-ratio: 1/1) 60vw, 41vw" width="640" height="400" alt="{{ alt }}" loading="lazy" decoding="async">
+{%- endmacro -%}
+
+{#- 檔案夾依名冊的順序輸出，前後由立體空間決定（home/plugins.css）。
+    一份檔案夾有背面（倒下後朝上，放灰階圖）、正面、墊在後面的灰階圖、印樣、前袋 -#}
+{%- macro pluginScene(plugins) -%}
+{%- set folders = plugins | pluginFolders -%}
+<div class="plugin-scene"><div class="plugin-stage"><div class="plugin-camera"><div class="plugin-world">
+        <div class="plugin-wall" aria-hidden="true"></div>
+        <div class="plugin-floor" aria-hidden="true">
+{%- for folder in folders %}
+          <div class="plugin-shadow {{ folder.states }}" style="--plugin-folder-order: {{ folder.order }}"></div>
+{%- endfor %}
+        </div>
+{%- for folder in folders %}
+{%- set p = folder.plugin %}
+        <div class="plugin-folder {{ folder.states }}{% if not p %} is-blank{% endif %}" style="--plugin-folder-order: {{ folder.order }}; --plugin-tab-offset: {{ folder.tabOffset }}%" aria-hidden="{{ 'false' if folder.order == 0 else 'true' }}">
+          <div class="plugin-sheet is-rear" aria-hidden="true">{% if p %}<div class="plugin-copy">{{ pluginImage(p, "plugin-image-gray", "") }}</div>{% endif %}<b class="plugin-tab" lang="en"><span>{{ folder.name }}</span></b></div>
+          <div class="plugin-sheet" aria-hidden="true"><b class="plugin-tab" lang="en"><span>{{ folder.name }}</span></b></div>
+{%- if p %}
+          <div class="plugin-proof">{{ pluginImage(p, "plugin-image-gray", "") }}</div>
+          <div class="plugin-print">{{ pluginImage(p, "plugin-image-gray", "") }}{{ pluginImage(p, "plugin-image-color", p.imageAlt) }}</div>
+          <div class="plugin-pocket"></div>
+{%- endif %}
+        </div>
+{%- endfor %}
+      </div></div></div></div>
+{%- endmacro -%}
