@@ -14,9 +14,9 @@
 | --- | --- | --- | --- | --- |
 | `--font-size-label` | 12 | 14 | 14 | 標籤、欄名、圖說 |
 | `--font-size-body-small` | 13～15 | 15 | 16 | 小字、說明、選單 |
-| `--font-size-body` | 13～15 | 17 | 18 | 內文 |
-| `--font-size-body-large` | 16 | 20 | 22 | 強調、導言、手機的欄位值 |
-| `--font-size-heading-small` | 18 | 24 | 28 | 區段名、類型、分組標題 |
+| `--font-size-body` | 13～15 | 17 | 18 | 內文、區段名 |
+| `--font-size-body-large` | 16 | 20 | 22 | 強調、導言、手機的欄位值與區段名 |
+| `--font-size-heading-small` | 18 | 24 | 28 | 類型、分組標題 |
 | `--font-size-heading` | 28 | 52 | 60～88 | 作品名、大標題 |
 
 - 標題、內文與標籤只使用這六個級別。

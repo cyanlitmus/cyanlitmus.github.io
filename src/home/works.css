@@ -5,11 +5,6 @@
    名冊在 tabs.css，遊戲的版面在 game.css
    ========================================================= */
 
-.game,
-.novel {
-  --section-heading-height: 64px;
-}
-
 /* ---------- 小說：場景 ----------
    封面立在直排的字行之間。所有距離以封面高的 1/84 為單位（--novel-unit），封面多大，字行就跟著多大。
      --novel-image-height 封面的高   --novel-image-top 封面的上緣   --novel-image-center 封面中心的水平位置
@@ -350,7 +345,6 @@
 /* 手機：名冊在場景的下緣，佔滿整行 */
 @media (max-width: 719px) {
   .novel {
-    --section-heading-height: 46px;
     --tabs-item-height: clamp(48px, 7svh, 64px);
     --tabs-item-bar-height: 4px;
     --novel-scene-height: max(290px, 46svh);
