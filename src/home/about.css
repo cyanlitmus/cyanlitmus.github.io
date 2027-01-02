@@ -429,6 +429,18 @@
   }
 }
 
+/* 高的視窗（直式平板、直放的螢幕）：內文跟著高度放大一點。聯絡的說明也是（contact.css） */
+@media (720px <= width < 1280px) and (aspect-ratio <= 1/1) {
+  .about-content {
+    font-size: clamp(17px, 1.5svh, 28px);
+    line-height: 1.7;
+  }
+
+  .about-content dt {
+    font-size: clamp(14px, 1.2svh, 21px);
+  }
+}
+
 /* 矮的平板與橫放的手機：技能與掉落物並排，少一列；大字由高度決定，不再撐滿一行，所以整句靠左，讓開右上角的頭像 */
 @media (720px <= width < 1280px) and (height <= 720px) and (aspect-ratio > 1/1) {
   .about-title {

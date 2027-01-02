@@ -486,6 +486,14 @@
   }
 }
 
+/* 高的視窗（直式平板、直放的螢幕）：內文跟著高度放大一點，和關於相同（about.css） */
+@media (720px <= width < 1280px) and (aspect-ratio <= 1/1) {
+  .contact-description {
+    font-size: clamp(17px, 1.5svh, 28px);
+    line-height: 1.7;
+  }
+}
+
 /* 矮螢幕：自己一屏，色帶與頁尾接在下面 */
 @media (width >= 720px) and (height <= 600px) {
   .contact {

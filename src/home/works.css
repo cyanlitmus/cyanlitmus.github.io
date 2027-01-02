@@ -506,19 +506,6 @@
   }
 }
 
-/* 高的視窗（直式平板、直放的螢幕）：內文跟著高度放大一點 */
-@media (720px <= width < 1280px) and (aspect-ratio <= 1/1) {
-  .about-content,
-  .contact-description {
-    font-size: clamp(17px, 1.5svh, 28px);
-    line-height: 1.7;
-  }
-
-  .about-content dt {
-    font-size: clamp(14px, 1.2svh, 21px);
-  }
-}
-
 /* ---------- 進場與切換作品 ----------
    書名先到，字行各自由上往下寫出來，再依前後順序疊上封面與失焦的黑字。
    字行與簡介每一行的開始時間由 works.js 隨機決定 */
