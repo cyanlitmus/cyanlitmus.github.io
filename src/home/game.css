@@ -33,8 +33,18 @@
   flex-direction: column;
 }
 
+/* 名冊在舞台下面自成一列，放不下時橫向捲動 */
 .game .tabs {
-  background: var(--color-background-game);
+  position: relative;
+  z-index: 3;
+  flex: none;
+  height: var(--tabs-height);
+  padding: 0 var(--page-padding-inline) var(--space-24);
+  overflow-x: auto;
+}
+
+.game .tabs-item:focus-visible {
+  box-shadow: none;
 }
 
 /* 原圖很暗，提亮後才看得到臉 */
@@ -42,10 +52,6 @@
 .game-cover,
 .game .tabs-item[aria-selected="true"] img {
   filter: brightness(1.4) contrast(1.08);
-}
-
-.game .tabs-item img {
-  filter: saturate(0.7) brightness(1.15);
 }
 
 /* ---------- 門 ----------

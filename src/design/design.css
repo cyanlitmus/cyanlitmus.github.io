@@ -456,7 +456,7 @@
   margin-bottom: var(--space-48);
 }
 
-.component-stage :is(.novel, .contact) {
+.component-stage .contact {
   display: block;
   min-height: 0;
 }

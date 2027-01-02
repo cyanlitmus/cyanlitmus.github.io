@@ -16,7 +16,7 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
 {# 準則以 docs/DESIGN.md 為準，這一頁是它的實例。概念的文字與要求的表格在建置時從那裡讀取。
    隱藏頁面：主站沒有任何頁面連到這裡，也不要加進 sitemap 或 robots.txt。
    概念與圖例在 partials/design-concepts.njk；數值由 _data/tokens.js 讀 tokens.css；元件直接用首頁的樣式與片段 #}
-{% from "partials/works.njk" import tabsCount, tabs %}
+{% from "partials/works.njk" import tabs %}
 {% from "partials/hero.njk" import gameButton, novelsButton, thinArrow %}
 
 {%- macro colorCell(value, name) -%}
@@ -118,11 +118,9 @@ styles: ["/home/home.css", "/home/hero.css", "/home/works.css", "/home/about.css
 
       <article class="component">
         <h3>作品名冊</h3>
-        <p>在同一段裡切換作品。縮圖只取臉部，讓舞台上的封面保持主角；格子沿用 5:2 斜線。</p>
-        <div class="component-stage is-flush" inert>
-          <div class="novel" style="{{ tabsCount(works.novels) }}">
-{{ tabs(works.novels, "novels", "novel", "小說名冊") | replace('class="tabs-item"', 'class="tabs-item" aria-selected="true"', 1) | safe }}
-          </div>
+        <p>在同一段裡切換作品。每一張是縮小的封面，平時為灰階，選取的一張轉為彩色，下緣加上石蕊青的橫條。</p>
+        <div class="component-stage" inert>
+{{ tabs(works.novels | onTable, "novels", "novel", "小說名冊") | replace('class="tabs-item"', 'class="tabs-item" aria-selected="true"', 1) | safe }}
         </div>
       </article>
 

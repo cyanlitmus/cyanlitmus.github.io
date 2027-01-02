@@ -12,7 +12,7 @@ scripts: ["/home/home.js"]
 {% from "partials/hero.njk" import thinArrow, gameButton, novelsButton %}
 {% from "partials/logo.njk" import logoShapes %}
 {% from "partials/signal-logo.njk" import signalLogo %}
-{% from "partials/works.njk" import tabsCount, workImage, gameScene, gameConsole, tabs %}
+{% from "partials/works.njk" import tabsCount, gameScene, gameConsole, novelScene, tabs %}
 {%- set tableNovels = works.novels | onTable %}
   <main id="main">
     <!-- ===== 首屏 ===== -->
@@ -67,7 +67,7 @@ scripts: ["/home/home.js"]
 
     <!-- ===== 遊戲 =====
          作品資料在 src/_data/works.js。兩款以上時，下方會出現名冊 -->
-    <section class="game" id="games" data-tabs style="{{ tabsCount(works.games) }}">
+    <section class="game" id="games" data-tabs>
       <header class="section-heading"><h2>遊戲</h2><span lang="en">Games</span></header>
       <div class="work-container">
 {%- for w in works.games %}
@@ -99,18 +99,19 @@ scripts: ["/home/home.js"]
     <section class="novel" id="novels" data-tabs style="{{ tabsCount(works.novels) }}">
       <header class="section-heading"><h2>小說</h2><span lang="en">Novels</span></header>
       <div class="work-container">
-        <span class="work-panel" aria-hidden="true"></span>
 {%- for w in works.novels %}
         <article class="work" id="novel-{{ w.id }}">
-          <div class="work-image">{{ workImage(w, "novels", "(min-width: 1280px) 45vw, 47vw") }}</div>
-          <div class="novel-header">
-            <h3{% if w.lines | length == 1 and w.title | length > 6 %} class="is-long"{% endif %}>{{ w.lines | join("<br>") | safe }}</h3>
-            <p class="novel-genre">{{ w.genre }}</p>
-          </div>
-          <div class="novel-description">
+          {{ novelScene(w) }}
+          <div class="novel-info">
+            <div class="novel-header" style="--novel-title-length: {{ w.title | length }}; --novel-title-line-length: {{ w.lines | longestTitleLine }}">
+              <h3>{{ w.lines | join("<br>") | safe }}</h3>
+              <p class="novel-genre">{{ w.genre }}</p>
+            </div>
+            <div class="novel-description">
 {%- for p in w.synopsis %}
-            <p>{% for line in p.split("<br>") %}<span>{{ line | safe }}</span>{% endfor %}</p>
+              <p>{% for line in p.split("<br>") %}<span>{{ line | safe }}</span>{% endfor %}</p>
 {%- endfor %}
+            </div>
           </div>
         </article>
 {%- endfor %}

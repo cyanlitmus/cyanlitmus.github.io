@@ -1,10 +1,8 @@
 {#- 首頁作品區共用的片段。資料在 src/_data/works.js -#}
 
-{#- 作品數，和排成 2、3、4、6 欄時各有幾列。樣式依畫面寬度取用（home/works.css） -#}
+{#- 手機的名冊排成 6 欄時有幾列，寫在區段上（home/works.css） -#}
 {%- macro tabsCount(list) -%}
-{%- set n = list | length -%}
---tabs-item-count: {{ n }}
-{%- for cols in [2, 3, 4, 6] %}; --tabs-columns-{{ cols }}-row-count: {{ (n / cols) | round(0, "ceil") }}{% endfor %}
+--tabs-columns-6-row-count: {{ ((list | length) / 6) | round(0, "ceil") }}
 {%- endmacro -%}
 
 {%- macro workImage(w, folder, sizes) -%}
@@ -68,23 +66,48 @@
             </div>
 {%- endmacro -%}
 
-{#- 名冊：沒有 JS 時是跳到各作品的目錄；有 JS 時變成切換面板。只有一項時不輸出。
-    數量級距（4 以下、5～10、11 以上）決定欄數與列高 -#}
+{#- 小說的場景：封面立在直排的字行之間，由後往前為小字、中字、有色的一行、封面、失焦的黑字（home/works.css）。
+    一行字寫成 [中心離封面中心多遠, 上緣, 下緣]。距離的單位是封面高的 1/84，上、下緣是場景高的百分比。
+    間隔、起點與長度刻意不固定。最後四行中字放作品挑出的句子，只有上緣，長度由句子決定；其他文字從簡介依序截取。
+    文字放在屬性裡、由樣式顯示，才不會被選取或搜尋到 -#}
+{%- macro novelScene(w) -%}
+{%- set smallColumns = [
+  [-76, 8, 104], [-69.5, 40, 104], [-66, -2, 80], [-59.5, 12, 104], [-53, -2, 60], [-49.5, 34, 104],
+  [-43.6, -2, 58], [-43.6, 71, 104], [-39.4, 24, 88], [-28.9, -2, 104],
+  [-22, -2, 104], [-18.6, -2, 104], [-7.4, -2, 104], [-3.8, -2, 104], [2.8, -2, 104], [6.2, -2, 104], [17.2, -2, 104], [22.4, -2, 104],
+  [29.4, -2, 47], [29.4, 58, 104], [32.9, 17, 104], [44.8, 6, 80], [48.2, -2, 33], [48.2, 45, 104], [60.4, -2, 70], [63.1, 20, 104],
+  [67.6, -2, 52], [79.2, 10, 104], [82.7, -2, 60], [88.5, 32, 104], [100, -2, 76], [103.6, 24, 104]
+] -%}
+{%- set mediumColumns = [[-13, -9, 104], [11.6, -5, 104]] -%}
+{%- set excerptColumns = [[38.8, 11], [54.2, 31], [73.4, 5], [94.2, 22]] -%}
+<div class="novel-scene" style="--novel-scene-color: var(--palette-{{ w.scene.color }})">
+            <div class="novel-columns" aria-hidden="true">
+{%- for column in smallColumns %}
+              <p class="novel-column{% if column[0] < -45 %} is-outer{% elif column[0] < -35 %} is-inner{% endif %}" style="--novel-column-offset: {{ column[0] }}; --novel-column-top: {{ column[1] }}; --novel-column-length: {{ column[2] - column[1] }}" data-text="{{ w.synopsis | columnText(loop.index0 * 29, column[2] - column[1]) }}"></p>
+{%- endfor %}
+            </div>
+            <div class="novel-columns is-medium" aria-hidden="true">
+{%- for column in mediumColumns %}
+              <p class="novel-column" style="--novel-column-offset: {{ column[0] }}; --novel-column-top: {{ column[1] }}; --novel-column-length: {{ column[2] - column[1] }}" data-text="{{ w.synopsis | columnText(loop.index0 * 47, 40) }}"></p>
+{%- endfor %}
+{%- for column in excerptColumns %}
+              <p class="novel-column is-excerpt" style="--novel-column-offset: {{ column[0] }}; --novel-column-top: {{ column[1] }}" data-text="{{ w.scene.excerpts[loop.index0] }}"></p>
+{%- endfor %}
+            </div>
+            <p class="novel-quote" aria-hidden="true" data-text="{{ w.scene.quote }}"></p>
+            <div class="work-image">{{ workImage(w, "novels", "(min-width: 1280px) 49svh, (min-width: 720px) 37svh, 28svh") }}</div>
+            <p class="novel-blurred" aria-hidden="true" data-text="{{ w.scene.blurred }}"></p>
+          </div>
+{%- endmacro -%}
+
+{#- 名冊：沒有 JS 時是跳到各作品的目錄；有 JS 時變成切換面板。只有一項時不輸出。超過四項時縮小（is-many） -#}
 {%- macro tabs(list, folder, prefix, label) -%}
 {%- set n = list | length -%}
 {%- if n > 1 %}
-      <nav class="tabs {{ 'is-few' if n <= 4 else ('is-mid' if n <= 10 else 'is-many') }}" aria-label="{{ label }}">
+      <nav class="tabs{% if n > 4 %} is-many{% endif %}" aria-label="{{ label }}">
 {%- for w in list %}
         <a class="tabs-item" href="#{{ prefix }}-{{ w.id }}" aria-label="{{ w.title }}{% if w.adult %}（成人向 18+）{% endif %}">
-{%- if w.adult %}
-          <span class="tabs-image"><b lang="en">18+</b></span>
-{%- else %}
-          <span class="tabs-image"{% if w.cover.face %} style="--tabs-image-scale: {{ w.cover.face.zoom }}; --tabs-image-position-x: {{ w.cover.face.x }}; --tabs-image-position-y: {{ w.cover.face.y }}"{% endif %}>
-            <img src="/assets/images/{{ folder }}/{{ w.id }}-{{ w.cover.width }}.webp" width="{{ w.cover.width }}" height="{{ w.cover.height }}" alt="" loading="lazy" decoding="async">
-          </span>
-{%- endif %}
-          <span class="tabs-text"><b>{{ w.lines | join("<wbr>") | safe }}</b><small>{{ w.genre or w.status }}</small></span>
-        </a>
+<img src="/assets/images/{{ folder }}/{{ w.id }}-120.webp" width="120" height="{{ (120 * w.cover.height / w.cover.width) | round }}" alt="" loading="lazy" decoding="async"></a>
 {%- endfor %}
       </nav>
 {%- endif %}

@@ -1,4 +1,4 @@
-// 由原圖產生作品封面的三種尺寸，並清除作者資訊（EXIF、XMP）。
+// 由原圖產生作品封面的各種尺寸，並清除作者資訊（EXIF、XMP）。
 // 先在 src/_data/works.js 寫好那一筆。cover.cutout 為 true 時，一併產生去背圖（原圖是 {id}-cover-cutout.png）
 //
 // npm run cover -- novels qunqing          原圖是 resources/originals/novels/qunqing-cover.*
@@ -58,7 +58,7 @@ const run = async ([type, id, source]) => {
       name === id
         ? (source ?? (await findOriginal(type, id)))
         : await findOriginal(type, id, "-cutout");
-    const covers = await makeCovers(original, getCoverWidths(work));
+    const covers = await makeCovers(original, getCoverWidths(work, name));
     for (const { width, height, data } of covers) {
       const path = `src/assets/images/${type}/${name}-${width}.webp`;
       await writeFile(path, data);
