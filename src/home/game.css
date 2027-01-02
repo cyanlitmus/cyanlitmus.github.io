@@ -5,8 +5,13 @@
    門縫透出首屏印樣的石蕊青。舞台與名冊的共用樣式在 works.css，指令的行為在 game.js
    ========================================================= */
 
+/* 手機的網址列收起後畫面變高，一屏（svh）就填不滿，所以段落用收起時的高度（lvh）。
+     --game-min-height 段落的高度   --game-bottom-offset 比一屏多出的高度，資料讓開這一段，網址列展開時才不會被切掉 */
 .game {
   --color-focus: var(--color-focus-inverse);
+  --game-min-height: max(var(--section-min-height), 100lvh - var(--nav-height));
+  --game-bottom-offset: calc(var(--game-min-height) - var(--section-min-height));
+  min-height: var(--game-min-height);
   background: var(--color-background-game);
   color: var(--color-text-inverse);
 }
@@ -446,7 +451,7 @@
 }
 
 @media (min-width: 720px) and (min-aspect-ratio: 1/1) {
-  /* --game-info-left 資料欄的左緣   --game-info-height 資料由標題上緣到底的高度，標題以下固定是 212px。
+  /* --game-info-left 資料欄的左緣   --game-info-height 資料由標題上緣到底的高度，標題以下固定是 212px，再加上讓開的高度。
      右門的邊從標題的左上角旁邊通過，其餘位置都由它推算 */
   .game .work {
     --game-info-left: 58.6cqw;
@@ -454,9 +459,11 @@
       (100cqw - var(--page-padding-inline) - var(--game-info-left)) * 0.292,
       21cqh
     );
-    --game-info-height: calc(var(--game-title-font-size) * 0.76 + 212px);
+    --game-info-height: calc(
+      var(--game-title-font-size) * 0.76 + 212px + var(--game-bottom-offset)
+    );
     flex: none;
-    height: calc(var(--section-min-height) - var(--tabs-height));
+    height: calc(var(--game-min-height) - var(--tabs-height));
     container-type: size;
   }
 
@@ -478,7 +485,8 @@
     --game-tagline-top: 8cqh;
     --game-tagline-font-size: min(3.9cqw, 7.2cqh);
     position: absolute;
-    inset: 0 var(--page-padding-inline) max(20px, 4cqh) var(--game-info-left);
+    inset: 0 var(--page-padding-inline) calc(max(20px, 4cqh) + var(--game-bottom-offset))
+      var(--game-info-left);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
@@ -540,6 +548,12 @@
 @media (max-width: 719px), (max-aspect-ratio: 1/1) {
   .game .work-container {
     margin-top: calc(var(--section-heading-height) * -1);
+  }
+
+  /* 門與資料排在一屏內，多出的高度留給底板。有名冊時由名冊接在下面 */
+  .game:not(:has(.tabs)) .work-container {
+    flex: none;
+    min-height: var(--section-min-height);
   }
 
   .game-scene {
