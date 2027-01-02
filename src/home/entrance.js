@@ -2,8 +2,9 @@
 import { reducedMotionQuery } from "../js/runtime.js";
 import { createMenuGuide } from "./menu-guide.js";
 
-// 關於的等級從 1 數到 Lv. 後面的數字。慢、快、慢：開頭和最後幾級看得清楚，中間連跳
-const countUp = (element, clock, isCancelled) => {
+// 關於的等級從 1 數到 Lv. 後面的數字。慢、快、慢：開頭和最後幾級看得清楚，中間連跳。
+// 跟著段落播放與暫停，暫停時不留下每一格的更新
+const createCounter = (element, clock) => {
   const scale = element.closest(".is-navigated") ? 1.25 : 1; // 和這一段的進場一樣放慢
   const delayMs = 240 * scale;
   const durationMs = 1360 * scale; // 字先長出來，再開始數
@@ -11,26 +12,33 @@ const countUp = (element, clock, isCancelled) => {
   const text = element.textContent;
   const maxLevel = parseInt(text.replace(/\D/g, ""), 10);
   element.style.minWidth = `${element.getBoundingClientRect().width}px`; // 寬度先固定，旁邊的字才不會跟著動
-  return new Promise((resolve) => {
-    const updateCount = () => {
-      if (isCancelled()) {
-        return;
-      }
-      const progress = Math.max(0, Math.min((clock.currentTime - delayMs) / durationMs, 1));
-      const easedProgress = progress < 0.5 ? 4 * progress ** 3 : 1 - 4 * (1 - progress) ** 3;
-      // 捨去小數：progress 到 1 才升到最後一級
-      element.textContent = text.replace(/\d+/, Math.floor(1 + (maxLevel - 1) * easedProgress));
-      if (progress < 1) {
-        requestAnimationFrame(updateCount);
-        return;
-      }
-
-      element.style.minWidth = "";
-      resolve();
-    };
-
-    requestAnimationFrame(updateCount);
+  let frameId = 0;
+  let resolveFinished;
+  const finished = new Promise((resolve) => {
+    resolveFinished = resolve;
   });
+
+  const updateCount = () => {
+    const progress = Math.max(0, Math.min((clock.currentTime - delayMs) / durationMs, 1));
+    const easedProgress = progress < 0.5 ? 4 * progress ** 3 : 1 - 4 * (1 - progress) ** 3;
+    // 捨去小數：progress 到 1 才升到最後一級
+    element.textContent = text.replace(/\d+/, Math.floor(1 + (maxLevel - 1) * easedProgress));
+    if (progress < 1) {
+      frameId = requestAnimationFrame(updateCount);
+      return;
+    }
+
+    element.style.minWidth = "";
+    resolveFinished();
+  };
+
+  const pause = () => cancelAnimationFrame(frameId);
+  const play = () => {
+    pause();
+    frameId = requestAnimationFrame(updateCount);
+  };
+
+  return { finished, play, pause };
 };
 
 // onComplete：看得見的部分演完時呼叫，段落比畫面高時會呼叫好幾次
@@ -42,6 +50,7 @@ const enterOnScroll = (section, onComplete) => {
   ];
   const levelElement = section.querySelector(".about-title b"); // 只有「關於」有
   const levelText = levelElement && levelElement.textContent;
+  let levelCounter = null; // 開演時才建立
   let isReady = false;
   let isInView = false;
   let isHeld = false; // 封面載好、在畫面中間、還在往頁內連結的目標捲動
@@ -66,6 +75,7 @@ const enterOnScroll = (section, onComplete) => {
     section.classList.toggle("is-waiting", !isPlaying);
     if (!isPlaying) {
       clock.pause();
+      levelCounter?.pause();
       return;
     }
 
@@ -76,7 +86,8 @@ const enterOnScroll = (section, onComplete) => {
         .getAnimations({ subtree: true })
         .map((animation) => animation.finished);
       if (levelElement) {
-        completions.push(countUp(levelElement, clock, () => isFinished));
+        levelCounter = createCounter(levelElement, clock);
+        completions.push(levelCounter.finished);
       }
       // 手機中途轉向會取消一部分動畫，其餘播完後一樣要收尾
       Promise.allSettled(completions).then(() => {
@@ -86,6 +97,7 @@ const enterOnScroll = (section, onComplete) => {
       });
     }
 
+    levelCounter?.play();
     startVisibleParts();
     Promise.allSettled(getRunningAnimations().map((animation) => animation.finished)).then(
       onComplete,
@@ -123,6 +135,7 @@ const enterOnScroll = (section, onComplete) => {
 
   const finish = () => {
     isFinished = true;
+    levelCounter?.pause();
     if (levelElement) {
       levelElement.textContent = levelText;
       levelElement.style.minWidth = "";

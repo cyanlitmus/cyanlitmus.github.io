@@ -75,7 +75,13 @@ export const initSignal = () => {
     };
   };
 
-  // 電波：全部畫在一張和視窗一樣大的 canvas 上，沒有電波時移除。
+  // 立刻釋放 canvas 的點陣圖。只移除元素的話，要等瀏覽器回收，連點時手機會同時留著好幾張
+  const releaseCanvas = (canvas) => {
+    canvas.width = canvas.height = 0;
+    canvas.remove();
+  };
+
+  // 電波：全部畫在一張和視窗一樣大的 canvas 上，電波播完、電波層離開畫面或頁面隱藏時釋放，下一道電波再建立。
   // 座標原點是天線頂端，x 軸是軸線（往外為正），長度單位是 viewBox 座標
   //   { draw 畫法, color, startTime, duration, from 和 to 前進的起訖, lineWidth 粗細, halfAngle 半張角（弧度）, zIndex 前後順序 }
   const BEAM_WIDTH = 70; // 主光束起點的寬，BEAM_FLARE_RATIO 以它為準
@@ -99,6 +105,17 @@ export const initSignal = () => {
   };
   let waves = [];
   let waveCanvas = null;
+  let waveFrameId = 0;
+  let isWaveLayerVisible = false;
+
+  const releaseWaves = () => {
+    cancelAnimationFrame(waveFrameId);
+    waves = [];
+    if (waveCanvas) {
+      releaseCanvas(waveCanvas);
+      waveCanvas = null;
+    }
+  };
 
   // 光束：先射到底，再往中線收細。progress 是進度 0～1
   const drawBeam = (context, wave, progress) => {
@@ -148,12 +165,11 @@ export const initSignal = () => {
     const now = performance.now();
     waves = waves.filter((wave) => now < wave.startTime + wave.duration);
     if (!waves.length) {
-      waveCanvas.remove();
-      waveCanvas = null;
+      releaseWaves();
       return;
     }
 
-    requestAnimationFrame(drawFrame);
+    waveFrameId = requestAnimationFrame(drawFrame);
     const context = waveCanvas.getContext("2d");
     const pixelRatio = Math.min(devicePixelRatio || 1, 2);
 
@@ -195,6 +211,10 @@ export const initSignal = () => {
   };
 
   const addWaves = (...newWaves) => {
+    // 宇宙的回話會延遲，送到時訪客可能已經離開
+    if (document.hidden || !isWaveLayerVisible) {
+      return;
+    }
     const now = performance.now();
     waves.push(
       ...newWaves.map(({ delay = 0, ...wave }) => ({ zIndex: 1, ...wave, startTime: now + delay })),
@@ -204,7 +224,7 @@ export const initSignal = () => {
     }
     waveCanvas = document.createElement("canvas");
     waveLayer.appendChild(waveCanvas);
-    requestAnimationFrame(drawFrame);
+    waveFrameId = requestAnimationFrame(drawFrame);
   };
 
   const mix = (from, to, ratio) => from + (to - from) * ratio;
@@ -341,6 +361,9 @@ export const initSignal = () => {
   // 畫在一張和視窗一樣大的 canvas 上。圓環直徑是螢幕對角線的兩倍，若做成元素再縮放，
   // 手機（3 倍螢幕）每道要配置約 100 MB 的貼圖，三道同時出現就會卡住
   const launchShockwave = (delay, ringCount = 3) => {
+    if (document.hidden) {
+      return;
+    }
     const { x, y, pixelsPerUnit } = toViewport(RING_CENTER);
 
     const width = innerWidth;
@@ -373,6 +396,9 @@ export const initSignal = () => {
     });
 
     const drawRings = () => {
+      if (!canvas.isConnected) {
+        return; // 頁面隱藏時已經釋放
+      }
       context.clearRect(0, 0, width, height);
       let isPlaying = false;
       rings.forEach(({ animation, color }) => {
@@ -400,7 +426,7 @@ export const initSignal = () => {
       if (isPlaying) {
         requestAnimationFrame(drawRings);
       } else {
-        canvas.remove();
+        releaseCanvas(canvas);
       }
     };
 
@@ -768,6 +794,29 @@ export const initSignal = () => {
 
     latestSpin = spinAnimation;
   };
+
+  // 電波飛出聯絡區的範圍也算在電波層裡，所以整層離開畫面時，已經看不到任何電波
+  new IntersectionObserver((entries) => {
+    isWaveLayerVisible = entries.at(-1).isIntersecting;
+    if (!isWaveLayerVisible) {
+      endHold();
+      releaseWaves();
+    }
+  }).observe(waveLayer);
+
+  // 切換分頁、前往別頁時全部釋放，上一頁回來的頁面不會留著畫到一半的 canvas。
+  // 次數、訊號弧與底色都在 DOM 上，不受影響。兩個事件都聽：不是每個瀏覽器換頁時都會送出 visibilitychange
+  const releaseEffects = () => {
+    endHold();
+    releaseWaves();
+    effectLayer.querySelectorAll("canvas").forEach(releaseCanvas);
+  };
+  addEventListener("pagehide", releaseEffects);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      releaseEffects();
+    }
+  });
 
   // 滑鼠左鍵、觸控、空白鍵都能按住。有蓄力時在放開的當下就發射：觸控長按之後，有些瀏覽器不會再送出 click
   signalButton.addEventListener("pointerdown", (event) => {

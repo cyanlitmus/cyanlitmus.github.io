@@ -147,6 +147,15 @@ export const initWorks = () => {
       section.classList.remove("is-swapping");
       void section.offsetWidth; // 先讓瀏覽器套用移除，同一個動畫才會從頭播
       section.classList.add("is-swapping");
+      // 播完就移除，瀏覽器才會釋放這些動畫，之後元素重新顯示或失去焦點時也不會重播。
+      // 播到一半又切換：這一組動畫會取消，由後一次收尾。
+      // 等下一格才收集：現在就讀的話，瀏覽器要在點按當下多算一次樣式，手機會停頓
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      const animations = section.getAnimations({ subtree: true });
+      await Promise.allSettled(animations.map((animation) => animation.finished));
+      if (requestId === latestRequestId) {
+        section.classList.remove("is-swapping");
+      }
     };
 
     tabItems.forEach((tabItem, i) =>
