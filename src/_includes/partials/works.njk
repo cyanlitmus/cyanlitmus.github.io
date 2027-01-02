@@ -63,7 +63,7 @@
 
 {#- 小說場景的一行字。文字放在屬性裡、由樣式顯示，才不會被選取或搜尋到 -#}
 {%- macro novelLine(line, modifier) -%}
-<p class="novel-line{{ modifier }}" style="--novel-line-x: {{ line.x }}; --novel-line-y: {{ line.y }}; --novel-line-z: {{ line.z }}{% if line.opacity %}; --novel-line-opacity: {{ line.opacity }}{% endif %}" data-text="{{ line.text }}"></p>
+<p class="novel-line{{ modifier }}" style="--novel-line-x: {{ line.x }}; --novel-line-y: {{ line.y }}; --novel-line-z: {{ line.z }}{% if line.opacity %}; --novel-line-opacity: {{ line.opacity }}{% endif %}{% if line.phone %}; --novel-line-phone-scale: {{ line.phone.scale }}; --novel-line-phone-opacity: {{ line.phone.opacity }}{% endif %}" data-text="{{ line.text }}"></p>
 {%- endmacro -%}
 
 {#- 小說的場景：封面立在直排的字行之間（home/works.css）。字行的位置與文字由 tools/novel-scene.mjs 算好，由後往前輸出 -#}

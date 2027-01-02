@@ -13,29 +13,30 @@ const LINE_SIZE = 5.6;
 
 // 一行字寫成 { x, z, top, bottom }。x、top、bottom 是希望在畫面上看到的位置，z 是離鏡頭的距離。
 // z 分成近（-15～-30）、中（-70～-85）、遠（-165～-240）三組，畫面上的大小才分得出層次。
-// 間隔、起點與長度刻意不固定。有 excerpt 的放作品挑出的句子，長度由句子決定
+// 間隔、起點與長度刻意不固定。有 excerpt 的放作品挑出的句子，長度由句子決定。
+// 手機的封面小，整個場景跟著縮小，所以挑幾行拉近，在畫面上放大 phoneScale 倍
 const LINES = [
   { x: -60, z: -200, top: -60, bottom: 60 },
-  { x: -53, z: -235, top: -60, bottom: 60 },
+  { x: -53, z: -235, top: -60, bottom: 60, phoneScale: 1.6 },
   { x: -46.5, z: -200, top: -60, bottom: 60 },
-  { x: -41, z: -180, top: -26, bottom: 60 },
+  { x: -41, z: -180, top: -26, bottom: 60, phoneScale: 1.6 },
   { x: -28.9, z: -235, top: -60, bottom: 60 },
-  { x: -20, z: -190, top: -60, bottom: 60 },
+  { x: -20, z: -190, top: -60, bottom: 60, phoneScale: 1.5 },
   { x: -13, z: -18, top: -60, bottom: 60 },
   { x: -6, z: -235, top: -60, bottom: 60 },
   { x: -0.5, z: -170, top: -60, bottom: 60 },
-  { x: 5.5, z: -215, top: -60, bottom: 60 },
-  { x: 12, z: -75, top: -60, bottom: 60 },
+  { x: 5.5, z: -215, top: -60, bottom: 60, phoneScale: 1.7 },
+  { x: 12, z: -75, top: -60, bottom: 60, phoneScale: 1.3 },
   { x: 18.5, z: -180, top: -60, bottom: 60 },
-  { x: 23, z: -240, top: -60, bottom: 60 },
+  { x: 23, z: -240, top: -60, bottom: 60, phoneScale: 1.6 },
   { x: 30, z: -185, top: -60, bottom: 60 },
-  { x: 36.2, z: -25, top: -39, excerpt: 0 },
-  { x: 42, z: -235, top: -60, bottom: 24 },
+  { x: 36.2, z: -25, top: -39, excerpt: 0, phoneScale: 1.15 },
+  { x: 42, z: -235, top: -60, bottom: 24, phoneScale: 1.5 },
   { x: 46.6, z: -175, top: -14, bottom: 60 },
-  { x: 52, z: -80, top: -18, excerpt: 1 },
+  { x: 52, z: -80, top: -18, excerpt: 1, phoneScale: 1.3 },
   { x: 63.5, z: -170, top: -30, bottom: 60 },
-  { x: 69, z: -75, top: -44, excerpt: 2 },
-  { x: 77, z: -190, top: -60, bottom: 60 },
+  { x: 69, z: -75, top: -44, excerpt: 2, phoneScale: 1.3 },
+  { x: 77, z: -190, top: -60, bottom: 60, phoneScale: 1.5 },
   { x: 84, z: -25, top: -26, excerpt: 3 },
   { x: 91, z: -220, top: -20, bottom: 60 },
   { x: 98, z: -80, top: -60, bottom: 60 },
@@ -59,7 +60,8 @@ const toScreen = (x, y, z) => {
 };
 
 // 越遠越淡
-const getOpacity = (z) => 0.62 * (CAMERA_DISTANCE / (CAMERA_DISTANCE - z)) ** 0.8;
+const getOpacity = (z, scale = 1) =>
+  0.62 * ((scale * CAMERA_DISTANCE) / (CAMERA_DISTANCE - z)) ** 0.8;
 
 const place = ({ x, z, top }) => {
   const position = toSpace(x, top, z);
@@ -82,19 +84,24 @@ const NEARBY_DISTANCE = 14;
 const isVisible = ({ x, y }) =>
   Math.abs(y) <= 50 && x >= -76 && x <= 104 && !(Math.abs(x) < 26 && Math.abs(y) < 42);
 
-// 一行裡看得到的每一組四個字，與它在畫面上的位置
-const getPhrases = ({ x, z, top, isQuote = false }, text) => {
+// 一行裡看得到的每一組四個字，與它在畫面上的位置。手機放大的字行位置不同，兩種畫面分開算
+const getPhrases = ({ x, z, top, phoneScale = 1, isQuote = false }, text) => {
   const start = toSpace(x, top, z);
   const characters = [...text];
-  return characters.slice(0, 1 - PHRASE_LENGTH).flatMap((_, i) => {
-    const center = start.y + (i + PHRASE_LENGTH / 2) * LINE_SIZE;
-    const position = toScreen(start.x, center, z);
-    const phrase = characters.slice(i, i + PHRASE_LENGTH).join("");
-    return isVisible(position) ? [{ phrase, ...position, isQuote }] : [];
-  });
+  return [1, phoneScale].flatMap((scale, view) =>
+    characters.slice(0, 1 - PHRASE_LENGTH).flatMap((_, i) => {
+      const center = start.y + (i + PHRASE_LENGTH / 2) * LINE_SIZE * scale;
+      const position = toScreen(start.x, center, z);
+      const phrase = characters.slice(i, i + PHRASE_LENGTH).join("");
+      return isVisible(position) ? [{ phrase, ...position, view, isQuote }] : [];
+    }),
+  );
 };
 
 const isNearby = (a, b) => {
+  if (a.view !== b.view) {
+    return false;
+  }
   const distanceX = Math.abs(a.x - b.x);
   return a.isQuote || b.isQuote
     ? distanceX < NEARBY_DISTANCE
@@ -160,6 +167,10 @@ export const createNovelScene = (novel) => {
     lines: LINES.map((line, i) => ({
       ...place(line),
       opacity: round(getOpacity(line.z)),
+      phone: line.phoneScale && {
+        scale: line.phoneScale,
+        opacity: round(getOpacity(line.z, line.phoneScale)),
+      },
       text: texts[i],
       isExcerpt: line.excerpt !== undefined,
     })),

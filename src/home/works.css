@@ -404,6 +404,12 @@
     --novel-title-size: 30px;
   }
 
+  /* 有些字行在手機上離鏡頭近一點（tools/novel-scene.mjs 的 phoneScale），所以更大、更深 */
+  .novel-line {
+    font-size: calc(var(--novel-unit) * var(--novel-line-size) * var(--novel-line-phone-scale, 1));
+    opacity: var(--novel-line-phone-opacity, var(--novel-line-opacity));
+  }
+
   .novel-line.is-quote {
     --novel-line-offset-y: 4.05;
     --novel-line-size: min(5.7, 80 / var(--novel-quote-length));
