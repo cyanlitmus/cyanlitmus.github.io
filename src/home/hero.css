@@ -1524,7 +1524,7 @@ html:not(.js) .hero-pause-button {
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 4px;
+    gap: var(--space-4);
     min-height: 48px;
     padding-left: 0;
   }
@@ -1555,6 +1555,7 @@ html:not(.js) .hero-pause-button {
     display: grid;
     place-items: center;
     height: var(--hero-button-badge-height);
+    /* stylelint-disable-next-line declaration-property-value-disallowed-list -- 配合色塊的大小微調，間距級距沒有 6px */
     padding-inline: calc(var(--hero-button-badge-height) * 0.6) 6px;
     clip-path: polygon(calc(var(--hero-button-badge-height) * 0.4) 0, 100% 0, 100% 100%, 0 100%);
     background: var(--color-background-signal);

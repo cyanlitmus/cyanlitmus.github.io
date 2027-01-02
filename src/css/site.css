@@ -57,7 +57,7 @@ html {
 }
 
 @font-face {
-  font-family: "Archivo";
+  font-family: Archivo;
   font-weight: 300 900;
   font-stretch: 62% 125%;
   font-display: swap;
